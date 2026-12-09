@@ -5,20 +5,22 @@ Ordered by dependency and deadline. Each phase ends with its "done when" check p
 ## Phase 0 — skeleton and control layer (first session)
 
 - Repo layout from docs/architecture.md; Python project, `.env.example`, CI lint.
-- `core/llm.py` + `core/ledger.py`: model/effort from `hub/config.yaml`, ledger, hard caps, price table
-  filled from the official pricing page.
+- `core/claude_runner.py` + `core/ledger.py`: run `claude -p` on Danny's plan with model and effort from
+  `hub/config.yaml` (verify current flags in the Claude Code docs), parse JSON output, log tokens, enforce
+  `plan_usage` budgets, back off on rate limits. GitHub secret `CLAUDE_CODE_OAUTH_TOKEN` for Actions.
 - `core/notify.py`: channel Danny picks (human task h10), quiet hours, urgent rules, weekly digest.
 - Notion hub: the four databases in docs/architecture.md, seeded from `hub/registry.yaml`;
   `core/notion_sync.py` both ways.
 - `core/deadlines.py` + GitHub Actions cron for the deadline watcher and digest.
 - Dispatcher: scheduled Claude task using `docs/dispatcher-prompt.md`.
 
-Done when: a test call is logged with its cost, a fake budget breach pauses and pings, Notion shows every
+Done when: a test `claude -p` run is logged with its tokens, a fake budget breach pauses and pings, Notion shows every
 initiative and human task, and a dispatcher dry run reports what is due.
 
 ## Phase 1 — Metaculus bot (target: live by 2026-12-13, before the Spring season)
 
 - Start from the official Metaculus bot template; separate public repo for the open-source credit bonus.
+- Forecast calls use Metaculus's donated LLM credits, not the plan.
 - Enter MiniBench now. Multi-source research, median of 3-5 forecasts, resolution checks per question type.
 - Done when: forecasts post with comments on a 30-minute cron and a backtest beats the template.
 
@@ -44,6 +46,8 @@ initiative and human task, and a dispatcher dry run reports what is due.
 
 - Propose-verify-archive loop with a budget cap, pointed at the quantum compilation contest and Santa 2026.
 
-## Phase 6 — Bittensor miner, tariff-referral pipeline (from 2027-01-09), fill-ins, tip pipeline
+## Phase 6 — tariff-referral pipeline (from 2027-01-09), fill-ins, tip pipeline
+
+Bittensor is parked: inference that outside validators trigger can't run on Danny's plan.
 
 Only after Phases 0-4 run on schedule.

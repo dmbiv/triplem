@@ -24,8 +24,8 @@ hub/config.yaml           Danny's control panel: models, effort, budgets, notifi
 hub/registry.yaml         initiatives, schedules, deadlines, human tasks
 docs/                     architecture, build plan, dispatcher prompt, research report
 core/
-  llm.py                  the only LLM client: model/effort from config, ledger, hard caps
-  ledger.py               SQLite spend ledger (tokens, dollars, initiative, role, run id)
+  claude_runner.py        the only way code calls Claude: `claude -p` on the plan, model/effort from config
+  ledger.py               SQLite token ledger (tokens, initiative, role, run id) + weekly calibration
   notify.py               urgent pings + weekly digest, honoring quiet hours
   notion_sync.py          registry -> Notion; reads Your Move status back
   deadlines.py            deadline watcher (feeds notify)
@@ -39,7 +39,7 @@ infra/                    always-on box setup (systemd units or docker-compose)
 
 - Schedules, models, budgets, initiative definitions: the repo (`hub/`).
 - Whether a human task is done: Notion (Danny ticks it there; the dispatcher reads it back).
-- Money spent on APIs: `core/ledger.py`, mirrored into the weekly digest.
+- Plan usage: `core/ledger.py` token counts, calibrated against Danny's weekly /usage reading.
 
 ## Notion hub (built in Phase 0)
 
@@ -48,13 +48,16 @@ infra/                    always-on box setup (systemd units or docker-compose)
 - **Deadlines**: date, time, what, initiative, done.
 - **Runs**: timestamp, initiative, result, cost, link to commit or log.
 
-## Budgets
+## Budgets (Claude plan, not API)
 
-1. `core/llm.py` checks the ledger before every call and refuses if the call could push an initiative or
-   the monthly total past its cap in `hub/config.yaml`.
-2. Anthropic Console spend limit as the backstop.
-3. Claude-plan usage (scheduled sessions, sub-agents) is controlled by run limits in config, since it
-   can't be read programmatically.
+1. Everything runs on Danny's subscription: `claude -p` on the always-on box, the Claude Code GitHub Action
+   with `CLAUDE_CODE_OAUTH_TOKEN`, and scheduled Claude tasks. No `ANTHROPIC_API_KEY` anywhere.
+2. The plan has a rolling 5-hour limit and a weekly limit, shared with Danny's own chats. Nothing official
+   reports what is left, so `core/ledger.py` counts tokens per initiative from `claude -p` JSON output and
+   converts Danny's Sunday /usage reading into next week's token budgets (`plan_usage` in config).
+3. On a budget hit: pause and notify. On a rate limit: back off until reset, and notify only if a deadline
+   within 72 hours is at risk. Premium initiatives get usage first when it is tight.
+4. The Metaculus bot runs on Metaculus's donated LLM credits, so it costs neither plan nor API.
 
 ## Safety rails for unattended runs
 

@@ -41,7 +41,7 @@ initiatives:
     schedule: "*/30 * * * *  (GitHub Actions)"
     deadlines:
       - { date: 2027-01-04, what: "Bot must be live before the Spring 2027 season's first question (expected early January)" }
-    notes: No human in the loop (rule). Open-source the bot for 2.5x donated credits (separate public repo).
+    notes: No human in the loop (rule). Runs on Metaculus's donated LLM credits, not the plan. Open-source the bot for 2.5x credits (separate public repo).
     model_roles: [metaculus_forecaster]
 
   - id: nih_cluster
@@ -82,7 +82,7 @@ initiatives:
   - id: bittensor_miner
     name: Bittensor AI-subnet mining (Ridges SN62 first)
     rank: 6
-    status: planned
+    status: paused   # parked: needs API billing or open-weight models; outside validators can't run on Danny's plan
     owner: agent
     schedule: always-on box, start week of 2026-12-17
     notes: Paid in volatile subnet tokens; registration burns TAO. Cash out through a parent-held exchange account.
@@ -122,7 +122,7 @@ initiatives:
     deadlines:
       - { date: 2026-12-14, what: Starfield Labs Dark Factory hackathon runs Dec 14-21 }
       - { date: 2027-01-04, what: Battlecode 2027 runs Jan 4-31 }
-    notes: Only when the core is on schedule. First to cut.
+    notes: Only when the core is on schedule. First to cut. Apify Actors and paid endpoints must run without an LLM (others call them, so they can't use the plan).
 
   - id: tip_pipeline
     name: SEC / DOJ independent-analysis tip pipeline
@@ -139,11 +139,11 @@ human_tasks:
   - { id: h04, due: 2026-12-18, who: Dad, what: "Register for NIMHD Smart Devices" }
   - { id: h05, due: 2027-01-15, who: Danny, what: "Register for NEI Vision Precision (mandatory to submit later)" }
   - { id: h06, due: 2026-12-17, who: Danny, what: "Download the NOURISH parent consent form; get it signed; attend office hours 4 PM" }
-  - { id: h07, due: 2026-12-11, who: Parent, what: "Create Anthropic Console account, API key, and a hard monthly spend limit" }
+  - { id: h07, due: 2026-12-11, who: Danny, what: "Run `claude setup-token` on your computer and save the token as GitHub secret CLAUDE_CODE_OAUTH_TOKEN in dmbiv/triplem (no API key)" }
   - { id: h08, due: 2026-12-11, who: Danny, what: "Create Metaculus bot account and request donated LLM credits" }
   - { id: h09, due: 2026-12-11, who: Danny, what: "Read Justin Sun problem list in a browser; log amounts for solved-but-unformalized problems" }
   - { id: h10, due: 2026-12-12, who: Danny, what: "Pick notification channel (ntfy.sh, Pushover, or email) and always-on box (cloud server or home machine)" }
   - { id: h11, due: 2026-12-12, who: Danny, what: "Email NIH: minor team members, LLC entry, ReGen registration date, multiple packages" }
   - { id: h12, due: 2026-12-12, who: Danny, what: "Email Metaculus: can Ramp pay a parent or the LLC" }
-  - { id: h13, due: 2026-12-17, who: Parent, what: "Open exchange account for USDT/USDC/TAO (Justin Sun payouts, Bittensor)" }
+  - { id: h13, due: 2026-12-17, who: Parent, what: "Open exchange account for USDT/USDC (Justin Sun payouts)" }
   - { id: h14, due: 2026-12-20, who: Danny, what: "Submit Emergent Ventures application" }

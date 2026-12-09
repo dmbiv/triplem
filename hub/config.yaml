@@ -1,22 +1,24 @@
 # triplem control panel. Danny edits this file; agents read it and never change it on their own.
 # Model IDs: verify against docs.claude.com before first use (current as of 2026-12-09:
 # claude-fable-5-2, claude-opus-5-5, claude-sonnet-5-5, claude-haiku-5-5).
-# effort: low | medium | high | xhigh | max. core/llm.py maps this to the API's current effort/thinking parameters.
+# effort: low | medium | high | xhigh | max. core/claude_runner.py passes model and effort to `claude -p`
+# (verify the current flags in the Claude Code docs during Phase 0).
 #
-# POLICY: cheapest model that does the job, EXCEPT math and NIH work, which always run on Opus 5.5 at
-# xhigh or max effort. Never downgrade the premium roles to save money: pause and notify instead.
+# POLICY: Opus 5.5 at high effort for anything that needs thinking. Haiku only for mechanical work
+# (parsing, formatting, classification). Math and NIH work run on Opus 5.5 at xhigh or max effort.
+# Never downgrade a role to save usage: pause and notify instead.
 
 models:
   # Claude sessions and sub-agents (scheduled dispatcher, builders)
-  dispatcher:        { model: claude-sonnet-5-5, effort: medium }   # reads registry, routes work
+  dispatcher:        { model: claude-opus-5-5,   effort: high }     # reads registry, routes work
   builder:           { model: claude-opus-5-5,   effort: high }     # writes and fixes code
-  researcher:        { model: claude-sonnet-5-5, effort: medium }   # opportunity sweeps, rule checks
+  researcher:        { model: claude-opus-5-5,   effort: high }     # opportunity sweeps, rule checks
   verifier:          { model: claude-opus-5-5,   effort: max }      # PREMIUM: checks NIH claims and tip dossiers against primary sources
 
-  # API calls made by running code (all go through core/llm.py)
-  metaculus_forecaster: { model: claude-sonnet-5-5, effort: medium }  # use Metaculus-donated credits first
-  kaggle_mutator:       { model: claude-sonnet-5-5, effort: low }     # high volume, keep cheap
-  cheap_utility:        { model: claude-haiku-5-5,  effort: low }     # parsing, classification, summaries
+  # Model work done by running code (all through core/claude_runner.py, on the plan)
+  metaculus_forecaster: { model: claude-opus-5-5,   effort: high }    # via Metaculus's donated LLM credits, not the plan
+  kaggle_mutator:       { model: claude-opus-5-5,   effort: high }    # periodic agentic sessions, not thousands of tiny calls
+  cheap_utility:        { model: claude-haiku-5-5,  effort: low }     # mechanical only: parsing, formatting, classification
 
   # PREMIUM roles: math and NIH
   lean_prover:          { model: claude-opus-5-5,   effort: max }     # Justin Sun Prize proofs
@@ -25,41 +27,42 @@ models:
   regen_writer:         { model: claude-opus-5-5,   effort: max }     # ReGen evidence packages
   nih_writer:           { model: claude-opus-5-5,   effort: xhigh }   # NOURISH, NEI and other NIH entries
 
-budgets:
-  currency: USD
-  # DANNY: set these. Defaults are deliberately conservative.
-  monthly_total_api_cap: 150
-  alert_at_fraction: 0.8          # notify at 80% of any cap
-  per_initiative_monthly:
-    metaculus_bot: 15             # mostly covered by Metaculus credits
-    lean_factory: 40      # DANNY: max-effort Opus burns through this fast; raise it
-    regen_factory: 40     # DANNY: same
-    kaggle_search: 40
-    bittensor_miner: 10
-    tariff_referral: 5
-  on_cap_reached: pause_and_notify   # never silently continue
-  # Also set a hard spend limit in the Anthropic Console as a backstop (human task).
+billing:
+  source: claude_plan        # ALL model work runs on Danny's Claude subscription through Claude Code:
+                             # `claude -p` on the always-on box, the Claude Code GitHub Action with
+                             # CLAUDE_CODE_OAUTH_TOKEN, and scheduled Claude tasks. No API billing.
+  api_keys_allowed: false    # never set ANTHROPIC_API_KEY. If a job can't run without it, park it and ask Danny.
+  api_exceptions: []         # Danny adds an initiative here only if he approves API billing for it.
+  # Anthropic's terms: plan credentials are for Danny's own use. Nothing that other people or services
+  # call (Apify Actors, paid endpoints, Bittensor validators) may run on the plan. Those jobs are LLM-free or parked.
 
-claude_plan_usage:
-  # Plan usage can't be read by agents, so it is controlled by limits instead.
+plan_usage:
+  # The plan has a rolling 5-hour limit and a weekly limit, shared with Danny's own Claude chats and
+  # Claude Code. No official API reports what is left, so triplem budgets with its own token ledger
+  # (from `claude -p --output-format json`), calibrated weekly against Danny's /usage reading.
+  triplem_max_share_of_week: 0.65     # DANNY: leave 35% of the weekly limit for your own use
+  shares:                             # split of triplem's portion; must sum to 1.0
+    regen_factory: 0.30
+    lean_factory: 0.30
+    nih_cluster: 0.15
+    kaggle_search: 0.10
+    dispatcher: 0.10
+    other: 0.05
+  premium_priority: [regen_factory, lean_factory, nih_cluster]   # when usage is tight, these run first
+  calibration: >-
+    Each Sunday Danny enters his weekly /usage percentage in Notion. The ledger converts tokens used that
+    week into tokens-per-percent and sets next week's per-initiative token budgets from the shares above.
+  on_budget_reached: pause_and_notify
+  on_rate_limited: back_off_until_reset   # notify only if it threatens a deadline within 72 hours
   dispatcher_runs_per_day: 4
   max_subagents_per_run: 3
-  default_subagent_model_role: researcher
-  # Danny checks remaining plan usage in Claude's settings; the weekly digest reminds him.
-
-prices_per_million_tokens:
-  # Fill from the official pricing page during Phase 0; core/llm.py refuses to run with blanks.
-  claude-fable-5-2:  { input: null, output: null }
-  claude-opus-5-5:   { input: null, output: null }
-  claude-sonnet-5-5: { input: null, output: null }
-  claude-haiku-5-5:  { input: null, output: null }
 
 notifications:
   channel: TBD            # pick in Phase 0: ntfy.sh push, Pushover, or email
   urgent:
     - human_task_due_within_hours: 48
     - job_consecutive_failures: 2
-    - budget_fraction_reached: 0.8
+    - plan_budget_fraction_reached: 0.8
     - award_or_prize_notice: true
     - new_opportunity_min_value_usd: 5000
   digest:

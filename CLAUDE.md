@@ -25,19 +25,26 @@ eligibility essays. Be blunt about what is not working and kill it.
     search, Lean proof search, Bittensor miner).
   - Scheduled Claude sessions: the **dispatcher** (`docs/dispatcher-prompt.md`) reads the registry,
     sends sub-agents at whatever is due, commits work, updates Notion, and notifies Danny only when urgent.
-- **Every LLM API call goes through `core/llm.py`**, which picks the model and effort from
-  `hub/config.yaml`, logs tokens and dollars to the ledger, and refuses calls that would break a budget cap.
-  No direct SDK calls anywhere else.
+- **All model work runs on Danny's Claude plan, never API billing.** Code calls Claude only through
+  `core/claude_runner.py` (`claude -p`), GitHub Actions use the Claude Code Action with
+  `CLAUDE_CODE_OAUTH_TOKEN`, and the dispatcher is a scheduled Claude task. Never set `ANTHROPIC_API_KEY`.
+  The runner takes model and effort from `hub/config.yaml`, logs tokens to the ledger, enforces the
+  plan-usage budgets, and backs off when rate-limited.
+- Plan credentials are for Danny's own use (Anthropic's terms). Anything other people or services call
+  (Apify Actors, paid endpoints, Bittensor validators) must run without an LLM, or be parked.
 
 ## Models, effort, budgets
 
 - `hub/config.yaml` is Danny's control panel. Use the model and effort it assigns to each role, for API
   calls and for sub-agents you spawn. Do not change it without Danny saying so in chat.
-- Default: the cheapest model that does the job. Exception: math (Lean/Justin Sun) and all NIH work run on
-  Opus 5.5 at xhigh or max effort, always. Never downgrade those roles to save money; pause and notify.
-- Hard caps in `hub/config.yaml` are hard: when an initiative hits its monthly cap, pause it and notify.
-- Claude-plan usage (scheduled sessions, sub-agents) cannot be read programmatically. Control it through
-  the dispatcher's run limits in config and by using the cheapest model that does the job.
+- Default: Opus 5.5 at high effort for anything that needs thinking; Haiku only for mechanical work
+  (parsing, formatting, classification). Math (Lean/Justin Sun) and all NIH work run on Opus 5.5 at xhigh
+  or max effort, always. Never downgrade a role to save usage; pause and notify.
+- Plan usage is shared with Danny's own Claude chats and has 5-hour and weekly limits. It can't be read
+  programmatically, so budgets are token budgets from the ledger, calibrated weekly against Danny's /usage
+  reading (`plan_usage` in config). Keep his reserve untouched; when a budget runs out, pause and notify.
+- Opus at max effort is expensive in plan terms: batch premium work, cache intermediate results, and
+  never rerun a premium job that already succeeded.
 
 ## What agents do vs. what Danny does
 
