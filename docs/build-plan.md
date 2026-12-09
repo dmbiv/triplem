@@ -33,6 +33,9 @@ dispatcher exists but needs the Notion connector attached in the claude.ai routi
 
 - Agents build the prototype; Danny recruits testers and writes the narrative; video by 2027-01-07.
 - Done when: `outputs/nih_cluster/2027-01-08/` holds the package and SUBMIT.md.
+- Status 2026-12-09: prototype built and tested (`initiatives/nih_cluster/nourish/`), verification swarm v1
+  (`core/swarm.py`, manual `swarm` workflow), package builder, narrative draft, video script and tester kit in
+  `outputs/nih_cluster/2027-01-08/`. Open: Danny's tester input and placeholders, a swarm run on the plan, video.
 
 ## Phase 3 — Lean factory
 
