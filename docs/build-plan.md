@@ -40,18 +40,19 @@ dispatcher exists but needs the Notion connector attached in the claude.ai routi
 - Statement drafting with a human fidelity check, proof-search loop, timestamped commits to a public repo.
 - Done when: first proof compiles with no `sorry` and a claim is filed (Danny submits).
 
-## Phase 4 — ReGen factory (packages due 2027-03-26)
+## Phase 4 — NEI Vision Precision (register by 2027-01-15; submit Mar 1 - May 14, after Danny turns 18)
 
-- Off-patent generics x cardiovascular priority conditions; miners for PubMed, ClinicalTrials.gov results,
-  FAERS; Mendelian-randomization runner on public GWAS summary statistics.
-- Drafting by `regen_writer`, then the verification swarm:
+- ReGen is killed (Danny is under 18 on its Mar 26 deadline). NEI is the main NIH play: 8 x $30K in Phase 1,
+  then Phase 2 prizes from $75K up to $250K.
+- Build a real-world visual-acuity measurement solution plus the written entry, through the verification
+  swarm (spec below), ready before the window opens Mar 1. Danny submits after his 18th birthday.
+- Verification swarm (also used for NOURISH and the tip pipeline):
   - Claim extraction: every factual sentence becomes a claim with its cited source.
-  - Three independent verifiers (role `verifier`, separate contexts, no access to the draft's reasoning)
-    re-derive each claim from the primary source: resolve every citation (PubMed/DOI), check doses and
-    contraindications against the FDA label (DailyMed), and re-run every participant-generated analysis.
-  - An adversarial reviewer argues against the package as a skeptical NIH judge would.
+  - Three independent verifiers (role `verifier`, separate contexts) re-derive each claim from the primary
+    source: resolve every citation (PubMed/DOI) and re-run every analysis.
+  - An adversarial reviewer argues against the entry as a skeptical NIH judge would.
   - A claim ships only with unanimous agreement; anything else goes to Danny as a flagged item.
-- Done when: one full draft package passes the swarm with zero unresolved flags.
+- Done when: a full draft entry passes the swarm with zero unresolved flags.
 
 ## Phase 5 — Kaggle evolutionary loop (build from 2026-12-24)
 

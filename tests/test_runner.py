@@ -15,7 +15,7 @@ from core.claude_runner import (
 from core.ledger import Ledger
 
 NOON = datetime(2026, 12, 9, 17, 0, tzinfo=UTC)  # Wed 12:00 ET, outside quiet hours
-REGEN_BUDGET = 20.0 * 0.65 * 0.30  # provisional Pro capacity x triplem share x regen share
+LEAN_BUDGET = 20.0 * 0.65 * 0.45  # provisional Pro capacity x triplem share x lean share
 
 
 def at_noon():
@@ -37,7 +37,7 @@ def test_success_logs_tokens_and_uses_config_model(fake_claude):
     assert argv[argv.index("--model") + 1] == "claude-haiku-5-5"
     assert argv[argv.index("--effort") + 1] == "low"
     assert argv[argv.index("--output-format") + 1] == "json"
-    assert float(argv[argv.index("--max-budget-usd") + 1]) == pytest.approx(20 * 0.65 * 0.05, abs=1e-3)
+    assert float(argv[argv.index("--max-budget-usd") + 1]) == pytest.approx(20 * 0.65 * 0.10, abs=1e-3)
     usage = runs.read(kinds=["usage"], now=NOON)
     assert usage[0]["input_tokens"] == 2 and usage[0]["cache_read_input_tokens"] == 600
     assert usage[0]["cost_usd"] == 0.02 and usage[0]["run_id"] == res.run_id
@@ -70,17 +70,17 @@ def test_paused_initiative_is_refused(fake_claude):
 def test_fake_budget_breach_pauses_and_pings(fake_claude):
     """Phase 0 done-when: a budget breach pauses the initiative and pings Danny."""
     fake_claude.queue([(success(), 0)])
-    spend("regen_factory", REGEN_BUDGET)
+    spend("lean_factory", LEAN_BUDGET)
     with pytest.raises(BudgetExceeded):
-        claude_runner.run("write", role="regen_writer", initiative="regen_factory", now_fn=at_noon)
+        claude_runner.run("write", role="lean_prover", initiative="lean_factory", now_fn=at_noon)
     assert fake_claude.calls == []  # paused: claude was never called
-    pings = [n for n in notify.outbox(now=NOON) if n["key"].startswith("budget100:regen_factory")]
+    pings = [n for n in notify.outbox(now=NOON) if n["key"].startswith("budget100:lean_factory")]
     assert len(pings) == 1 and "paused" in pings[0]["title"]
     # other initiatives keep running
-    claude_runner.run("x", role="lean_statement", initiative="lean_factory", now_fn=at_noon)
+    claude_runner.run("x", role="kaggle_mutator", initiative="kaggle_search", now_fn=at_noon)
     # a second breach in the same week does not ping again
     with pytest.raises(BudgetExceeded):
-        claude_runner.run("write", role="regen_writer", initiative="regen_factory", now_fn=at_noon)
+        claude_runner.run("write", role="lean_prover", initiative="lean_factory", now_fn=at_noon)
     assert len([n for n in notify.notices(now=NOON) if n.startswith("budget100:")]) == 1
 
 
@@ -88,24 +88,24 @@ def test_budget_breach_sends_through_configured_channel(fake_claude, hub, monkey
     hub.set_channel("ntfy")
     sent = []
     monkeypatch.setitem(notify.SENDERS, "ntfy", lambda t, m, lvl: sent.append((t, lvl)))
-    spend("regen_factory", REGEN_BUDGET * 2)
+    spend("lean_factory", LEAN_BUDGET * 2)
     with pytest.raises(BudgetExceeded):
-        claude_runner.run("write", role="regen_writer", initiative="regen_factory", now_fn=at_noon)
+        claude_runner.run("write", role="lean_prover", initiative="lean_factory", now_fn=at_noon)
     assert sent and sent[0][1] == "urgent"
 
 
 def test_80_percent_warns_but_runs(fake_claude):
     fake_claude.queue([(success(), 0)])
-    spend("regen_factory", REGEN_BUDGET * 0.85)
-    claude_runner.run("write", role="regen_writer", initiative="regen_factory", now_fn=at_noon)
+    spend("lean_factory", LEAN_BUDGET * 0.85)
+    claude_runner.run("write", role="lean_prover", initiative="lean_factory", now_fn=at_noon)
     assert len(fake_claude.calls) == 1
-    assert any(n["key"].startswith("budget80:regen_factory") for n in notify.outbox(now=NOON))
+    assert any(n["key"].startswith("budget80:lean_factory") for n in notify.outbox(now=NOON))
 
 
 def test_cli_max_budget_subtype_is_budget_exceeded(fake_claude):
     fake_claude.queue([(error(subtype="error_max_budget_usd", errors=["Reached maximum budget"], cost=0.5), 1)])
     with pytest.raises(BudgetExceeded):
-        claude_runner.run("x", role="regen_writer", initiative="regen_factory", now_fn=at_noon)
+        claude_runner.run("x", role="lean_prover", initiative="lean_factory", now_fn=at_noon)
     assert runs.read(kinds=["usage"], now=NOON)[0]["cost_usd"] == 0.5
 
 

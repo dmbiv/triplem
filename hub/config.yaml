@@ -40,7 +40,7 @@ verification_swarm:
   verifiers_per_claim: 3          # independent contexts, role: verifier
   require: unanimous              # anything else is flagged to Danny
   adversarial_reviewer: true
-  applies_to: [regen_factory, nih_cluster, tip_pipeline]
+  applies_to: [nih_cluster, tip_pipeline]
 
 plan_usage:
   plan_tier: pro                      # DANNY: considering Max; update when you switch
@@ -49,13 +49,12 @@ plan_usage:
   # (from `claude -p --output-format json`), calibrated weekly against Danny's /usage reading.
   triplem_max_share_of_week: 0.65     # DANNY: leave 35% of the weekly limit for your own use
   shares:                             # split of triplem's portion; must sum to 1.0
-    regen_factory: 0.30
-    lean_factory: 0.30
-    nih_cluster: 0.15
-    kaggle_search: 0.10
+    lean_factory: 0.45                # ReGen's share moved here 2026-12-09
+    nih_cluster: 0.20                 # NEI
+    kaggle_search: 0.15
     dispatcher: 0.10
-    other: 0.05
-  premium_priority: [regen_factory, lean_factory, nih_cluster]   # when usage is tight, these run first
+    other: 0.10
+  premium_priority: [lean_factory, nih_cluster]   # when usage is tight, these run first
   calibration: >-
     Each Sunday Danny enters his weekly /usage percentage in Notion. The ledger converts tokens used that
     week into tokens-per-percent and sets next week's per-initiative token budgets from the shares above.

@@ -58,7 +58,7 @@ def test_checkin_calibrates_capacity():
     led.ingest(now=NOON)
     cap = led.capacity(NOON + timedelta(minutes=1))
     assert cap.units == pytest.approx(40.0) and "calibrated" in cap.basis
-    assert led.budget("lean_factory", NOON + timedelta(minutes=1)) == pytest.approx(40 * 0.65 * 0.30)
+    assert led.budget("lean_factory", NOON + timedelta(minutes=1)) == pytest.approx(40 * 0.65 * 0.45)
 
 
 def test_tiny_usage_does_not_calibrate():
