@@ -16,3 +16,18 @@ jobs:
       - run: pip install -e '.[dev]'
       - run: ruff check .
       - run: pytest -q
+
+  nourish-prototype:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: initiatives/nih_cluster/nourish
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test 'tests/*.test.js'
+      - run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: node e2e/smoke.mjs
