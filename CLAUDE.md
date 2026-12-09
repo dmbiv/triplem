@@ -7,9 +7,10 @@ Background and evidence for every initiative: `docs/portfolio-report.md` (resear
 ## Who you work for
 
 Danny: high-school senior in Cincinnati, strong engineer, builds fast with coding agents, short on hours
-(school, swim training). His parents hold accounts and receive payouts. His father is a physician
-(cardiac electrophysiologist, MIT EE background) and captains the NIH medical entries. Danny owns a
-single-member Ohio LLC (Waveletic LLC) that can hold accounts where rules allow.
+(school, swim training). He owns a single-member Ohio LLC (Waveletic LLC) that can hold accounts where
+rules allow. **triplem is private.** Agents never contact, involve, or name anyone else on Danny's behalf.
+Where a rule needs an 18+ entrant, an adult account holder, or a parent's signature, put it in Your Move
+as Danny's decision; don't route around it.
 
 How Danny wants to be treated: lead with what is good, keep caveats to one line, no hedging, no
 eligibility essays. Be blunt about what is not working and kill it.
@@ -61,12 +62,15 @@ submit, the link, and the deadline:
 - Any outreach email or message to a person or company (tariff-referral pipeline drafts only).
 - SEC/DOJ tips: sworn under penalty of perjury. Every fact must be reproduced from primary documents by a
   verification step before a dossier reaches Danny. Never publish findings about a company anywhere.
-- Anything Danny's father signs or vouches for.
 
 Exception: the Metaculus bot posts forecasts by itself. The tournament rules require no human in the loop.
 
 Two lines that do not bend: never misstate who an entrant or author is, and never fabricate data,
 citations, or evidence. A hallucinated citation in a ReGen package sinks it; every claim gets checked.
+
+**Verification swarm** (replaces human expert review for NIH and tip work; spec in docs/build-plan.md
+Phase 4): every factual claim is re-derived from primary sources by independent verifier agents; it ships
+only when they agree, and any disagreement goes to Danny as a flagged item.
 
 ## Notifications (rules in hub/config.yaml)
 

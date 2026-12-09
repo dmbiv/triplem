@@ -15,7 +15,7 @@ initiatives:
     deadlines:
       - { date: 2027-01-15, what: Registration closes (register now; one page section shows an older date) }
       - { date: 2027-03-26, what: Evidence packages due }
-    notes: Entrants 18+ at submission; Dad is Team Captain. Name every AI tool and its parameters in the package. Participant-generated evidence (e.g. Mendelian randomization on public GWAS) is weighted more.
+    notes: Danny is the entrant (18+ at submission). Name every AI tool and its parameters in the package. Participant-generated evidence (e.g. Mendelian randomization on public GWAS) is weighted more. Clinical review by the verification swarm.
     model_roles: [regen_miner, regen_writer, verifier]
     kill_date: 2027-03-27
 
@@ -45,23 +45,20 @@ initiatives:
     model_roles: [metaculus_forecaster]
 
   - id: nih_cluster
-    name: NIH prizes - NOURISH, NEI Vision Precision, NIMHD Smart Devices
+    name: NIH prizes - NOURISH, NEI Vision Precision
     rank: 4
     status: planned
     owner: both
     links:
       - https://nourishchallenge.org/
       - https://www.nih.gov/challenges/nei-vision-precision-challenge-enabling-scalable-standardized-real-world-visual-acuity-measurement
-      - https://www.nih.gov/challenges/smart-devices-sensing-technologies-mitigate-chronic-disease-disparities-challenge
     deadlines:
       - { date: 2026-12-17, time: "16:00", what: NOURISH office hours }
-      - { date: 2026-12-18, what: Smart Devices registration closes }
       - { date: 2027-01-05, time: "16:00", what: NOURISH office hours }
       - { date: 2027-01-08, time: "20:00", what: NOURISH Phase 1 submission due }
       - { date: 2027-01-15, time: "17:00", what: NEI Vision Precision registration closes (mandatory) }
-      - { date: 2027-02-15, what: Smart Devices Phase I proposal due }
       - { date: 2027-03-01, what: NEI submission window opens (closes 2027-05-14) }
-    notes: NOURISH takes minors with a parent consent form and allows disclosed AI. Smart Devices bans generative AI for writing, imagery, or data, so it is hand-written and Dad-led. NEI and Smart Devices are 18+ at submission.
+    notes: NOURISH takes minors with a parent consent form and allows disclosed AI. NEI is 18+ at submission. Smart Devices dropped 2026-12-09 (generative AI banned, no human writer).
     model_roles: [nih_writer, verifier]
 
   - id: kaggle_search
@@ -140,3 +137,4 @@ open_decisions:   # Danny decides; agents must not assume an answer
   - How to handle work other people call (LLM-free, small capped API key, or park)
   - Notification channel (ntfy.sh, Pushover, or email)
   - Always-on machine (cloud server or home computer)
+  - Whether Danny is 18 by the ReGen (Mar 26) and NEI (May 14) submission dates; if not, both are skipped

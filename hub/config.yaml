@@ -36,6 +36,12 @@ billing:
   # Anthropic's terms: plan credentials are for Danny's own use. Nothing that other people or services
   # call (Apify Actors, paid endpoints, Bittensor validators) may run on the plan. Those jobs are LLM-free or parked.
 
+verification_swarm:
+  verifiers_per_claim: 3          # independent contexts, role: verifier
+  require: unanimous              # anything else is flagged to Danny
+  adversarial_reviewer: true
+  applies_to: [regen_factory, nih_cluster, tip_pipeline]
+
 plan_usage:
   plan_tier: pro                      # DANNY: considering Max; update when you switch
   # The plan has a rolling 5-hour limit and a weekly limit, shared with Danny's own Claude chats and

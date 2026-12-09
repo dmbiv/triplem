@@ -39,8 +39,14 @@ dispatcher dry run reads Notion, reports what is due, and writes a row to Runs.
 
 - Off-patent generics x cardiovascular priority conditions; miners for PubMed, ClinicalTrials.gov results,
   FAERS; Mendelian-randomization runner on public GWAS summary statistics.
-- Ranked shortlist to Dad; drafting with a verifier pass that checks every citation, dose, and interaction.
-- Done when: Dad has approved a shortlist and one full draft package passes verification.
+- Drafting by `regen_writer`, then the verification swarm:
+  - Claim extraction: every factual sentence becomes a claim with its cited source.
+  - Three independent verifiers (role `verifier`, separate contexts, no access to the draft's reasoning)
+    re-derive each claim from the primary source: resolve every citation (PubMed/DOI), check doses and
+    contraindications against the FDA label (DailyMed), and re-run every participant-generated analysis.
+  - An adversarial reviewer argues against the package as a skeptical NIH judge would.
+  - A claim ships only with unanimous agreement; anything else goes to Danny as a flagged item.
+- Done when: one full draft package passes the swarm with zero unresolved flags.
 
 ## Phase 5 — Kaggle evolutionary loop (build from 2026-12-24)
 
