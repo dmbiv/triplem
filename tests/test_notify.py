@@ -10,7 +10,8 @@ LATE = datetime(2026, 12, 10, 4, 0, tzinfo=UTC)  # Wed 23:00 ET, quiet hours
 MORNING = datetime(2026, 12, 10, 12, 0, tzinfo=UTC)  # Thu 07:00 ET
 
 
-def test_tbd_channel_goes_to_outbox():
+def test_tbd_channel_goes_to_outbox(hub):
+    hub.set_channel("TBD")
     assert notify.channel_name() is None
     assert notify.urgent("x", "k1", "t", "m", now=NOON) == "outbox"
     assert [n["key"] for n in notify.outbox(now=NOON)] == ["k1"]
