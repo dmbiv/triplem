@@ -1,0 +1,49 @@
+# Build plan
+
+Ordered by dependency and deadline. Each phase ends with its "done when" check passing.
+
+## Phase 0 — skeleton and control layer (first session)
+
+- Repo layout from docs/architecture.md; Python project, `.env.example`, CI lint.
+- `core/llm.py` + `core/ledger.py`: model/effort from `hub/config.yaml`, ledger, hard caps, price table
+  filled from the official pricing page.
+- `core/notify.py`: channel Danny picks (human task h10), quiet hours, urgent rules, weekly digest.
+- Notion hub: the four databases in docs/architecture.md, seeded from `hub/registry.yaml`;
+  `core/notion_sync.py` both ways.
+- `core/deadlines.py` + GitHub Actions cron for the deadline watcher and digest.
+- Dispatcher: scheduled Claude task using `docs/dispatcher-prompt.md`.
+
+Done when: a test call is logged with its cost, a fake budget breach pauses and pings, Notion shows every
+initiative and human task, and a dispatcher dry run reports what is due.
+
+## Phase 1 — Metaculus bot (target: live by 2026-12-13, before the Spring season)
+
+- Start from the official Metaculus bot template; separate public repo for the open-source credit bonus.
+- Enter MiniBench now. Multi-source research, median of 3-5 forecasts, resolution checks per question type.
+- Done when: forecasts post with comments on a 30-minute cron and a backtest beats the template.
+
+## Phase 2 — NOURISH prototype (due 2027-01-08 20:00 ET)
+
+- Agents build the prototype; Danny recruits testers and writes the narrative; video by 2027-01-07.
+- Done when: `outputs/nih_cluster/2027-01-08/` holds the package and SUBMIT.md.
+
+## Phase 3 — Lean factory
+
+- Lean 4 + Mathlib toolchain on the always-on box; target list from human task h09.
+- Statement drafting with a human fidelity check, proof-search loop, timestamped commits to a public repo.
+- Done when: first proof compiles with no `sorry` and a claim is filed (Danny submits).
+
+## Phase 4 — ReGen factory (packages due 2027-03-26)
+
+- Off-patent generics x cardiovascular priority conditions; miners for PubMed, ClinicalTrials.gov results,
+  FAERS; Mendelian-randomization runner on public GWAS summary statistics.
+- Ranked shortlist to Dad; drafting with a verifier pass that checks every citation, dose, and interaction.
+- Done when: Dad has approved a shortlist and one full draft package passes verification.
+
+## Phase 5 — Kaggle evolutionary loop (build from 2026-12-24)
+
+- Propose-verify-archive loop with a budget cap, pointed at the quantum compilation contest and Santa 2026.
+
+## Phase 6 — Bittensor miner, tariff-referral pipeline (from 2027-01-09), fill-ins, tip pipeline
+
+Only after Phases 0-4 run on schedule.

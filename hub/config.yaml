@@ -1,0 +1,60 @@
+# triplem control panel. Danny edits this file; agents read it and never change it on their own.
+# Model IDs: verify against docs.claude.com before first use (current as of 2026-12-09:
+# claude-fable-5-2, claude-opus-5-5, claude-sonnet-5-5, claude-haiku-5-5).
+# effort: low | medium | high | max. core/llm.py maps this to the API's current effort/thinking parameters.
+
+models:
+  # Claude sessions and sub-agents (scheduled dispatcher, builders)
+  dispatcher:        { model: claude-sonnet-5-5, effort: medium }   # reads registry, routes work
+  builder:           { model: claude-opus-5-5,   effort: high }     # writes and fixes code
+  researcher:        { model: claude-sonnet-5-5, effort: medium }   # opportunity sweeps, rule checks
+  verifier:          { model: claude-opus-5-5,   effort: high }     # checks claims against primary sources
+
+  # API calls made by running code (all go through core/llm.py)
+  metaculus_forecaster: { model: claude-sonnet-5-5, effort: medium }  # use Metaculus-donated credits first
+  lean_prover:          { model: claude-opus-5-5,   effort: high }
+  kaggle_mutator:       { model: claude-sonnet-5-5, effort: low }     # high volume, keep cheap
+  regen_miner:          { model: claude-sonnet-5-5, effort: medium }
+  regen_writer:         { model: claude-opus-5-5,   effort: high }
+  cheap_utility:        { model: claude-haiku-5-5,  effort: low }     # parsing, classification, summaries
+
+budgets:
+  currency: USD
+  # DANNY: set these. Defaults are deliberately conservative.
+  monthly_total_api_cap: 150
+  alert_at_fraction: 0.8          # notify at 80% of any cap
+  per_initiative_monthly:
+    metaculus_bot: 15             # mostly covered by Metaculus credits
+    lean_factory: 40
+    regen_factory: 40
+    kaggle_search: 40
+    bittensor_miner: 10
+    tariff_referral: 5
+  on_cap_reached: pause_and_notify   # never silently continue
+  # Also set a hard spend limit in the Anthropic Console as a backstop (human task).
+
+claude_plan_usage:
+  # Plan usage can't be read by agents, so it is controlled by limits instead.
+  dispatcher_runs_per_day: 4
+  max_subagents_per_run: 3
+  default_subagent_model_role: researcher
+  # Danny checks remaining plan usage in Claude's settings; the weekly digest reminds him.
+
+prices_per_million_tokens:
+  # Fill from the official pricing page during Phase 0; core/llm.py refuses to run with blanks.
+  claude-fable-5-2:  { input: null, output: null }
+  claude-opus-5-5:   { input: null, output: null }
+  claude-sonnet-5-5: { input: null, output: null }
+  claude-haiku-5-5:  { input: null, output: null }
+
+notifications:
+  channel: TBD            # pick in Phase 0: ntfy.sh push, Pushover, or email
+  urgent:
+    - human_task_due_within_hours: 48
+    - job_consecutive_failures: 2
+    - budget_fraction_reached: 0.8
+    - award_or_prize_notice: true
+    - new_opportunity_min_value_usd: 5000
+  digest:
+    weekly: "Sunday 19:00 America/New_York"
+  quiet_hours: "22:30-06:30 America/New_York"   # urgent pings wait until morning unless due < 12h
