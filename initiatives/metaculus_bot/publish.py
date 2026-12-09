@@ -5,6 +5,7 @@ are published, and the publish stops if any of them names triplem or Danny, or l
 
     python -m initiatives.metaculus_bot.publish --message "Describe the change"
     python -m initiatives.metaculus_bot.publish --dry-run
+    python -m initiatives.metaculus_bot.publish --clone /path/to/existing/checkout -m "..."
 """
 
 from __future__ import annotations
@@ -56,6 +57,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--message", "-m", default="Update the bot")
     parser.add_argument("--dry-run", action="store_true", help="check and show the diff, push nothing")
+    parser.add_argument("--clone", help="use this existing checkout of the public repo instead of a fresh clone")
     args = parser.parse_args(argv)
 
     root = config.root()
@@ -72,34 +74,45 @@ def main(argv: list[str] | None = None) -> int:
         print("refusing to publish:\n  " + "\n  ".join(bad), file=sys.stderr)
         return 1
 
+    if args.clone:
+        return sync(root, files, Path(args.clone), repo, args.message, args.dry_run)
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp) / "repo"
         git("clone", "--depth", "1", f"https://github.com/{repo}", str(work))
-        for child in work.iterdir():
-            if child.name != ".git":
-                shutil.rmtree(child) if child.is_dir() else child.unlink()
-        heartbeat = git("show", "HEAD:.github/heartbeat", cwd=work) if _has(work, ".github/heartbeat") else None
-        for rel in files:
-            dest = work / Path(rel).relative_to(PREFIX)
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(root / rel, dest)
-        if heartbeat is not None:
-            (work / ".github" / "heartbeat").write_text(heartbeat)
-        if not _has(work, "."):  # brand-new empty repo: publish onto main
-            git("symbolic-ref", "HEAD", "refs/heads/main", cwd=work)
-        git("add", "-A", cwd=work)
-        status = git("status", "--short", cwd=work)
-        if not status.strip():
-            print("public repo already matches; nothing to publish")
-            return 0
-        print(status)
-        if args.dry_run:
-            return 0
-        git("commit", "-q", "-m", args.message, cwd=work)
-        branch = git("rev-parse", "--abbrev-ref", "HEAD", cwd=work).strip()
-        git("push", "origin", f"HEAD:{branch}", cwd=work)
-        print(f"published to https://github.com/{repo} ({branch})")
+        return sync(root, files, work, repo, args.message, args.dry_run)
+
+
+def sync(root: Path, files: list[str], work: Path, repo: str, message: str, dry_run: bool) -> int:
+    """Make `work` (a checkout of the public repo) match the committed bot tree, then commit and push."""
+    heartbeat = git("show", "HEAD:.github/heartbeat", cwd=work) if _has(work, ".github/heartbeat") else None
+    for child in work.iterdir():
+        if child.name != ".git":
+            shutil.rmtree(child) if child.is_dir() else child.unlink()
+    for rel in files:
+        dest = work / Path(rel).relative_to(PREFIX)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(root / rel, dest)
+    if heartbeat is not None:
+        (work / ".github" / "heartbeat").write_text(heartbeat)
+    if not _has_commits(work):  # brand-new empty repo: publish onto main
+        git("symbolic-ref", "HEAD", "refs/heads/main", cwd=work)
+    git("add", "-A", cwd=work)
+    status = git("status", "--short", cwd=work)
+    if not status.strip():
+        print("public repo already matches; nothing to publish")
+        return 0
+    print(status)
+    if dry_run:
+        return 0
+    git("commit", "-q", "-m", message, cwd=work)
+    branch = git("rev-parse", "--abbrev-ref", "HEAD", cwd=work).strip()
+    git("-c", "push.negotiate=true", "push", "origin", f"HEAD:{branch}", cwd=work)
+    print(f"published to https://github.com/{repo} ({branch})")
     return 0
+
+
+def _has_commits(work: Path) -> bool:
+    return subprocess.run(["git", "rev-parse", "--verify", "-q", "HEAD"], cwd=work, capture_output=True).returncode == 0
 
 
 def _has(work: Path, rel: str) -> bool:

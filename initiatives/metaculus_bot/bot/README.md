@@ -46,8 +46,9 @@ left without its comment), automatic discovery of new tournament seasons, and an
    - `OPENROUTER_API_KEY`: the OpenRouter key Metaculus provides to tournament bots.
    - `ASKNEWS_CLIENT_ID`, `ASKNEWS_SECRET` (optional): AskNews credentials. Without them the bot researches with
      the web-search model only.
-3. Enable Actions. `Forecast` then runs every 30 minutes. Run `Bot testing area` once by hand to see forecasts
-   and comments posted end to end on unscored questions.
+3. Add the repository variable `BOT_ENABLED` = `true` (same settings page, Variables tab). `Forecast` then runs
+   every 30 minutes; set it to anything else to pause the bot. Run `Bot testing area` once by hand to see
+   forecasts and comments posted end to end on unscored questions.
 
 Optional repository variables: `FORECAST_SAMPLES`, `FORECAST_EFFORT`, `MIN_CREDIT_USD` (see below).
 

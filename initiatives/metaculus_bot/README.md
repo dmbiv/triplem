@@ -31,6 +31,8 @@ Claude plan usage, no API billing, no `ANTHROPIC_API_KEY` (the bot drops it if s
 ## Status (2026-12-09)
 
 Built and tested offline (bot: 42 tests; triplem: monitor and publish tests). Not yet live: needs Danny's bot
-token and the Metaculus OpenRouter key as secrets in the public repo, and the repo made public (Your Move).
+token and the Metaculus OpenRouter key as secrets in the public repo, the repository variable
+`BOT_ENABLED=true` (the bot's on/off switch: scheduled runs are skipped without it), and the repo made public
+(Your Move).
 Then: run `Bot testing area` once to confirm forecasts and comments post, let `Forecast` run, and run the
 community backtest. Phase 1 is done only when the backtest shows the bot beating the template.

@@ -16,6 +16,8 @@ permissions:
 
 jobs:
   forecast:
+    # On/off switch: set the repository variable BOT_ENABLED to "true" once the secrets are in place.
+    if: vars.BOT_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 55
     env:
