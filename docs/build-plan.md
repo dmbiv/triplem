@@ -19,7 +19,8 @@ dispatcher dry run reads Notion, reports what is due, and writes a row to Runs.
 
 Status (2026-12-09): built on branch `claude/adoring-planck-44iu4f`. The dispatcher and the watcher cron read
 `main`, so they start working once that branch is merged. Pings reach Danny's phone once he picks a
-notification channel (until then they wait in the outbox and surface as Your Move tasks).
+notification channel (until then they wait in the outbox and surface as Your Move tasks). The scheduled
+dispatcher exists but needs the Notion connector attached in the claude.ai routines UI (Your Move task).
 
 ## Phase 1 — Metaculus bot (target: live by 2026-12-13, before the Spring season)
 

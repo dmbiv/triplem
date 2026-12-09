@@ -35,6 +35,13 @@ outputs/<id>/<date>/      submission-ready files + SUBMIT.md (exact steps, link,
 infra/                    always-on box setup (systemd units or docker-compose)
 ```
 
+## Scheduled dispatcher
+
+claude.ai scheduled task **triplem dispatcher** (`trig_01RnqaQ7GRwoftCaHDwH4s3R`), a fresh session at 06:42,
+12:42, 16:42 and 21:42 America/New_York, following `docs/dispatcher-prompt.md`. It stops at a guard until
+Phase 0 is on `main`. Created 2026-12-09 from a Claude Code session that could not attach connectors: Danny
+attaches Notion (and sets the model to Opus 5.5) in the claude.ai routines UI; until then runs record Blocked.
+
 ## Sources of truth
 
 - Schedules, models, budgets, initiative definitions: the repo (`hub/`).
