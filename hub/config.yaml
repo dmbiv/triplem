@@ -37,6 +37,7 @@ billing:
   # call (Apify Actors, paid endpoints, Bittensor validators) may run on the plan. Those jobs are LLM-free or parked.
 
 plan_usage:
+  plan_tier: pro                      # DANNY: considering Max; update when you switch
   # The plan has a rolling 5-hour limit and a weekly limit, shared with Danny's own Claude chats and
   # Claude Code. No official API reports what is left, so triplem budgets with its own token ledger
   # (from `claude -p --output-format json`), calibrated weekly against Danny's /usage reading.

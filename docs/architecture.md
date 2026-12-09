@@ -27,9 +27,9 @@ core/
   claude_runner.py        the only way code calls Claude: `claude -p` on the plan, model/effort from config
   ledger.py               SQLite token ledger (tokens, initiative, role, run id) + weekly calibration
   notify.py               urgent pings + weekly digest, honoring quiet hours
-  notion_sync.py          registry -> Notion; reads Your Move status back
   deadlines.py            deadline watcher (feeds notify)
 initiatives/<id>/         one package per initiative, each with run.py and README.md
+runs/                     run logs (jsonl) written by code; the dispatcher syncs them to Notion
 outputs/<id>/<date>/      submission-ready files + SUBMIT.md (exact steps, link, deadline)
 .github/workflows/        cron jobs
 infra/                    always-on box setup (systemd units or docker-compose)
@@ -41,12 +41,17 @@ infra/                    always-on box setup (systemd units or docker-compose)
 - Whether a human task is done: Notion (Danny ticks it there; the dispatcher reads it back).
 - Plan usage: `core/ledger.py` token counts, calibrated against Danny's weekly /usage reading.
 
-## Notion hub (built in Phase 0)
+## Notion hub (built 2026-12-09; IDs in hub/notion.yaml)
 
-- **Initiatives**: id, name, rank, status, owner, next deadline, month-to-date spend vs cap, kill date.
-- **Your Move**: task, who (Danny, Dad, Parent), due, exact steps, file to submit, link, status.
-- **Deadlines**: date, time, what, initiative, done.
-- **Runs**: timestamp, initiative, result, cost, link to commit or log.
+- **triplem** project page in Danny's Long-Term Projects, holding:
+  - **Your Move**: a filtered view of Danny's main Tasks database (Project = triplem, not Done). Tasks live
+    there so his existing daily planner schedules them.
+  - **Initiatives**: rank, status, owner, next deadline, payout, plan share, models, kill date.
+  - **Deadlines**: date, what, kind, initiative, done.
+  - **Runs**: when, initiative, result, model, tokens, summary, commit.
+  - **Usage check-ins**: Danny's weekly /usage reading, which sets next week's plan budgets.
+- Only Claude sessions (dispatcher, builders) write to Notion, via the Notion connector. Code running on
+  GitHub Actions or the always-on box writes `runs/*.jsonl` in the repo; the dispatcher syncs those.
 
 ## Budgets (Claude plan, not API)
 

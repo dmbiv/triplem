@@ -2,8 +2,9 @@
 
 You are the triplem dispatcher. You run on a schedule in a fresh session with no memory of earlier runs.
 
-1. Clone or pull `dmbiv/triplem`. Read `CLAUDE.md`, `hub/config.yaml`, and `hub/registry.yaml`.
-2. Read the Notion hub: Your Move status, and Runs since your last run.
+1. Clone or pull `dmbiv/triplem`. Read `CLAUDE.md`, `hub/config.yaml`, `hub/registry.yaml`, and `hub/notion.yaml`.
+2. Read the Notion hub: triplem tasks in the Tasks database, the latest Usage check-in, and Runs since your last run.
+   Sync any new `runs/*.jsonl` lines from code into the Runs database.
 3. Decide what is due now: scheduled builds or fixes, failed jobs to diagnose, deadlines within 7 days
    whose outputs are not ready, initiatives past their kill date.
 4. Do the work, or spawn up to `claude_plan_usage.max_subagents_per_run` sub-agents, each with the model

@@ -1,0 +1,33 @@
+# Notion hub IDs. Agents use the Notion connector (scheduled Claude sessions) with these IDs.
+# Created 2026-12-09.
+
+hub_page: 4310394d-f800-81b4-b5a2-cf9a543060ed          # "triplem" page in Long-Term Projects
+hub_url: https://app.notion.com/p/4310394df80081b4b5a2cf9a543060ed
+
+data_sources:
+  initiatives: collection://4310394d-f800-8167-981b-000b6317b556
+  deadlines:   collection://4310394d-f800-812d-9ec3-000b91c0e8fe
+  runs:        collection://4310394d-f800-811e-b8a6-000b80d10d5d
+  usage_checkins: collection://4310394d-f800-81b6-b4de-000bed013b7b
+
+# Human tasks ("Your Move") live in Danny's main Tasks database, not a separate one, so his existing
+# daily planner schedules them onto his calendar. Every triplem task MUST have:
+#   Project = hub_page, Area = "Projects", a Due date, Effort (High/Medium/Low), Effort level
+#   (Small/Medium/Large), Task type, and a Description with exact steps, the link, and the file to submit.
+# Prefix the title with [Dad] or [Parent] when someone else must do it.
+tasks:
+  data_source: collection://3250394d-f800-809c-a51a-000bf407854f
+  your_move_view: view://4310394d-f800-8115-9a18-000cfebd9715   # filtered to Project = triplem, not Done
+
+initiative_pages:   # registry id -> Notion page id
+  regen_factory:     4310394d-f800-81ed-8214-f89c5d05aae8
+  lean_factory:      4310394d-f800-8157-ba7f-ef04f05da231
+  metaculus_bot:     4310394d-f800-819a-a748-cc6a95560e3a
+  nih_cluster:       4310394d-f800-8104-b16e-f3dc6aaa934a
+  kaggle_search:     4310394d-f800-810e-aa5b-db7d4aeb7984
+  bittensor_miner:   4310394d-f800-8179-afd7-d3a8595c376f
+  tariff_referral:   4310394d-f800-8119-a8cf-d113563fafce
+  emergent_ventures: 4310394d-f800-81be-a67c-ffb68bf69983
+  davidson:          4310394d-f800-81e6-a51e-f8717a3eda00
+  fill_ins:          4310394d-f800-819f-a277-dd3d4d1672f2
+  tip_pipeline:      4310394d-f800-8137-b3bc-cde6dccf075b

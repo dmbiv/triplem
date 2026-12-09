@@ -17,8 +17,12 @@ eligibility essays. Be blunt about what is not working and kill it.
 ## The system (details: docs/architecture.md)
 
 - **Repo = brain.** Code, config, the task registry, and submission-ready outputs live here.
-- **Notion = hub.** Danny's view: Initiatives, Your Move (human tasks), Deadlines, Runs. Repo config is
-  the source of truth for schedules and models; Notion is the source of truth for whether a human task is done.
+- **Notion = hub** (IDs in `hub/notion.yaml`): the triplem project page with Initiatives, Deadlines, Runs,
+  and Usage check-ins. Human tasks go in Danny's main Tasks database with Project = triplem, so his daily
+  planner puts them on his calendar; follow the field rules in `hub/notion.yaml`. Repo config is the source
+  of truth for schedules and models; Notion is the source of truth for whether a human task is done.
+- Only Claude sessions write to Notion (through the Notion connector). Code on GitHub Actions or the
+  always-on box writes run results to `runs/` in the repo, and the dispatcher syncs them to Notion.
 - **Compute is split by job type:**
   - GitHub Actions cron: light periodic jobs (Metaculus bot polling, deadline watcher, digest).
   - Always-on box (small cloud server or Danny's home machine, TBD): long loops (Kaggle evolutionary

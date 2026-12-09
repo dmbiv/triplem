@@ -132,18 +132,11 @@ initiatives:
     notes: Long horizon (payouts 3-7+ years). Verification step mandatory; nothing is ever published.
 
 human_tasks:
-  # Seeds the Notion "Your Move" queue. Agents add more; Danny closes them in Notion.
-  - { id: h01, due: 2026-12-09, who: Danny, what: "Link GitHub to Claude (Settings > Connectors) so agents can push to dmbiv/triplem" }
-  - { id: h02, due: 2026-12-10, who: Danny, what: "Ask Dad to captain ReGen and Smart Devices (~25-40 hrs over 8 weeks)" }
-  - { id: h03, due: 2026-12-10, who: Dad, what: "Register for ReGen as Team Captain", link: "https://www.nih.gov/challenges/repurposing-generic-regen-drugs-evidence-package-challenge" }
-  - { id: h04, due: 2026-12-18, who: Dad, what: "Register for NIMHD Smart Devices" }
-  - { id: h05, due: 2027-01-15, who: Danny, what: "Register for NEI Vision Precision (mandatory to submit later)" }
-  - { id: h06, due: 2026-12-17, who: Danny, what: "Download the NOURISH parent consent form; get it signed; attend office hours 4 PM" }
-  - { id: h07, due: 2026-12-11, who: Danny, what: "Run `claude setup-token` on your computer and save the token as GitHub secret CLAUDE_CODE_OAUTH_TOKEN in dmbiv/triplem (no API key)" }
-  - { id: h08, due: 2026-12-11, who: Danny, what: "Create Metaculus bot account and request donated LLM credits" }
-  - { id: h09, due: 2026-12-11, who: Danny, what: "Read Justin Sun problem list in a browser; log amounts for solved-but-unformalized problems" }
-  - { id: h10, due: 2026-12-12, who: Danny, what: "Pick notification channel (ntfy.sh, Pushover, or email) and always-on box (cloud server or home machine)" }
-  - { id: h11, due: 2026-12-12, who: Danny, what: "Email NIH: minor team members, LLC entry, ReGen registration date, multiple packages" }
-  - { id: h12, due: 2026-12-12, who: Danny, what: "Email Metaculus: can Ramp pay a parent or the LLC" }
-  - { id: h13, due: 2026-12-17, who: Parent, what: "Open exchange account for USDT/USDC (Justin Sun payouts)" }
-  - { id: h14, due: 2026-12-20, who: Danny, what: "Submit Emergent Ventures application" }
+  # Live human tasks are in Notion (Danny's main Tasks database, Project = triplem); see hub/notion.yaml.
+  # The dispatcher creates and reads them there. Do not track them here.
+
+open_decisions:   # Danny decides; agents must not assume an answer
+  - Claude plan tier (Pro now, maybe Max)
+  - How to handle work other people call (LLM-free, small capped API key, or park)
+  - Notification channel (ntfy.sh, Pushover, or email)
+  - Always-on machine (cloud server or home computer)

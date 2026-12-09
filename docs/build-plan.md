@@ -9,13 +9,13 @@ Ordered by dependency and deadline. Each phase ends with its "done when" check p
   `hub/config.yaml` (verify current flags in the Claude Code docs), parse JSON output, log tokens, enforce
   `plan_usage` budgets, back off on rate limits. GitHub secret `CLAUDE_CODE_OAUTH_TOKEN` for Actions.
 - `core/notify.py`: channel Danny picks (human task h10), quiet hours, urgent rules, weekly digest.
-- Notion hub: the four databases in docs/architecture.md, seeded from `hub/registry.yaml`;
-  `core/notion_sync.py` both ways.
+- Notion hub already exists (hub/notion.yaml). Build the `runs/*.jsonl` format and teach the dispatcher to
+  sync runs, deadlines, initiative status, and Your Move tasks.
 - `core/deadlines.py` + GitHub Actions cron for the deadline watcher and digest.
 - Dispatcher: scheduled Claude task using `docs/dispatcher-prompt.md`.
 
-Done when: a test `claude -p` run is logged with its tokens, a fake budget breach pauses and pings, Notion shows every
-initiative and human task, and a dispatcher dry run reports what is due.
+Done when: a test `claude -p` run is logged with its tokens, a fake budget breach pauses and pings, and a
+dispatcher dry run reads Notion, reports what is due, and writes a row to Runs.
 
 ## Phase 1 — Metaculus bot (target: live by 2026-12-13, before the Spring season)
 
