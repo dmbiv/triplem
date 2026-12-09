@@ -28,6 +28,10 @@ dispatcher exists but needs the Notion connector attached in the claude.ai routi
 - Forecast calls use Metaculus's donated LLM credits, not the plan.
 - Enter MiniBench now. Multi-source research, median of 3-5 forecasts, resolution checks per question type.
 - Done when: forecasts post with comments on a 30-minute cron and a backtest beats the template.
+- Status 2026-12-09: built (`initiatives/metaculus_bot/`). Multi-source research, median of 5, per-type checks,
+  credit guard, 30-minute workflow, backtest against the template, triplem monitor. Not yet live: waits on
+  Danny's bot token, the Metaculus OpenRouter key and making the repo public (Your Move). The backtest needs those
+  credits too; run it from the bot repo's Backtest workflow, and mark Phase 1 done only if it beats the template.
 
 ## Phase 2 — NOURISH prototype (due 2027-01-08 20:00 ET)
 

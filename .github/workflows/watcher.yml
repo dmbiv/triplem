@@ -42,6 +42,10 @@ jobs:
         run: python -m core.deadlines watch
       - name: Weekly digest (Sunday 19:00 ET or later only)
         run: python -m core.notify digest --if-due
+      - name: Metaculus bot monitor (pings on failure streaks, low credit or a paused schedule)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m initiatives.metaculus_bot.monitor check
       - name: Commit run records
         run: |
           git config user.name "triplem-watcher"

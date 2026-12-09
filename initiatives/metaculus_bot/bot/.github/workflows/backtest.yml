@@ -1,0 +1,41 @@
+name: Backtest
+
+# Manual: compares this bot with the upstream template on the same questions. Spends OpenRouter credit
+# (roughly $1.60 per question at 5 samples), so it never runs on a schedule.
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "community (open questions, scored against the community prediction) or resolved"
+        default: "community"
+      questions:
+        description: "Number of questions"
+        default: "30"
+
+permissions:
+  contents: read
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      METACULUS_TOKEN: ${{ secrets.METACULUS_TOKEN }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      ASKNEWS_CLIENT_ID: ${{ secrets.ASKNEWS_CLIENT_ID }}
+      ASKNEWS_SECRET: ${{ secrets.ASKNEWS_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install uv
+          uv sync --locked --no-dev
+      - run: uv run python backtest.py --source "${{ inputs.source }}" --questions "${{ inputs.questions }}" --yes
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backtest-results
+          path: backtests/results/
+          if-no-files-found: ignore
