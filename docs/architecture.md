@@ -56,13 +56,36 @@ infra/                    always-on box setup (systemd units or docker-compose)
 ## Budgets (Claude plan, not API)
 
 1. Everything runs on Danny's subscription: `claude -p` on the always-on box, the Claude Code GitHub Action
-   with `CLAUDE_CODE_OAUTH_TOKEN`, and scheduled Claude tasks. No `ANTHROPIC_API_KEY` anywhere.
+   with `CLAUDE_CODE_OAUTH_TOKEN`, and scheduled Claude tasks. No `ANTHROPIC_API_KEY` anywhere; the runner
+   refuses to start if one is set.
 2. The plan has a rolling 5-hour limit and a weekly limit, shared with Danny's own chats. Nothing official
-   reports what is left, so `core/ledger.py` counts tokens per initiative from `claude -p` JSON output and
-   converts Danny's Sunday /usage reading into next week's token budgets (`plan_usage` in config).
-3. On a budget hit: pause and notify. On a rate limit: back off until reset, and notify only if a deadline
-   within 72 hours is at risk. Premium initiatives get usage first when it is tight.
-4. The Metaculus bot runs on Metaculus's donated LLM credits, so it costs neither plan nor API.
+   reports what is left. The ledger meters every `claude -p` call in **usage units**: the list-price-equivalent
+   USD that the CLI reports (`total_cost_usd`). Nothing is billed; it is a weight that tracks plan usage far
+   better than raw tokens (an Opus-max call and a Haiku call are not the same tokens). Raw tokens are logged too.
+3. Week capacity (units in 100% of Danny's weekly limit) = metered units in the 7 days before a Sunday check-in
+   / that check-in's percentage, averaged over the last 3 usable check-ins. This counts all of Danny's usage
+   against metered runs, so it underestimates capacity: conservative on purpose. Until the first usable
+   check-in, a provisional default per plan tier applies (Pro: $20/week, in `core/ledger.py`).
+   `plan_usage.week_capacity_units` in hub/config.yaml overrides it if Danny sets one.
+4. Budgets: triplem gets `capacity x triplem_max_share_of_week`, split by `shares`, over a rolling 7 days.
+   At 80% Danny gets one ping per initiative per week; at 100% the runner refuses that initiative's jobs
+   (pause and notify). Each call is capped at the remaining budget with `--max-budget-usd`.
+5. On a plan rate limit the runner records an account-wide backoff until the reset time (or 30 min, doubling,
+   capped at 5 h when no reset time is given) and notifies only if one of that initiative's deadlines is within 72 hours.
+6. Not metered: the scheduled dispatcher session's own orchestration (a Claude session, not `claude -p`). It
+   therefore sends heavy work through `python -m core.claude_runner`, which is metered.
+7. The Metaculus bot runs on Metaculus's donated LLM credits, so it costs neither plan nor API.
+
+## Run records and notifications
+
+- `runs/<date>/<source>.jsonl` (format: runs/README.md) is the durable log: usage, runs, notices, check-ins,
+  backoffs. It is committed to the repo, so state survives ephemeral GitHub Actions runners; the SQLite ledger
+  is a local index rebuilt from it.
+- Notices are deduped by key, held back during quiet hours (unless due within 12 h), and sent through the
+  configured channel (ntfy, Pushover, or email). While the channel is TBD, or a send fails, they wait in the
+  outbox; the dispatcher turns urgent ones into Your Move tasks.
+- `.github/workflows/watcher.yml` (LLM-free) runs the deadline watcher three times a day and sends the weekly
+  digest on Sunday evening. Human tasks in Notion are watched by the dispatcher, which has the connector.
 
 ## Safety rails for unattended runs
 
