@@ -64,7 +64,7 @@ plan_usage:
   max_subagents_per_run: 3
 
 notifications:
-  channel: TBD            # pick in Phase 0: ntfy.sh push, Pushover, or email
+  channel: ntfy           # phone push via the ntfy app; topic lives in the NTFY_TOPIC secret (never in the repo)
   urgent:
     - human_task_due_within_hours: 48
     - job_consecutive_failures: 2
