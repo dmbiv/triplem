@@ -28,7 +28,7 @@ initiatives:
     links: [https://hejustinsun.com/prize, https://github.com/TheJustinSunPrize/awards]
     schedule: always-on box
     notes: Target solved-but-unformalized problems. Commit early; earliest commit wins. No age limit.
-    model_roles: [lean_prover, verifier]
+    model_roles: [lean_statement, lean_prover, verifier]
     kill_date: 2027-02-03   # stop if nothing accepted within ~8 weeks of launch
 
   - id: metaculus_bot
@@ -62,6 +62,7 @@ initiatives:
       - { date: 2027-02-15, what: Smart Devices Phase I proposal due }
       - { date: 2027-03-01, what: NEI submission window opens (closes 2027-05-14) }
     notes: NOURISH takes minors with a parent consent form and allows disclosed AI. Smart Devices bans generative AI for writing, imagery, or data, so it is hand-written and Dad-led. NEI and Smart Devices are 18+ at submission.
+    model_roles: [nih_writer, verifier]
 
   - id: kaggle_search
     name: Evolutionary code-search loop on auto-scored Kaggle contests

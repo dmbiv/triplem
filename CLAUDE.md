@@ -33,6 +33,8 @@ eligibility essays. Be blunt about what is not working and kill it.
 
 - `hub/config.yaml` is Danny's control panel. Use the model and effort it assigns to each role, for API
   calls and for sub-agents you spawn. Do not change it without Danny saying so in chat.
+- Default: the cheapest model that does the job. Exception: math (Lean/Justin Sun) and all NIH work run on
+  Opus 5.5 at xhigh or max effort, always. Never downgrade those roles to save money; pause and notify.
 - Hard caps in `hub/config.yaml` are hard: when an initiative hits its monthly cap, pause it and notify.
 - Claude-plan usage (scheduled sessions, sub-agents) cannot be read programmatically. Control it through
   the dispatcher's run limits in config and by using the cheapest model that does the job.
