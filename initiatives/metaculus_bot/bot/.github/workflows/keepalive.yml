@@ -1,0 +1,28 @@
+name: Keep schedule alive
+
+# GitHub pauses scheduled workflows in a repository with no commits for 60 days, which can happen in a quiet
+# stretch of a season. Once a week this checks the last commit and, if it is 30 or more days old, commits a
+# heartbeat file so the forecast schedule keeps running.
+on:
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          age_days=$(( ($(date +%s) - $(git log -1 --format=%ct)) / 86400 ))
+          if [ "$age_days" -lt 30 ]; then echo "last commit $age_days days ago; nothing to do"; exit 0; fi
+          date -u +%Y-%m-%dT%H:%M:%SZ > .github/heartbeat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/heartbeat
+          git commit -m "Keep scheduled workflows active"
+          git push

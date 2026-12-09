@@ -1,0 +1,32 @@
+name: Bot testing area
+
+# Manual end-to-end check: forecasts and comments are posted on the Metaculus bot testing area,
+# which is not scored. Use it after changing the bot.
+on:
+  workflow_dispatch:
+    inputs:
+      max_questions:
+        description: "Questions to forecast"
+        default: "3"
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      METACULUS_TOKEN: ${{ secrets.METACULUS_TOKEN }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      ASKNEWS_CLIENT_ID: ${{ secrets.ASKNEWS_CLIENT_ID }}
+      ASKNEWS_SECRET: ${{ secrets.ASKNEWS_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install uv
+          uv sync --locked --no-dev
+      - run: uv run python main.py --mode testing_area --publish --max-questions "${{ inputs.max_questions }}"
