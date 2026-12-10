@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# One-time setup of the Lean factory on the always-on box (Linux, x86_64, ~30 GB free disk, 8+ GB RAM).
+# One-time setup of the Lean factory on the always-on box (Linux x86_64). Measured in the cloud test (4 cores,
+# 15 GB RAM): ~11 GB of disk for Lean and the Mathlib cache; allow 30 GB.
 # Not yet run on a real box: every command here was run in a triplem cloud session on 2026-12-10, but not as
 # one script. Run as the user that will own the loop, from a checkout of dmbiv/triplem:
 #   bash infra/lean-box/setup.sh [<proofs repo SSH URL>]
 # Before running: `claude` installed and logged in to Danny's plan (never ANTHROPIC_API_KEY), and a push
-# credential for the public proofs repo (a deploy key with write access is enough).
+# credential for the public proofs repo (deploy key: infra/lean-box/README.md step 3).
 set -euo pipefail
 
 TRIPLEM="$(cd "$(dirname "$0")/../.." && pwd)"
