@@ -90,7 +90,7 @@ export function mount(root, ctx) {
   });
   root.querySelector('#load-demo')?.addEventListener('click', () => {
     if (!confirm('Replace your data with synthetic demo data? Download a backup first if you want to keep it.')) return;
-    ctx.store.replace(generateDemo());
+    ctx.store.replace(generateDemo({ now: Date.now() }));
     ctx.toast('Demo data loaded');
     ctx.go('insights');
   });

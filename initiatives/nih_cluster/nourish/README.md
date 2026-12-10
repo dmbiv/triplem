@@ -86,7 +86,7 @@ effect, 43.3% (plus 21.0% "small difference"). Full table: `outputs/nih_cluster/
 ```
 cd initiatives/nih_cluster/nourish
 python3 -m http.server 8000 --directory app      # then open http://localhost:8000 (phone: same Wi-Fi, or any static host)
-node --test 'tests/*.test.js'                    # 48 unit tests (no dependencies)
+node --test 'tests/*.test.js'                    # 50 unit tests (no dependencies)
 node e2e/smoke.mjs [--shots <dir>]               # Playwright end-to-end at phone size, offline reload, labels
 node tools/simulate.mjs --json <file>            # operating characteristics
 node e2e/icons.mjs                               # re-render PNG icons from app/icons/icon.svg

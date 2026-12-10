@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { addDays, daysBetween } from '../app/js/dates.js';
+import { addDays, daysBetween, tsAt } from '../app/js/dates.js';
 import { DEMO_EFFECT, generateDemo } from '../app/js/demo.js';
 import { studyStats } from '../app/js/engagement.js';
 import {
@@ -18,7 +18,7 @@ import { snapshot } from '../app/js/nutrition.js';
 import { describePattern, explainedByText, exposure, dayIndex, findPatterns } from '../app/js/patterns.js';
 import { buildSummary, reminderICS, toCSV, toFHIR } from '../app/js/report.js';
 import { mulberry32, randn } from '../app/js/stats.js';
-import { addMeal, createStore, emptyData, memoryStorage, migrate, recentMeals, saveCheckin } from '../app/js/store.js';
+import { addMeal, createStore, emptyData, mealsOn, memoryStorage, migrate, recentMeals, saveCheckin, slotFor } from '../app/js/store.js';
 import { suggestTags } from '../app/js/tagger.js';
 
 const END = '2026-12-01';
@@ -266,6 +266,29 @@ test('demo data is labeled synthetic and the engine recovers its planted effect'
   const res = analyzeExperiment(exp, d, END);
   assert.equal(res.complete, true);
   assert.equal(res.verdict, 'consistent-worse');
+});
+
+test('demo loaded in the morning shows no future meals and leaves earlier days unchanged', () => {
+  const full = generateDemo({ endDay: END });
+  const morning = generateDemo({ endDay: END, now: tsAt(END, 9) });
+  assert.ok(mealsOn(morning, END).every((m) => m.ts <= tsAt(END, 9)));
+  assert.ok(mealsOn(full, END).length > mealsOn(morning, END).length);
+  const strip = (d) => JSON.stringify(d.meals.filter((m) => m.day !== END).map(({ ts, slot, items }) => [ts, slot, items]));
+  assert.equal(strip(morning), strip(full));
+  assert.ok(morning.checkins[END].ts <= tsAt(END, 9));
+  const last28 = Array.from({ length: 28 }, (_, i) => addDays(END, -i));
+  assert.ok(last28.some((d) => full.checkins[d]?.flare), 'the 4-week chart should have flare days to mark');
+});
+
+test('meals list in time order and late-night meals default to snack', () => {
+  const d = generateDemo({ endDay: END });
+  const ts = mealsOn(d, END).map((m) => m.ts);
+  assert.deepEqual(ts, [...ts].sort((a, b) => a - b));
+  assert.equal(slotFor(tsAt(END, 1)), 'snack');
+  assert.equal(slotFor(tsAt(END, 8)), 'breakfast');
+  assert.equal(slotFor(tsAt(END, 10, 45)), 'lunch');
+  assert.equal(slotFor(tsAt(END, 19)), 'dinner');
+  assert.equal(slotFor(tsAt(END, 22)), 'snack');
 });
 
 test('nutrition snapshot counts food groups in the window', () => {

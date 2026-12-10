@@ -1,4 +1,4 @@
-import { addDays } from '../dates.js';
+import { addDays, localDate } from '../dates.js';
 import { currentExperiment } from '../experiment.js';
 import { tagLabel } from '../foods.js';
 import { PATTERN_DEFAULTS } from '../patterns.js';
@@ -47,8 +47,10 @@ export function render({ data, today }) {
       </section>`
     : `<a class="row row-link" href="#/checkin"><span><span class="statement">Daily check-in</span><br><span class="muted">How you feel today, 0 to 10</span></span><span class="arrow" aria-hidden="true">→</span></a>`;
 
+  const started = data.profile?.onboardedAt ?? data.createdAt;
+  const startDay = Number.isFinite(started) ? localDate(started) : today;
   const missed =
-    !data.checkins[yesterday] && daysLogged > 0
+    !data.checkins[yesterday] && daysLogged > 0 && startDay <= yesterday
       ? `<p class="nudge">No check-in yesterday. <a href="#/checkin?day=${yesterday}">Add yesterday's</a></p>`
       : '';
 

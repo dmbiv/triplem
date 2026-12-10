@@ -53,6 +53,7 @@ export function go(hash) {
 
 export function toast(message) {
   live.textContent = '';
+  document.querySelectorAll('.toast').forEach((t) => t.remove());
   const el = document.createElement('div');
   el.className = 'toast';
   el.textContent = message;

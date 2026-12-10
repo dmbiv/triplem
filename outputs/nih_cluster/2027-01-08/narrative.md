@@ -38,7 +38,7 @@ The methods were measured by simulation: the app's own analysis code run on simu
 
 **Experiments.** The simulation of the default design lets the effect build over two days and fade over two, and assumes the plan is followed and logged every day.[[C42]] With no real effect, a false consistent verdict came out 3.7% of the time, and a small difference, which the app words as possibly chance, 14.0% of the time.[[C43]] With a 2-point effect, the verdict was consistently worse 94.3% of the time; with a 1-point effect it was 43.3%, plus 21.0% small difference.[[C44]]
 
-With 3 pairs, the exact randomization test cannot go below p = 0.25, however clear the result, because there are only 8 equally likely sign arrangements.[[C45]] Verdicts therefore rest on consistency and size: a consistent verdict requires every analysed pair to point the same way and a mean difference of at least 1 point.[[C46]]
+With 3 pairs, the exact randomization test cannot go below p = 0.25, however clear the result, because there are only 8 equally likely sign arrangements.[[C45]] Verdicts therefore rest on consistency and size: a consistent verdict requires every analysed pair to point the same way and a mean difference of at least 1 point.[[C46]] When such a verdict rests on a p-value above 0.05, the result screen says how often it would turn up by chance and calls it a strong hint, not proof.[[C88]]
 
 **Limits.**
 
@@ -72,7 +72,7 @@ For a person, TraceTable turns a suspicion into a tested answer about one food, 
 
 ## 6. Feasibility
 
-**It runs today.** TraceTable is a static web app of about 3,000 lines of HTML, CSS and JavaScript with no third-party code.[[C59]] It works offline after the first load and can be installed to the home screen from the browser, from one codebase for iPhone and Android.[[C60]] Its 48 unit tests pass, and an automated end-to-end test at phone size covers the main flows, including an offline reload.[[C61]] [DANNY: confirm you installed it on an iPhone and an Android phone yourself, and name the models]
+**It runs today.** TraceTable is a static web app of about 3,000 lines of HTML, CSS and JavaScript with no third-party code.[[C59]] It works offline after the first load and can be installed to the home screen from the browser, from one codebase for iPhone and Android.[[C60]] Its 50 unit tests pass, and an automated end-to-end test at phone size covers the main flows, including an offline reload.[[C61]] [DANNY: confirm you installed it on an iPhone and an Android phone yourself, and name the models]
 
 **Ease of use and ongoing engagement.** The check-in needs no typing apart from an optional note, and symptom ratings start from yesterday's values.[[C62]] Built now: one-tap re-logging of recent meals, a prompt to add yesterday's check-in when it was missed, a progress bar toward the 21 days the pattern finder needs, today's experiment instruction on the home screen, and a daily reminder added to the phone's calendar.[[C63]] Planned next: native notifications, a weekly summary, and reminders tied to experiment days.
 

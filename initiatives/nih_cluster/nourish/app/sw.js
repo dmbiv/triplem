@@ -1,6 +1,6 @@
 // Offline support: caches the app shell on install and serves it cache-first. The app never fetches data
 // from anywhere, so the cache is all it needs. Bump VERSION whenever a file changes.
-const VERSION = 'tracetable-0.1.0-r3';
+const VERSION = 'tracetable-0.1.0-r4';
 const SHELL = [
   './',
   './index.html',

@@ -42,6 +42,7 @@ function resultCard(exp, data, today) {
     r.effect === null
       ? ''
       : `<p>${esc(sym)} averaged <strong><span class="num">${fmt(Math.abs(r.effect))}</span> points ${r.effect >= 0 ? 'higher' : 'lower'}</strong> in the include periods than in the avoid periods (likely range <span class="num">${fmt(r.ci[0])}</span> to <span class="num">${fmt(r.ci[1])}</span>), pointing the same way in ${r.consistent} of ${r.pairsAnalyzed} pairs.</p>
+         ${r.verdict.startsWith('consistent') && r.p > 0.05 ? `<p class="because">With ${r.pairsAnalyzed} pairs, a result this consistent would still turn up about 1 time in ${Math.round(1 / r.p)} if ${esc(food)} had no effect, so treat it as a strong hint, not proof. More pairs would make it firmer.</p>` : ''}
          <details><summary>Details</summary><p class="muted">Randomization test p = ${fmt(r.p, 3)} (the smallest possible with ${exp.pairs} pairs is ${fmt(r.minP, 3)}). Settling-in days and days marked "not followed" were left out.${r.adherence !== null ? ` You followed the plan on ${fmt(r.adherence * 100, 0)}% of days.` : ''}</p>
          <ul class="muted">${r.pairDiffs.map((p) => `<li>Pair ${p.pair + 1}: include <span class="num">${fmt(p.include)}</span>, avoid <span class="num">${fmt(p.avoid)}</span></li>`).join('')}</ul></details>`;
   return `<li class="result-entry">

@@ -108,7 +108,7 @@ export function saveCheckin(data, day, checkin, ms, now = Date.now()) {
 }
 
 export function mealsOn(data, day) {
-  return data.meals.filter((m) => m.day === day);
+  return data.meals.filter((m) => m.day === day).sort((a, b) => a.ts - b.ts);
 }
 
 /** Distinct recent meals (by item names), newest first, for one-tap re-logging. */
@@ -126,9 +126,11 @@ export function recentMeals(data, limit = 6) {
 }
 
 export function slotFor(ts = Date.now()) {
-  const h = new Date(ts).getHours();
-  if (h < 10.5) return 'breakfast';
-  if (h < 15) return 'lunch';
-  if (h < 21) return 'dinner';
+  const d = new Date(ts);
+  const m = d.getHours() * 60 + d.getMinutes();
+  if (m < 5 * 60) return 'snack'; // after midnight
+  if (m < 10 * 60 + 30) return 'breakfast';
+  if (m < 15 * 60) return 'lunch';
+  if (m < 21 * 60) return 'dinner';
   return 'snack';
 }

@@ -109,6 +109,8 @@ await shot('meal');
 await page.getByRole('button', { name: 'Save meal' }).click();
 await page.getByText('Meals').first().waitFor();
 check((await text()).includes('oat milk latte, Pizza'), 'meal appears on Today');
+check((await page.locator('.toast').count()) <= 1, 'messages replace each other instead of stacking');
+check(!(await text()).includes('No check-in yesterday'), 'a first-day user is not asked about yesterday');
 await shot('today-new-user');
 
 await page.getByRole('link', { name: 'Report' }).click();
@@ -140,6 +142,7 @@ await page.getByRole('link', { name: 'Experiments' }).click();
 await page.getByRole('heading', { name: 'Experiments', level: 1 }).waitFor();
 const ex = await text();
 check(ex.includes('Symptoms were worse in every "include" period'), 'experiment result is shown with its verdict');
+check(/about 1 time in 4 if dairy had no effect, so treat it as a strong hint, not proof/.test(ex), 'a 3-pair verdict states how strong it is');
 await shot('experiment-result');
 await page.getByRole('link', { name: 'Plan an experiment' }).click();
 await page.locator('#tag').selectOption('gluten');

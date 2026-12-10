@@ -17,7 +17,7 @@ export function render() {
         <li><span>A short daily check-in: rate a few symptoms from 0 to 10, with big buttons for sore hands.</span></li>
         <li><span>Log meals by typing what you ate. Foods are tagged for you, and every tag can be changed.</span></li>
         <li><span>After 21 days of check-ins, the pattern finder reports only what stands out from chance.</span></li>
-        <li><span>Test a suspected food with randomized avoid and include periods, then bring the one-page summary to your appointment.</span></li>
+        <li><span>Test a suspected food with randomized avoid and include periods, then bring a summary to your appointment.</span></li>
       </ol>
       <p class="privacy">${icon('lock')} No account. Everything stays on this phone.</p>
       <button class="btn primary wide" id="start">Get started</button>
@@ -51,7 +51,7 @@ export function mount(root, ctx) {
     ctx.rerender();
   });
   root.querySelector('#demo')?.addEventListener('click', () => {
-    ctx.store.replace(generateDemo());
+    ctx.store.replace(generateDemo({ now: Date.now() }));
     step = 1;
     ctx.go('today');
   });

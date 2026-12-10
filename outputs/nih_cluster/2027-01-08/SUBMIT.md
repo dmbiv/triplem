@@ -69,7 +69,7 @@ rules page says otherwise. Video recorded by Thu 2027-01-07. Office hours: Thu 2
 
 ## Checks passed (as of 2026-12-10)
 
-- Prototype: 48 unit tests pass (`node --test 'tests/*.test.js'`); the end-to-end smoke test passes at phone
+- Prototype: 50 unit tests pass (`node --test 'tests/*.test.js'`); the end-to-end smoke test passes at phone
   size in Chromium, including offline reload and no console errors (`node e2e/smoke.mjs`); CI runs both.
 - Simulation (300 simulated people per row) in `evidence/simulation.json`; the narrative's numbers come from it
   (re-run by the writer agent: exact match).

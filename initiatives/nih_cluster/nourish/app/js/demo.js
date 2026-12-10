@@ -39,8 +39,11 @@ const MENU = {
 
 const BASE = { overall: 3.2, joint_pain: 3.0, morning_stiffness: 3.4, swollen_joints: 2.0, fatigue: 3.8 };
 
-/** 84 days ending `endDay`: 40 observational days, a 3-pair x 7-day dairy experiment, then two more days. */
-export function generateDemo({ seed = 20261209, endDay = localDate(), days = 84 } = {}) {
+/**
+ * 84 days ending `endDay`: 40 observational days, a 3-pair x 7-day dairy experiment, then two more days.
+ * `now` (the app passes Date.now()) drops meals logged later than now, so today never shows a future dinner.
+ */
+export function generateDemo({ seed = 20261209, endDay = localDate(), days = 84, now = Infinity } = {}) {
   const rng = mulberry32(seed);
   const pick = (arr) => arr[Math.floor(rng() * arr.length)];
   const start = addDays(endDay, -(days - 1));
@@ -86,8 +89,10 @@ export function generateDemo({ seed = 20261209, endDay = localDate(), days = 84 
       const items = pick(MENU[slot][useDairy ? 'dairy' : 'plain']).map(food);
       if (items.some((x) => x.tags.includes('dairy'))) dairyToday = true;
       const ts = tsAt(day, hour, Math.floor(rng() * 50));
+      const ms = Math.round(6000 + rng() * 14000);
+      if (ts > now) continue; // the draws above still happen, so every other day is unchanged
       data.meals.push({ id: uid(), ts, day, slot, items, note: '' });
-      data.events.push({ k: 'meal', ts, ms: Math.round(6000 + rng() * 14000) });
+      data.events.push({ k: 'meal', ts, ms });
     }
     ate[day] = dairyToday;
 
@@ -106,12 +111,12 @@ export function generateDemo({ seed = 20261209, endDay = localDate(), days = 84 
     }
     let adherence;
     if (ph) adherence = (ph.condition === 'avoid') === !dairyToday ? 'yes' : 'partly';
-    const ts = tsAt(day, 20, Math.floor(rng() * 40));
+    const ts = Math.min(tsAt(day, 20, Math.floor(rng() * 40)), now);
     data.checkins[day] = {
       day,
       ts,
       scores,
-      flare: scores.overall >= 7,
+      flare: scores.overall >= 7 || scores.joint_pain >= 7,
       sleepHours,
       stress,
       medsTaken,

@@ -214,6 +214,11 @@ claims:
   kind: product
   text: a consistent verdict requires every analysed pair to point the same way and a mean difference of at least 1 point
   source: {path: initiatives/nih_cluster/nourish/app/js/experiment.js}
+- id: C88
+  section: Rigor
+  kind: product
+  text: When such a verdict rests on a p-value above 0.05, the result screen says how often it would turn up by chance and calls it a strong hint, not proof
+  source: {path: initiatives/nih_cluster/nourish/app/js/views/experiments.js}
 - id: C48
   section: Rigor
   kind: product
@@ -282,7 +287,7 @@ claims:
 - id: C61
   section: Feasibility
   kind: product
-  text: Its 48 unit tests pass, and an automated end-to-end test at phone size covers the main flows, including an offline reload
+  text: Its 50 unit tests pass, and an automated end-to-end test at phone size covers the main flows, including an offline reload
   source: {path: initiatives/nih_cluster/nourish/e2e/smoke.mjs, command: cd initiatives/nih_cluster/nourish && node --test 'tests/*.test.js'}
 - id: C62
   section: Feasibility
