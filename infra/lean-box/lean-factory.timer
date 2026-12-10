@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the triplem Lean factory every hour (skipped while a pass is still running)
+
+[Timer]
+OnBootSec=10min
+OnUnitInactiveSec=1h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

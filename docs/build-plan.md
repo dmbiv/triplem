@@ -40,6 +40,14 @@ dispatcher exists but needs the Notion connector attached in the claude.ai routi
 - Statement drafting with a human fidelity check, proof-search loop, timestamped commits to a public repo.
 - Done when: first proof compiles with no `sorry` and a claim is filed (Danny submits).
 
+Status (2026-12-10): pipeline built in `initiatives/lean_factory/` (README there): target list, screening,
+statement prep with verifier review and Danny's fidelity check, proof search, publish to a public repo with
+independent timestamps, fresh-clone verification with the prize's own audit script, claim folder, and an
+LLM-free watcher (`.github/workflows/lean-watch.yml`). Tested end to end with real Lean on a synthetic target;
+no real Claude call has gone through the prompts yet. The target list comes from the prize's GitHub catalog, not
+h09 (the catalog has no amounts; amounts only change ranking). Blocked on: the public proofs repo (Danny creates
+it) and the always-on box (`infra/lean-box/`, not yet run). Not done: no real proof, no claim filed.
+
 ## Phase 4 — NEI Vision Precision (register by 2027-01-15; submit Mar 1 - May 14, after Danny turns 18)
 
 - ReGen is killed (Danny is under 18 on its Mar 26 deadline). NEI is the main NIH play: 8 x $30K in Phase 1,

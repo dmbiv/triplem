@@ -1,0 +1,14 @@
+name = "proofs"
+defaultTargets = ["Proofs"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures"
+rev = "17acd0f27dab86c793fae6345c5faadc56ddcd7d"
+
+[[lean_lib]]
+name = "Proofs"

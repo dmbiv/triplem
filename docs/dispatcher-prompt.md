@@ -77,6 +77,32 @@ Skip paused, killed, and done initiatives. Never start a phase before the phases
   its usage is not metered.
 - Never rerun a premium job that already succeeded (check `runs/`).
 
+### Lean factory (initiatives/lean_factory/README.md)
+
+Every run, unless lean_factory is paused or killed: `python -m initiatives.lean_factory.run status`. Task names
+carry the JSP id, so match open Your Move tasks on it and never create a second task for the same item.
+
+- **Fidelity checks** (`waiting_for_danny`, action `fidelity check`): one task per target, titled
+  `Lean: check statement JSP-xxxxxx`, due in 3 days, Effort Medium, Effort level Small. Description: the GitHub
+  link to `FIDELITY.md` on `main`, the line `sha256: <sha256>`, and: "Read the plain-English version and the
+  Lean statement against the original problem. If they say the same thing, mark this task Done. If not, add a
+  comment starting with `No:` saying what is wrong, and leave it open."
+  - Task Done: `python -m initiatives.lean_factory.run approve <JSP> --sha <sha256 from the task> --via notion:<task page id>`.
+    If it fails because the statement changed since the task was written, comment that on the task and create a
+    new one for the current statement.
+  - Comment starting `No:` on an open task: `python -m initiatives.lean_factory.run reject <JSP> --note "<comment>"`,
+    then mark the task Done.
+- **No faithful statement after 3 attempts**: a task asking Danny to drop it or reject with a note. His answer
+  becomes `drop <JSP> --note ...` or `reject <JSP> --note ...`.
+- **Claim ready** (action `submit claim PR`): a task titled `Lean: submit claim PR JSP-xxxxxx`, due in 3 days,
+  Effort Medium, Effort level Small, with the steps from that SUBMIT.md (link it on GitHub). If SUBMIT.md says
+  NOT READY, put its reason in the task instead.
+- **Screening** (web research only, no Lean): when fewer than 3 targets are `screened` (go), in
+  `statement_review`, `approved` or `proving`, run `python -m initiatives.lean_factory.run screen --n 2`. Each
+  target is one metered researcher call; exit code 2 means the budget or a rate limit stopped it.
+- **prepare, prove and loop run on the always-on box only** (Lean, Mathlib, ~30 GB). Do not install Lean in a
+  dispatcher session.
+
 ## 6. Commit, push, and hand off
 
 - `git add -A && git commit -m "dispatcher: <what changed>" && git pull --rebase origin main && git push origin main`.

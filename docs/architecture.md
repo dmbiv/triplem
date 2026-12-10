@@ -29,10 +29,11 @@ core/
   notify.py               urgent pings + weekly digest, honoring quiet hours
   deadlines.py            deadline watcher (feeds notify)
 initiatives/<id>/         one package per initiative, each with run.py and README.md
+  lean_factory/           Justin Sun Prize: targets, screen, statement, prover, publish, verify, claim, watch
 runs/                     run logs (jsonl) written by code; the dispatcher syncs them to Notion
 outputs/<id>/<date>/      submission-ready files + SUBMIT.md (exact steps, link, deadline)
 .github/workflows/        cron jobs
-infra/                    always-on box setup (systemd units or docker-compose)
+infra/                    always-on box setup (infra/lean-box: Lean toolchain, proof loop, systemd units)
 ```
 
 ## Scheduled dispatcher
@@ -93,6 +94,17 @@ attaches Notion (and sets the model to Opus 5.5) in the claude.ai routines UI; u
   outbox; the dispatcher turns urgent ones into Your Move tasks.
 - `.github/workflows/watcher.yml` (LLM-free) runs the deadline watcher three times a day and sends the weekly
   digest on Sunday evening. Human tasks in Notion are watched by the dispatcher, which has the connector.
+- `.github/workflows/lean-watch.yml` (LLM-free) checks the Justin Sun Prize repo twice a day: award or
+  candidate notices naming our proofs repo (urgent), someone else's Lean proof on one of our targets (marks it
+  lost), competing PRs, new problems. It commits its state and run records.
+
+## Lean factory flow (details: initiatives/lean_factory/README.md)
+
+The dispatcher screens targets (web research, no Lean needed) and turns statements waiting for review into
+Your Move fidelity tasks; Danny's tick becomes `approve` with the statement's sha256, which locks it. The box
+prepares statements and runs proof search on approved targets only, then publishes each passing proof to the
+public proofs repo at once (the commit is the priority claim), verifies it from a fresh clone with the prize's
+audit script, and writes the claim folder in `outputs/lean_factory/`. Danny opens the claim PR.
 
 ## Safety rails for unattended runs
 

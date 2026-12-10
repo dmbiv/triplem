@@ -19,5 +19,6 @@ python -m core.deadlines watch                     # ping for anything due withi
 python -m core.notify digest --print               # preview the weekly digest
 python -m core.notify test                         # test ping through the configured channel
 python -m core.runs pending                        # run records waiting for the Notion Runs sync
+python -m initiatives.lean_factory.run status      # Lean factory: targets by state, what waits for Danny
 ruff check . && pytest -q
 ```
