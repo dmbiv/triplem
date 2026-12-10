@@ -126,7 +126,7 @@ await shot('today-demo');
 await page.getByRole('link', { name: 'Insights' }).click();
 await page.getByRole('heading', { name: 'Strong signals' }).waitFor();
 const ins = await text();
-check(/strong signal · dairy → joint pain/i.test(ins), 'pattern finder surfaces the planted dairy → joint pain effect');
+check(/strong signal\s+dairy → joint pain/i.test(ins), 'pattern finder surfaces the planted dairy → joint pain effect');
 check(/may reflect dairy instead/.test(ins), 'co-occurring food is attributed to dairy, not flagged on its own');
 check(/The day after you had dairy/.test(ins), 'pattern is described at the right lag');
 await shot('insights');

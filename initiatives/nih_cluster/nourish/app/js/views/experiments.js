@@ -41,13 +41,13 @@ function resultCard(exp, data, today) {
   const detail =
     r.effect === null
       ? ''
-      : `<p>${esc(sym)} averaged <strong>${fmt(Math.abs(r.effect))} points ${r.effect >= 0 ? 'higher' : 'lower'}</strong> in the include periods than in the avoid periods (likely range ${fmt(r.ci[0])} to ${fmt(r.ci[1])}), pointing the same way in ${r.consistent} of ${r.pairsAnalyzed} pairs.</p>
+      : `<p>${esc(sym)} averaged <strong><span class="num">${fmt(Math.abs(r.effect))}</span> points ${r.effect >= 0 ? 'higher' : 'lower'}</strong> in the include periods than in the avoid periods (likely range <span class="num">${fmt(r.ci[0])}</span> to <span class="num">${fmt(r.ci[1])}</span>), pointing the same way in ${r.consistent} of ${r.pairsAnalyzed} pairs.</p>
          <details><summary>Details</summary><p class="muted">Randomization test p = ${fmt(r.p, 3)} (the smallest possible with ${exp.pairs} pairs is ${fmt(r.minP, 3)}). Settling-in days and days marked "not followed" were left out.${r.adherence !== null ? ` You followed the plan on ${fmt(r.adherence * 100, 0)}% of days.` : ''}</p>
-         <ul class="muted">${r.pairDiffs.map((p) => `<li>Pair ${p.pair + 1}: include ${fmt(p.include)}, avoid ${fmt(p.avoid)}</li>`).join('')}</ul></details>`;
-  return `<li class="card">
-      <p class="eyebrow">${exp.status === 'active' ? 'Running' : exp.status === 'stopped' ? 'Stopped early' : 'Finished'} · ${esc(prettyDay(exp.startDate, { weekday: false }))} to ${esc(prettyDay(endDate(exp), { weekday: false }))}</p>
-      <p class="big">${esc(tagLabel(exp.tag))} and ${esc(sym.toLowerCase())}</p>
-      <p>${esc(VERDICT_TEXT[r.verdict])}</p>
+         <ul class="muted">${r.pairDiffs.map((p) => `<li>Pair ${p.pair + 1}: include <span class="num">${fmt(p.include)}</span>, avoid <span class="num">${fmt(p.avoid)}</span></li>`).join('')}</ul></details>`;
+  return `<li class="result-entry">
+      <p class="tagline">${exp.status === 'active' ? 'running' : exp.status === 'stopped' ? 'stopped early' : 'finished'} · ${esc(prettyDay(exp.startDate, { weekday: false }))} to ${esc(prettyDay(endDate(exp), { weekday: false }))}</p>
+      <h3>${esc(tagLabel(exp.tag))} and ${esc(sym.toLowerCase())}</h3>
+      <p class="verdict">${esc(VERDICT_TEXT[r.verdict])}</p>
       ${detail}
       ${lineChart({ days: days.map((d) => prettyDay(d, { weekday: false })), series: [{ label: sym, values }], shade, title: `${sym} during the ${food} experiment; shaded bands mark avoid and include periods` })}
       <p class="fine legend"><span class="key avoid"></span> avoid <span class="key include"></span> include</p>
@@ -63,26 +63,26 @@ function listView({ data, today }) {
   if (active) {
     const ph = cur?.exp.id === active.id ? cur.ph : null;
     const food = tagLabel(active.tag).toLowerCase();
-    top = `<section class="card" aria-labelledby="run-h">
-        <p class="eyebrow">Running</p>
-        <h2 id="run-h">${esc(tagLabel(active.tag))} and ${esc(symptomLabel(data, active.symptomId).toLowerCase())}</h2>
-        ${ph ? `<p class="big">Day ${ph.dayNumber} of ${ph.totalDays}: ${ph.condition === 'avoid' ? `avoid ${esc(food)}` : `eat ${esc(food)} as usual`}</p>` : `<p class="big">Starts ${esc(prettyDay(active.startDate))}</p>`}
+    top = `<section class="today-plan ${ph ? ph.condition : ''}" aria-labelledby="run-h">
+        <p class="phase">Running</p>
+        <h2 id="run-h" class="plain">${esc(tagLabel(active.tag))} and ${esc(symptomLabel(data, active.symptomId).toLowerCase())}</h2>
+        ${ph ? `<p class="statement"><mark>Day ${ph.dayNumber} of ${ph.totalDays}: ${ph.condition === 'avoid' ? `avoid ${esc(food)}` : `eat ${esc(food)} as usual`}</mark></p>` : `<p class="statement">Starts ${esc(prettyDay(active.startDate))}</p>`}
         ${strip(active, today)}
         <p class="muted">Results appear when the experiment ends, so early days can't sway the decision to stop.</p>
         <button class="btn ghost" id="stop" data-id="${esc(active.id)}">Stop this experiment</button>
       </section>`;
   } else {
-    top = `<section class="card"><p class="big">Test one food, the careful way</p>
-        <p class="muted">Alternate weeks of avoiding and including one food, in a random order, and rate your symptoms each day. Comparing the weeks shows whether that food makes a difference for you.</p>
+    top = `<section class="block"><p class="statement">Test one food</p>
+        <p class="muted">Alternate periods of avoiding and eating one food, in a random order, and rate your symptoms each day. Comparing the periods shows whether that food changes your symptoms.</p>
         <a class="btn primary" href="#/experiments/new">Plan an experiment</a></section>`;
   }
   return `<h1>Experiments</h1>${top}
-    ${past.length ? `<h2>Results</h2><ul class="cards">${past.map((e) => resultCard(e, data, today)).join('')}</ul>` : ''}`;
+    ${past.length ? `<h2>Results</h2><ul class="list">${past.map((e) => resultCard(e, data, today)).join('')}</ul>` : ''}`;
 }
 
 function newView({ data, today, params }) {
   if ((data.experiments ?? []).some((e) => e.status === 'active')) {
-    return `<h1>Plan an experiment</h1><p class="card">One experiment at a time: finish or stop the running one first. <a href="#/experiments">Back</a></p>`;
+    return `<h1>Plan an experiment</h1><p class="notice">One experiment at a time: finish or stop the running one first. <a href="#/experiments">Back</a></p>`;
   }
   const tag = params.tag && TAGS[params.tag] ? params.tag : 'dairy';
   const symptom = data.profile.symptoms.some((s) => s.id === params.symptom) ? params.symptom : data.profile.symptoms[0].id;
@@ -100,7 +100,7 @@ function newView({ data, today, params }) {
         <div><label for="start">Start</label><select id="start" name="start"><option value="${today}">Today</option><option value="${addDays(today, 1)}" selected>Tomorrow</option></select></div>
       </div>
       <p class="hint" id="plan-summary" aria-live="polite"></p>
-      <div class="card warn" id="gluten-warn" hidden><p><strong>Before cutting out gluten:</strong> if you have not been tested for celiac disease, ask your doctor about testing first. Avoiding gluten before testing can make the results inaccurate.</p></div>
+      <div class="notice warn" id="gluten-warn" hidden><p><strong>Before cutting out gluten:</strong> if you have not been tested for celiac disease, ask your doctor about testing first. Avoiding gluten before testing can make the results inaccurate.</p></div>
       <fieldset class="field"><legend>Before you start</legend>
         <label class="check"><input type="checkbox" name="ack1" required><span>I'll check with my doctor or a registered dietitian before changing my diet.</span></label>
         <label class="check"><input type="checkbox" name="ack2" required><span>I won't change my medications for this experiment.</span></label>

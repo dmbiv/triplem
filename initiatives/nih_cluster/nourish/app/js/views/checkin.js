@@ -56,7 +56,7 @@ export function render(ctx) {
     : '';
 
   return `<div class="formbar"><a class="icon-btn" href="#/today" aria-label="Back to Today">${icon('back')}</a>
-      <h1>Check-in <span class="muted">${esc(prettyDay(day))}</span></h1></div>
+      <h1>Check-in <span class="sub">${esc(prettyDay(day))}</span></h1></div>
     <form id="ck" class="form" novalidate>
       <p class="hint" id="scale-help">Rate each from 0 (none) to 10 (worst).${prev && !existing ? " Ratings start at yesterday's: move only what changed." : ''}</p>
       ${symptoms.map((s) => slider(s.id, s.label, value(s.id))).join('')}

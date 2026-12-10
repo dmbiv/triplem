@@ -22,10 +22,10 @@ function experimentCard(cur, data) {
   const food = tagLabel(exp.tag).toLowerCase();
   const doWhat = ph.condition === 'avoid' ? `Avoid ${food} today` : `Eat ${food} as you normally would`;
   const sym = data.profile.symptoms.find((s) => s.id === exp.symptomId)?.label ?? exp.symptomId;
-  return `<section class="card exp-card ${ph.condition}" aria-label="Experiment">
-      <p class="eyebrow">Experiment · day ${ph.dayNumber} of ${ph.totalDays}</p>
-      <p class="big">${esc(doWhat)}</p>
-      <p class="muted">${ph.condition === 'avoid' ? 'Avoid' : 'Include'} week ${ph.pairIndex + 1} of ${exp.pairs}, testing ${esc(food)} against ${esc(sym.toLowerCase())}.${ph.isWashout ? ' Settling-in day: not counted in the results.' : ''}</p>
+  return `<section class="today-plan ${ph.condition}" aria-label="Experiment">
+      <p class="phase">${ph.condition === 'avoid' ? 'AVOID' : 'INCLUDE'} · day ${ph.dayNumber} of ${ph.totalDays}</p>
+      <p class="statement"><mark>${esc(doWhat)}</mark></p>
+      <p class="muted">${ph.condition === 'avoid' ? 'Avoid' : 'Include'} period ${ph.pairIndex + 1} of ${exp.pairs}, testing ${esc(food)} against ${esc(sym.toLowerCase())}.${ph.isWashout ? ' Settling-in day: not counted in the results.' : ''}</p>
     </section>`;
 }
 
@@ -40,12 +40,12 @@ export function render({ data, today }) {
   const need = PATTERN_DEFAULTS.minDays;
 
   const checkinCard = ck
-    ? `<section class="card done" aria-label="Today's check-in">
-        <div class="row"><span class="ok">${icon('check')}</span><div><p class="big">Checked in</p>
-        <p class="muted">Overall ${Number.isFinite(overall) ? `${overall}/10 (${scoreWord(overall)})` : 'not rated'}${ck.flare ? ' · flare day' : ''}</p></div></div>
-        <a class="btn ghost" href="#/checkin">Edit check-in</a>
+    ? `<section class="row split" aria-label="Today's check-in">
+        <div><p class="statement">Checked in</p>
+        <p class="muted">Overall <span class="num">${Number.isFinite(overall) ? `${overall}/10` : '–'}</span>${Number.isFinite(overall) ? ` (${scoreWord(overall)})` : ' not rated'}${ck.flare ? ' · flare day' : ''}</p></div>
+        <a class="btn small" href="#/checkin">Edit</a>
       </section>`
-    : `<a class="card cta" href="#/checkin"><span class="big">Daily check-in</span><span class="muted">About 30 seconds: how you feel today</span></a>`;
+    : `<a class="row row-link" href="#/checkin"><span><span class="statement">Daily check-in</span><br><span class="muted">How you feel today, 0 to 10</span></span><span class="arrow" aria-hidden="true">→</span></a>`;
 
   const missed =
     !data.checkins[yesterday] && daysLogged > 0
@@ -53,10 +53,11 @@ export function render({ data, today }) {
       : '';
 
   const mealList = meals.length
-    ? `<ul class="list">${meals
+    ? `<ul class="rows">${meals
         .map(
           (m) => `<li class="meal">
-            <div><p><strong>${esc(SLOT_LABEL[m.slot] ?? m.slot)}</strong> <span class="muted">${time(m.ts)}</span></p>
+            <span class="when">${time(m.ts)}</span>
+            <div><p class="slot">${esc(SLOT_LABEL[m.slot] ?? m.slot)}</p>
             <p>${esc(m.items.map((i) => i.name).join(', '))}</p>${tagChips([...new Set(m.items.flatMap((i) => i.tags))])}</div>
             <button class="icon-btn" data-del="${esc(m.id)}" aria-label="Delete ${esc(SLOT_LABEL[m.slot] ?? 'meal')} at ${time(m.ts)}">${icon('close')}</button>
           </li>`,
@@ -66,15 +67,15 @@ export function render({ data, today }) {
 
   const quick = recent.length
     ? `<p class="label">Log again with one tap</p><div class="quick">${recent
-        .map((m) => `<button class="pill" data-again="${esc(m.id)}">${esc(m.items.map((i) => i.name).join(', '))}</button>`)
+        .map((m) => `<button class="again" data-again="${esc(m.id)}"><span>${esc(m.items.map((i) => i.name).join(', '))}</span><span class="plus" aria-hidden="true">+</span></button>`)
         .join('')}</div>`
     : '';
 
   const progress =
     daysLogged < need
-      ? `<section class="card"><p class="label">Your first patterns</p>
-          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${need}" aria-valuenow="${daysLogged}" aria-label="Days logged"><span style="width:${Math.round((100 * daysLogged) / need)}%"></span></div>
-          <p class="muted">${daysLogged} of ${need} check-in days. Patterns appear once there is enough data to tell them from chance.</p></section>`
+      ? `<section aria-labelledby="first-h"><h2 id="first-h">Your first patterns</h2>
+          <div class="meter"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${need}" aria-valuenow="${daysLogged}" aria-label="Days logged"><span style="width:${Math.round((100 * daysLogged) / need)}%"></span></div><span class="num">${daysLogged}/${need} days</span></div>
+          <p class="muted">Patterns appear once there is enough data to tell them from chance.</p></section>`
       : '';
 
   return `<h1>Today</h1>
@@ -82,7 +83,7 @@ export function render({ data, today }) {
     ${checkinCard}
     ${missed}
     <section aria-labelledby="meals-h">
-      <div class="section-head"><h2 id="meals-h">Meals</h2><a class="btn small" href="#/meal?new=1">${icon('plus')} Log a meal</a></div>
+      <div class="section-head"><h2 id="meals-h">Meals</h2><a class="btn small primary" href="#/meal?new=1">${icon('plus')} Log a meal</a></div>
       ${mealList}
       ${quick}
     </section>

@@ -19,6 +19,20 @@ affect my symptoms?* It does three things most diet trackers don't:
 
 No AI or language model runs in the app. All analysis is plain statistics on the device.
 
+## Design
+
+Chosen for the people using it, not from a template:
+
+- **Type:** Atkinson Hyperlegible, made by the Braille Institute for low-vision readers, bundled in `app/fonts/`
+  (SIL Open Font License). Its mono cut sets times, dates, ratings and tables so numbers line up.
+- **Color:** ink on white (dark mode follows the phone). One accent, a highlighter yellow, marks the single thing
+  to look at: today's experiment instruction, a strong signal, demo mode. Orange and blue mean avoid and
+  include and nothing else; red is reserved for safety cautions and errors. Body text contrast is at least 7:1.
+- **Layout:** a ledger, not a dashboard. Content sits on ruled lines and each section opens with a heavy rule.
+  The clinician summary is the only boxed element, because it is a document.
+- **Controls:** 0-10 ratings are a ruler with a tick per point and large +/- buttons; choices are segmented
+  buttons that fill solid when picked; every target is at least 48 px.
+
 ## Screens
 
 | Screen | What it does |

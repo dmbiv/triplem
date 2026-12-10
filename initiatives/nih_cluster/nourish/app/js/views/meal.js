@@ -76,7 +76,7 @@ export function render(ctx) {
         <div id="results"></div></div>
       <section aria-labelledby="sel-h"><h2 id="sel-h" class="label">In this meal</h2><div id="items">${itemsHTML()}</div></section>
       ${recent.length ? `<section aria-labelledby="rec-h"><h2 id="rec-h" class="label">Or start from a recent meal</h2><div class="quick">${recent
-        .map((m) => `<button type="button" class="pill" data-recent="${esc(m.id)}">${esc(m.items.map((i) => i.name).join(', '))}</button>`)
+        .map((m) => `<button type="button" class="again" data-recent="${esc(m.id)}"><span>${esc(m.items.map((i) => i.name).join(', '))}</span><span class="plus" aria-hidden="true">+</span></button>`)
         .join('')}</div></section>` : ''}
       <button class="btn primary wide" type="submit" id="save"${state.items.length ? '' : ' disabled'}>Save meal</button>
     </form>`;

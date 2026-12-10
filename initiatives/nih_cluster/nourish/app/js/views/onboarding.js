@@ -10,14 +10,15 @@ let symptoms = [];
 export function render() {
   if (step === 1) {
     return `<section class="welcome">
-      <h1>${esc(APP_NAME)}</h1>
-      <p class="lead">Find out which foods affect your autoimmune symptoms, and bring the evidence to your care team.</p>
-      <ul class="points">
-        <li><strong>30-second daily check-in</strong> and quick meal logging, built for sore hands and tired days.</li>
-        <li><strong>Pattern finder</strong> that waits for enough data and says how sure it is.</li>
-        <li><strong>Personal experiments</strong>: randomized avoid/include weeks that test one food at a time.</li>
-        <li><strong>A one-page summary</strong> for your next appointment.</li>
-      </ul>
+      <p class="wordmark">${esc(APP_NAME)}</p>
+      <h1>Which foods affect your symptoms?</h1>
+      <p class="lead">Log meals and rate how you feel each day. The app looks for patterns, helps you test one food at a time, and makes a summary for your care team.</p>
+      <ol class="steps">
+        <li><span>A short daily check-in: rate a few symptoms from 0 to 10, with big buttons for sore hands.</span></li>
+        <li><span>Log meals by typing what you ate. Foods are tagged for you, and every tag can be changed.</span></li>
+        <li><span>After 21 days of check-ins, the pattern finder reports only what stands out from chance.</span></li>
+        <li><span>Test a suspected food with randomized avoid and include periods, then bring the one-page summary to your appointment.</span></li>
+      </ol>
       <p class="privacy">${icon('lock')} No account. Everything stays on this phone.</p>
       <button class="btn primary wide" id="start">Get started</button>
       <button class="btn ghost wide" id="demo">Explore with demo data</button>
