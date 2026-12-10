@@ -322,8 +322,9 @@ claims:
 - id: C69
   section: Considerations
   kind: product
-  text: Demo data is labelled synthetic on every screen, in the clinician summary and in the FHIR export
-  source: {path: initiatives/nih_cluster/nourish/app/js/main.js}
+  text: Demo data is labelled synthetic on every screen, in the clinician summary and in the CSV and FHIR exports
+  source: {path: initiatives/nih_cluster/nourish/app/js/main.js, command: grep -n "demo" initiatives/nih_cluster/nourish/app/js/main.js
+      initiatives/nih_cluster/nourish/app/js/report.js initiatives/nih_cluster/nourish/app/js/views/report.js}
 - id: C70
   section: Considerations
   kind: product

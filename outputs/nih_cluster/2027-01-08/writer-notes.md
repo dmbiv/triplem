@@ -95,6 +95,13 @@ Rejected or dropped:
 
 ## 3. Where README, code and screens disagree (code wins in the narrative)
 
+**Resolved on 2026-12-10, after this draft:** (1) Figure 1 rebuilt with `e2e/figure.mjs`, and all four panels
+are now in demo mode with the banner; (2) the CSV export now has a `data_source` column marking demo data
+synthetic, and C69 and the narrative now include the CSV; (3) README verdict rule corrected to match the code; (6) the
+last on-screen "30 seconds" (calendar reminder) removed; the restyle had already dropped the others. The
+restyle landed, and `check` still gives 0 errors and 0 warnings; the 48 px, 18 px, dark-mode, focus, reduced-motion,
+skip-link, live-region and demo-banner claims still match styles.css and main.js. Items 4, 5 and 7-9 stand.
+
 1. **Figure 1 caption vs. the current figure.** The caption line you asked to keep says all four screens run
    on synthetic demo data. In the current `figures/figure1-screens.png`, panel 1 (check-in) comes from the
    e2e test's new-user flow (`e2e/smoke.mjs`, shot `checkin`): no demo banner, and a joint-pain rating of 2
@@ -127,7 +134,7 @@ Rejected or dropped:
 9. **Study stats "no health content".** They also include the number of conditions and symptoms tracked
    (counts only). The narrative says "no symptom ratings, foods, notes or dates".
 
-**Restyle in progress:** claims C12, C69, C70, C71, C72 and C73 depend on styles.css, main.js and the views.
+**Restyle (landed, see above):** claims C12, C69, C70, C71, C72 and C73 depend on styles.css, main.js and the views.
 Re-run `check` after the restyle lands, and make sure the restyle keeps 48 px targets on fields and standard
 buttons, the 18 px base, dark mode, visible focus, reduced motion, the skip link, the live region and the
 demo banner on every screen. Otherwise edit those claims before `verify`.

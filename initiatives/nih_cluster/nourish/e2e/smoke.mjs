@@ -22,6 +22,7 @@ if (shotsDir) mkdirSync(shotsDir, { recursive: true });
 const TYPES = {
   '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.json': 'application/json',
+  '.woff2': 'font/woff2',
 };
 const server = createServer((req, res) => {
   const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
@@ -165,6 +166,13 @@ check(fhir.resourceType === 'Bundle' && fhir.entry.length > 100, 'FHIR export do
 await page.getByRole('link', { name: 'Settings' }).click();
 await labelsOk('settings');
 await shot('settings');
+
+// Demo check-in (Figure 1, panel 1): opened and left without saving.
+await page.goto(`${base}#/checkin`);
+await page.getByRole('heading', { name: 'Check-in', level: 1 }).waitFor();
+check(await page.locator('.demo-banner').isVisible(), 'demo banner shows on the check-in screen');
+await labelsOk('demo check-in');
+await shot('checkin-demo');
 
 // ---------------------------------------------------------------- offline
 await page.goto(`${base}#/today`);

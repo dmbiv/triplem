@@ -1,7 +1,7 @@
 # SUBMIT: NOURISH Autoimmunity Digital Health Challenge, Phase 1
 
 Status: **not ready to submit.** The prototype is done and tested; the narrative is a draft with `[DANNY: ...]`
-slots; the verification swarm has not run yet; the video is not recorded. Live gate:
+slots (draft builds to 5 of 6 pages); the verification swarm has not run yet; the video is not recorded. Live gate:
 `python -m initiatives.nih_cluster.nourish.package` (writes `build-report.json`).
 
 ## What
@@ -15,8 +15,8 @@ slots; the verification swarm has not run yet; the video is not recorded. Live g
 | Prototype (for testers and, if allowed, a link for judges) | `prototype-tracetable-0.1.0.zip` (static web app) | Danny hosts it under his own account |
 
 Supporting files: `claims.yaml` (every factual claim and its source), `verdicts.jsonl` (swarm verdicts, once
-run), `evidence/simulation.json`, `figures/figure1-screens.png`, `screenshots/` (14 screens, synthetic demo
-data), `tester-kit/` (invite, guide, feedback form, engagement log), `writer-notes.md` (placeholder list,
+run), `evidence/simulation.json`, `figures/figure1-screens.png`, `screenshots/` (15 screens, synthetic demo
+data, except 01-05: the new-user flow), `tester-kit/` (invite, guide, feedback form, engagement log), `writer-notes.md` (placeholder list,
 sources, weak points).
 
 ## Where
@@ -57,7 +57,8 @@ rules page says otherwise. Video recorded by Thu 2027-01-07. Office hours: Thu 2
    ```
    Or, once this branch is merged and the `CLAUDE_CODE_OAUTH_TOKEN` secret is set (`claude setup-token`),
    run the **swarm** workflow from the Actions tab. Flagged claims and blocking objections come back to you;
-   nothing ships until `status` says READY.
+   nothing ships until `status` says READY. Once it does, add one true sentence to the narrative's "Use of AI"
+   section: AI verifier agents re-checked each factual claim against its source.
 8. **Build the package** (agents): `python -m initiatives.nih_cluster.nourish.package` must say READY
    (6 pages or fewer, no placeholders, swarm passed). Open `narrative.pdf` and read it once, out loud.
 9. **Record the video by Jan 7** (2 hours with retakes) from `video-script.md`. Demo data appears on screen with
@@ -66,13 +67,20 @@ rules page says otherwise. Video recorded by Thu 2027-01-07. Office hours: Thu 2
 11. **Submit by Jan 8, 8 PM ET** (aim for Jan 7): registration form, `narrative.pdf`, video, consent form.
     Save the confirmation email and tell the next agent session so the registry and Notion get updated.
 
-## Checks passed (as of 2026-12-09)
+## Checks passed (as of 2026-12-10)
 
 - Prototype: 48 unit tests pass (`node --test 'tests/*.test.js'`); the end-to-end smoke test passes at phone
   size in Chromium, including offline reload and no console errors (`node e2e/smoke.mjs`); CI runs both.
-- Simulation (300 simulated people per row) in `evidence/simulation.json`; the narrative's numbers come from it.
+- Simulation (300 simulated people per row) in `evidence/simulation.json`; the narrative's numbers come from it
+  (re-run by the writer agent: exact match).
+- Claims ledger: `python -m core.swarm check` gives 82 claims, 0 errors, 0 warnings (every sentence with a number
+  or research claim is covered; every claim is found verbatim in the narrative).
+- Draft build: 5 pages, Calibri only, smallest text 11 pt, 1-inch margins (`build-report.json`). Not READY
+  because of the 9 `[DANNY: ...]` slots and the swarm.
+- Figure 1: all four panels in demo mode with the synthetic-data banner (`node e2e/figure.mjs`).
 - Verification swarm: **not run yet.** Needs plan credentials that the agent container does not have.
-- Page count: see `build-report.json` after each build.
+  The writer could not open PubMed; every reference was confirmed from search results only (details in
+  `writer-notes.md`), so the swarm's citation checks matter.
 
 ## Disclosures
 
@@ -84,7 +92,8 @@ for the narrative's "Use of AI" section and the registration form, if it asks:
   edit, test with real people, record the video and submit.
 - The verification swarm (Claude, Anthropic) checks every factual claim against its source.
 - No AI or language model runs inside the app; it makes no network requests.
-- Demo data in screenshots and the video is synthetic and labelled as such on every screen.
+- Demo data in Figure 1 and the video is synthetic and labelled as such on every screen. Screenshots 01-05
+  show the new-user flow with values typed by the automated test (no real person either), without the banner.
 
 ## Verify before relying on it
 

@@ -287,6 +287,8 @@ test('clinician summary, CSV and FHIR exports', () => {
   const csv = toCSV(d);
   const lines = csv.trim().split('\r\n');
   assert.ok(lines[0].startsWith('date,Overall symptoms,Joint pain'));
+  assert.ok(lines[0].endsWith(',data_source'));
+  assert.ok(lines.slice(1).every((l) => l.endsWith(',"synthetic demo data, not a real person"')));
   assert.ok(lines.length > 80);
 
   const fhir = toFHIR(d, Date.parse('2026-12-02T00:00:00Z'));
@@ -308,6 +310,7 @@ test('CSV escapes commas, quotes and newlines in notes', () => {
   d.checkins[END] = { scores: { overall: 2 }, note: 'ate "out", felt\nok' };
   const csv = toCSV(d);
   assert.ok(csv.includes('"ate ""out"", felt\nok"'));
+  assert.ok(!csv.includes('data_source'), 'real exports carry no demo column');
 });
 
 test('reminder calendar file is a daily event', () => {

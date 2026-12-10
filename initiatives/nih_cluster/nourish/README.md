@@ -73,7 +73,7 @@ effect, 43.3% (plus 21.0% "small difference"). Full table: `outputs/nih_cluster/
 - `experiment.js`: randomized order within each avoid/include pair (seeded, stored), first settling-in days
   and days marked "not followed" excluded, effect = mean of paired differences, exact sign-flip
   randomization test (2^pairs arrangements), t-interval on pair differences. Verdicts: consistent
-  (all pairs same sign and >= 1 point), small, mixed, no difference.
+  (every analysed pair the same sign and mean difference >= 1 point), small, mixed, no difference.
 - `stats.js`: least squares, Student t (incomplete beta), BH, seeded RNG. Unit-tested against textbook values.
 - `report.js`: summary, CSV, FHIR R4 Bundle of Observations (text codes, no identifiers), daily reminder `.ics`.
 - `engagement.js`: study stats with no health content (days active, check-in days, median seconds per

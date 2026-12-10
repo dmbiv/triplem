@@ -67,7 +67,9 @@ export function toCSV(data) {
   const symptoms = data.profile?.symptoms ?? [];
   const days = dayIndex(data);
   const all = [...new Set([...Object.keys(data.checkins), ...days.keys()])].sort();
+  const demo = Boolean(data.profile?.demo);
   const head = ['date', ...symptoms.map((s) => s.label), 'flare', 'sleep_hours', 'stress', 'meds_taken', 'experiment_followed', 'meals_logged', ...TAG_IDS.map((t) => `ate_${t}`), 'foods', 'note'];
+  if (demo) head.push('data_source');
   const rows = [head];
   for (const d of all) {
     const c = data.checkins[d] ?? {};
@@ -85,6 +87,7 @@ export function toCSV(data) {
       ...TAG_IDS.map((t) => (info?.tags.has(t) ? 1 : 0)),
       foods.join('; '),
       c.note ?? '',
+      ...(demo ? ['synthetic demo data, not a real person'] : []),
     ]);
   }
   return rows.map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
@@ -171,7 +174,7 @@ export function reminderICS(hour = 20, minute = 0, now = Date.now()) {
     `DTSTART:${local}`,
     'DURATION:PT5M',
     'RRULE:FREQ=DAILY',
-    `SUMMARY:${APP_NAME} check-in (30 seconds)`,
+    `SUMMARY:${APP_NAME} daily check-in`,
     'BEGIN:VALARM',
     'ACTION:DISPLAY',
     `DESCRIPTION:${APP_NAME} check-in`,
