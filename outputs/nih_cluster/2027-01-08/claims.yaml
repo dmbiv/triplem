@@ -1,0 +1,417 @@
+# Claims ledger for narrative.md (NOURISH Phase 1). Check: python -m core.swarm check outputs/nih_cluster/2027-01-08/claims.yaml
+# Reference-list claims (section References) ask verifiers to confirm each citation's details.
+# Engagement facts Danny adds later need kind attested, path outputs/nih_cluster/2027-01-08/tester-kit/engagement-log.md (see writer-notes.md).
+initiative: nih_cluster
+document: narrative.md
+claims:
+- id: C01
+  section: Summary
+  kind: product
+  text: TraceTable is a phone app for people living with, or at risk of, autoimmune disease
+  source: {path: initiatives/nih_cluster/nourish/app/js/conditions.js}
+- id: C02
+  section: Summary
+  kind: product
+  text: A daily check-in records symptoms, flares, sleep, stress and missed medication, and meals are logged with editable food tags
+  source: {path: initiatives/nih_cluster/nourish/app/js/views}
+- id: C03
+  section: Summary
+  kind: product
+  text: After 21 check-in days, a pattern finder looks for foods that are followed by changes in symptoms, corrects for every comparison it makes, and reports how sure it is
+  source: {path: initiatives/nih_cluster/nourish/app/js/patterns.js}
+- id: C04
+  section: Summary
+  kind: product
+  text: 'A strong signal can then become a personal randomized experiment: avoid and include periods in random order, analysed on the phone with an exact randomization test'
+  source: {path: initiatives/nih_cluster/nourish/app/js/experiment.js}
+- id: C05
+  section: Summary
+  kind: product
+  text: There is no account and no server; the data stay on the phone
+  source: {path: initiatives/nih_cluster/nourish/app/js/store.js}
+- id: C07
+  section: Problem
+  kind: cited
+  text: in a UK cohort of 22 million people, the 19 autoimmune diseases studied together affected 10.2% of the population [1]
+  source: {pmid: '37156255', doi: 10.1016/S0140-6736(23)00457-9, url: 'https://pubmed.ncbi.nlm.nih.gov/37156255/', citation: 'Conrad N, et al. Incidence, prevalence, and co-occurrence of autoimmune disorders over time and by age, sex, and socioeconomic status: a population-based cohort study of 22 million individuals in the UK. Lancet. 2023;401(10391):1878-1890. doi:10.1016/S0140-6736(23)00457-9.'}
+- id: C08
+  section: Problem
+  kind: cited
+  text: In a survey of a rheumatoid arthritis registry, 24% of 217 respondents reported that diet affected their symptoms [2]
+  source: {pmid: '28217907', doi: 10.1002/acr.23225, url: 'https://pubmed.ncbi.nlm.nih.gov/28217907/', citation: 'Tedeschi SK, et al. Diet and rheumatoid arthritis symptoms: survey results from a rheumatoid arthritis registry. Arthritis Care Res. 2017. doi:10.1002/acr.23225.'}
+- id: C09
+  section: Problem
+  kind: cited
+  text: In a questionnaire given to 400 consecutive patients at inflammatory bowel disease clinics, beliefs about dietary triggers were highly consistent, and nearly half of patients had never received formal dietary advice [3]
+  source: {pmid: '26383912', doi: 10.1097/MIB.0000000000000585, url: 'https://pubmed.ncbi.nlm.nih.gov/26383912/', citation: 'Limdi JK, Aggarwal D, McLaughlin JT. Dietary practices and beliefs in patients with inflammatory bowel disease. Inflamm Bowel Dis. 2016;22(1):164-170. doi:10.1097/MIB.0000000000000585.'}
+- id: C10
+  section: Problem
+  kind: cited
+  text: A report on NIH's 2025 NOURISH ideation challenge named real-time digital tools for capturing diet, symptoms, flares and related data as a prominent unmet need [4]
+  source: {pmid: '42781878', doi: 10.1002/acr.80170, url: 'https://pubmed.ncbi.nlm.nih.gov/42781878/', citation: 'Ufret-Vincenty C, et al. The Nutrition for OUR Immune System Health Autoimmunity Challenge: a framework for crowdsourcing solutions focused on the role of nutrition in autoimmune disease. Arthritis Care Res. 2026. doi:10.1002/acr.80170.'}
+- id: C11
+  section: Problem
+  kind: cited
+  text: In 1986, Guyatt and colleagues described randomized trials in individual patients, using pairs of treatment periods with the order inside each pair decided at random [5]
+  source: {doi: 10.1056/NEJM198604033141406, url: 'https://doi.org/10.1056/NEJM198604033141406', citation: 'Guyatt G, Sackett D, Taylor DW, Chong J, Roberts R, Pugsley S. Determining optimal therapy: randomized trials in individual patients. N Engl J Med. 1986;314(14):889-892. doi:10.1056/NEJM198604033141406.'}
+- id: C12
+  section: Prototype
+  kind: product
+  text: The check-in has one 0-10 rating per symptom, set with a slider or with minus and plus buttons, and the ratings start from yesterday's values so only changes need moving
+  source: {path: initiatives/nih_cluster/nourish/app/js/views/checkin.js}
+- id: C13
+  section: Prototype
+  kind: product
+  text: It also asks about a flare, hours of sleep, stress, missed medication and whether every meal was logged
+  source: {path: initiatives/nih_cluster/nourish/app/js/views/checkin.js}
+- id: C14
+  section: Prototype
+  kind: product
+  text: Starter symptom lists cover ten choices, including people not diagnosed but at risk, and every item can be renamed, removed or added
+  source: {path: initiatives/nih_cluster/nourish/app/js/conditions.js}
+- id: C15
+  section: Prototype
+  kind: product
+  text: Meals are logged by searching a 129-item food library or typing anything; an on-device keyword tagger suggests tags such as gluten, dairy or nightshades, and every tag can be changed
+  source: {path: initiatives/nih_cluster/nourish/app/js/views/meal.js}
+- id: C17
+  section: Prototype
+  kind: product
+  text: From 21 check-in days on, the app fits a least-squares regression for every combination of food tag, symptom and lag (same day, next day, two days later) that has enough data
+  source: {path: initiatives/nih_cluster/nourish/app/js/patterns.js}
+- id: C18
+  section: Prototype
+  kind: product
+  text: Each model adjusts for yesterday's rating of that symptom and, when they are logged on at least 70% of days, for sleep, stress and missed medication
+  source: {path: initiatives/nih_cluster/nourish/app/js/patterns.js}
+- id: C20
+  section: Prototype
+  kind: product
+  text: All tests are corrected together with the Benjamini-Hochberg procedure
+  source: {path: initiatives/nih_cluster/nourish/app/js/patterns.js}
+- id: C21
+  section: Prototype
+  kind: cited
+  text: the Benjamini-Hochberg procedure, which controls the false discovery rate [6]
+  source: {doi: 10.1111/j.2517-6161.1995.tb02031.x, url: 'https://doi.org/10.1111/j.2517-6161.1995.tb02031.x', citation: 'Benjamini Y, Hochberg Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. J R Stat Soc Series B. 1995;57(1):289-300. doi:10.1111/j.2517-6161.1995.tb02031.x.'}
+- id: C22
+  section: Prototype
+  kind: product
+  text: A strong signal needs a q-value of 0.05 or less and an effect of at least 1 point on the 0-10 scale
+  source: {path: initiatives/nih_cluster/nourish/app/js/patterns.js}
+- id: C23
+  section: Prototype
+  kind: product
+  text: for each symptom, every other signal is refitted with the strongest food added, and a signal that fades is relabelled as possibly due to that other food
+  source: {path: initiatives/nih_cluster/nourish/app/js/patterns.js}
+- id: C24
+  section: Prototype
+  kind: product
+  text: Results are worded as patterns to test, with a likely range, and the screen states that a pattern is not proof that a food causes symptoms
+  source: {path: initiatives/nih_cluster/nourish/app/js/views/insights.js}
+- id: C25
+  section: Prototype
+  kind: product
+  text: A strong signal of worse symptoms links to an experiment plan with a chosen period length, number of avoid/include pairs and settling-in days
+  source: {path: initiatives/nih_cluster/nourish/app/js/views/experiments.js}
+- id: C26
+  section: Prototype
+  kind: product
+  text: The default is 3 pairs of 7-day periods, with the first 2 days of each period treated as settling-in days
+  source: {path: initiatives/nih_cluster/nourish/app/js/experiment.js}
+- id: C27
+  section: Prototype
+  kind: product
+  text: The order inside each pair is randomized, and the schedule is stored
+  source: {path: initiatives/nih_cluster/nourish/app/js/experiment.js}
+- id: C28
+  section: Prototype
+  kind: product
+  text: Before starting, the person must confirm three safety statements (consult a doctor or dietitian, change no medications, stop if symptoms become severe), and choosing gluten shows a warning to ask about celiac testing first
+  source: {path: initiatives/nih_cluster/nourish/app/js/views/experiments.js}
+- id: C29
+  section: Prototype
+  kind: product
+  text: Results stay hidden while the experiment runs, so early days cannot sway a decision to stop
+  source: {path: initiatives/nih_cluster/nourish/app/js/views/experiments.js}
+- id: C30
+  section: Prototype
+  kind: product
+  text: The analysis drops settling-in days and days the person reports not following the plan, then applies an exact randomization test to the include-minus-avoid differences of the pairs
+  source: {path: initiatives/nih_cluster/nourish/app/js/experiment.js}
+- id: C31
+  section: Prototype
+  kind: product
+  text: The report screen builds a patient-generated summary for the last 14 to 84 days, with weekly ratings, flare days, sleep, stress, medication, patterns and experiment results, which prints or saves as a PDF
+  source: {path: initiatives/nih_cluster/nourish/app/js/views/report.js}
+- id: C32
+  section: Prototype
+  kind: product
+  text: The person can also export a CSV file, a FHIR R4 Bundle, or a full JSON backup
+  source: {path: initiatives/nih_cluster/nourish/app/js/views/report.js}
+- id: C33
+  section: Prototype
+  kind: product
+  text: '![Figure 1. Four prototype screens running on synthetic demo data (not a real person)'
+  source: {path: outputs/nih_cluster/2027-01-08/figures/figure1-screens.png}
+- id: C34
+  section: Rigor
+  kind: product
+  text: 'The methods were measured by simulation: the app''s own analysis code run on simulated people, 300 per condition, seeded and reproducible'
+  source: {path: initiatives/nih_cluster/nourish/tools/simulate.mjs, command: cd initiatives/nih_cluster/nourish && node tools/simulate.mjs --runs 300 --json /tmp/sim.json}
+- id: C35
+  section: Rigor
+  kind: product
+  text: Each simulated person eats six foods independently, logs food and one symptom every day (18 comparisons), and has daily rating noise with a standard deviation of 1 point, flare persistence of 0.35 (the share of yesterday's deviation carried into today) and a stress effect
+  source: {path: initiatives/nih_cluster/nourish/tools/simulate.mjs, command: cd initiatives/nih_cluster/nourish && node tools/simulate.mjs --runs 300 --json /tmp/sim.json}
+- id: C36
+  section: Rigor
+  kind: product
+  text: The planted trigger raises the next day's rating
+  source: {path: initiatives/nih_cluster/nourish/tools/simulate.mjs, command: cd initiatives/nih_cluster/nourish && node tools/simulate.mjs --runs 300 --json /tmp/sim.json}
+- id: C37
+  section: Rigor
+  kind: product
+  text: With no real trigger, at least one strong signal appeared for 6.0% of simulated people at 21 days, 5.3% at 28 days, 2.3% at 45 days and 0.7% at 60 days
+  source: {path: outputs/nih_cluster/2027-01-08/evidence/simulation.json, command: cd initiatives/nih_cluster/nourish && node tools/simulate.mjs --runs 300 --json /tmp/sim.json}
+- id: C38
+  section: Rigor
+  kind: product
+  text: A trigger worth 2 points was found as a strong signal 73.0% of the time at 21 days, 89.7% at 28 days and 100% at 45 days
+  source: {path: outputs/nih_cluster/2027-01-08/evidence/simulation.json, command: cd initiatives/nih_cluster/nourish && node tools/simulate.mjs --runs 300 --json /tmp/sim.json}
+- id: C39
+  section: Rigor
+  kind: product
+  text: A 1.5-point trigger was found 34.7%, 62.0%, 91.7% and 97.3% of the time at 21, 28, 45 and 60 days
+  source: {path: outputs/nih_cluster/2027-01-08/evidence/simulation.json, command: cd initiatives/nih_cluster/nourish && node tools/simulate.mjs --runs 300 --json /tmp/sim.json}
+- id: C40
+  section: Rigor
+  kind: product
+  text: A 1-point trigger was found only 13.3% of the time at 21 days and 48.7% at 60 days
+  source: {path: outputs/nih_cluster/2027-01-08/evidence/simulation.json, command: cd initiatives/nih_cluster/nourish && node tools/simulate.mjs --runs 300 --json /tmp/sim.json}
+- id: C42
+  section: Rigor
+  kind: product
+  text: The simulation of the default design lets the effect build over two days and fade over two, and assumes the plan is followed and logged every day
+  source: {path: initiatives/nih_cluster/nourish/tools/simulate.mjs, command: cd initiatives/nih_cluster/nourish && node tools/simulate.mjs --runs 300 --json /tmp/sim.json}
+- id: C43
+  section: Rigor
+  kind: product
+  text: With no real effect, a false consistent verdict came out 3.7% of the time, and a small difference, which the app words as possibly chance, 14.0% of the time
+  source: {path: outputs/nih_cluster/2027-01-08/evidence/simulation.json, command: cd initiatives/nih_cluster/nourish && node tools/simulate.mjs --runs 300 --json /tmp/sim.json}
+- id: C44
+  section: Rigor
+  kind: product
+  text: With a 2-point effect, the verdict was consistently worse 94.3% of the time; with a 1-point effect it was 43.3%, plus 21.0% small difference
+  source: {path: outputs/nih_cluster/2027-01-08/evidence/simulation.json, command: cd initiatives/nih_cluster/nourish && node tools/simulate.mjs --runs 300 --json /tmp/sim.json}
+- id: C45
+  section: Rigor
+  kind: product
+  text: With 3 pairs, the exact randomization test cannot go below p = 0.25, however clear the result, because there are only 8 equally likely sign arrangements
+  source: {path: initiatives/nih_cluster/nourish/app/js/experiment.js, command: cd initiatives/nih_cluster/nourish && node --test 'tests/*.test.js'}
+- id: C46
+  section: Rigor
+  kind: product
+  text: a consistent verdict requires every analysed pair to point the same way and a mean difference of at least 1 point
+  source: {path: initiatives/nih_cluster/nourish/app/js/experiment.js}
+- id: C48
+  section: Rigor
+  kind: product
+  text: Tags come from keywords and a starter library, not a nutrient database, and the person can correct them
+  source: {path: initiatives/nih_cluster/nourish/app/js/tagger.js}
+- id: C49
+  section: Rigor
+  kind: product
+  text: Symptom items are logging prompts, not validated patient-reported outcome instruments
+  source: {path: initiatives/nih_cluster/nourish/app/js/conditions.js}
+- id: C50
+  section: Rigor
+  kind: cited
+  text: The Benjamini-Hochberg guarantee is proved for independent test statistics [6]
+  source: {doi: 10.1111/j.2517-6161.1995.tb02031.x, url: 'https://doi.org/10.1111/j.2517-6161.1995.tb02031.x', citation: 'Benjamini Y, Hochberg Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. J R Stat Soc Series B. 1995;57(1):289-300. doi:10.1111/j.2517-6161.1995.tb02031.x.'}
+- id: C51
+  section: Rigor
+  kind: product
+  text: the app's tests overlap, with one food tested at three lags
+  source: {path: initiatives/nih_cluster/nourish/app/js/patterns.js}
+- id: C52
+  section: Rigor
+  kind: product
+  text: The simulation covers one symptom and independent foods
+  source: {path: initiatives/nih_cluster/nourish/tools/simulate.mjs}
+- id: C53
+  section: Rigor
+  kind: product
+  text: the step that shares credit between foods eaten together is checked by a seeded unit test, not yet by simulation
+  source: {path: initiatives/nih_cluster/nourish/tests/engine.test.js, command: cd initiatives/nih_cluster/nourish && node --test 'tests/*.test.js'}
+- id: C54
+  section: Rigor
+  kind: product
+  text: Data live in browser storage, which is erased if the person clears browser data, and backups are manual in this version
+  source: {path: initiatives/nih_cluster/nourish/app/js/store.js}
+- id: C55
+  section: Engagement
+  kind: product
+  text: Testers can share study stats that contain no symptom ratings, foods, notes or dates; they hold counts such as check-in days and median seconds per check-in
+  source: {path: initiatives/nih_cluster/nourish/app/js/engagement.js}
+- id: C56
+  section: Engagement
+  kind: cited
+  text: The NOURISH report lists the data such tools should capture as diet, symptoms, flares, medications, sleep, physical activity, physiologic signals and patient-reported outcomes [4]
+  source: {pmid: '42781878', doi: 10.1002/acr.80170, url: 'https://pubmed.ncbi.nlm.nih.gov/42781878/', citation: 'Ufret-Vincenty C, et al. The Nutrition for OUR Immune System Health Autoimmunity Challenge: a framework for crowdsourcing solutions focused on the role of nutrition in autoimmune disease. Arthritis Care Res. 2026. doi:10.1002/acr.80170.'}
+- id: C57
+  section: Engagement
+  kind: product
+  text: TraceTable records the first five; physical activity, physiologic signals and validated patient-reported outcome instruments are not yet included
+  source: {path: initiatives/nih_cluster/nourish/app/js/views/checkin.js}
+- id: C58
+  section: Impact
+  kind: product
+  text: when no food stands out, the app says so and notes that this argues against cutting foods without a reason
+  source: {path: initiatives/nih_cluster/nourish/app/js/views/insights.js}
+- id: C59
+  section: Feasibility
+  kind: product
+  text: TraceTable is a static web app of about 3,000 lines of HTML, CSS and JavaScript with no third-party code
+  source: {path: initiatives/nih_cluster/nourish/app, command: cd initiatives/nih_cluster/nourish/app && wc -l index.html styles.css sw.js js/*.js js/views/*.js}
+- id: C60
+  section: Feasibility
+  kind: product
+  text: It works offline after the first load and can be installed to the home screen from the browser, from one codebase for iPhone and Android
+  source: {path: initiatives/nih_cluster/nourish/app/manifest.webmanifest}
+- id: C61
+  section: Feasibility
+  kind: product
+  text: Its 48 unit tests pass, and an automated end-to-end test at phone size covers the main flows, including an offline reload
+  source: {path: initiatives/nih_cluster/nourish/e2e/smoke.mjs, command: cd initiatives/nih_cluster/nourish && node --test 'tests/*.test.js'}
+- id: C62
+  section: Feasibility
+  kind: product
+  text: The check-in needs no typing apart from an optional note, and symptom ratings start from yesterday's values
+  source: {path: initiatives/nih_cluster/nourish/app/js/views/checkin.js}
+- id: C63
+  section: Feasibility
+  kind: product
+  text: 'Built now: one-tap re-logging of recent meals, a prompt to add yesterday''s check-in when it was missed, a progress bar toward the 21 days the pattern finder needs, today''s experiment instruction on the home screen, and a daily reminder added to the phone''s calendar'
+  source: {path: initiatives/nih_cluster/nourish/app/js/views}
+- id: C64
+  section: Considerations
+  kind: product
+  text: There is no account, no server and no analytics code
+  source: {path: initiatives/nih_cluster/nourish/app/js/store.js}
+- id: C65
+  section: Considerations
+  kind: product
+  text: Data are kept in the browser's local storage on the phone
+  source: {path: initiatives/nih_cluster/nourish/app/js/store.js}
+- id: C66
+  section: Considerations
+  kind: product
+  text: The app's Content-Security-Policy sets connect-src 'none', which blocks its scripts from opening network connections, and allows scripts only from the app's own origin
+  source: {path: initiatives/nih_cluster/nourish/app/index.html}
+- id: C67
+  section: Considerations
+  kind: product
+  text: Files leave the phone only when the person chooses an export, and a delete-all option erases the app's data after a confirmation
+  source: {path: initiatives/nih_cluster/nourish/app/js/views/settings.js}
+- id: C68
+  section: Considerations
+  kind: product
+  text: The web host serves the app's files like any website but receives no health data
+  source: {path: initiatives/nih_cluster/nourish/app/sw.js}
+- id: C69
+  section: Considerations
+  kind: product
+  text: Demo data is labelled synthetic on every screen, in the clinician summary and in the FHIR export
+  source: {path: initiatives/nih_cluster/nourish/app/js/main.js}
+- id: C70
+  section: Considerations
+  kind: product
+  text: Base text is 18 px, pinch-zoom is not disabled, and form fields, standard buttons, icon buttons and the rating buttons are at least 48 CSS pixels tall; a few compact controls, such as food-tag chips, are smaller
+  source: {path: initiatives/nih_cluster/nourish/app/styles.css}
+- id: C71
+  section: Considerations
+  kind: product
+  text: Every form control has a label, which the end-to-end test checks on five screens
+  source: {path: initiatives/nih_cluster/nourish/e2e/smoke.mjs}
+- id: C72
+  section: Considerations
+  kind: product
+  text: Saved actions are announced through a screen-reader live region, and focus moves to each new screen's heading
+  source: {path: initiatives/nih_cluster/nourish/app/js/main.js}
+- id: C73
+  section: Considerations
+  kind: product
+  text: The app follows the phone's dark-mode setting, offers a skip link and visible keyboard focus, reduces animation when the phone asks for reduced motion, and gives charts text descriptions
+  source: {path: initiatives/nih_cluster/nourish/app/styles.css}
+- id: C83
+  section: Considerations
+  kind: cited
+  text: WCAG 2.2 [8]
+  source: {url: 'https://www.w3.org/TR/WCAG22/', citation: 'World Wide Web Consortium. Web Content Accessibility Guidelines (WCAG) 2.2. W3C Recommendation, 2023. https://www.w3.org/TR/WCAG22/'}
+- id: C74
+  section: Considerations
+  kind: product
+  text: The FHIR R4 [7] export is a Bundle of Observations, one per symptom rating and one per logged meal, with each food tag as a component
+  source: {path: initiatives/nih_cluster/nourish/app/js/report.js}
+- id: C75
+  section: Considerations
+  kind: product
+  text: Codes are plain text, not yet LOINC or SNOMED CT, and the Bundle carries no patient identifiers, so the person decides whose record it joins
+  source: {path: initiatives/nih_cluster/nourish/app/js/report.js}
+- id: C76
+  section: Considerations
+  kind: product
+  text: The CSV export has one row per day, and the JSON backup restores into the app
+  source: {path: initiatives/nih_cluster/nourish/app/js/views/report.js}
+- id: C77
+  section: Considerations
+  kind: product
+  text: The app needs only static file hosting, with no servers, databases or accounts to run, so each additional user adds almost no cost
+  source: {path: initiatives/nih_cluster/nourish/README.md}
+- id: C78
+  section: Use of AI
+  kind: product
+  text: 'No AI or language model runs inside the app: all analysis is ordinary statistics computed on the phone'
+  source: {path: initiatives/nih_cluster/nourish/app/js}
+- id: C79
+  section: References
+  kind: cited
+  text: '1. Conrad N, et al. Incidence, prevalence, and co-occurrence of autoimmune disorders over time and by age, sex, and socioeconomic status: a population-based cohort study of 22 million individuals in the UK. Lancet. 2023;401(10391):1878-1890. doi:10.1016/S0140-6736(23)00457-9.'
+  source: {pmid: '37156255', doi: 10.1016/S0140-6736(23)00457-9, url: 'https://pubmed.ncbi.nlm.nih.gov/37156255/', citation: 'Conrad N, et al. Incidence, prevalence, and co-occurrence of autoimmune disorders over time and by age, sex, and socioeconomic status: a population-based cohort study of 22 million individuals in the UK. Lancet. 2023;401(10391):1878-1890. doi:10.1016/S0140-6736(23)00457-9.'}
+- id: C80
+  section: References
+  kind: cited
+  text: '2. Tedeschi SK, et al. Diet and rheumatoid arthritis symptoms: survey results from a rheumatoid arthritis registry. Arthritis Care Res. 2017. doi:10.1002/acr.23225.'
+  source: {pmid: '28217907', doi: 10.1002/acr.23225, url: 'https://pubmed.ncbi.nlm.nih.gov/28217907/', citation: 'Tedeschi SK, et al. Diet and rheumatoid arthritis symptoms: survey results from a rheumatoid arthritis registry. Arthritis Care Res. 2017. doi:10.1002/acr.23225.'}
+- id: C81
+  section: References
+  kind: cited
+  text: 3. Limdi JK, Aggarwal D, McLaughlin JT. Dietary practices and beliefs in patients with inflammatory bowel disease. Inflamm Bowel Dis. 2016;22(1):164-170. doi:10.1097/MIB.0000000000000585.
+  source: {pmid: '26383912', doi: 10.1097/MIB.0000000000000585, url: 'https://pubmed.ncbi.nlm.nih.gov/26383912/', citation: 'Limdi JK, Aggarwal D, McLaughlin JT. Dietary practices and beliefs in patients with inflammatory bowel disease. Inflamm Bowel Dis. 2016;22(1):164-170. doi:10.1097/MIB.0000000000000585.'}
+- id: C82
+  section: References
+  kind: cited
+  text: '4. Ufret-Vincenty C, et al. The Nutrition for OUR Immune System Health Autoimmunity Challenge: a framework for crowdsourcing solutions focused on the role of nutrition in autoimmune disease. Arthritis Care Res. 2026. doi:10.1002/acr.80170.'
+  source: {pmid: '42781878', doi: 10.1002/acr.80170, url: 'https://pubmed.ncbi.nlm.nih.gov/42781878/', citation: 'Ufret-Vincenty C, et al. The Nutrition for OUR Immune System Health Autoimmunity Challenge: a framework for crowdsourcing solutions focused on the role of nutrition in autoimmune disease. Arthritis Care Res. 2026. doi:10.1002/acr.80170.'}
+- id: C84
+  section: References
+  kind: cited
+  text: '5. Guyatt G, Sackett D, Taylor DW, Chong J, Roberts R, Pugsley S. Determining optimal therapy: randomized trials in individual patients. N Engl J Med. 1986;314(14):889-892. doi:10.1056/NEJM198604033141406.'
+  source: {doi: 10.1056/NEJM198604033141406, url: 'https://doi.org/10.1056/NEJM198604033141406', citation: 'Guyatt G, Sackett D, Taylor DW, Chong J, Roberts R, Pugsley S. Determining optimal therapy: randomized trials in individual patients. N Engl J Med. 1986;314(14):889-892. doi:10.1056/NEJM198604033141406.'}
+- id: C85
+  section: References
+  kind: cited
+  text: '6. Benjamini Y, Hochberg Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. J R Stat Soc Series B. 1995;57(1):289-300. doi:10.1111/j.2517-6161.1995.tb02031.x.'
+  source: {doi: 10.1111/j.2517-6161.1995.tb02031.x, url: 'https://doi.org/10.1111/j.2517-6161.1995.tb02031.x', citation: 'Benjamini Y, Hochberg Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. J R Stat Soc Series B. 1995;57(1):289-300. doi:10.1111/j.2517-6161.1995.tb02031.x.'}
+- id: C86
+  section: References
+  kind: cited
+  text: 7. HL7 International. FHIR Release 4 (v4.0.1). https://hl7.org/fhir/R4/
+  source: {url: 'https://hl7.org/fhir/R4/', citation: 'HL7 International. FHIR Release 4 (v4.0.1). https://hl7.org/fhir/R4/'}
+- id: C87
+  section: References
+  kind: cited
+  text: 8. World Wide Web Consortium. Web Content Accessibility Guidelines (WCAG) 2.2. W3C Recommendation, 2023. https://www.w3.org/TR/WCAG22/
+  source: {url: 'https://www.w3.org/TR/WCAG22/', citation: 'World Wide Web Consortium. Web Content Accessibility Guidelines (WCAG) 2.2. W3C Recommendation, 2023. https://www.w3.org/TR/WCAG22/'}
+accepted_objections: {}
