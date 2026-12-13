@@ -31,3 +31,20 @@ jobs:
       - run: node --test 'tests/*.test.js'
       - run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
       - run: node e2e/smoke.mjs
+  metaculus-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: initiatives/metaculus_bot/bot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install uv
+          uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest -q
