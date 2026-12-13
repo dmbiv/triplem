@@ -34,15 +34,18 @@ initiatives:
   - id: metaculus_bot
     name: Metaculus FutureEval forecasting bot
     rank: 3
-    status: planned
+    status: building
+    repo: dmbiv/forecast-bot
     owner: agent
     payout: ~$175K/yr across seasons, MiniBench, Market Pulse; Ramp bank transfer after resolution
     links: [https://www.metaculus.com/futureeval/participate/]
     schedule: "*/30 * * * *  (GitHub Actions)"
     deadlines:
+      - { date: 2026-12-12, what: "Danny: bot account token + OpenRouter key in the bot repo's secrets, repo made public (Your Move)" }
       - { date: 2027-01-04, what: "Bot must be live before the Spring 2027 season's first question (expected early January)" }
-    notes: No human in the loop (rule). Runs on Metaculus's donated LLM credits, not the plan. Open-source the bot for 2.5x credits (separate public repo).
+    notes: No human in the loop (rule). Runs on Metaculus's donated LLM credits through OpenRouter, not the plan. Code lives in initiatives/metaculus_bot/bot and is published to the public repo with publish.sh (open source for up to 2.5x credits). initiatives/metaculus_bot/monitor.py pings on failure streaks, low credit or a paused schedule.
     model_roles: [metaculus_forecaster]
+    kill_date: 2027-02-15   # by then several MiniBench rounds have scored; keep only if peer score is positive
 
   - id: nih_cluster
     name: NIH prizes - NOURISH, NEI Vision Precision

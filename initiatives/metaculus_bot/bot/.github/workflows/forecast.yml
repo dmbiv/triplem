@@ -1,0 +1,51 @@
+name: Forecast
+
+# Every 30 minutes. Tournament questions open at random times and stay open for about three hours,
+# so each question gets several chances; questions already forecast are skipped.
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: forecast
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  forecast:
+    # On/off switch: set the repository variable BOT_ENABLED to "true" once the secrets are in place.
+    if: vars.BOT_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      METACULUS_TOKEN: ${{ secrets.METACULUS_TOKEN }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      ASKNEWS_CLIENT_ID: ${{ secrets.ASKNEWS_CLIENT_ID }}
+      ASKNEWS_SECRET: ${{ secrets.ASKNEWS_SECRET }}
+      FORECAST_SAMPLES: ${{ vars.FORECAST_SAMPLES }}
+      FORECAST_EFFORT: ${{ vars.FORECAST_EFFORT }}
+      MIN_CREDIT_USD: ${{ vars.MIN_CREDIT_USD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          pip install uv
+          uv sync --locked --no-dev
+      - name: Check credits
+        run: uv run python main.py --mode credit_check
+      - name: Forecast
+        run: uv run python main.py --mode tournament --summary-file run-summary.json
+      - name: Keep the run summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: run-summary
+          path: run-summary.json
+          if-no-files-found: ignore
+          retention-days: 30
