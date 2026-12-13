@@ -1,0 +1,11 @@
+{
+  "name": "nourish-prototype",
+  "private": true,
+  "type": "module",
+  "description": "NOURISH Phase 1 prototype: static, offline web app. No dependencies.",
+  "scripts": {
+    "test": "node --test 'tests/*.test.js'",
+    "serve": "python3 -m http.server 8000 --directory app",
+    "e2e": "node e2e/smoke.mjs"
+  }
+}

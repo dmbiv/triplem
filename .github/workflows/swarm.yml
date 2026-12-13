@@ -1,0 +1,64 @@
+# Verification swarm on Danny's Claude plan (CLAUDE_CODE_OAUTH_TOKEN from `claude setup-token`; never an API key).
+# Manual only: premium Opus runs are spent when Danny or the dispatcher asks, never on a schedule.
+# Verdicts are cached in verdicts.jsonl beside the ledger, so re-running only checks what changed.
+name: swarm
+
+on:
+  workflow_dispatch:
+    inputs:
+      ledger:
+        description: Claims ledger to check
+        default: outputs/nih_cluster/2027-01-08/claims.yaml
+      step:
+        description: verify (claims), review (adversarial judge), or both
+        type: choice
+        options: [both, verify, review]
+        default: both
+      retry_unverifiable:
+        description: Re-run verifiers that could not reach a source last time (never re-runs a dissent)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write  # commits verdicts.jsonl and run records back
+
+concurrency:
+  group: triplem-swarm
+  cancel-in-progress: false
+
+jobs:
+  swarm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      TRIPLEM_SOURCE: gha-swarm
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -e .
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: Offline ledger check (fails before any plan usage if the ledger and document disagree)
+        run: python -m core.swarm check "${{ inputs.ledger }}"
+      - name: Verify claims (3 independent verifiers each)
+        if: inputs.step != 'review'
+        run: python -m core.swarm verify "${{ inputs.ledger }}" ${{ inputs.retry_unverifiable && '--retry-unverifiable' || '' }} || test $? -eq 1
+      - name: Adversarial review
+        if: inputs.step != 'verify'
+        run: python -m core.swarm review "${{ inputs.ledger }}" || test $? -eq 1
+      - name: Commit verdicts and run records
+        if: always()
+        run: |
+          git config user.name "triplem-swarm"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$(dirname "${{ inputs.ledger }}")/verdicts.jsonl" runs/ 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "swarm: verdicts for ${{ inputs.ledger }}"
+          git push
+      - name: Gate
+        run: python -m core.swarm status "${{ inputs.ledger }}"
