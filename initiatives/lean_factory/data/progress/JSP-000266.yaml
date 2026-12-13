@@ -1,0 +1,58 @@
+jsp: JSP-000266
+state: dropped
+history:
+- at: '2026-12-13T17:47:10Z'
+  from: new
+  to: dropped
+  note: 'The catalog entry is Erdős #320 (the count of distinct subset sums S(N)), not #321. A public Lean 4 + Mathlib
+    formalization of #320 already exists: joachimneu/distinct-reciprocal-subset-sums, produced by Fable 5 from a
+    GPT-5.6 Sol draft. Its README says ''Theorem 1.1 is fully machine-checked''. That t'
+screen:
+  erdos_confirmed: 320
+  erdos_evidence: 'The catalog''s guess of #321 is wrong; this entry restates Erdős #320. The catalog title asks
+    how many distinct subset sums the reciprocals 1/1, ..., 1/N have. That is the quantity S(N) = #{Σ_{n∈A} 1/n
+    : A ⊆ {1..N}} in Erdős #320. Erdős #321 asks something else: R(N), the largest A ⊆ [1,N] whose reciprocal subset
+    sums are all distinct. The #320 page (seen through search results and a mirror) cites the same three references
+    as the catalog: BlEr75 (lower bound on log S(N)), BlEr76b (iterated upper bound) and BGMS25 (improved lower
+    bound, whose title ''A lower bound for the number of Egyptian fractions'' counts S(N)). The #320 page also credits
+    the same solvers: ''GPT 5.6 Sol (prompted by Young, Zhu, and Luo) proved an upper bound of the same order of
+    magnitude (using the same iterative upper bound of [BlEr76b]), and thus log S(N) ≍ N/log N ∏_{j=3}^k log_j N''.
+    The catalog''s wording ''matching upper bound, building on earlier lower-bound work by Bleicher and a collaborator''
+    fits #320, where the lower bounds are BlEr75 and BGMS25. #321 was resolved at the same time as a corollary:
+    2^{R(N)} ≤ S(N), plus the lower bound implicit in BGMS25. Its page says ''see [320]''. erdosproblems.ai logs
+    the #321 claim on 2026-07-15 by Young, Zhu and Luo. #357 and #360 are unrelated.'
+  solved: true
+  solution_source: 'The order of magnitude is settled: log S(N) ≍ (N/log N)·∏_{j=3}^{k} log_j N, with k chosen so
+    that log_k N = O(1). The lower bound comes from Bleicher–Erdős, Math. Comp. 29 (1975) 29–42, improved by Bettin,
+    Grenié, Molteni and Sanna, arXiv:2509.10030 (Math. Comp. 2026, DOI 10.1090/mcom/4190). The matching upper bound
+    is by GPT-5.6 Sol, prompted by Young, Zhu and Luo, iterating BlEr76b (Illinois J. Math. 1976, 598–613). It is
+    written up at the catalog''s Overleaf link (https://www.overleaf.com/read/ykvtbnjjppqn#2ccc1c), and erdosproblems.com/320
+    records it as solved; the claim was posted around July 2026. A later manuscript claims a sharper full asymptotic,
+    log S(N) = (N/log N)(∏ log_j N)·Φ(u_N)·(1+o(1)) with Φ non-constant; it is formalized at github.com/joachimneu/distinct-reciprocal-subset-sums.
+    ''Solved'' is fair if read as ''order of magnitude determined''. The exact value of S(N) is of course not known.'
+  formal_proof_found: https://github.com/joachimneu/distinct-reciprocal-subset-sums
+  fc_theorems: []
+  statement_fit: no_fc
+  statement_fit_notes: 'There is no FormalConjectures/ErdosProblems/320.lean: it is absent from the local cache
+    and upstream main returns 404. The candidates do not fit. erdos_321 is about R(N), not S(N). Its solved variants
+    erdos_321.variants.lower and .upper restate the old Bleicher–Erdős bounds for R(N), not the #320 order of magnitude.
+    #357 and #360 are different problems. The joachimneu repo states its own S(N) asymptotic in Erdos320/Main.lean.'
+  difficulty: 5
+  est_lean_lines: 8000
+  mathlib_gaps:
+  - Explicit prime number theorem error bounds (Fiori–Kadiri–Swidinsky; Dusart ϑ bounds), which the existing formalization
+    takes as axioms
+  - Iterated-logarithm asymptotics and the Bleicher–Erdős iterative upper bound for counting Egyptian-fraction denominators
+  - Smooth-number / prime-power denominator counting estimates (BlEr76b machinery)
+  - The BGMS lower-bound construction and its exact table of S(m) for m ≤ 83 (taken as an axiom upstream)
+  recommendation: drop
+  reason: 'The catalog entry is Erdős #320 (the count of distinct subset sums S(N)), not #321. A public Lean 4 +
+    Mathlib formalization of #320 already exists: joachimneu/distinct-reciprocal-subset-sums, produced by Fable
+    5 from a GPT-5.6 Sol draft. Its README says ''Theorem 1.1 is fully machine-checked''. That theorem is a full
+    asymptotic for log S(N), which is stronger than the order of magnitude the problem asks for, so priority is
+    taken. Caveat: it rests on four declared mathematical axioms in Erdos320/Assumptions.lean: two explicit prime
+    number theorem bounds, the BGMS S(m) table, and one computer-assisted certificate. Even an axiom-free re-do
+    would be a difficulty-5, multi-thousand-line project with explicit-PNT gaps in Mathlib. There is also no formal-conjectures
+    statement to target.'
+  run_id: r-20261213T174516-0f8798
+  at: '2026-12-13T17:47:10Z'

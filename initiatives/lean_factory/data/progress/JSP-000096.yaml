@@ -1,0 +1,62 @@
+jsp: JSP-000096
+state: dropped
+history:
+- at: '2026-12-13T17:45:14Z'
+  from: new
+  to: dropped
+  note: 'This is Erdős #79, solved by Wigderson (EJC 128, 2025). Someone else already claims a formal proof: the
+    public repo CJIABAPYCU/erdos-79-lean says it is a Lean 4 formalization of Erdős 79 / JSP-000096, and PR #975
+    on TheJustinSunPrize/awards formalizes JSP-000096. I could not open either one (403 / p'
+screen:
+  erdos_confirmed: 79
+  erdos_evidence: 'The catalog''s publication list [EFRS93] "Ramsey size linear graphs" plus [Wi24] arXiv:2409.05931
+    matches the docstring and bibliography keys of formal-conjectures ErdosProblems/79.lean exactly: "Asked by Erdős,
+    Faudree, Rousseau, and Schelp [EFRS93]... Wigderson [Wi24] proved that there are infinitely many such graphs."
+    Wigderson''s paper says it answers the EFRS question about minimally non-Ramsey-size-linear graphs, and search
+    results show it citing Erdős problem #79. Further confirmation: a GitHub repo, CJIABAPYCU/erdos-79-lean, describes
+    itself as a "Lean 4 formalization of Erdős Problem 79 (JSP-000096)", and PR #975 on TheJustinSunPrize/awards
+    is titled "feat: formalize JSP-000096 (Wigderson minimally non-Ramsey size-linear graphs)". #568 (whether tree/clique
+    conditions imply RSL) and #569 (best constant for odd cycles) are different questions. erdosproblems.com/79
+    itself could not be fetched because the proxy refused the connection.'
+  solved: true
+  solution_source: 'Yuval Wigderson, "Infinitely many minimally non-Ramsey size-linear graphs", arXiv:2409.05931
+    (v1 Sep 2024, titled "...minimally Ramsey size-linear graphs"; v2 May 2025). Published in European Journal of
+    Combinatorics 128 (2025), article 104175. Main theorem: there are infinitely many graphs G that are not Ramsey
+    size-linear while every proper subgraph is. The proof is non-constructive. It assumes there are only finitely
+    many minimal examples, takes a K4-free (high-girth) graph G0 with e ≥ 2v−2, uses the EFRS lemmas that e(G) ≥
+    2v(G)−2 implies not RSL and that forests are RSL, and takes an inclusion-minimal non-RSL subgraph of G0 to reach
+    a contradiction. Caveat: the catalog title also asks to "characterize these obstructions". That part is still
+    open: Wigderson lists finding an explicit example other than K4 as an open problem, and the only reported progress
+    is an unrefereed preprints.org note. So the Erdős question (infinitely many) is solved, but a full characterization
+    is not.'
+  formal_proof_found: https://github.com/CJIABAPYCU/erdos-79-lean
+  fc_theorems:
+  - 'FormalConjectures/ErdosProblems/79.lean: erdos_79'
+  statement_fit: partial
+  statement_fit_notes: 'erdos_79 states the EFRS/Erdős #79 question faithfully. "Infinitely many" is encoded as:
+    for every N there is n ≥ N and G on Fin n that is not RSL while every proper Subgraph H < ⊤ is RSL. Proper subgraphs
+    include vertex deletions, so minimal examples are forced to have no isolated vertices, which matches the intended
+    meaning. The catalog entry is broader: "Which minimal graphs... Characterize these obstructions" asks for a
+    characterization, which remains open and is not stated in formal-conjectures. So the fit is exact for Erdős
+    #79 and partial for the catalog wording. I did not inspect the formal-conjectures definition of IsRamseySizeLinear.'
+  difficulty: 4
+  est_lean_lines: 3000
+  mathlib_gaps:
+  - Graph-vs-graph Ramsey numbers R(G,H) and the IsRamseySizeLinear API (formal-conjectures has definitions; Mathlib
+    has no theory)
+  - 'Forests are Ramsey size-linear: R(F,H) ≤ c·e(H) for H with no isolated vertices (EFRS93 upper bound argument)'
+  - 'Probabilistic-method lower bound: e(G) ≥ 2v(G)−2 implies R(G,K_n) = ω(n^2), via random graphs with alteration/deletion
+    and 2-density'
+  - Existence of graphs with high girth (or K4-free) and e ≥ 2v−2, needing an Erdős-style random construction with
+    deletion
+  - General probabilistic method for random graphs G(n,p) (expectations of subgraph counts) is thin in Mathlib
+  recommendation: drop
+  reason: 'This is Erdős #79, solved by Wigderson (EJC 128, 2025). Someone else already claims a formal proof: the
+    public repo CJIABAPYCU/erdos-79-lean says it is a Lean 4 formalization of Erdős 79 / JSP-000096, and PR #975
+    on TheJustinSunPrize/awards formalizes JSP-000096. I could not open either one (403 / proxy refused), so their
+    completeness and sorry-freeness are unverified, but priority is already claimed on the prize repo itself. A
+    from-scratch attempt would also be expensive: random-graph lower bounds plus the forest-RSL upper bound, with
+    almost no Mathlib support (difficulty 4, about 3k lines). The catalog''s "characterize" part is open and not
+    formalizable as a solved result.'
+  run_id: r-20261213T174410-34f55d
+  at: '2026-12-13T17:45:14Z'

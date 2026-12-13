@@ -68,6 +68,10 @@ it) and the always-on box (`infra/lean-box/`, not yet run). Not done: no real pr
   - An adversarial reviewer argues against the entry as a skeptical NIH judge would.
   - A claim ships only with unanimous agreement; anything else goes to Danny as a flagged item.
 - Done when: a full draft entry passes the swarm with zero unresolved flags.
+- Status 2026-12-13: kickoff run wrote `initiatives/nih_cluster/nei/RULES.md` (rules sheet; all UNCONFIRMED,
+  no official page reachable from the session: nih.gov proxy-blocked, WebFetch/WebSearch denied) and
+  `initiatives/nih_cluster/nei/SPEC.md` (build spec + ordered checklist; no citations, conventions tagged
+  [verify]). Next: re-run step 0 with web access, then build from checklist step 1.
 
 ## Phase 5 — Kaggle evolutionary loop (build from 2026-12-24)
 
