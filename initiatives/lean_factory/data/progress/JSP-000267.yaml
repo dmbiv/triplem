@@ -1,0 +1,63 @@
+jsp: JSP-000267
+state: dropped
+history:
+- at: '2026-12-13T21:45:01Z'
+  from: new
+  to: dropped
+  note: 'There is no formal proof yet, but the result only holds up to constants. Both sides need deep analytic
+    number theory: smooth-number and PNT-type estimates feeding the Bleicher–Erdős/BGMS recursive constructions,
+    plus a new S(N) upper bound that I could only check through a search snippet. Mathlib is'
+screen:
+  erdos_confirmed: 321
+  erdos_evidence: 'The catalog title is Erdős #321 restated: R(N) is the size of the largest A ⊆ {1..N} whose reciprocal
+    subset sums are all distinct. The catalog cites [BlEr75] and [BlEr76b], the same keys used in the docstrings
+    of FormalConjectures/ErdosProblems/321.lean (erdos_321.variants.lower and .upper). Its third citation, [BGMS25]
+    (arXiv:2509.10030), is the lower-bound source that erdosproblems.com/321 names, according to a search snippet
+    of that page: R(N) ≍ log S(N) ≍ (N/log N)·∏_{i=3}^{k} log_i N, where log_k N = O(1). The same snippet credits
+    the lower bound to work implicit in Bettin–Grenié–Molteni–Sanna and the upper bound to GPT 5.6 Sol, prompted
+    by Young, Zhu and Luo, which matches the catalog''s solvers line. The local erdosproblems database (problems.yaml)
+    lists #321 as informal_status solved and formal_status unformalized, with OEIS A384927 and A391592. #357 (distinct
+    sums of consecutive blocks) and #1108 (sums of factorials) are different problems.'
+  solved: true
+  solution_source: 'Solved only up to constant factors (a Θ result). Statement: R(N) ≍ (N/log N)·∏_{i=3}^{k} log_i
+    N, with k = k(N) chosen so that log_k N = O(1). Upper bound: GPT-5.6 Sol, prompted by Young, Zhu and Luo. It
+    uses 2^{R(N)} ≤ S(N), where S(N) = |E_N| is the number of distinct reciprocal subset sums, plus a new upper
+    bound log S(N) ≪ (N/log N)∏ log_i N that removes the extra log_r N factor in Bleicher–Erdős 1975. The claim
+    is on the erdosproblems.ai wiki (problems/unit_fractions/E0321/claims/2026_07_15_young_zhu_luo), marked accepted
+    and dated 2026-07-15. I could not open that page through the proxy, so the details come from a search snippet.
+    Lower bound: comes from the set U(N) built in the proof of Theorem 1 of Bettin, Grenié, Molteni and Sanna, ''A
+    lower bound for the number of Egyptian fractions'', arXiv:2509.10030 (12 Sep 2025), Math. Comp. 2026, DOI 10.1090/mcom/4190.
+    That theorem holds under ln_k N ≥ 3/2. The leading constant is still unknown, so the exact-value question (the
+    FC erdos_321 theorem, ''R N = answer N'') remains open. The local database''s solved date of 2025-08-31 comes
+    before both sources, so it is probably a database artifact.'
+  formal_proof_found: null
+  fc_theorems:
+  - Erdos321.erdos_321.variants.isTheta
+  - Erdos321.erdos_321.variants.lower
+  - Erdos321.erdos_321.variants.upper
+  statement_fit: partial
+  statement_fit_notes: The main theorem erdos_321 asks for R(N) exactly, through a sorry'd answer function, and
+    that is still open. Only the Θ variant erdos_321.variants.isTheta matches what was solved. Its answer would
+    have to be filled in as (N/log N)·∏_{i=3}^{k(N)} log^[i] N with k(N) depending on N, which is awkward to define
+    in Lean with Real.log iterates. The solved-tagged variants .lower and .upper are only the old Bleicher–Erdős
+    bounds. In particular .upper keeps the extra log^[r] N factor, so proving it does not settle the problem. No
+    FC theorem states the new tight upper bound together with the BGMS lower bound as one Θ statement with an explicit
+    answer.
+  difficulty: 5
+  est_lean_lines: 8000
+  mathlib_gaps:
+  - Prime number theorem / Mertens-type estimates with explicit error terms (Mathlib lacks PNT; PrimeNumberTheoremAnd
+    is external)
+  - Smooth-number (psi(x,y)) counting estimates
+  - Iterated-logarithm asymptotic calculus with N-dependent depth k(N)
+  - Bleicher–Erdős recursive doubling construction |E_N| = 2|E_{N-1}| and its density analysis (BGMS Theorem 1)
+  - Upper bound on the number of distinct Egyptian-fraction subset sums S(N) via denominator/prime-power structure
+  - Defining the Θ answer function with variable iteration depth
+  recommendation: drop
+  reason: 'There is no formal proof yet, but the result only holds up to constants. Both sides need deep analytic
+    number theory: smooth-number and PNT-type estimates feeding the Bleicher–Erdős/BGMS recursive constructions,
+    plus a new S(N) upper bound that I could only check through a search snippet. Mathlib is missing most of this
+    machinery. The FC main theorem (exact R(N)) is still open, and only the awkward isTheta variant fits. Difficulty
+    5, roughly 8k+ Lean lines. Not worth it for the factory.'
+  run_id: r-20261213T214357-5a7b85
+  at: '2026-12-13T21:45:01Z'

@@ -1,0 +1,61 @@
+jsp: JSP-000320
+state: dropped
+history:
+- at: '2026-12-13T21:46:55Z'
+  from: new
+  to: dropped
+  note: 'This is a 57-page analytic sieve paper: difficulty 5 and a formalization of roughly 15k lines. The field
+    is already crowded. plby/lean-proofs has an Erdos387.lean whose not_erdos_387 has erdos_387''s conclusion, with
+    no sorry shown, but it is conditional on a hypothesis h (the "refined five error bou'
+screen:
+  erdos_confirmed: 387
+  erdos_evidence: 'The catalog title ("Must a binomial coefficient have a divisor close in size to its upper parameter?")
+    is Erdős #387: is there an absolute c>0 such that C(n,k) has a divisor in (cn,n] for all 1≤k<n? The catalog''s
+    references match the #387 literature. Sc58 is Schinzel''s paper: with Erdős he disproved the stronger form,
+    a divisor in (n−k,n], using the counterexample C(99215,15). Fa66 is Faulkner''s theorem: if p is the least prime
+    >2k and n≥p, then C(n,k) has a prime factor ≥p. Er78g and Gu04 are Erdős''s and Guy''s discussions. BNPZ26 (arXiv:2605.21221)
+    is the resolution, and it is cited in the formal-conjectures docstring of erdos_387. Many award PRs and issues
+    in TheJustinSunPrize/awards also map JSP-000320 to Erdős #387 (#296, #1425, #3949, #5448, issue #2057). #379
+    is about prime powers and #384 about small prime factors, so neither fits. I could not open erdosproblems.com/387
+    directly (proxy refused); a mirror reached through search gave the same statement.'
+  solved: true
+  solution_source: 'H. M. Bui, S. Naprienko, K. Pratt, A. Zaharescu, "Binomial coefficients with divisors avoiding
+    an interval", arXiv:2605.21221, submitted 2026-05-20, 57 pp. (v2 fixes typos only; main theorems unchanged).
+    Per the abstracts I could see through search: (a) for small k relative to n there are binomial coefficients
+    with no divisor near n, so the answer to #387 is negative; (b) for k large as a function of n the answer is
+    positive. One ResearchGate copy of the abstract adds a GRH qualifier to the construction, while the arXiv and
+    Pith summaries state it with no condition. I could not read the paper to say which applies or to get theorem
+    numbers; arXiv fetches were blocked. formal-conjectures marks #387 "research solved" and negative. The catalog''s
+    "solved" looks right.'
+  formal_proof_found: https://github.com/plby/lean-proofs/blob/main/src/latest/ErdosProblems/Erdos387.lean
+  fc_theorems:
+  - 'FormalConjectures/ErdosProblems/387.lean: erdos_387'
+  statement_fit: exact
+  statement_fit_notes: erdos_387 states ¬∃ c>0, ∀ n k, 1≤k<n → ∃ d ∈ (cn, n] with d ∣ C(n,k). This is exactly the
+    question, with the answer (negative) built in. The paper works with 1≤k≤n/2, which is equivalent by C(n,k)=C(n,n−k).
+    The positive large-k result is extra and is not part of the question. Some award submissions formalize only
+    the Schinzel instance (no divisor of C(99215,15) in (99200,99215]), for example Drag0ndddd1118. That instance
+    does not imply erdos_387, and a reviewer comment on the catalog PR says so.
+  difficulty: 5
+  est_lean_lines: 15000
+  mathlib_gaps:
+  - Quantitative sieve bounds (fundamental lemma, upper/lower bound sieve) with explicit error terms
+  - 'Divisor-distribution estimates for integers with constrained prime factorizations (paper Sections 8-10: medium,
+    convenient, comparable-prime, separated-prime classes)'
+  - Explicit prime-counting / Mertens-type bounds in short ranges with usable constants
+  - Kummer/Legendre-based description of the full divisor set of C(n,k) for structured n (partly in Mathlib via
+    Nat.factorization_choose)
+  - Possibly GRH-free equidistribution of primes in progressions (Bombieri–Vinogradov-type), if the construction
+    needs it
+  recommendation: drop
+  reason: 'This is a 57-page analytic sieve paper: difficulty 5 and a formalization of roughly 15k lines. The field
+    is already crowded. plby/lean-proofs has an Erdos387.lean whose not_erdos_387 has erdos_387''s conclusion, with
+    no sorry shown, but it is conditional on a hypothesis h (the "refined five error bounds"). The file header says
+    the Sections 8–10 divisor-distribution estimates are still open, so it is not yet a complete proof. Even so,
+    it has priority on the whole reduction. There are also at least a dozen competing award PRs and claims for JSP-000320
+    (#296 CollinYuanjieRen, issue #2057 zjukop3, #1425, #5448, and others). I could not check whether any of them
+    is complete because GitHub returned 403. Our only route would be to finish the analytic core that the best-resourced
+    attempt stalled on. Two points are unconfirmed: whether the construction in BNPZ26 needs GRH (sources disagree),
+    and whether #296 or #2057 is a full proof.'
+  run_id: r-20261213T214503-5afe5e
+  at: '2026-12-13T21:46:55Z'
