@@ -326,6 +326,8 @@ def run(
             # The call may have used plan usage that we cannot see: there is no JSON to log.
             payload, stderr, rc = None, f"timed out after {timeout_s:.0f}s", -1
         except FileNotFoundError as exc:
+            if cwd and not os.path.isdir(cwd):
+                raise RunnerError(f"working directory does not exist: {cwd}") from exc
             raise RunnerError(f"claude CLI not found ({claude_bin}); install Claude Code and log in") from exc
 
         outcome = classify(payload, stderr, rc)

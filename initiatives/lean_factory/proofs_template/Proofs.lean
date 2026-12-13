@@ -1,0 +1,1 @@
+-- Every completed proof in this repository. `lake build` checks them all.

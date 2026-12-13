@@ -1,0 +1,41 @@
+# Lean factory settings (Justin Sun Prize autoformalization). Models, effort and plan budgets do NOT live here:
+# they come from hub/config.yaml (roles researcher, lean_statement, lean_prover, verifier) and core/ledger.py.
+
+upstream:   # public sources, fetched as shallow git clones into cache_dir; the commit used is recorded in targets.yaml
+  awards:             { url: https://github.com/TheJustinSunPrize/awards, ref: main }
+  erdosproblems:      { url: https://github.com/teorth/erdosproblems, ref: main }
+  formal_conjectures: { url: https://github.com/google-deepmind/formal-conjectures, ref: main }
+
+cache_dir: .cache/lean_factory   # relative to the repo root (gitignored)
+
+proofs_repo:
+  # The PUBLIC repository that holds finished proofs. A commit pushed there is the priority anchor for a claim.
+  # Danny creates it (Your Move) from initiatives/lean_factory/proofs_template/ and puts its URL here.
+  remote: null                    # e.g. https://github.com/<danny>/<repo>  (null: proofs are kept local, not pushed)
+  branch: main
+  path: ~/lean-proofs             # local checkout on the machine that runs the prover
+  toolchain: leanprover/lean4:v4.33.1                                  # must match formal-conjectures at the pin
+  formal_conjectures_rev: 17acd0f27dab86c793fae6345c5faadc56ddcd7d    # pinned in the template's lakefile.toml
+  library: Proofs                 # Lean library name; targets live in Proofs/JSP000123/
+
+prover:
+  max_rounds_per_target: 6        # each round is one metered `claude -p` agent session (role lean_prover)
+  round_timeout_s: 5400
+  stall_rounds: 3                 # give up after this many rounds in a row with no new compiled lemma
+  build_timeout_s: 1800
+  allowed_tools: "Bash,Read,Edit,Write,Glob,Grep"
+
+verify:
+  awards_audit_script: skills/lean-verify/scripts/audit.py   # maintainers' audit tool, run from the awards checkout
+  standard_axioms: [propext, Classical.choice, Quot.sound]
+
+publish:
+  auto_push: true                 # push a proof to proofs_repo.remote as soon as it passes the local checks
+  software_heritage: true         # ask archive.softwareheritage.org to archive the repo after each push (independent timestamp)
+
+targets:
+  screen_top_n: 5                 # targets the researcher screens per `screen` job (each is one Opus call with web search)
+
+watch:
+  claimant_markers: []            # extra strings that identify Danny's claims in the prize registers (e.g. his GitHub
+                                  # handle); the proofs repo URL is always included

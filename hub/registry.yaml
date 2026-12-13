@@ -22,12 +22,12 @@ initiatives:
   - id: lean_factory
     name: Justin Sun Prize Lean autoformalization factory
     rank: 2
-    status: planned
+    status: building
     owner: agent
-    payout: per-problem amounts set by sponsor; formalizer of an already-solved problem gets 100%; paid in USDT/USDC
+    payout: per-problem amounts set by sponsor (not in the awards repo); the 100%-to-formalizer rule is not confirmed in the awards repo (MathDB pilot splits Solution 50 / Lean 30 / Exposition 20); paid in USDT/USDC
     links: [https://hejustinsun.com/prize, https://github.com/TheJustinSunPrize/awards]
-    schedule: always-on box
-    notes: Target solved-but-unformalized problems. Commit early; earliest commit wins. No age limit.
+    schedule: always-on box (prove/loop); dispatcher (screen, prepare); GitHub Actions lean-watch.yml twice a day
+    notes: Code in initiatives/lean_factory (built 2026-12-10). 292 Solved problems with no Lean proof; ~161 look formalized elsewhere (tier X). Earliest selected public commit wins; claim PRs come from Danny's GitHub account. Needs the public proofs repo and the box before proof search runs. No age limit.
     model_roles: [lean_statement, lean_prover, verifier]
     kill_date: 2027-02-03   # stop if nothing accepted within ~8 weeks of launch
 
