@@ -89,3 +89,20 @@ def test_collector_step_offline(monkeypatch, tmp_path):
     collect.report(st)
     assert (tmp_path / "summary.yaml").exists()
     assert json.loads((tmp_path / "runs.jsonl").read_text().splitlines()[-1])["fair_quotes"] == 1
+
+
+def test_plan_quote_cheap_takes_only_the_long_shot_side():
+    from initiatives.kalshi_lip.sim import plan_quote
+    # near-certain NO: YES bid 1c (300), NO bid 97c (5000); target 1000
+    yes = [(0.01, 300.0)]
+    no = [(0.97, 5000.0)]
+    q = plan_quote(yes, no, 1000, "cheap")
+    assert q is not None and q.yes_price == 0.02 and q.no_price is None
+    assert 0.4 < q.share <= 0.5  # we own the YES side; the NO side belongs to others
+
+
+def test_plan_quote_cheap_never_crosses():
+    from initiatives.kalshi_lip.sim import plan_quote
+    q = plan_quote([(0.01, 5000.0)], [(0.98, 5000.0)], 1000, "cheap")
+    # YES may not go above 1c without crossing the 98c NO bid, so it joins at 1c behind 5000
+    assert q is None or q.yes_price == 0.01

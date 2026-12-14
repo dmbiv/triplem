@@ -5,7 +5,7 @@ Every run (GitHub Actions, every 30 minutes):
 2. Credit the reward we would have earned over that interval (pool rate x our share x time resting).
 3. Settle positions in markets that have resolved, at the real result.
 4. Read fresh order books for the incentivized markets and post new hypothetical quotes (sim.plan_quote).
-Two strategies run side by side: 'fair' (never bid through the midpoint; skip empty sides) and 'wide'
+Three strategies run side by side: 'cheap' (long-shot side only, a few cents of collateral per contract), 'fair' (never bid through the midpoint; skip empty sides) and 'wide'
 (also fills empty sides at 1c, which Kalshi's formula pays for). Results: data/summary.yaml.
 
     python -m initiatives.kalshi_lip.collect            # one step
@@ -38,7 +38,7 @@ UA = "triplem-sim/1.0 (read-only research on public market data)"
 DELAY = 0.08
 MAX_BOOKS = 2000          # incentivized markets read per run (highest pool first); positions are always read
 MAX_TRADE_PAGES = 400     # 1000 trades a page
-STRATEGIES = ("fair", "wide")
+STRATEGIES = ("fair", "wide", "cheap")
 BUDGETS = [2500, 5000, 10000, 25000, 50000, 100000]
 
 
@@ -98,7 +98,16 @@ def pos_of(d):
 def load_state():
     if STATE.exists():
         with gzip.open(STATE, "rt") as f:
-            return json.load(f)
+            st = json.load(f)
+        fresh = blank_state()
+        for s in STRATEGIES:  # strategies added after the run started begin with empty books
+            st["quotes"].setdefault(s, {})
+            st["books"].setdefault(s, fresh["books"][s])
+        return st
+    return blank_state()
+
+
+def blank_state():
     return {"started": None, "last_ts": None, "runs": 0, "quotes": {s: {} for s in STRATEGIES},
             "books": {s: {"rewards": 0.0, "realized": 0.0, "settled": 0, "positions": {}, "reward_by": {},
                           "realized_by": {}, "dollar_hours_by": {}, "fills": 0} for s in STRATEGIES},

@@ -86,7 +86,11 @@ def plan_quote(yes: list[tuple[float, float]], no: list[tuple[float, float]], ta
     fair: never bid through the book's midpoint (keep at least one tick of edge), improve the best bid by one
           tick when that keeps the edge, otherwise join it; skip markets with an empty side.
     wide: like fair, but also fill empty sides at 1c (Kalshi's formula has no spread limit).
+    cheap: quote only sides priced at or under CHEAP_MAX (the long-shot side), so resting collateral and the
+           worst loss per fill stay a few cents per contract; this is the low-capital way to start.
     """
+    if mode == "cheap":
+        return plan_cheap(yes, no, target)
     by = yes[0][0] if yes else None
     bn = no[0][0] if no else None
 
@@ -115,6 +119,38 @@ def plan_quote(yes: list[tuple[float, float]], no: list[tuple[float, float]], ta
     sy, qy = side_share(yes, py, target if py else 0, target)
     sn, qn = side_share(no, pn, target if pn else 0, target)
     share = (sy + sn) / 2 if (qy and qn) else 0.0
+    yq = sum(q for p, q in yes if py is not None and abs(p - py) < 1e-9)
+    nq = sum(q for p, q in no if pn is not None and abs(p - pn) < 1e-9)
+    how = f"YES {'none' if py is None else f'{py:.2f}'} / NO {'none' if pn is None else f'{pn:.2f}'}"
+    return Quote(py, pn, yq, nq, target, share, how)
+
+
+CHEAP_MAX = 0.05
+
+
+def plan_cheap(yes: list[tuple[float, float]], no: list[tuple[float, float]], target: float) -> Quote | None:
+    by = yes[0][0] if yes else None
+    bn = no[0][0] if no else None
+
+    def pick(best: float | None, other: float | None) -> float | None:
+        cap = CHEAP_MAX if other is None else min(CHEAP_MAX, r2(1 - other - TICK))
+        if best is None:
+            return TICK if TICK <= cap + 1e-9 else None
+        if r2(best + TICK) <= cap + 1e-9:
+            return r2(best + TICK)
+        if best <= cap + 1e-9:
+            return best
+        return None
+
+    py = pick(by, bn)
+    pn = pick(bn, py if py is not None else by)
+    if py is None and pn is None:
+        return None
+    sy, qy = side_share(yes, py, target if py else 0, target)
+    sn, qn = side_share(no, pn, target if pn else 0, target)
+    share = (sy + sn) / 2 if (qy and qn) else 0.0
+    if share <= 0:
+        return None
     yq = sum(q for p, q in yes if py is not None and abs(p - py) < 1e-9)
     nq = sum(q for p, q in no if pn is not None and abs(p - pn) < 1e-9)
     how = f"YES {'none' if py is None else f'{py:.2f}'} / NO {'none' if pn is None else f'{pn:.2f}'}"
