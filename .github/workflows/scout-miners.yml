@@ -54,7 +54,7 @@ jobs:
       - name: Shopify App Store crawl, second half (polite; resumes from checkpoints)
         if: env.ONLY == 'shopify-b'
         timeout-minutes: 320
-        run: python -m initiatives.scout.miners.shopify_apps --full --offset 8600 --max 9000 --delay 1.6
+        run: python -m initiatives.scout.miners.shopify_apps --full --offset 8600 --max 9300 --delay 1.0
       - name: JetBrains Marketplace probe
         if: env.ONLY == 'jetbrains-probe'
         run: python -m initiatives.scout.miners.jetbrains_paid --probe
