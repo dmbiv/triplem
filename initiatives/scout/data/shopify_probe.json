@@ -1,0 +1,507 @@
+{
+ "robots": "User-agent: ChatGPT-User\nDisallow: /internal/\nDisallow: /services/\nDisallow: /login/\nDisallow: /partner/login\nDisallow: /api/collect\nDisallow: /*?*shpxid=*\nDisallow: /*?*auth=*\n\nUser-agent: Claude-User\nDisallow: /internal/\nDisallow: /services/\nDisallow: /login/\nDisallow: /partner/login\nDisallow: /api/collect\nDisallow: /*?*shpxid=*\nDisallow: /*?*auth=*\n\nUser-agent: Google-Agent\nDisallow: /internal/\nDisallow: /services/\nDisallow: /login/\nDisallow: /partner/login\nDisallow: /api/collect\nDisallow: /*?*shpxid=*\nDisallow: /*?*auth=*\n\nUser-agent: Perplexity-User\nDisallow: /internal/\nDisallow: /services/\nDisallow: /login/\nDisallow: /partner/login\nDisallow: /api/collect\nDisallow: /*?*shpxid=*\nDisallow: /*?*auth=*\n\nUser-agent: *\nDisallow: /internal/\nDisallow: /services/\nDisallow: /login/\nDisallow: /partner/login\nDisallow: /api/collect\nDisallow: *q=*\nDisallow: /*?*shpxid=*\nDisallow: /*?*auth=*\n\nSitemap: https://apps.shopify.com/sitemap.xml\n",
+ "sitemaps": [
+  "https://apps.shopify.com/sitemap.xml"
+ ],
+ "apps_found": 17145,
+ "pages": [
+  {
+   "url": "https://apps.shopify.com/011bq-product-swatcher",
+   "jsonld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "SoftwareApplication",
+     "name": "Swatchd\u2011Product Option,variant",
+     "description": "",
+     "image": [
+      "https://cdn.shopify.com/app-store/listing_images/d90e35cdfb9251797879f9a38fe720ca/icon/CN3V8LGJ8IkDEAE=.png"
+     ],
+     "operatingSystem": "Shopify",
+     "applicationCategory": "DeveloperApplication",
+     "brand": "Bytequest Softwares - 011BQ"
+    }
+   ],
+   "text_head": " Swatchd\u2011Product Option,variant - Color & image swatches + custom options \u2014 no code,... | Shopify App Store {\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"Swatchd\u2011Product Option,variant\",\"description\":\"\",\"image\":[\"https://cdn.shopify.com/app-store/listing_images/d90e35cdfb9251797879f9a38fe720ca/icon/CN3V8LGJ8IkDEAE=.png\"],\"operatingSystem\":\"Shopify\",\"applicationCategory\":\"DeveloperApplication\",\"brand\":\"Bytequest Softwares - 011BQ\"} window.bugsnagApiKey = \"e6295e2834074504b103aaaf32d1afcd\"; (function () { function getData(key) { const dux_info = document.getElementById('dux-data'); if (dux_info && dux_info.dataset && dux_info.dataset[key]) { return dux_info.dataset[key]; } return; } function loadScript(src) { const promise = new Promise(function(resolve, reject){ const script = document.createElement('script'); script.src = src; script.async = true; script.nonce = \"BNOYzWy7ldiQY5OeKBsolw==\"; script.type = 'module'; script.onload = () => { resolve(true); }; script.onerror = () => { reject(false); }; if (document.body) { document.body.appendChild(script); } else { document.addEventListener('DOMContentLoaded', () => { document.body.appendChild(script); }); } }); return promise; } function duxConfig() { return { service: 'appstore', mode: getData('mode') || 'development', enableGtm: false, enableGtmLoader: false, enableActiveConsent: true, enableConsentBuffer: true, enableDenormalization: true, disableLegacyTracking: true, countryCode: \"US\", locale: \"en\", shopId: getData('shop_id'), identityUuid: getData('identity_uuid'), enableSessionWrites: true, protoSessionAppType: 'merchant', disableLegacyCookies: true, }; } function initDux(config) { Dux.init(config); } function fallbackToLegacyDux(error) { console.error('Failed to initialize Dux Event Refinery migration, falling back to legacy Dux config.', error); loadScript('https://cdn.shopify.com/shopifycloud/dux/dux-portal-6.4.1.min.js').then(() => { initDux({ ...duxConfig(), eventHandlerEndpoint: 'https://apps.shopify.com/.well-known/dux', }); }).catch((legacyError) => { console.error('Failed to initialize legacy Dux config after Event Refinery fallback.', legacyError); }); } loadScript('https://cdn.shopify.com/shopifycloud/dux/dux-portal-7.5.0.min.js').then(() => { try { initDux({ ...duxConfig(), eventHandlerEndpoint: 'https://apps.shopify.com/.well-known/dux?v2', protoEventSource: 'EVENT_APP_APP_STORE', }); } catch (error) { fallbackToLegacyDux(error); } }).catch((error) => { fallbackToLegacyDux(error); }); })(); (function () { function checkConsent() { if (!window.Dux || !Dux.getConsentState) return; const consent = Dux.getConsentState(); if (!consent.canLoadAnalytics || consent.optOutSaleOfData) return; document.removeEventListener('dux_consent_ready', checkConsent); document.removeEventListener('dux_consent_changed', checkConsent); loadTags(); } function loadTags(evt) { const script = document.createElement('script'); script.async = true; script.src = 'https://www.googletagman"
+  },
+  {
+   "url": "https://apps.shopify.com/akeneo-pim-connector",
+   "jsonld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "SoftwareApplication",
+     "name": "Akeneo Connector by StrikeTru",
+     "description": "Looking for the best & fastest integration app between Akeneo PIM & Shopify? Install Akeneo PIM Connector for Shopify developed by StrikeTru.",
+     "image": [
+      "https://cdn.shopify.com/app-store/listing_images/4115cfa474e5372fe6c0e9a2781c88f0/icon/COKF9-fz1PcCEAE=.jpeg"
+     ],
+     "operatingSystem": "Shopify",
+     "applicationCategory": "DeveloperApplication",
+     "brand": "StrikeTru"
+    }
+   ],
+   "text_head": " Akeneo Connector by StrikeTru - Sync your product catalog in near real-time. | Shopify App Store {\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"Akeneo Connector by StrikeTru\",\"description\":\"Looking for the best \\u0026 fastest integration app between Akeneo PIM \\u0026 Shopify? Install Akeneo PIM Connector for Shopify developed by StrikeTru.\",\"image\":[\"https://cdn.shopify.com/app-store/listing_images/4115cfa474e5372fe6c0e9a2781c88f0/icon/COKF9-fz1PcCEAE=.jpeg\"],\"operatingSystem\":\"Shopify\",\"applicationCategory\":\"DeveloperApplication\",\"brand\":\"StrikeTru\"} window.bugsnagApiKey = \"e6295e2834074504b103aaaf32d1afcd\"; (function () { function getData(key) { const dux_info = document.getElementById('dux-data'); if (dux_info && dux_info.dataset && dux_info.dataset[key]) { return dux_info.dataset[key]; } return; } function loadScript(src) { const promise = new Promise(function(resolve, reject){ const script = document.createElement('script'); script.src = src; script.async = true; script.nonce = \"WytIOWpxT72Sm7c79EV09Q==\"; script.type = 'module'; script.onload = () => { resolve(true); }; script.onerror = () => { reject(false); }; if (document.body) { document.body.appendChild(script); } else { document.addEventListener('DOMContentLoaded', () => { document.body.appendChild(script); }); } }); return promise; } function duxConfig() { return { service: 'appstore', mode: getData('mode') || 'development', enableGtm: false, enableGtmLoader: false, enableActiveConsent: true, enableConsentBuffer: true, enableDenormalization: true, disableLegacyTracking: true, countryCode: \"US\", locale: \"en\", shopId: getData('shop_id'), identityUuid: getData('identity_uuid'), enableSessionWrites: true, protoSessionAppType: 'merchant', disableLegacyCookies: true, }; } function initDux(config) { Dux.init(config); } function fallbackToLegacyDux(error) { console.error('Failed to initialize Dux Event Refinery migration, falling back to legacy Dux config.', error); loadScript('https://cdn.shopify.com/shopifycloud/dux/dux-portal-6.4.1.min.js').then(() => { initDux({ ...duxConfig(), eventHandlerEndpoint: 'https://apps.shopify.com/.well-known/dux', }); }).catch((legacyError) => { console.error('Failed to initialize legacy Dux config after Event Refinery fallback.', legacyError); }); } loadScript('https://cdn.shopify.com/shopifycloud/dux/dux-portal-7.5.0.min.js').then(() => { try { initDux({ ...duxConfig(), eventHandlerEndpoint: 'https://apps.shopify.com/.well-known/dux?v2', protoEventSource: 'EVENT_APP_APP_STORE', }); } catch (error) { fallbackToLegacyDux(error); } }).catch((error) => { fallbackToLegacyDux(error); }); })(); (function () { function checkConsent() { if (!window.Dux || !Dux.getConsentState) return; const consent = Dux.getConsentState(); if (!consent.canLoadAnalytics || consent.optOutSaleOfData) return; document.removeEventListener('dux_consent_ready', checkConsent); document.removeEventListener('dux_consent_changed', checkConsent); loadTags(); } function l"
+  }
+ ],
+ "rows": [
+  {
+   "status": 200,
+   "url": "https://apps.shopify.com/011bq-product-swatcher",
+   "handle": "011bq-product-swatcher",
+   "name": "Swatchd\u2011Product Option,variant",
+   "rating": null,
+   "reviews": 0,
+   "developer": null,
+   "price_from": null,
+   "launched": "February 11, 2025",
+   "built_for_shopify": true,
+   "free_plan": true,
+   "from_usd_month": null,
+   "gadget": false,
+   "ext_hosts": [
+    "011bq.com",
+    "www.011bq.com"
+   ]
+  },
+  {
+   "status": 200,
+   "url": "https://apps.shopify.com/akeneo-pim-connector",
+   "handle": "akeneo-pim-connector",
+   "name": "Akeneo Connector by StrikeTru",
+   "rating": null,
+   "reviews": 0,
+   "developer": null,
+   "price_from": null,
+   "launched": "November 5, 2021",
+   "built_for_shopify": true,
+   "free_plan": true,
+   "from_usd_month": 149.0,
+   "gadget": false,
+   "ext_hosts": [
+    "www.striketru.com"
+   ]
+  },
+  {
+   "status": 200,
+   "url": "https://apps.shopify.com/b-rdroship-dropshipping",
+   "handle": "b-rdroship-dropshipping",
+   "name": "BRDropship:Dropshipping",
+   "rating": 5.0,
+   "reviews": 2,
+   "developer": null,
+   "price_from": null,
+   "launched": "December 9, 2024",
+   "built_for_shopify": false,
+   "free_plan": true,
+   "from_usd_month": null,
+   "gadget": false,
+   "ext_hosts": [
+    "prod-api.dropshipping.plus"
+   ]
+  },
+  {
+   "status": 200,
+   "url": "https://apps.shopify.com/bs-slidein-sticky-offer-banner",
+   "handle": "bs-slidein-sticky-offer-banner",
+   "name": "BS Slide\u2011In Sticky Banner",
+   "rating": null,
+   "reviews": 0,
+   "developer": null,
+   "price_from": null,
+   "launched": "March 28, 2025",
+   "built_for_shopify": true,
+   "free_plan": true,
+   "from_usd_month": null,
+   "gadget": false,
+   "ext_hosts": [
+    "stickybanner.brainstream.tech"
+   ]
+  },
+  {
+   "status": 200,
+   "url": "https://apps.shopify.com/checkout-customizer-1",
+   "handle": "checkout-customizer-1",
+   "name": "Bravas Checkout Customizer",
+   "rating": null,
+   "reviews": 0,
+   "developer": null,
+   "price_from": null,
+   "launched": "September 12, 2024",
+   "built_for_shopify": true,
+   "free_plan": true,
+   "from_usd_month": 6.99,
+   "gadget": false,
+   "ext_hosts": [
+    "bravas.co.jp"
+   ]
+  },
+  {
+   "status": 200,
+   "url": "https://apps.shopify.com/coverly",
+   "handle": "coverly",
+   "name": "Coverly",
+   "rating": 5.0,
+   "reviews": 1,
+   "developer": null,
+   "price_from": null,
+   "launched": "May 11, 2026",
+   "built_for_shopify": true,
+   "free_plan": true,
+   "from_usd_month": null,
+   "gadget": false,
+   "ext_hosts": [
+    "help.mycoverly.app"
+   ]
+  },
+  {
+   "status": 200,
+   "url": "https://apps.shopify.com/disney-design-collection",
+   "handle": "disney-design-collection",
+   "name": "Disney Design Collection",
+   "rating": null,
+   "reviews": 0,
+   "developer": null,
+   "price_from": null,
+   "launched": "August 25, 2022",
+   "built_for_shopify": false,
+   "free_plan": true,
+   "from_usd_month": null,
+   "gadget": false,
+   "ext_hosts": [
+    "www.madengine.com"
+   ]
+  },
+  {
+   "status": 200,
+   "url": "https://apps.shopify.com/embedify",
+   "handle": "embedify",
+   "name": "Embedify \u2011 Embed Social & UGC",
+   "rating": null,
+   "reviews": 0,
+   "developer": null,
+   "price_from": null,
+   "launched": "August 30, 2024",
+   "built_for_shopify": true,
+   "free_plan": true,
+   "from_usd_month": null,
+   "gadget": false,
+   "ext_hosts": [
+    "uptek.com"
+   ]
+  },
+  {
+   "status": 200,
+   "url": "https://apps.shopify.com/fileflow",
+   "handle": "fileflow",
+   "name": "FileFlow \u2011 Digital Downloads",
+   "rating": null,
+   "reviews": 0,
+   "developer": null,
+   "price_from": null,
+   "launched": "January 30, 2026",
+   "built_for_shopify": true,
+   "free_plan": true,
+   "from_usd_month": null,
+   "gadget": false,
+   "ext_hosts": [
+    "file-flow.vellir.tech"
+   ]
+  },
+  {
+   "status": 200,
+   "url": "https://apps.shopify.com/giftform",
+   "handle": "giftform",
+   "name": "GiftForm \u2011 Gifting & Seeding",
+   "rating": 5.0,
+   "reviews": 2,
+   "developer": null,
+   "price_from": null,
+   "launched": "June 3, 2025",
+   "built_for_shopify": true,
+   "free_plan": true,
+   "from_usd_month": null,
+   "gadget": false,
+   "ext_hosts": [
+    "giftforma.app",
+    "www.iubenda.com"
+   ]
+  },
+  {
+   "status": 200,
+   "url": "https://apps.shopify.com/idler-auto-store-refresher",
+   "handle": "idler-auto-store-refresher",
+   "name": "Idlr: Auto Price Update Pop Up",
+   "rating": 5.0,
+   "reviews": 1,
+   "developer": null,
+   "price_from": null,
+   "launched": "May 27, 2020",
+   "built_for_shopify": false,
+   "free_plan": false,
+   "from_usd_month": null,
+   "gadget": false,
+   "ext_hosts": [
+    "effectify.io",
+    "www.effectify.help"
+   ]
+  },
+  {
+   "status": 200,
+   "url": "https://apps.shopify.com/keebai",
+   "handle": "keebai",
+   "name": "Keebai",
+   "rating": null,
+   "reviews": 0,
+   "developer": null,
+   "price_from": null,
+   "launched": "August 17, 2026",
+   "built_for_shopify": true,
+   "free_plan": true,
+   "from_usd_month": null,
+   "gadget": false,
+   "ext_hosts": [
+    "keebai.com"
+   ]
+  },
+  {
+   "status": 200,
+   "url": "https://apps.shopify.com/ltv-user-area",
+   "handle": "ltv-user-area",
+   "name": "LTV User Area",
+   "rating": null,
+   "reviews": 0,
+   "developer": null,
+   "price_from": null,
+   "launched": "June 18, 2026",
+   "built_for_shopify": true,
+   "free_plan": true,
+   "from_usd_month": null,
+   "gadget": false,
+   "ext_hosts": [
+    "ltvbuider.com?_bt=bah7bkkic19yywlscwy6bkvuewhjiglkyxrhbjsavekiemx0dmj1awrlci5jb20gowbgssiizxhwbjsavekihtiwmjytmtitmtrumtc6mju6ntmunjm5wgy7aezjighwdxigowbussiecgvybwfuzw50x3bhc3n3b3jkx2j5cgfzcwy7aey%3d--a6c87631eddaca10bf104e9d7099a552b17c795b",
+    "ltvbuilder.com"
+   ]
+  },
+  {
+   "status": 200,
+   "url": "https://apps.shopify.com/moneybird-1",
+   "handle": "moneybird-1",
+   "name": "Moneybird Bookkeeping",
+   "rating": 3.7,
+   "reviews": 30,
+   "developer": null,
+   "price_from": null,
+   "launched": "July 13, 2020",
+   "built_for_shopify": false,
+   "free_plan": true,
+   "from_usd_month": 18.0,
+   "gadget": false,
+   "ext_hosts": [
+    "combidesk.com",
+    "help.combidesk.com",
+    "www.moneybird.nl"
+   ]
+  },
+  {
+   "status": 200,
+   "url": "https://apps.shopify.com/oneclick-conversion-tracking",
+   "handle": "oneclick-conversion-tracking",
+   "name": "OneClick: Google Ads Tracking",
+   "rating": null,
+   "reviews": 0,
+   "developer": null,
+   "price_from": null,
+   "launched": "July 1, 2021",
+   "built_for_shopify": true,
+   "free_plan": true,
+   "from_usd_month": null,
+   "gadget": false,
+   "ext_hosts": [
+    "yesoneclick.com"
+   ]
+  },
+  {
+   "status": 200,
+   "url": "https://apps.shopify.com/pickup-and-local-delivery",
+   "handle": "pickup-and-local-delivery",
+   "name": "Alpaca: Pack, Pickup, Deliver",
+   "rating": 5.0,
+   "reviews": 46,
+   "developer": null,
+   "price_from": null,
+   "launched": "August 10, 2020",
+   "built_for_shopify": true,
+   "free_plan": true,
+   "from_usd_month": null,
+   "gadget": false,
+   "ext_hosts": [
+    "pickalpaca.com"
+   ]
+  },
+  {
+   "status": 200,
+   "url": "https://apps.shopify.com/product-gallery",
+   "handle": "product-gallery",
+   "name": "Gallerify \u2011 Shop the look",
+   "rating": 4.6,
+   "reviews": 6,
+   "developer": null,
+   "price_from": null,
+   "launched": "October 7, 2020",
+   "built_for_shopify": true,
+   "free_plan": true,
+   "from_usd_month": 9.99,
+   "gadget": false,
+   "ext_hosts": [
+    "eclotodesigns.com"
+   ]
+  },
+  {
+   "status": 200,
+   "url": "https://apps.shopify.com/recently-viewed-products-on-cart-page",
+   "handle": "recently-viewed-products-on-cart-page",
+   "name": "ReVisit\u2011Recent Viewed Products",
+   "rating": null,
+   "reviews": 0,
+   "developer": null,
+   "price_from": null,
+   "launched": "July 5, 2018",
+   "built_for_shopify": false,
+   "free_plan": true,
+   "from_usd_month": null,
+   "gadget": false,
+   "ext_hosts": [
+    "www.zestard.com",
+    "www.zestardshop.com"
+   ]
+  },
+  {
+   "status": 200,
+   "url": "https://apps.shopify.com/safebulk-editor",
+   "handle": "safebulk-editor",
+   "name": "SafeBulk: Product Bulk Editor",
+   "rating": null,
+   "reviews": 0,
+   "developer": null,
+   "price_from": null,
+   "launched": "August 19, 2026",
+   "built_for_shopify": true,
+   "free_plan": true,
+   "from_usd_month": null,
+   "gadget": false,
+   "ext_hosts": [
+    "storeoptimizelabs.com"
+   ]
+  },
+  {
+   "status": 200,
+   "url": "https://apps.shopify.com/shipnodrama",
+   "handle": "shipnodrama",
+   "name": "ShipNoDrama: Shipping & Rates",
+   "rating": null,
+   "reviews": 0,
+   "developer": null,
+   "price_from": null,
+   "launched": "November 10, 2026",
+   "built_for_shopify": true,
+   "free_plan": true,
+   "from_usd_month": null,
+   "gadget": false,
+   "ext_hosts": [
+    "dmitru.com",
+    "shipnodrama.com"
+   ]
+  },
+  {
+   "status": 200,
+   "url": "https://apps.shopify.com/slash-payment-shipping",
+   "handle": "slash-payment-shipping",
+   "name": "Slash Payment & Shipping",
+   "rating": null,
+   "reviews": 0,
+   "developer": null,
+   "price_from": null,
+   "launched": "January 28, 2026",
+   "built_for_shopify": false,
+   "free_plan": true,
+   "from_usd_month": null,
+   "gadget": false,
+   "ext_hosts": [
+    "www.slashthemes.com"
+   ]
+  },
+  {
+   "status": 200,
+   "url": "https://apps.shopify.com/stockagile",
+   "handle": "stockagile",
+   "name": "Stockagile | Retail Operations",
+   "rating": 4.7,
+   "reviews": 3,
+   "developer": null,
+   "price_from": null,
+   "launched": "February 12, 2021",
+   "built_for_shopify": true,
+   "free_plan": false,
+   "from_usd_month": 49.0,
+   "gadget": false,
+   "ext_hosts": [
+    "stockagile.com"
+   ]
+  },
+  {
+   "status": 200,
+   "url": "https://apps.shopify.com/tealium",
+   "handle": "tealium",
+   "name": "Tealium",
+   "rating": null,
+   "reviews": 0,
+   "developer": null,
+   "price_from": null,
+   "launched": "July 19, 2024",
+   "built_for_shopify": true,
+   "free_plan": true,
+   "from_usd_month": null,
+   "gadget": false,
+   "ext_hosts": [
+    "opensourcebrokers.ca",
+    "tealium.com"
+   ]
+  },
+  {
+   "status": 200,
+   "url": "https://apps.shopify.com/upatra-bulk-image",
+   "handle": "upatra-bulk-image",
+   "name": "Upatra: Bulk Image Upload",
+   "rating": null,
+   "reviews": 0,
+   "developer": null,
+   "price_from": null,
+   "launched": "June 29, 2026",
+   "built_for_shopify": true,
+   "free_plan": true,
+   "from_usd_month": null,
+   "gadget": false,
+   "ext_hosts": [
+    "upatra.com",
+    "www.upatra.com"
+   ]
+  },
+  {
+   "status": 200,
+   "url": "https://apps.shopify.com/webkul-whatsapp-integration",
+   "handle": "webkul-whatsapp-integration",
+   "name": "Webkul Whatsapp Integration",
+   "rating": null,
+   "reviews": 0,
+   "developer": null,
+   "price_from": null,
+   "launched": "April 28, 2022",
+   "built_for_shopify": true,
+   "free_plan": true,
+   "from_usd_month": 10.0,
+   "gadget": false,
+   "ext_hosts": [
+    "webkul.com"
+   ]
+  }
+ ]
+}
