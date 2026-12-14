@@ -11,7 +11,7 @@ on:
         description: "Which miners to run"
         type: choice
         default: all
-        options: [all, atlassian, rescue, shopify-probe, shopify-a, shopify-b, jetbrains-probe, jetbrains, kalshi, wix-probe, wix, shopify-themes]
+        options: [all, atlassian, rescue, shopify-probe, shopify-a, shopify-b, jetbrains-probe, jetbrains, kalshi, wix-probe, wix, shopify-themes, hubspot-themes]
 
 permissions:
   contents: write  # commits miner data back to the repo
@@ -76,6 +76,12 @@ jobs:
         if: env.ONLY == 'shopify-themes'
         timeout-minutes: 60
         run: python -m initiatives.scout.miners.shopify_themes
+      - name: HubSpot Template Marketplace census (themes, then modules)
+        if: env.ONLY == 'hubspot-themes'
+        timeout-minutes: 60
+        run: |
+          python -m initiatives.scout.miners.hubspot_templates --kind website
+          python -m initiatives.scout.miners.hubspot_templates --kind modules --details 40
       - name: Commit miner data
         if: always()  # keep checkpointed partial data when a long crawl times out
         run: |
