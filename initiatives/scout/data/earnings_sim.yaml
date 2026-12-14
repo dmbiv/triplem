@@ -1,50 +1,64 @@
-generated: '2026-12-14T22:46:00+00:00'
+generated: '2026-12-14T23:23:33+00:00'
 worlds: 20000
 year_one_usd:
   connect_rescue:
-    p10: 21053
-    p50: 114986
-    p90: 367725
-    mean: 163625
+    p10: 21770
+    p50: 113655
+    p90: 361712
+    mean: 161727
     p_zero: 0.006
-    p_over_100k: 0.548
+    p_over_100k: 0.549
     apps_won_p50: 7
   shopify_rescue:
-    p10: 8498
-    p50: 30866
-    p90: 87483
-    mean: 42789
+    p10: 8548
+    p50: 31236
+    p90: 89460
+    mean: 43491
     p_zero: 0.0
-    p_over_100k: 0.073
+    p_over_100k: 0.076
     apps_won_p50: 18
   total_zero_capital:
-    p10: 52640
-    p50: 158308
-    p90: 418491
-    mean: 206413
+    p10: 53270
+    p50: 159467
+    p90: 412296
+    mean: 205218
     p_zero: 0.0
     p_over_100k: 0.715
   tips_five_year_cumulative:
     p10: 0
     p50: 0
-    p90: 1700518
-    mean: 1246310
-    p_zero: 0.825
-    p_over_100k: 0.175
+    p90: 1717617
+    mean: 1168928
+    p_zero: 0.826
+    p_over_100k: 0.174
   drawback_leads:
     p10: 0
     p50: 0
-    p90: 7884
-    mean: 2186
-    p_zero: 0.697
+    p90: 7678
+    mean: 2095
+    p_zero: 0.703
     p_over_100k: 0.0
   alt_data:
     p10: 0
     p50: 0
-    p90: 14235
-    mean: 3241
-    p_zero: 0.797
+    p90: 13952
+    mean: 3135
+    p_zero: 0.802
     p_over_100k: 0.0
+  shopify_themes:
+    p10: 0
+    p50: 3936
+    p90: 33733
+    mean: 16652
+    p_zero: 0.347
+    p_over_100k: 0.028
+  shopify_themes_run_rate_month_12:
+    p10: 0
+    p50: 14385
+    p90: 87949
+    mean: 44836
+    p_zero: 0.347
+    p_over_100k: 0.082
   total_if_acceptance_halved:
     p10: 15177
     p50: 65404
@@ -56,9 +70,14 @@ connect_inputs:
   vendors_offered: 34
   apps_offered: 41
   installs_offered: 12828
+theme_inputs:
+  cohort_themes: 43
+  cohort_reviews_median: 2
+  themes_in_store: 304
+  developers: 110
 assumptions:
   connect:
-    paid_fraction_of_installs:
+    paid_fraction_of_installs: &id003
     - 0.3
     - 0.6
     median_users_per_paying_site: 25
@@ -138,6 +157,23 @@ assumptions:
     months_paid_in_year_one:
     - 1
     - 4
+  shopify_themes:
+    themes_submitted_year_one:
+    - 1
+    - 3
+    approval_chance_per_theme: *id003
+    first_listing_month:
+    - 4
+    - 8
+    months_between_themes:
+    - 2
+    - 4
+    sales_per_review:
+    - 20
+    - 50
+    cohort_age_months: 12
+    price: 300
+    platform_fee: 0.15
 kalshi_simulator: null
 notes:
   tips: no program pays within a year of a tip; the row shows five-year totals

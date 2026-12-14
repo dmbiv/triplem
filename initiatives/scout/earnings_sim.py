@@ -69,6 +69,16 @@ ASSUME = {
         "price_per_license_year": (25_000, 75_000),       # Neudata: most useful datasets $25k-$150k
         "months_paid_in_year_one": (1, 4),                # 6-9 months to build history and run trials
     },
+    "shopify_themes": {
+        "themes_submitted_year_one": (1, 3),
+        "approval_chance_per_theme": (0.30, 0.60),   # strict review; Skeleton or original code only; 90-day ban risk
+        "first_listing_month": (4, 8),               # ~2 months to build, 2-4 months in review
+        "months_between_themes": (2, 4),
+        "sales_per_review": (20, 50),                # Impulse: ~63k live+historical stores (BuiltWith) / 1,307 reviews
+        "cohort_age_months": 12,                     # census ids 4000-5000 (2025 to early 2026 launches)
+        "price": 300,                                # census median paid price $320
+        "platform_fee": 0.15,                        # Theme Store revenue share since 2025-01-01
+    },
 }
 
 
@@ -193,6 +203,33 @@ def altdata_model():
     return draw
 
 
+def themes_model():
+    a = ASSUME["shopify_themes"]
+    census = yaml.safe_load((ROOT / "initiatives/scout/data/shopify_themes.yaml").read_text())
+    cohort = [(r.get("reviews") or 0) for r in census.get("rows", [])
+              if r.get("price") and 4000 <= (r.get("theme_id") or 0) < 5000]
+    meta = {"cohort_themes": len(cohort), "cohort_reviews_median": statistics.median(cohort) if cohort else None,
+            "themes_in_store": census.get("themes"), "developers": census.get("developers")}
+
+    def draw(rng):
+        year, run_rate = 0.0, 0.0
+        month = u(rng, a["first_listing_month"])
+        spr = u(rng, a["sales_per_review"])
+        p = u(rng, a["approval_chance_per_theme"])
+        for _ in range(int(round(u(rng, a["themes_submitted_year_one"])))):
+            if month >= 12:
+                break
+            if rng.random() < p:
+                monthly = (rng.choice(cohort) + 0.5) * spr / a["cohort_age_months"]
+                net = monthly * a["price"] * (1 - a["platform_fee"])
+                year += net * (12 - month)
+                run_rate += net * 12
+            month += u(rng, a["months_between_themes"])
+        return year, run_rate
+
+    return draw, meta
+
+
 def kalshi_measured():
     p = ROOT / "initiatives/kalshi_lip/data/summary.yaml"
     if not p.exists():
@@ -210,6 +247,7 @@ def run():
     c_draw, c_meta = connect_model()
     s_draw, _ = shopify_model()
     t_draw, d_draw, a_draw = tips_model(), drawback_model(), altdata_model()
+    th_draw, th_meta = themes_model()
     rows = defaultdict(list)
     wins = defaultdict(list)
     for _ in range(N):
@@ -224,6 +262,9 @@ def run():
         rows["tips_five_year_cumulative"].append(t5)
         rows["drawback_leads"].append(d_draw(rng))
         rows["alt_data"].append(a_draw(rng))
+        ty, tr = th_draw(rng)
+        rows["shopify_themes"].append(ty)
+        rows["shopify_themes_run_rate_month_12"].append(tr)
     summ = {}
     for k, xs in rows.items():
         summ[k] = {"p10": round(pct(xs, 0.10)), "p50": round(pct(xs, 0.50)), "p90": round(pct(xs, 0.90)),
@@ -250,7 +291,7 @@ def run():
                                           "p_zero": round(sum(1 for x in half if x <= 0) / len(half), 3),
                                           "p_over_100k": round(sum(1 for x in half if x >= 100000) / len(half), 3)}
     doc = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "worlds": N,
-           "year_one_usd": summ, "connect_inputs": c_meta, "assumptions": ASSUME,
+           "year_one_usd": summ, "connect_inputs": c_meta, "theme_inputs": th_meta, "assumptions": ASSUME,
            "kalshi_simulator": kalshi_measured(),
            "notes": {"tips": "no program pays within a year of a tip; the row shows five-year totals",
                      "kalshi": "live trading needs capital; see kalshi_simulator for measured $/day by budget"}}
@@ -265,7 +306,9 @@ def run():
              "total_if_acceptance_halved": "Both, if owners accept half as often",
              "tips_five_year_cumulative": "Sanctions/AML tips (5-year total; year one is $0)",
              "drawback_leads": "Duty drawback leads (not Go yet)",
-             "alt_data": "Alt data for funds (not Go yet)"}
+             "alt_data": "Alt data for funds (not Go yet)",
+             "shopify_themes": "Shopify Theme Store themes (new)",
+             "shopify_themes_run_rate_month_12": "Shopify themes, yearly run-rate at month 12"}
     for k, v in summ.items():
         lines.append(f"| {names[k]} | ${v['p10']:,} | ${v['p50']:,} | ${v['p90']:,} | ${v['mean']:,} | "
                      f"{v['p_zero']:.0%} | {v['p_over_100k']:.0%} |")
