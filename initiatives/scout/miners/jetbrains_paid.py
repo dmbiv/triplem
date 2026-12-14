@@ -95,13 +95,22 @@ def plugin_list(pricing: str, cap: int = 5000) -> list[dict[str, Any]]:
     return out
 
 
-def latest_update(pid: int) -> dict[str, Any] | None:
-    st, body = get(f"/api/plugins/{pid}/updates", {"size": 1})
-    if isinstance(body, list) and body:
-        return body[0]
+def recent_updates(pid: int, size: int = 12) -> list[dict[str, Any]]:
+    st, body = get(f"/api/plugins/{pid}/updates", {"size": size})
+    if isinstance(body, list):
+        return body
     if isinstance(body, dict) and body.get("updates"):
-        return body["updates"][0]
-    return None
+        return body["updates"]
+    return []
+
+
+def latest_update(pid: int) -> dict[str, Any] | None:
+    ups = recent_updates(pid, 1)
+    return ups[0] if ups else None
+
+
+def ms_date(v: Any) -> str | None:
+    return datetime.fromtimestamp(int(v) / 1000, UTC).date().isoformat() if str(v or "").isdigit() else None
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -126,20 +135,32 @@ def main(argv: list[str] | None = None) -> int:
     for pricing in ("PAID", "FREEMIUM"):
         for p in plugin_list(pricing):
             pid = p.get("id")
-            up = latest_update(pid) or {}
+            ups = recent_updates(pid)
+            up = ups[0] if ups else {}
+            # A plugin can ship builds for several IDE lines; it is stranded only if none of its recent builds
+            # reaches the current line. An open-ended 'until' counts as compatible.
+            branches = [branch(u.get("until") or u.get("untilBuild")) for u in ups]
+            open_ended = any(b is None for b in branches) and bool(ups)
+            ub = None if open_ended else max([b for b in branches if b is not None], default=None)
             until = up.get("until") or up.get("untilBuild")
             since = up.get("since") or up.get("sinceBuild")
-            ub = branch(until)
             rows.append({
                 "id": pid, "name": p.get("name"), "pricing": pricing, "downloads": p.get("downloads"),
                 "rating": p.get("rating"), "vendor": (p.get("vendor") or {}).get("name") if isinstance(p.get("vendor"), dict) else p.get("vendor"),
                 "link": API + (p.get("link") or f"/plugin/{pid}"), "latest_version": up.get("version"),
-                "latest_date": (datetime.fromtimestamp(int(up["cdate"]) / 1000, UTC).date().isoformat()
-                                if str(up.get("cdate") or "").isdigit() else None),
+                "latest_date": max([d for d in (ms_date(u.get("cdate")) for u in ups) if d], default=None),
                 "since": since, "until": until, "until_branch": ub,
+                "max_until_branch": ub,
                 "stranded": ub is not None and ub < CURRENT_BRANCH,
             })
             time.sleep(0.3)
+    rows = [r for r in rows if "jetbrains" not in str(r.get("vendor") or "").lower()]
+    cutoff = (datetime.now(UTC).date().replace(day=1)).isoformat()
+    for r in rows:  # walked away: stranded and no upload in the last 9 months
+        d = r.get("latest_date")
+        r["months_since_update"] = (None if not d else
+                                    round((datetime.now(UTC).date() - datetime.fromisoformat(d).date()).days / 30.4, 1))
+        r["walked_away"] = bool(r["stranded"] and (r["months_since_update"] or 0) >= 9)
     stranded = [r for r in rows if r["stranded"]]
     for r in stranded:  # public business contact only: never addresses or phone numbers
         st, pl = get(f"/api/plugins/{r['id']}")
@@ -151,14 +172,18 @@ def main(argv: list[str] | None = None) -> int:
         r["vendor_verified"] = v.get("isVerified")
         r["trial_days"] = ((pl or {}).get("purchaseInfo") or {}).get("trialPeriod")
         time.sleep(0.3)
+    walked = [r for r in stranded if r["walked_away"]]
     doc = {"generated": datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z"),
            "current_branch": CURRENT_BRANCH, "paid_or_freemium": len(rows), "stranded": len(stranded),
+           "walked_away": len(walked),
+           "walked_away_downloads": sum(r.get("downloads") or 0 for r in walked),
            "stranded_rows": sorted(stranded, key=lambda r: -(r.get("downloads") or 0)),
            "all": rows}
     OUT.write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=120), encoding="utf-8")
-    print(f"{len(rows)} paid/freemium plugins; {len(stranded)} have no build for {CURRENT_BRANCH} (2026.3)")
-    for r in doc["stranded_rows"][:40]:
-        print(f"  {str(r['downloads']):>9}  {r['pricing']:8}  until {str(r['until'])[:12]:12}  last {r.get('latest_date')}  "
+    print(f"{len(rows)} paid/freemium plugins (JetBrains' own excluded); {len(stranded)} have no build for "
+          f"{CURRENT_BRANCH} (2026.3); {len(walked)} of those had no upload in 9+ months")
+    for r in doc["stranded_rows"][:60]:
+        print(f"  {'W' if r['walked_away'] else ' '} {str(r['downloads']):>9}  {r['pricing']:8}  max {r.get('max_until_branch')}  last {r.get('latest_date')}  "
               f"{str(r['name'])[:42]}  | {r.get('vendor_public')}  {'@' if r.get('vendor_email') else ''}")
     return 0
 
