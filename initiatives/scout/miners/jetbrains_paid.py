@@ -69,15 +69,29 @@ def search(pricing: str, offset: int, size: int = 100) -> tuple[int, Any]:
 
 
 def plugin_list(pricing: str, cap: int = 5000) -> list[dict[str, Any]]:
-    out, offset = [], 0
-    while offset < cap:
-        st, body = search(pricing, offset)
-        items = (body or {}).get("plugins") if isinstance(body, dict) else body
-        if not items:
+    """Page through search results; fall back to smaller pages if the API rejects the page size."""
+    out: list[dict[str, Any]] = []
+    seen: set[int] = set()
+    for size in (100, 50, 24, 10):
+        offset, ok = 0, False
+        while offset < cap:
+            st, body = search(pricing, offset, size)
+            items = (body or {}).get("plugins") if isinstance(body, dict) else body
+            if st != 200 or not isinstance(items, list):
+                print(f"  {pricing} size={size} offset={offset}: HTTP {st} {str(body)[:200]}")
+                break
+            ok = True
+            if not items:
+                break
+            for it in items:
+                if it.get("id") not in seen:
+                    seen.add(it.get("id"))
+                    out.append(it)
+            offset += len(items)
+            time.sleep(0.5)
+        if ok:
             break
-        out += items
-        offset += len(items)
-        time.sleep(0.5)
+    print(f"  {pricing}: {len(out)} listed")
     return out
 
 
