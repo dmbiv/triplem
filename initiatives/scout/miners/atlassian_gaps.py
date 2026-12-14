@@ -44,6 +44,9 @@ def get(path: str, params: dict[str, Any] | None = None, *, retries: int = 3) ->
         except urllib.error.HTTPError as exc:
             if exc.code == 404:
                 return 404, None
+            if exc.code == 400:
+                detail = exc.read().decode("utf-8", "replace")[:500]
+                raise RuntimeError(f"400 from {url}: {detail}") from exc
             if exc.code in (429, 500, 502, 503, 504) and attempt < retries:
                 time.sleep(5 * (attempt + 1))
                 continue
@@ -88,7 +91,7 @@ def list_dc_apps(application: str, *, cap: int = 4000, page: int = 50) -> list[d
     out, offset = [], 0
     while offset < cap:
         _, body = get("/addons", {"application": application, "hosting": "datacenter",
-                                  "limit": page, "offset": offset, "includeHidden": "false"})
+                                  "limit": page, "offset": offset})
         addons = ((body or {}).get("_embedded") or {}).get("addons") or []
         if not addons:
             break
