@@ -28,6 +28,8 @@ jobs:
         run: python -m initiatives.scout.miners.atlassian_gaps --check-top 400
       - name: Atlassian Connect orphans (Connect end of support 2027-01-31)
         run: python -m initiatives.scout.miners.atlassian_connect --check-top 1500
+      - name: Connect rescue targets (owners, activity, prices)
+        run: python -m initiatives.scout.miners.connect_rescue
       - name: Commit miner data
         run: |
           git config user.name "triplem-scout-miners"
