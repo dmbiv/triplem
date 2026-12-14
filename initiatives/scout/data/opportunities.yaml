@@ -1,42 +1,39 @@
-# Scout opportunities (initiatives/scout). Written by `python -m initiatives.scout.run`.
-# status: new | go | no | building | live | killed. Danny decides go/no in Notion (Opportunities).
 opportunities:
 - id: atlassian-forge-apps-built-from-top-voted-jira-atlassian-com
   name: Atlassian Forge apps built from top-voted jira.atlassian.com suggestions
-  one_liner: Agents find paid Atlassian apps that customers must replace when Data Center reaches end of life (no
-    new DC sales since 2026-03-30, read-only on 2029-03-28), plus top-voted unmet suggestions, and build Forge apps
-    sold through the Atlassian Marketplace, which brings enterprise buyers.
+  one_liner: Agents find paid Atlassian apps that customers must replace when Data Center reaches end of life (no new DC sales
+    since 2026-03-30, read-only on 2029-03-28), plus top-voted unmet suggestions, and build Forge apps sold through the Atlassian
+    Marketplace, which brings enterprise buyers.
   structure: marketplace
   payer: Atlassian Marketplace customers (Paid via Atlassian, per-user subscriptions)
-  payment_terms: 0% revenue share on eligible Forge app revenue up to $1M lifetime per partner from Jan 1, 2026
-    (https://www.atlassian.com/blog/development/updates-to-marketplace-revenue-share-2026)
+  payment_terms: 0% revenue share on eligible Forge app revenue up to $1M lifetime per partner from Jan 1, 2026 (https://www.atlassian.com/blog/development/updates-to-marketplace-revenue-share-2026)
   payment_evidence: Atlassian reports $7B in lifetime Marketplace app sales across 6,000+ cloud apps (https://www.atlassian.com/blog/teamwork/atlassian-marketplace-7-billion).
     No per-app revenue data for new solo vendors found yet.
   est_annual_usd_low: 0
   est_annual_usd_high: 50000
-  est_reasoning: Power law. The first app is likely $0-5k in year one; a portfolio of apps aimed at proven, unserved
-    votes is the bet. The first job measures demand before building.
+  est_reasoning: Power law. The first app is likely $0-5k in year one; a portfolio of apps aimed at proven, unserved votes
+    is the bet. The first job measures demand before building.
   crowding:
     summary: 'Measured 2026-12-14 with LLM-free miners (initiatives/scout/data/atlassian_gaps.yaml, atlassian_connect.yaml).
-      Data Center: 353 of the 400 most-installed DC apps already have a Cloud version; the 45 without are Atlassian''s
-      own tools, admin utilities that cannot exist in Cloud, or apps rebuilt under new listings. Connect sunset
-      (2027-01-31): of the 1,500 most-installed cloud apps, 214 are still Connect and 164 have not shipped since
-      the March 2026 freeze, but only 45 of those are paid (13,433 installs), and a Marketplace search finds a median
-      of 10 Forge alternatives each, led by established vendors; only one has at most one alternative (a free 197-install
-      vendor integration). 8,134 cloud apps in total.'
+      Data Center: 353 of the 400 most-installed DC apps already have a Cloud version; the 45 without are Atlassian''s own
+      tools, admin utilities that cannot exist in Cloud, or apps rebuilt under new listings. Connect sunset (2027-01-31):
+      of the 1,500 most-installed cloud apps, 214 are still Connect and 164 have not shipped since the March 2026 freeze,
+      but only 45 of those are paid (13,433 installs), and a Marketplace search finds a median of 10 Forge alternatives each,
+      led by established vendors; only one has at most one alternative (a free 197-install vendor integration). 8,134 cloud
+      apps in total.'
     competitor_count: 8134
     oldest_competitor: null
     verdict: crowded
   danny_one_time:
-  - Atlassian developer account and Marketplace partner profile under Waveletic LLC (Atlassian staff say paid apps
-    need a registered business)
+  - Atlassian developer account and Marketplace partner profile under Waveletic LLC (Atlassian staff say paid apps need a
+    registered business)
   - payout bank details
   - a Forge CLI token stored as a secret
   danny_recurring: []
   capital_usd: 0
   days_to_first_dollar: 75
-  agent_work: Rank suggestions by votes and recency, check Marketplace coverage, build and test the app, deploy
-    with the Forge CLI, list it, answer support email, ship fixes.
+  agent_work: Rank suggestions by votes and recency, check Marketplace coverage, build and test the app, deploy with the Forge
+    CLI, list it, answer support email, ship fixes.
   llm_in_product: none
   adult_account_needed: true
   account_note: Marketplace partner agreement and payouts go to the LLC.
@@ -44,8 +41,8 @@ opportunities:
   - Atlassian app review adds weeks
   - installs depend on Marketplace search rank
   - support load if an app catches on
-  first_step: Run the scout-miners workflow (DC apps with no Cloud version, ranked by installs), then check the
-    top 30 against existing Cloud alternatives (installs, rating, last update) and pick 2-3 to build.
+  first_step: Run the scout-miners workflow (DC apps with no Cloud version, ranked by installs), then check the top 30 against
+    existing Cloud alternatives (installs, rating, last update) and pick 2-3 to build.
   sources:
   - https://www.atlassian.com/blog/development/updates-to-marketplace-revenue-share-2026
   - https://www.atlassian.com/blog/teamwork/atlassian-marketplace-7-billion
@@ -74,23 +71,21 @@ opportunities:
 - id: fincen-and-doj-sanctions-and-aml-tips-from-open-source-analy
   name: FinCEN and DOJ sanctions and AML tips from open-source analysis
   one_liner: Agents analyze public trade, shipping and corporate-registry data for sanctions evasion and money laundering,
-    and the verification swarm checks every fact before Danny signs a tip. The government pays 10-30% of sanctions
-    over $1M.
+    and the verification swarm checks every fact before Danny signs a tip. The government pays 10-30% of sanctions over $1M.
   structure: government_finder
   payer: FinCEN whistleblower program (AML and sanctions) and DOJ Corporate Whistleblower Awards Pilot
-  payment_terms: 'FinCEN NPRM of Mar 30, 2026: awards 10-30% of collected sanctions over $1M, mandatory once eligible,
-    from a $300M revolving fund; non-employees and non-US residents eligible; tips portal open since Feb 13, 2026
-    (https://www.fincen.gov/whistleblower-program). DOJ pilot: up to 30% of the first $100M forfeited; sanctions
-    offenses added in 2025.'
-  payment_evidence: 'FinCEN has not paid yet (rule not final). Comparable programs pay: IRS whistleblower awards
-    were $123.5M in FY2024; SEC orders in 2026 include awards such as about $400,000.'
+  payment_terms: 'FinCEN NPRM of Mar 30, 2026: awards 10-30% of collected sanctions over $1M, mandatory once eligible, from
+    a $300M revolving fund; non-employees and non-US residents eligible; tips portal open since Feb 13, 2026 (https://www.fincen.gov/whistleblower-program).
+    DOJ pilot: up to 30% of the first $100M forfeited; sanctions offenses added in 2025.'
+  payment_evidence: 'FinCEN has not paid yet (rule not final). Comparable programs pay: IRS whistleblower awards were $123.5M
+    in FY2024; SEC orders in 2026 include awards such as about $400,000.'
   est_annual_usd_low: 0
   est_annual_usd_high: 1000000
-  est_reasoning: 'Lottery-shaped and slow: awards come years after a tip, if enforcement collects over $1M. One
-    award would dwarf everything else here.'
+  est_reasoning: 'Lottery-shaped and slow: awards come years after a tip, if enforcement collects over $1M. One award would
+    dwarf everything else here.'
   crowding:
-    summary: 'New program: portal opened Feb 2026, NPRM Mar 2026, no awards yet. No public count of tips. Professional
-      OSINT sanctions analysts exist but are not tip filers.'
+    summary: 'New program: portal opened Feb 2026, NPRM Mar 2026, no awards yet. No public count of tips. Professional OSINT
+      sanctions analysts exist but are not tip filers.'
     competitor_count: null
     oldest_competitor: '2026-02-13'
     verdict: open
@@ -100,8 +95,7 @@ opportunities:
   - read and sign each verified tip under penalty of perjury (at most monthly)
   capital_usd: 0
   days_to_first_dollar: 1000
-  agent_work: Continuous screening of public trade/vessel/corporate data, dossier building, verification swarm,
-    tip draft.
+  agent_work: Continuous screening of public trade/vessel/corporate data, dossier building, verification swarm, tip draft.
   llm_in_product: own_use_only
   adult_account_needed: false
   account_note: ''
@@ -109,8 +103,8 @@ opportunities:
   - 'tips must be accurate: sworn statements'
   - payout timing is years
   - rule not final
-  first_step: 'Fold into the planned tip_pipeline initiative: define the first screen (for example vessels with
-    sanctioned-port calls and US-linked owners) and the verification steps.'
+  first_step: 'Fold into the planned tip_pipeline initiative: define the first screen (for example vessels with sanctioned-port
+    calls and US-linked owners) and the verification steps.'
   sources:
   - https://www.fincen.gov/whistleblower-program
   - https://www.lw.com/en/insights/fincen-proposes-regulations-to-implement-whistleblower-program-4-key-takeaways
@@ -129,22 +123,21 @@ opportunities:
   notion_page: 4360394d-f800-812c-98e2-ff4cc72a196e
 - id: duty-drawback-leads-for-drawback-firms-importers-that-also-e
   name: Duty drawback leads for drawback firms (importers that also export)
-  one_liner: Agents match US importers with their own export shipments in public manifest data, estimate unclaimed
-    drawback, and pass leads to a drawback firm's partner program, which does the outreach and filing.
+  one_liner: Agents match US importers with their own export shipments in public manifest data, estimate unclaimed drawback,
+    and pass leads to a drawback firm's partner program, which does the outreach and filing.
   structure: finder_referral
   payer: Drawback service firms with partner programs (e.g. Freight Right)
   payment_terms: Freight Right partner programs cover duty drawback with customizable commissions (https://freightright.com/);
     exact rate not published.
-  payment_evidence: 'Industry and CBP-cited estimates: about 70-80% of eligible drawback (about $15B a year) goes
-    unclaimed, and 2026''s Section 122 surcharge and forced-labor duties are drawback-eligible. No published referral
-    payout found.'
+  payment_evidence: 'Industry and CBP-cited estimates: about 70-80% of eligible drawback (about $15B a year) goes unclaimed,
+    and 2026''s Section 122 surcharge and forced-labor duties are drawback-eligible. No published referral payout found.'
   est_annual_usd_low: 0
   est_annual_usd_high: 20000
-  est_reasoning: Referral fees are a share of the firm's fee on refunds that average thousands per entry; the open
-    question is whether a firm pays for cold, data-derived leads.
+  est_reasoning: Referral fees are a share of the firm's fee on refunds that average thousands per entry; the open question
+    is whether a firm pays for cold, data-derived leads.
   crowding:
-    summary: Many drawback providers advertise (ranked '5 best drawback services 2026' lists); partner programs
-      target advisors who already have client relationships.
+    summary: Many drawback providers advertise (ranked '5 best drawback services 2026' lists); partner programs target advisors
+      who already have client relationships.
     competitor_count: null
     oldest_competitor: null
     verdict: contested
@@ -160,8 +153,8 @@ opportunities:
   risks:
   - partners may not pay for cold leads
   - export manifest coverage is partial
-  first_step: Ask two drawback firms (through Danny, one email each) whether they pay for data-derived leads and
-    at what rate before building.
+  first_step: Ask two drawback firms (through Danny, one email each) whether they pay for data-derived leads and at what rate
+    before building.
   sources:
   - https://www.flexport.com/solutions/claim-tariff-refunds/index.md
   - https://lightsource.ai/blog/duty-drawback-practical-guide-recovering-import-duties-2026
@@ -180,22 +173,20 @@ opportunities:
   notion_page: 4360394d-f800-817b-8a8b-ca7527613eb5
 - id: alternative-datasets-from-public-documents-licensed-to-inves
   name: Alternative datasets from public documents, licensed to investment funds
-  one_liner: Agents turn unstructured public documents (local planning and zoning agendas, utility commission filings,
-    agency dockets) into structured, point-in-time signals that funds license through Neudata, Eagle Alpha and data
-    marketplaces.
+  one_liner: Agents turn unstructured public documents (local planning and zoning agendas, utility commission filings, agency
+    dockets) into structured, point-in-time signals that funds license through Neudata, Eagle Alpha and data marketplaces.
   structure: marketplace
   payer: Hedge funds and asset managers licensing data (discovered via Neudata/Eagle Alpha scouting and data marketplaces)
   payment_terms: Annual data licenses; Neudata finds most useful datasets priced $25k-$150k a year (https://www.thewealthadvisor.com/article/how-much-are-managers-paying-data).
-  payment_evidence: 'Investment managers spent about $2.8B on alternative data in 2025, up 17% (Neudata, Feb 2026:
-    https://www.neudata.co/intelligence/the-state-of-the-alternative-data-market-in-2026).'
+  payment_evidence: 'Investment managers spent about $2.8B on alternative data in 2025, up 17% (Neudata, Feb 2026: https://www.neudata.co/intelligence/the-state-of-the-alternative-data-market-in-2026).'
   est_annual_usd_low: 0
   est_annual_usd_high: 150000
-  est_reasoning: One fund license can be $25k-$150k a year; the hard parts are a signal nobody sells, 3-5 years
-    of point-in-time history, and slow trials.
+  est_reasoning: One fund license can be $25k-$150k a year; the hard parts are a signal nobody sells, 3-5 years of point-in-time
+    history, and slow trials.
   crowding:
-    summary: Neudata tracks 2,805 datasets and several hundred launched in 2025; the report also finds less crowding
-      per dataset on average. Generic signals (jobs, app data, imports, web traffic) are taken; AI-extracted signals
-      from local government and regulatory documents are thinner.
+    summary: Neudata tracks 2,805 datasets and several hundred launched in 2025; the report also finds less crowding per dataset
+      on average. Generic signals (jobs, app data, imports, web traffic) are taken; AI-extracted signals from local government
+      and regulatory documents are thinner.
     competitor_count: 2805
     oldest_competitor: null
     verdict: contested
@@ -206,8 +197,7 @@ opportunities:
   - occasional fund trial questions by email (agents draft)
   capital_usd: 0
   days_to_first_dollar: 180
-  agent_work: Crawl and parse documents, build the history, keep the feed updated, write the methodology and sample
-    files.
+  agent_work: Crawl and parse documents, build the history, keep the feed updated, write the methodology and sample files.
   llm_in_product: own_use_only
   adult_account_needed: true
   account_note: License agreements signed by the LLC.
@@ -215,8 +205,8 @@ opportunities:
   - long fund trial cycles
   - funds require clean provenance (no scraping behind logins or against site terms)
   - signal may not backtest
-  first_step: Pick one signal (for example data-center and large-load approvals in local planning agendas mapped
-    to companies), build 3 years of history, and test whether it leads public news.
+  first_step: Pick one signal (for example data-center and large-load approvals in local planning agendas mapped to companies),
+    build 3 years of history, and test whether it leads public news.
   sources:
   - https://www.neudata.co/intelligence/the-state-of-the-alternative-data-market-in-2026
   - https://www.thewealthadvisor.com/article/how-much-are-managers-paying-data
@@ -234,24 +224,23 @@ opportunities:
   notion_page: 4360394d-f800-8168-a0c6-e0dbac8f6821
 - id: rescue-abandoned-paid-atlassian-connect-apps-take-over-move-
   name: Rescue abandoned paid Atlassian Connect apps (take over, move to Forge)
-  one_liner: 'Take over paid Marketplace apps whose owners stopped shipping before Connect support ends (2027-01-31):
-    offer each owner a revenue share with $0 upfront, transfer the listing through Atlassian, and have agents move
-    the app to Forge under the same listing, which keeps its customers and reviews and cuts Atlassian''s share from
-    25% to 0%.'
+  one_liner: 'Take over paid Marketplace apps whose owners stopped shipping before Connect support ends (2027-01-31): offer
+    each owner a revenue share with $0 upfront, transfer the listing through Atlassian, and have agents move the app to Forge
+    under the same listing, which keeps its customers and reviews and cuts Atlassian''s share from 25% to 0%.'
   structure: marketplace
   payer: Existing paying customers of the rescued apps, billed by Atlassian (Paid via Atlassian)
-  payment_terms: Atlassian pays partners monthly. Forge apps keep 100% up to $1M lifetime partner revenue; Connect
-    apps pay 25% since Oct 1, 2026 (https://developer.atlassian.com/market/faqs/pricing-payment-billing).
-  payment_evidence: 'Live Marketplace prices: Pivot Report $450/yr and GanttChart Project $1,650/yr at 25 users.
-    45 paid Connect apps with no release since the freeze hold 13,433 installs; 19 come from vendors that shipped
-    nothing at all since then (5,900 installs). Data: initiatives/scout/data/connect_rescue_targets.yaml.'
+  payment_terms: Atlassian pays partners monthly. Forge apps keep 100% up to $1M lifetime partner revenue; Connect apps pay
+    25% since Oct 1, 2026 (https://developer.atlassian.com/market/faqs/pricing-payment-billing).
+  payment_evidence: 'Live Marketplace prices: Pivot Report $450/yr and GanttChart Project $1,650/yr at 25 users. 45 paid Connect
+    apps with no release since the freeze hold 13,433 installs; 19 come from vendors that shipped nothing at all since then
+    (5,900 installs). Data: initiatives/scout/data/connect_rescue_targets.yaml.'
   est_annual_usd_low: 20000
   est_annual_usd_high: 300000
-  est_reasoning: List prices times installs put the 19 walked-away apps at $0.5-1.1M a year, but owners do not walk
-    away from that, so real revenue is lower. A portfolio of 5-10 rescued apps at $5-30k each is the working range.
+  est_reasoning: List prices times installs put the 19 walked-away apps at $0.5-1.1M a year, but owners do not walk away from
+    that, so real revenue is lower. A portfolio of 5-10 rescued apps at $5-30k each is the working range.
   crowding:
-    summary: No one found buying abandoned Connect apps; large acquirers buy proven apps. Each app's own niche is
-      contested (median 10 Forge alternatives), so customers drift away every month after Jan 31, 2027.
+    summary: No one found buying abandoned Connect apps; large acquirers buy proven apps. Each app's own niche is contested
+      (median 10 Forge alternatives), so customers drift away every month after Jan 31, 2027.
     competitor_count: 0
     oldest_competitor: null
     verdict: open
@@ -262,8 +251,8 @@ opportunities:
   - sign each transfer agreement and confirm Atlassian's transfer ticket (minutes per deal)
   capital_usd: 0
   days_to_first_dollar: 45
-  agent_work: Rank targets, draft offers, prepare transfer paperwork, migrate each app to Forge under the same listing,
-    run support, ship fixes.
+  agent_work: Rank targets, draft offers, prepare transfer paperwork, migrate each app to Forge under the same listing, run
+    support, ship fixes.
   llm_in_product: none
   adult_account_needed: true
   account_note: Partner agreement, payouts and transfer agreements sit with the LLC.
@@ -302,25 +291,23 @@ opportunities:
     via: chat:2026-12-14T16:20Z
 - id: rescue-shopify-apps-that-miss-the-q1-2027-deadlines-take-ove
   name: Rescue Shopify apps that miss the Q1 2027 deadlines (take over or co-migrate)
-  one_liner: 'Same play as the Atlassian rescue, in a store about ten times bigger: public Shopify apps still on
-    non-expiring offline tokens are delisted on 2027-01-01 and their API calls fail with 403 from 2027-04-01, script
-    tags stop running on 2027-03-01, and Gadget.dev goes offline on 2027-03-31. Owners who will not migrate get
-    a revenue share for handing the app over or for letting agents do the migration.'
+  one_liner: 'Same play as the Atlassian rescue, in a store about ten times bigger: public Shopify apps still on non-expiring
+    offline tokens are delisted on 2027-01-01 and their API calls fail with 403 from 2027-04-01, script tags stop running
+    on 2027-03-01, and Gadget.dev goes offline on 2027-03-31. Owners who will not migrate get a revenue share for handing
+    the app over or for letting agents do the migration.'
   structure: marketplace
   payer: Existing paying merchants of the rescued apps, billed through Shopify
-  payment_terms: Shopify pays partners for app charges; 0% revenue share on a partner's first $1M lifetime, then
-    15%.
-  payment_evidence: FE International puts simple utility Shopify apps at 1.8x-3.5x earnings in 2026 and established
-    apps at 4x-7x, so app revenue is real and transferable; a Spocket guide puts cumulative Shopify app developer
-    revenue above $1.5B.
+  payment_terms: Shopify pays partners for app charges; 0% revenue share on a partner's first $1M lifetime, then 15%.
+  payment_evidence: FE International puts simple utility Shopify apps at 1.8x-3.5x earnings in 2026 and established apps at
+    4x-7x, so app revenue is real and transferable; a Spocket guide puts cumulative Shopify app developer revenue above $1.5B.
   est_annual_usd_low: 30000
   est_annual_usd_high: 500000
-  est_reasoning: 17,145 app pages are listed; app removals already run near 6% of the store per quarter. If a few
-    dozen removed paid apps with merchants come over at $500-5,000 a month each, the range is reachable.
+  est_reasoning: 17,145 app pages are listed; app removals already run near 6% of the store per quarter. If a few dozen removed
+    paid apps with merchants come over at $500-5,000 a month each, the range is reachable.
   crowding:
-    summary: Shopify app M&A is active (PE roll-ups, saas.group, Acquire.com), but buyers target healthy apps at
-      multiples. Owners of apps facing a forced rewrite they will not do are a thinner niche, and a revenue share
-      with nothing upfront competes with selling for zero.
+    summary: Shopify app M&A is active (PE roll-ups, saas.group, Acquire.com), but buyers target healthy apps at multiples.
+      Owners of apps facing a forced rewrite they will not do are a thinner niche, and a revenue share with nothing upfront
+      competes with selling for zero.
     competitor_count: null
     oldest_competitor: null
     verdict: contested
@@ -331,8 +318,8 @@ opportunities:
   - sign each transfer agreement; Shopify Partner Support moves public apps on request
   capital_usd: 0
   days_to_first_dollar: 60
-  agent_work: Crawl the store weekly, diff it to catch delisted paid apps from Jan 1, find each developer's public
-    support contact, draft offers, migrate tokens, theme app extensions and Gadget backends, run support.
+  agent_work: Crawl the store weekly, diff it to catch delisted paid apps from Jan 1, find each developer's public support
+    contact, draft offers, migrate tokens, theme app extensions and Gadget backends, run support.
   llm_in_product: none
   adult_account_needed: true
   account_note: Partner account and payouts under the LLC.
@@ -340,8 +327,8 @@ opportunities:
   - delisted apps lose merchants fast
   - Shopify Partner Support decides transfers case by case
   - a buyer already past $1M lifetime pays 15% from day one
-  first_step: Finish the full crawl (running on GitHub Actions now), store every paid app's developer contact, then
-    diff the store on Jan 2 and weekly after to catch delisted apps and send offers within days.
+  first_step: Finish the full crawl (running on GitHub Actions now), store every paid app's developer contact, then diff the
+    store on Jan 2 and weekly after to catch delisted apps and send offers within days.
   sources:
   - https://community.shopify.dev/t/two-shopify-deadlines-land-9-weeks-apart-in-q1-2027-i-think-a-lot-of-apps-won-t-make-it-past-them/38711
   - https://witscode.com/blogs/shopify-script-tags-deadlines-2027
@@ -371,18 +358,18 @@ opportunities:
     via: chat:2026-12-14T16:40Z
 rejected:
 - name: Justin Sun Prize Lean formalization
-  reason: 'Killed 2026-12-14: every target taken. plby/lean-proofs holds 600+ Erdős proofs; 130 of 131 remaining
-    targets have competing Lean PRs, mostly since Sep 2026.'
+  reason: 'Killed 2026-12-14: every target taken. plby/lean-proofs holds 600+ Erdős proofs; 130 of 131 remaining targets have
+    competing Lean PRs, mostly since Sep 2026.'
   run_id: seed-chat-2026-12-14
   at: '2026-12-14T04:39:34Z'
 - name: Shopify App Store apps
-  reason: 'Crowded: 22,546 apps, median under $1k/month, top 1% take about 72% of revenue (RevenueHunt, Jun 2026);
-    app count grows about 28% a year.'
+  reason: 'Crowded: 22,546 apps, median under $1k/month, top 1% take about 72% of revenue (RevenueHunt, Jun 2026); app count
+    grows about 28% a year.'
   run_id: seed-chat-2026-12-14
   at: '2026-12-14T04:39:34Z'
 - name: IEEPA tariff refund referrals
-  reason: 'Crowded: Flexport, FedEx, DHL, Freight Right and Tariff Refund Agency all run refund programs; partner
-    programs want advisors with clients; about 41% already paid out.'
+  reason: 'Crowded: Flexport, FedEx, DHL, Freight Right and Tariff Refund Agency all run refund programs; partner programs
+    want advisors with clients; about 41% already paid out.'
   run_id: seed-chat-2026-12-14
   at: '2026-12-14T04:39:34Z'
 - name: Unclaimed business property research referrals (DMAX)
@@ -418,13 +405,13 @@ rejected:
   run_id: seed-chat-2026-12-14
   at: '2026-12-14T04:39:34Z'
 - name: DLA DIBBS automated bidding
-  reason: About 72% of parts on open DIBBS solicitations are restricted to approved sources (Sep 2026); bid software
-    (FedOpp, Cleat) already sells; fulfillment and CMMC/NIST paperwork.
+  reason: About 72% of parts on open DIBBS solicitations are restricted to approved sources (Sep 2026); bid software (FedOpp,
+    Cleat) already sells; fulfillment and CMMC/NIST paperwork.
   run_id: chat-2026-12-14-am
   at: '2026-12-14T11:14:39Z'
 - name: Business unclaimed-property recovery (finder)
-  reason: Crowded by KPMG, Crowe, apexanalytix, DMA and many finders; per-state registration (IL license with background
-    check); Ohio bars finders from contacting owners until funds sit 2 years; needs cold outreach.
+  reason: Crowded by KPMG, Crowe, apexanalytix, DMA and many finders; per-state registration (IL license with background check);
+    Ohio bars finders from contacting owners until funds sit 2 years; needs cold outreach.
   run_id: chat-2026-12-14-am
   at: '2026-12-14T11:14:39Z'
 - name: Bankruptcy court unclaimed funds finder
@@ -448,26 +435,26 @@ rejected:
   run_id: chat-2026-12-14-am
   at: '2026-12-14T11:14:39Z'
 - name: DOJ Antitrust Division whistleblower rewards (USPS-linked bid-rigging/price-fixing tips)
-  reason: 'Real money: launched July 2025, first award $1M (30% of a $3.28M EBLOCK fine) on 2026-01-29. But a tip
-    cannot be derived solely from public sources and must be independent knowledge not already known to DOJ/USPIS.
-    Public bid-data screens don''t qualify, so this is for insiders only. https://www.justi'
+  reason: 'Real money: launched July 2025, first award $1M (30% of a $3.28M EBLOCK fine) on 2026-01-29. But a tip cannot be
+    derived solely from public sources and must be independent knowledge not already known to DOJ/USPIS. Public bid-data screens
+    don''t qualify, so this is for insiders only. https://www.justi'
   run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
 - name: Customs/tariff-evasion False Claims Act qui tam built from import data
-  reason: 'Relator shares are large: about $9.75M on Ceratizit''s $54.4M (Dec 2025), and 17.5% of $549.5M Perfectus,
-    about $96M (May 2026). But it is crowded and slow. Qui tam filings hit a record 1,297 in FY2025 (980 in FY2024),
-    with the jump driven by the ''other'' category that includes customs. A data-mining '
+  reason: 'Relator shares are large: about $9.75M on Ceratizit''s $54.4M (Dec 2025), and 17.5% of $549.5M Perfectus, about
+    $96M (May 2026). But it is crowded and slow. Qui tam filings hit a record 1,297 in FY2025 (980 in FY2024), with the jump
+    driven by the ''other'' category that includes customs. A data-mining '
   run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
 - name: DOJ Fraud Whistleblower Incentive Program (WHIP)
-  reason: 'Launched 2026-10-20: $10k-30k fixed per tip that leads to criminal charges, $25M pool, individuals only
-    (no LLCs). The only payout so far ($10k) went to a reporter who did on-the-ground video reporting, not data
-    analysis. The obvious data source, the HHS Medicaid provider spending file released 2026'
+  reason: 'Launched 2026-10-20: $10k-30k fixed per tip that leads to criminal charges, $25M pool, individuals only (no LLCs).
+    The only payout so far ($10k) went to a reporter who did on-the-ground video reporting, not data analysis. The obvious
+    data source, the HHS Medicaid provider spending file released 2026'
   run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
 - name: Kwong v. US COVID-era IRS penalty/interest refunds
-  reason: Window closed 2026-07-10, and the IRS appealed on 2026-05-15. Every CPA firm pushed protective Form 843
-    claims before the deadline.
+  reason: Window closed 2026-07-10, and the IRS appealed on 2026-05-15. Every CPA firm pushed protective Form 843 claims before
+    the deadline.
   run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
 - name: CBP informant compensation (19 U.S.C. 1619)
@@ -476,25 +463,25 @@ rejected:
   run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
 - name: Zoom App Marketplace paid apps
-  reason: 'Monetization went live for US developers in Dec 2024 (15% commission, free tier required), so it is not
-    a new window. The marketplace has about 4,000 apps, there is no public payout data, and demand signals are weak:
-    the busiest developer-forum feature request has 23 replies.'
+  reason: 'Monetization went live for US developers in Dec 2024 (15% commission, free tier required), so it is not a new window.
+    The marketplace has about 4,000 apps, there is no public payout data, and demand signals are weak: the busiest developer-forum
+    feature request has 23 replies.'
   run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
 - name: monday.com marketplace apps
-  reason: 900+ apps (Feb 2026). No revenue share until $200k lifetime, then 85/15. Monetization has existed since
-    2022, so not a new window. The only payout evidence is one vendor-reposted case ($30k MRR across a portfolio).
-    Top feature requests have just 94-99 votes and are mostly core-product changes an app
+  reason: 900+ apps (Feb 2026). No revenue share until $200k lifetime, then 85/15. Monetization has existed since 2022, so
+    not a new window. The only payout evidence is one vendor-reposted case ($30k MRR across a portfolio). Top feature requests
+    have just 94-99 votes and are mostly core-product changes an app
   run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
 - name: Canva Premium Apps program
-  reason: New applications paused 2026-08-25. Payment is pay-per-use at rates negotiated case by case, and the App
-    Adoption Awards were sunset.
+  reason: New applications paused 2026-08-25. Payment is pay-per-use at rates negotiated case by case, and the App Adoption
+    Awards were sunset.
   run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
 - name: HubSpot Solutions Partner agent-activation bonus
-  reason: $1,000 per activated agent for the first 1,000 agents, ending 2026-12-31. Only the managing Solutions
-    Partner on a customer account qualifies, which means client sales.
+  reason: $1,000 per activated agent for the first 1,000 agents, ending 2026-12-31. Only the managing Solutions Partner on
+    a customer account qualifies, which means client sales.
   run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
 - name: Google Play 2026 fee and billing changes
@@ -502,18 +489,63 @@ rejected:
   run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
 - name: Atlassian Data Center to Cloud replacement apps
-  reason: 'Measured: 353 of the top 400 DC apps already ship Cloud versions; the rest are native features, admin-only
-    tools or relisted apps.'
+  reason: 'Measured: 353 of the top 400 DC apps already ship Cloud versions; the rest are native features, admin-only tools
+    or relisted apps.'
 - name: Atlassian Connect orphan replacements
-  reason: 'Measured: 45 paid stale Connect apps (13,433 installs) with a median of 10 Forge alternatives each; Atlassian
-    says over 95% of paid app seats already moved to Forge.'
+  reason: 'Measured: 45 paid stale Connect apps (13,433 installs) with a median of 10 Forge alternatives each; Atlassian says
+    over 95% of paid app seats already moved to Forge.'
 - name: AI PDF accessibility remediation for public entities (ADA Title II, 2027/2028)
-  reason: Real demand ($4-25/page, many city and county RFPs), but AWS publishes a remediation solution that brings
-    the cost to cents per page, and AI vendors already sell through Carahsoft and AWS Marketplace; sold through
-    RFP bids with per-bid submissions.
+  reason: Real demand ($4-25/page, many city and county RFPs), but AWS publishes a remediation solution that brings the cost
+    to cents per page, and AI vendors already sell through Carahsoft and AWS Marketplace; sold through RFP bids with per-bid
+    submissions.
 - name: Shopify apps orphaned by the Q1 2027 deadlines (expiring tokens 2027-01-01, script tags 2027-03-01)
-  reason: App removals rose to about 6% of the store per quarter, but the Shopify App Store has many alternatives
-    in every category.
+  reason: App removals rose to about 6% of the store per quarter, but the Shopify App Store has many alternatives in every
+    category.
+- name: JetBrains paid plugins stranded on old IDE builds
+  reason: 'Measured 2026-12-14: 1,204 paid/freemium plugins, 126 without a 2026.3 build, 37 of those with no upload in 9+
+    months; only 5 passed 10K downloads (JetForcer 342K, Mybatis Smart Code Help Pro 74K, OpenAPI Editor 48K, QmlEditor 31K,
+    Redis-Cli 14K). Transfers work (marketplace@jetbrains.com) but the pool is too small to run on its own.'
+- name: monday.com marketplace apps on retired API versions
+  reason: monday bills for apps, but a live marketplace app cannot be transferred to another developer account (open feature
+    request).
+- name: Wix App Market removed or retired apps
+  reason: Wix's removed-apps page lists 6 apps (newest 2024) and no dated forced migration was found; no documented paid-app
+    transfer.
+- name: Zendesk Marketplace apps and the 2027 token changes
+  reason: Marketplace developers had to adopt refresh tokens by 2026-01-31 (global clients enforced 2026-02-02), so that break
+    already happened; the 2027-04-30 API-token shutdown hits customers' own scripts and integrations, which is services work
+    with no transferable app revenue.
+- name: Freshworks Marketplace platform v2.3 and Node 18 deprecations
+  reason: Freshworks bills paid apps (80/20), but existing v2.3 and Node 18 apps keep running after the deprecations, so nothing
+    breaks.
+- name: Xero App Store apps facing the 2027-09-13 granular-scope deadline
+  reason: Real deadline, but Xero retired App Store billing (XASS) by 2026-06-30, so app revenue sits in each developer's
+    own billing and does not move with the app.
+- name: Unity Asset Store assets left on the Built-in Render Pipeline
+  reason: BiRP is deprecated in Unity 6.5 but supported through the Unity 6.7 LTS lifecycle (end of 2028); no near deadline,
+    and asset sales are one-time.
+- name: Craft CMS plugins facing Craft 6 on Laravel (GA March 2027)
+  reason: Craft 6 ships a Yii 2 adapter so Craft 5 plugins keep working, and Craft 5 gets long-term support for five years;
+    no forced break.
+- name: Fab (Unreal) code plugins that lag new engine versions
+  reason: Version churn is real (only the three latest engine versions accepted), but Fab sales are one-time and no paid-listing
+    transfer is documented.
+- name: Adobe Commerce Marketplace extensions delisted for no updates
+  reason: Adobe bills (85/15) and delists listings after 12 months without an update or 60 days after a minor release without
+    a compatible version, but 2.4.9 shipped 2026-05-12 so the next wave is mid-2027, the platform is shrinking, and no listing
+    transfer is documented. Park.
+- name: Shopware Store extensions broken by 6.7 (6.8 due 2027)
+  reason: Agencies already sell takeovers of extensions whose vendor stopped delivering (Sharpness Solutions), and the 6.8
+    date is not set. Park.
+- name: HubSpot Marketplace legacy apps (certification loss after September 2027)
+  reason: HubSpot apps bill customers directly, so there is no platform-billed revenue to transfer; co-migration only.
+- name: Clover App Market apps and token or device deadlines
+  reason: Clover bills for apps, but its expiring-token deadlines already passed (EU and Latin America 2025-12-31) and Gen
+    1 end-of-update only stops new installs.
+- name: Shutdown takeovers of paid SaaS announcing closure
+  reason: Shutdowns announced in the last 60 days are acquisitions (Lemon Squeezy, Rilo, Instant), lost platform access (GummySearch)
+    or AI app builders (Rocket.new, Anything); none could be kept alive by a revenue-share takeover, and products with real
+    revenue sell on Acquire.com instead.
 angles_last_used:
   615633d1fc: '2026-12-14T11:48:34Z'
 scans:
@@ -522,9 +554,9 @@ scans:
   angle: New money windows. Laws, court rulings, refund regimes, settlement funds, incent
   added: []
   rejected: 10
-  checked: 'About 20 searches on the new-money-window angle. Government programs: DOJ Antitrust whistleblower rewards
-    (Jul 2025, first $1M award Jan 2026), DOJ Fraud Whistleblower Incentive Program (Oct 2026), customs FCA qui
-    tam settlements and relator shares (Ceratizit, Perfectus, Royal Canadian Steel, Redi-Bag), DOJ FY2025 FCA statistics
-    (1,297 qui tams), Trade Fraud Task Force, CBP 19 USC 1619 informant pay, and a state whistleblower-law scan
-    (only Maryland bills, unconfirmed). Refund windows: Kwong v. US (closed 2026-07-10) and a generic scan for unconstitutional-tax
-    refunds. Incentive programs: util'
+  checked: 'About 20 searches on the new-money-window angle. Government programs: DOJ Antitrust whistleblower rewards (Jul
+    2025, first $1M award Jan 2026), DOJ Fraud Whistleblower Incentive Program (Oct 2026), customs FCA qui tam settlements
+    and relator shares (Ceratizit, Perfectus, Royal Canadian Steel, Redi-Bag), DOJ FY2025 FCA statistics (1,297 qui tams),
+    Trade Fraud Task Force, CBP 19 USC 1619 informant pay, and a state whistleblower-law scan (only Maryland bills, unconfirmed).
+    Refund windows: Kwong v. US (closed 2026-07-10) and a generic scan for unconstitutional-tax refunds. Incentive programs:
+    util'
