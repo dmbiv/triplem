@@ -232,6 +232,65 @@ opportunities:
   run_id: chat-2026-12-14-am
   angle: chat deep pass
   notion_page: 4360394d-f800-8168-a0c6-e0dbac8f6821
+- id: rescue-abandoned-paid-atlassian-connect-apps-take-over-move-
+  name: Rescue abandoned paid Atlassian Connect apps (take over, move to Forge)
+  one_liner: 'Take over paid Marketplace apps whose owners stopped shipping before Connect support ends (2027-01-31):
+    offer each owner a revenue share with $0 upfront, transfer the listing through Atlassian, and have agents move
+    the app to Forge under the same listing, which keeps its customers and reviews and cuts Atlassian''s share from
+    25% to 0%.'
+  structure: marketplace
+  payer: Existing paying customers of the rescued apps, billed by Atlassian (Paid via Atlassian)
+  payment_terms: Atlassian pays partners monthly. Forge apps keep 100% up to $1M lifetime partner revenue; Connect
+    apps pay 25% since Oct 1, 2026 (https://developer.atlassian.com/market/faqs/pricing-payment-billing).
+  payment_evidence: 'Live Marketplace prices: Pivot Report $450/yr and GanttChart Project $1,650/yr at 25 users.
+    45 paid Connect apps with no release since the freeze hold 13,433 installs; 19 come from vendors that shipped
+    nothing at all since then (5,900 installs). Data: initiatives/scout/data/connect_rescue_targets.yaml.'
+  est_annual_usd_low: 20000
+  est_annual_usd_high: 300000
+  est_reasoning: List prices times installs put the 19 walked-away apps at $0.5-1.1M a year, but owners do not walk
+    away from that, so real revenue is lower. A portfolio of 5-10 rescued apps at $5-30k each is the working range.
+  crowding:
+    summary: No one found buying abandoned Connect apps; large acquirers buy proven apps. Each app's own niche is
+      contested (median 10 Forge alternatives), so customers drift away every month after Jan 31, 2027.
+    competitor_count: 0
+    oldest_competitor: null
+    verdict: open
+  danny_one_time:
+  - Atlassian Marketplace partner profile under Waveletic LLC with payout bank details (adult account holder)
+  - approve one batch of offer emails to the walked-away vendors (agents draft them)
+  danny_recurring:
+  - sign each transfer agreement and confirm Atlassian's transfer ticket (minutes per deal)
+  capital_usd: 0
+  days_to_first_dollar: 45
+  agent_work: Rank targets, draft offers, prepare transfer paperwork, migrate each app to Forge under the same listing,
+    run support, ship fixes.
+  llm_in_product: none
+  adult_account_needed: true
+  account_note: Partner agreement, payouts and transfer agreements sit with the LLC.
+  risks:
+  - owners who walked away may not reply
+  - customers churn to alternatives after Jan 31, 2027
+  - some Connect features have no Forge equivalent
+  - apps that keep customer data on the vendor's servers need a data handover
+  first_step: Pull the 19 walked-away apps' recent reviews, pricing and public vendor contact, then draft one revenue-share
+    offer per vendor for Danny to approve as a batch.
+  sources:
+  - https://developer.atlassian.com/platform/marketplace/knowledge-base/transfering-apps-between-vendors
+  - https://developer.atlassian.com/platform/marketplace/listing-forge-successor-to-connect-apps
+  - https://developer.atlassian.com/market/faqs/pricing-payment-billing
+  - https://www.atlassian.com/blog/developer/getting-ready-for-connect-end-of-support
+  scores:
+    money: 3
+    evidence: 4
+    openness: 4
+    autonomy: 3
+    speed: 3
+  score: 3.45
+  status: new
+  found: '2026-12-14T12:44:12Z'
+  run_id: chat-2026-12-14-rescue
+  angle: 'chat: measured Connect data'
+  notion_page: null
 rejected:
 - name: Justin Sun Prize Lean formalization
   reason: 'Killed 2026-12-14: every target taken. plby/lean-proofs holds 600+ Erdős proofs; 130 of 131 remaining
