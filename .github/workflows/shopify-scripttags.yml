@@ -1,0 +1,79 @@
+# Shopify rescue: which apps still load through script tags (they stop running on storefronts 2027-03-01).
+# LLM-free. One homepage GET per site in the Tranco top 1M; Shopify storefronts list installed apps' script tags.
+name: shopify-scripttags
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "sample = 20k domains in one job; full = top 1M in four shards"
+        type: choice
+        default: sample
+        options: [sample, full]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: triplem-shopify-scripttags
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        offset: [0, 250000, 500000, 750000]
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event.inputs.mode == 'full' || matrix.offset == 0
+      - uses: actions/setup-python@v5
+        if: github.event.inputs.mode == 'full' || matrix.offset == 0
+        with:
+          python-version: "3.11"
+      - run: pip install aiohttp aiodns pyyaml
+        if: github.event.inputs.mode == 'full' || matrix.offset == 0
+      - name: Scan
+        if: github.event.inputs.mode == 'full' || matrix.offset == 0
+        run: |
+          if [ "${{ github.event.inputs.mode }}" = "full" ]; then COUNT=250000; else COUNT=20000; fi
+          python -m initiatives.shopify_rescue.scripttags scan --offset ${{ matrix.offset }} --count $COUNT --concurrency 200
+      - uses: actions/upload-artifact@v4
+        if: github.event.inputs.mode == 'full' || matrix.offset == 0
+        with:
+          name: shard-${{ matrix.offset }}
+          path: initiatives/shopify_rescue/data/scripttags/
+
+  summarize:
+    needs: scan
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pyyaml
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/shards
+      - name: Merge and summarize
+        run: |
+          mkdir -p initiatives/shopify_rescue/data/scripttags
+          find /tmp/shards -name 'shard_*.json.gz' -exec cp {} initiatives/shopify_rescue/data/scripttags/ \;
+          python -m initiatives.shopify_rescue.scripttags summarize
+      - name: Commit
+        run: |
+          git config user.name "triplem-shopify-scripttags"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add initiatives/shopify_rescue/data/
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "shopify-rescue: script tag scan $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4; do
+            if git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            sleep $((i * 5))
+          done
+          exit 1
