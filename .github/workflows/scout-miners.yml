@@ -64,7 +64,7 @@ jobs:
       - name: Kalshi maker incentives (public market data only; read-only)
         if: env.ONLY == 'kalshi'
         timeout-minutes: 90
-        run: python -m initiatives.scout.miners.kalshi_incentives
+        run: python -m initiatives.scout.miners.kalshi_incentives --resnap 25
       - name: Commit miner data
         run: |
           git config user.name "triplem-scout-miners"

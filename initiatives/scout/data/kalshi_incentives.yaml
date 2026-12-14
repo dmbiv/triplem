@@ -1,49 +1,75 @@
 pulled_at: '2026-12-14T21:09:12.581332+00:00'
-programs_total: 1000
-programs_by_type:
-  liquidity: 1000
+programs_seen: 1000
+programs_by_kind:
+  liquidity/series_lip: 984
+  liquidity/new_event: 16
 live_liquidity_programs: 1000
-with_order_book: 910
-liquidity_rewards_usd_per_day: 3936005.11
-reward_field_used:
-  period_reward: 1000
-target_field_used:
-  target_size_fp: 1000
+reward_unit_note: period_reward is centi-cents (1,000,000 = $100), matching Kalshi's $100 help example
+liquidity_rewards_usd_per_day: 39362.17
+liquidity_rewards_usd_per_year_at_this_rate: 14367192
+programs_not_qualifying_now: 96
+usd_per_day_in_programs_not_qualifying_now: 4095.77
 by_category:
   Politics:
     programs: 213
-    usd_per_day: 1780282.0
+    usd_per_day: 17802.59
+    unqualified_usd_per_day: 1272.0
   Entertainment:
     programs: 123
-    usd_per_day: 1088517.7
+    usd_per_day: 10885.12
+    unqualified_usd_per_day: 1628.57
   Financials:
     programs: 280
-    usd_per_day: 407118.79
+    usd_per_day: 4072.23
+    unqualified_usd_per_day: 42.87
   Economics:
     programs: 94
-    usd_per_day: 207634.84
+    usd_per_day: 2076.58
+    unqualified_usd_per_day: 385.77
   Science and Technology:
     programs: 97
-    usd_per_day: 157448.24
+    usd_per_day: 1574.86
+    unqualified_usd_per_day: 445.03
   Climate and Weather:
     programs: 97
-    usd_per_day: 138571.43
+    usd_per_day: 1386.13
+    unqualified_usd_per_day: 42.87
   Elections:
     programs: 54
-    usd_per_day: 94285.71
+    usd_per_day: 943.02
+    unqualified_usd_per_day: 242.91
   Sports:
     programs: 42
-    usd_per_day: 62146.92
-crowding_median: 3.9
-crowding_p25: 0.95
-crowding_p75: 13.34
-uncontested_programs: 136
-uncontested_usd_per_day: 497491.39
-naive_usd_per_day_if_joined_everywhere: 464012.56
-capital_to_join_everywhere: 874443.0
-dlp_programs:
-  bidding_periods: []
-  incentivized_series: []
+    usd_per_day: 621.64
+    unqualified_usd_per_day: 35.75
+static_plan_note: 'Our plan per side: fill an empty side at 1c, else improve the best bid by one tick if that does not cross,
+  else join. Static: assumes nobody reacts. Upper bound.'
+static_plan_usd_per_day_all: 18635.28
+static_plan_capital_all: 972143.0
+return_buckets:
+  <0.5%/day:
+    programs: 407
+    our_usd_day: 60.41
+    capital: 403089.0
+  0.5-2%/day:
+    programs: 390
+    our_usd_day: 4776.38
+    capital: 377994.0
+  2-10%/day:
+    programs: 123
+    our_usd_day: 5586.91
+    capital: 115510.0
+  '>=10%/day':
+    programs: 80
+    our_usd_day: 8211.58
+    capital: 75550.0
+plan_mix_yes_side:
+  improve one tick: 427
+  join best: 502
+  fill empty side: 71
+resnap_minutes: null
+resnap_checked: 0
+resnap_still_thin: 0
 sample_programs:
 - discount_factor_bps: 5000
   end_date: '2026-12-20T05:00:00Z'
@@ -71,1217 +97,1844 @@ sample_programs:
   series_ticker: KXRIVNA
   start_date: '2026-12-14T21:01:27Z'
   target_size_fp: '1000.00'
-- discount_factor_bps: 5000
-  end_date: '2026-12-20T05:00:00Z'
-  event_ticker: KXRIVNA-28JANDELIVB
-  id: b0a4b639-18f8-4747-81af-5a140188c4bd
-  incentive_description: new_event
-  incentive_type: liquidity
-  market_id: 01a270f4-ac14-7080-9a3d-5a9323323a46
-  market_ticker: KXRIVNA-28JANDELIVB-115000
-  paid_out: false
-  period_reward: 1000000
-  series_ticker: KXRIVNA
-  start_date: '2026-12-14T21:01:27Z'
-  target_size_fp: '1000.00'
-top_by_naive_usd_day:
-- ticker: KXHORMUZWEEKLY-26DEC13-T17
-  series: KXHORMUZWEEKLY
-  category: Politics
-  title: 'Will there be more than 17 transit calls through the Strait of Hormuz from Dec 7, 2026 to '
-  reward_per_day: 10588.24
-  period_days: 1.42
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 6967.77
-  open_interest: 9299.67
-  best_yes_bid: 0.4
-  best_no_bid: 0.59
-  spread: 0.01
-  depth_near_best_yes: 2.0
-  depth_near_best_no: 12.92
-  crowding: 0.0
-  capital_for_target: 990.0
-  naive_share: 0.987
-  naive_usd_day: 10453.18
-  naive_daily_return: 10.5588
-- ticker: KXBABELMANDEBWEEKLY-26DEC13-T185
-  series: KXBABELMANDEBWEEKLY
-  category: Politics
-  title: Will there be more than 185 transit calls through the Bab el-Mandeb Strait from Dec 7, 202
-  reward_per_day: 10588.24
-  period_days: 1.42
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 7221.56
-  open_interest: 17572.95
-  best_yes_bid: 0.44
-  best_no_bid: 0.37
-  spread: 0.19
-  depth_near_best_yes: 107.0
-  depth_near_best_no: 82.0
-  crowding: 0.08
-  capital_for_target: 810.0
-  naive_share: 0.903
-  naive_usd_day: 9564.8
-  naive_daily_return: 11.8084
-- ticker: KXHORMUZPEAK-26DEC20-T7
-  series: KXHORMUZPEAK
-  category: Politics
-  title: Will the highest single-day number of transit calls through the Strait of Hormuz be more t
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 1196.86
-  open_interest: 4036.08
-  best_yes_bid: 0.15
-  best_no_bid: 0.75
-  spread: 0.1
-  depth_near_best_yes: 11.07
-  depth_near_best_no: 62.72
-  crowding: 0.01
-  capital_for_target: 900.0
-  naive_share: 0.941
-  naive_usd_day: 9409.82
-  naive_daily_return: 10.4554
-- ticker: KXHORMUZMAX-26DEC20-DEC14
-  series: KXHORMUZMAX
-  category: Politics
-  title: Will December 14 be the day with the most transit calls through the Strait of Hormuz (12/1
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 3256.03
-  open_interest: 2712.05
-  best_yes_bid: 0.39
-  best_no_bid: 0.38
-  spread: 0.23
-  depth_near_best_yes: 114.64
-  depth_near_best_no: 10.0
-  crowding: 0.01
-  capital_for_target: 770.0
-  naive_share: 0.897
-  naive_usd_day: 8971.51
-  naive_daily_return: 11.6513
-- ticker: KXTRUMPNOMNUM-26DEC13-T1
-  series: KXTRUMPNOMNUM
-  category: Politics
-  title: Will there be at least 1 presidential nomination sent to the Senate in the week of Dec 13,
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 85.28
-  open_interest: 977.49
-  best_yes_bid: 0.3
-  best_no_bid: 0.67
-  spread: 0.03
-  depth_near_best_yes: 342.27
-  depth_near_best_no: 109.0
-  crowding: 0.11
-  capital_for_target: 970.0
-  naive_share: 0.745
-  naive_usd_day: 7450.07
-  naive_daily_return: 7.6805
-- ticker: KXHORMUZPEAK-26DEC20-T4
-  series: KXHORMUZPEAK
-  category: Politics
-  title: Will the highest single-day number of transit calls through the Strait of Hormuz be more t
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 729.03
-  open_interest: 709.41
-  best_yes_bid: 0.77
-  best_no_bid: 0.14
-  spread: 0.09
-  depth_near_best_yes: 95.82
-  depth_near_best_no: 451.71
-  crowding: 0.1
-  capital_for_target: 910.0
-  naive_share: 0.689
-  naive_usd_day: 6888.43
-  naive_daily_return: 7.5697
+top_by_our_usd_day:
 - ticker: KXPANAMAWEEKLY-26DEC13-T193
   series: KXPANAMAWEEKLY
   category: Politics
   title: Will there be more than 193 transit calls through the Panama Canal from Dec 7, 2026 to Dec
-  reward_per_day: 14823.53
+  kind: series_lip
+  reward_per_day: 148.24
   period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
   target_size: 1000.0
   discount_bps: 5000.0
-  volume_24h: 367.44
-  open_interest: 465.44
   best_yes_bid: 0.41
   best_no_bid: 0.55
   spread: 0.04
-  depth_near_best_yes: 2.0
-  depth_near_best_no: 1228.88
-  crowding: 0.0
-  capital_for_target: 960.0
-  naive_share: 0.449
-  naive_usd_day: 6650.66
-  naive_daily_return: 6.9278
-- ticker: KXSUEZWEEKLY-26DEC13-T315
-  series: KXSUEZWEEKLY
-  category: Politics
-  title: Will there be more than 315 transit calls through the Suez Canal from Dec 7, 2026 to Dec 1
-  reward_per_day: 10588.24
-  period_days: 1.42
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 1521.62
-  open_interest: 3307.86
-  best_yes_bid: 0.48
-  best_no_bid: 0.4
-  spread: 0.12
-  depth_near_best_yes: 606.51
-  depth_near_best_no: 339.06
-  crowding: 0.34
-  capital_for_target: 880.0
-  naive_share: 0.622
-  naive_usd_day: 6590.83
-  naive_daily_return: 7.4896
-- ticker: KXPANAMAWEEKLY-26DEC13-T190
-  series: KXPANAMAWEEKLY
-  category: Politics
-  title: Will there be more than 190 transit calls through the Panama Canal from Dec 7, 2026 to Dec
-  reward_per_day: 10588.24
-  period_days: 1.42
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 907.24
-  open_interest: 3910.46
-  best_yes_bid: 0.75
-  best_no_bid: 0.22
-  spread: 0.03
-  depth_near_best_yes: 103.0
-  depth_near_best_no: 671.91
-  crowding: 0.1
-  capital_for_target: 970.0
-  naive_share: 0.598
-  naive_usd_day: 6333.02
-  naive_daily_return: 6.5289
-- ticker: KXPANAMAWEEKLY-26DEC13-T195
-  series: KXPANAMAWEEKLY
-  category: Politics
-  title: Will there be more than 195 transit calls through the Panama Canal from Dec 7, 2026 to Dec
-  reward_per_day: 10588.24
-  period_days: 1.42
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 3716.76
-  open_interest: 3420.6
-  best_yes_bid: 0.21
-  best_no_bid: 0.74
-  spread: 0.05
-  depth_near_best_yes: 676.8
-  depth_near_best_no: 22.0
-  crowding: 0.02
-  capital_for_target: 950.0
-  naive_share: 0.596
-  naive_usd_day: 6314.55
-  naive_daily_return: 6.6469
+  yes_depth: 4087.06
+  no_depth: 4527.88
+  qualifies_now: true
+  plan: YES improve one tick @0.42; NO improve one tick @0.56
+  our_share: 1.0
+  our_usd_day: 148.24
+  capital: 980.0
+  return_per_day: 0.1513
+  volume_24h: 367.44
+  open_interest: 465.44
 - ticker: KXSUEZWEEKLY-26DEC13-T320
   series: KXSUEZWEEKLY
   category: Politics
   title: Will there be more than 320 transit calls through the Suez Canal from Dec 7, 2026 to Dec 1
-  reward_per_day: 10588.24
+  kind: series_lip
+  reward_per_day: 105.88
   period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
   target_size: 1000.0
   discount_bps: 5000.0
-  volume_24h: 823.94
-  open_interest: 4009.4
   best_yes_bid: 0.39
   best_no_bid: 0.53
   spread: 0.08
-  depth_near_best_yes: 991.93
-  depth_near_best_no: 497.86
-  crowding: 0.5
-  capital_for_target: 920.0
-  naive_share: 0.502
-  naive_usd_day: 5315.57
-  naive_daily_return: 5.7778
-- ticker: KXSUEZWEEKLY-26DEC20-T310
-  series: KXSUEZWEEKLY
+  yes_depth: 6659.93
+  no_depth: 37260.88
+  qualifies_now: true
+  plan: YES improve one tick @0.40; NO improve one tick @0.54
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 940.0
+  return_per_day: 0.1126
+  volume_24h: 823.94
+  open_interest: 4009.4
+- ticker: KXHORMUZMAX-26DEC13-DEC13
+  series: KXHORMUZMAX
   category: Politics
-  title: 'Will there be more than 310 transit calls through the Suez Canal from Dec 14, 2026 to Dec '
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 1712.76
-  open_interest: 628.81
-  best_yes_bid: 0.6
-  best_no_bid: 0.36
-  spread: 0.04
-  depth_near_best_yes: 945.9
-  depth_near_best_no: 983.0
-  crowding: 0.95
-  capital_for_target: 960.0
-  naive_share: 0.504
-  naive_usd_day: 5042.86
-  naive_daily_return: 5.253
-- ticker: KXBABELMANDEBWEEKLY-26DEC13-T175
-  series: KXBABELMANDEBWEEKLY
-  category: Politics
-  title: Will there be more than 175 transit calls through the Bab el-Mandeb Strait from Dec 7, 202
-  reward_per_day: 10588.24
+  title: Will December 13 be the day with the most transit calls through the Strait of Hormuz (12/7
+  kind: series_lip
+  reward_per_day: 105.88
   period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
   target_size: 1000.0
   discount_bps: 5000.0
-  volume_24h: 8476.73
-  open_interest: 15141.19
-  best_yes_bid: 0.79
-  best_no_bid: 0.15
-  spread: 0.06
-  depth_near_best_yes: 136.0
-  depth_near_best_no: 1339.17
-  crowding: 0.14
-  capital_for_target: 940.0
-  naive_share: 0.428
-  naive_usd_day: 4526.49
-  naive_daily_return: 4.8154
-- ticker: KXHORMUZWEEKLY-26DEC13-T18
+  best_yes_bid: 0.07
+  best_no_bid: 0.88
+  spread: 0.05
+  yes_depth: 47791.45
+  no_depth: 8292.38
+  qualifies_now: true
+  plan: YES improve one tick @0.08; NO improve one tick @0.89
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 970.0
+  return_per_day: 0.1092
+  volume_24h: 3363.81
+  open_interest: 10203.71
+- ticker: KXHORMUZWEEKLY-26DEC13-T12
   series: KXHORMUZWEEKLY
   category: Politics
-  title: 'Will there be more than 18 transit calls through the Strait of Hormuz from Dec 7, 2026 to '
-  reward_per_day: 10588.24
+  title: 'Will there be more than 12 transit calls through the Strait of Hormuz from Dec 7, 2026 to '
+  kind: series_lip
+  reward_per_day: 105.88
   period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
   target_size: 1000.0
   discount_bps: 5000.0
-  volume_24h: 2842.39
-  open_interest: 5675.01
-  best_yes_bid: 0.35
-  best_no_bid: 0.61
-  spread: 0.04
-  depth_near_best_yes: 1470.5
-  depth_near_best_no: 111.86
-  crowding: 0.11
-  capital_for_target: 960.0
-  naive_share: 0.405
-  naive_usd_day: 4285.87
-  naive_daily_return: 4.4644
-- ticker: KXBABELMANDEBWEEKLY-26DEC13-T180
-  series: KXBABELMANDEBWEEKLY
-  category: Politics
-  title: Will there be more than 180 transit calls through the Bab el-Mandeb Strait from Dec 7, 202
-  reward_per_day: 10588.24
-  period_days: 1.42
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 1027.72
-  open_interest: 19363.92
-  best_yes_bid: 0.62
-  best_no_bid: 0.26
-  spread: 0.12
-  depth_near_best_yes: 99.77
-  depth_near_best_no: 1476.28
-  crowding: 0.1
-  capital_for_target: 880.0
-  naive_share: 0.404
-  naive_usd_day: 4275.86
-  naive_daily_return: 4.8589
-- ticker: KXTRUMPVH-26DEC18-T36.9
-  series: KXTRUMPVH
-  category: Politics
-  title: 'Will Donald Trump''s VoteHub approval polling average be above 36.9% at 10:00 AM ET on Dec '
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 5510.03
-  open_interest: 4206.06
-  best_yes_bid: 0.13
-  best_no_bid: 0.84
+  best_yes_bid: 0.95
+  best_no_bid: 0.02
   spread: 0.03
-  depth_near_best_yes: 1325.0
-  depth_near_best_no: 1352.13
-  crowding: 1.32
-  capital_for_target: 970.0
-  naive_share: 0.425
-  naive_usd_day: 4251.47
-  naive_daily_return: 4.383
-- ticker: KXBABELMANDEBWEEKLY-26DEC13-T190
-  series: KXBABELMANDEBWEEKLY
+  yes_depth: 5583.76
+  no_depth: 2096.0
+  qualifies_now: true
+  plan: YES improve one tick @0.96; NO improve one tick @0.03
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 990.0
+  return_per_day: 0.107
+  volume_24h: 12.0
+  open_interest: 17517.33
+- ticker: KXHORMUZWEEKLY-26DEC13-T15
+  series: KXHORMUZWEEKLY
   category: Politics
-  title: Will there be more than 190 transit calls through the Bab el-Mandeb Strait from Dec 7, 202
-  reward_per_day: 10588.24
+  title: 'Will there be more than 15 transit calls through the Strait of Hormuz from Dec 7, 2026 to '
+  kind: series_lip
+  reward_per_day: 105.88
   period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
   target_size: 1000.0
   discount_bps: 5000.0
-  volume_24h: 653.23
-  open_interest: 8855.06
-  best_yes_bid: 0.14
-  best_no_bid: 0.85
-  spread: 0.01
-  depth_near_best_yes: 1557.75
-  depth_near_best_no: 982.02
-  crowding: 0.98
-  capital_for_target: 990.0
-  naive_share: 0.391
-  naive_usd_day: 4139.67
-  naive_daily_return: 4.1815
+  best_yes_bid: 0.66
+  best_no_bid: 0.3
+  spread: 0.04
+  yes_depth: 4235.9800000000005
+  no_depth: 10008.75
+  qualifies_now: true
+  plan: YES improve one tick @0.67; NO improve one tick @0.31
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 980.0
+  return_per_day: 0.108
+  volume_24h: 3180.6
+  open_interest: 8221.83
 - ticker: KXHORMUZMAX-26DEC13-DEC07
   series: KXHORMUZMAX
   category: Politics
   title: 'Will December 7 be the day with the most transit calls through the Strait of Hormuz (12/7 '
-  reward_per_day: 10588.24
+  kind: series_lip
+  reward_per_day: 105.88
   period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
   target_size: 1000.0
   discount_bps: 5000.0
-  volume_24h: 5945.93
-  open_interest: 7754.29
   best_yes_bid: 0.7
   best_no_bid: 0.27
   spread: 0.03
-  depth_near_best_yes: 1670.04
-  depth_near_best_no: 126.0
-  crowding: 0.13
-  capital_for_target: 970.0
-  naive_share: 0.375
-  naive_usd_day: 3965.57
-  naive_daily_return: 4.0882
-- ticker: KXHORMUZWEEKLY-26DEC20-T17
-  series: KXHORMUZWEEKLY
-  category: Politics
-  title: Will there be more than 17 transit calls through the Strait of Hormuz from Dec 14, 2026 to
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 489.0
-  open_interest: 529.43
-  best_yes_bid: 0.56
-  best_no_bid: 0.43
-  spread: 0.01
-  depth_near_best_yes: 1541.52
-  depth_near_best_no: 3.0
-  crowding: 0.0
-  capital_for_target: 990.0
-  naive_share: 0.393
-  naive_usd_day: 3934.65
-  naive_daily_return: 3.9744
-- ticker: KXSUEZWEEKLY-26DEC20-T320
-  series: KXSUEZWEEKLY
-  category: Politics
-  title: 'Will there be more than 320 transit calls through the Suez Canal from Dec 14, 2026 to Dec '
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 1374.44
-  open_interest: 2322.04
-  best_yes_bid: 0.39
-  best_no_bid: 0.6
-  spread: 0.01
-  depth_near_best_yes: 1546.8
-  depth_near_best_no: 1248.01
-  crowding: 1.25
-  capital_for_target: 990.0
-  naive_share: 0.393
-  naive_usd_day: 3926.5
-  naive_daily_return: 3.9662
-- ticker: KXACTBLUETOP-26DEC18-AOCA
-  series: KXACTBLUETOP
-  category: Politics
-  title: Will Alexandria Ocasio-Cortez be the top ActBlue fundraiser on Dec 18 at 10:00 AM ET?
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 19002.79
-  open_interest: 36216.43
-  best_yes_bid: 0.77
-  best_no_bid: 0.22
-  spread: 0.01
-  depth_near_best_yes: 858.53
-  depth_near_best_no: 1559.18
-  crowding: 0.86
-  capital_for_target: 990.0
-  naive_share: 0.391
-  naive_usd_day: 3907.5
-  naive_daily_return: 3.947
-- ticker: KXSUEZWEEKLY-26DEC13-T310
-  series: KXSUEZWEEKLY
-  category: Politics
-  title: Will there be more than 310 transit calls through the Suez Canal from Dec 7, 2026 to Dec 1
-  reward_per_day: 10588.24
-  period_days: 1.42
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 1262.62
-  open_interest: 5462.64
-  best_yes_bid: 0.66
-  best_no_bid: 0.2
-  spread: 0.14
-  depth_near_best_yes: 1296.39
-  depth_near_best_no: 1859.79
-  crowding: 1.3
-  capital_for_target: 860.0
-  naive_share: 0.35
-  naive_usd_day: 3702.45
-  naive_daily_return: 4.3052
-- ticker: KXHORMUZPEAK-26DEC13-T8
-  series: KXHORMUZPEAK
-  category: Politics
-  title: Will the highest single-day number of transit calls through the Strait of Hormuz be more t
-  reward_per_day: 10588.24
-  period_days: 1.42
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 1132.0
-  open_interest: 2373.18
-  best_yes_bid: 0.12
-  best_no_bid: 0.81
-  spread: 0.07
-  depth_near_best_yes: 1876.0
-  depth_near_best_no: 1153.12
-  crowding: 1.15
-  capital_for_target: 930.0
-  naive_share: 0.348
-  naive_usd_day: 3681.58
-  naive_daily_return: 3.9587
-- ticker: KXHORMUZWEEKLY-26DEC20-T20
-  series: KXHORMUZWEEKLY
-  category: Politics
-  title: Will there be more than 20 transit calls through the Strait of Hormuz from Dec 14, 2026 to
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 0.0
-  open_interest: 502.91
-  best_yes_bid: 0.33
-  best_no_bid: 0.66
-  spread: 0.01
-  depth_near_best_yes: 1775.0
-  depth_near_best_no: 30.0
-  crowding: 0.03
-  capital_for_target: 990.0
-  naive_share: 0.36
-  naive_usd_day: 3603.6
-  naive_daily_return: 3.64
-- ticker: KXBABELMANDEBWEEKLY-26DEC20-T195
-  series: KXBABELMANDEBWEEKLY
-  category: Politics
-  title: Will there be more than 195 transit calls through the Bab el-Mandeb Strait from Dec 14, 20
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 750.35
-  open_interest: 677.83
-  best_yes_bid: 0.26
-  best_no_bid: 0.72
-  spread: 0.02
-  depth_near_best_yes: 1631.85
-  depth_near_best_no: 1802.8999999999999
-  crowding: 1.63
-  capital_for_target: 980.0
-  naive_share: 0.357
-  naive_usd_day: 3567.73
-  naive_daily_return: 3.6405
-- ticker: KXSUEZWEEKLY-26DEC20-T305
-  series: KXSUEZWEEKLY
-  category: Politics
-  title: 'Will there be more than 305 transit calls through the Suez Canal from Dec 14, 2026 to Dec '
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 765.06
-  open_interest: 209.47
-  best_yes_bid: 0.71
-  best_no_bid: 0.23
-  spread: 0.06
-  depth_near_best_yes: 1169.9
-  depth_near_best_no: 1805.99
-  crowding: 1.17
-  capital_for_target: 940.0
-  naive_share: 0.356
-  naive_usd_day: 3563.8
-  naive_daily_return: 3.7913
+  yes_depth: 10341.04
+  no_depth: 17328.64
+  qualifies_now: true
+  plan: YES improve one tick @0.71; NO improve one tick @0.28
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 990.0
+  return_per_day: 0.107
+  volume_24h: 5945.93
+  open_interest: 7754.29
 - ticker: KXSUEZWEEKLY-26DEC13-T330
   series: KXSUEZWEEKLY
   category: Politics
   title: Will there be more than 330 transit calls through the Suez Canal from Dec 7, 2026 to Dec 1
-  reward_per_day: 10588.24
+  kind: series_lip
+  reward_per_day: 105.88
   period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
   target_size: 1000.0
   discount_bps: 5000.0
-  volume_24h: 1349.48
-  open_interest: 11122.28
   best_yes_bid: 0.15
   best_no_bid: 0.61
   spread: 0.24
-  depth_near_best_yes: 1981.68
-  depth_near_best_no: 120.0
-  crowding: 0.12
-  capital_for_target: 760.0
-  naive_share: 0.335
-  naive_usd_day: 3551.1
-  naive_daily_return: 4.6725
-- ticker: KXTRUMPPHOTO-26DEC20-4
-  series: KXTRUMPPHOTO
-  category: Politics
-  title: Will the number of distinct days with a Getty Images editorial photo of Trump be exactly 4
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 883.86
-  open_interest: 883.82
-  best_yes_bid: 0.22
-  best_no_bid: 0.77
-  spread: 0.01
-  depth_near_best_yes: 688.18
-  depth_near_best_no: 1885.01
-  crowding: 0.69
-  capital_for_target: 990.0
-  naive_share: 0.347
-  naive_usd_day: 3466.19
-  naive_daily_return: 3.5012
-- ticker: KXHORMUZWEEKLY-26DEC13-T20
-  series: KXHORMUZWEEKLY
-  category: Politics
-  title: 'Will there be more than 20 transit calls through the Strait of Hormuz from Dec 7, 2026 to '
-  reward_per_day: 10588.24
-  period_days: 1.42
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 10866.95
-  open_interest: 9757.91
-  best_yes_bid: 0.15
-  best_no_bid: 0.78
-  spread: 0.07
-  depth_near_best_yes: 1158.31
-  depth_near_best_no: 2137.33
-  crowding: 1.16
-  capital_for_target: 930.0
-  naive_share: 0.319
-  naive_usd_day: 3374.92
-  naive_daily_return: 3.6289
-- ticker: KXSUEZWEEKLY-26DEC20-T315
-  series: KXSUEZWEEKLY
-  category: Politics
-  title: 'Will there be more than 315 transit calls through the Suez Canal from Dec 14, 2026 to Dec '
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 0.0
-  open_interest: 160.56
-  best_yes_bid: 0.48
-  best_no_bid: 0.46
-  spread: 0.06
-  depth_near_best_yes: 2057.26
-  depth_near_best_no: 1181.01
-  crowding: 1.18
-  capital_for_target: 940.0
-  naive_share: 0.327
-  naive_usd_day: 3270.9
-  naive_daily_return: 3.4797
-- ticker: KXHORMUZPEAK-26DEC13-T5
-  series: KXHORMUZPEAK
-  category: Politics
-  title: Will the highest single-day number of transit calls through the Strait of Hormuz be more t
-  reward_per_day: 10588.24
-  period_days: 1.42
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 617.67
-  open_interest: 4539.02
-  best_yes_bid: 0.56
-  best_no_bid: 0.38
-  spread: 0.06
-  depth_near_best_yes: 102.0
-  depth_near_best_no: 2266.6400000000003
-  crowding: 0.1
-  capital_for_target: 940.0
-  naive_share: 0.306
-  naive_usd_day: 3241.32
-  naive_daily_return: 3.4482
-- ticker: KXBABELMANDEBWEEKLY-26DEC13-T195
-  series: KXBABELMANDEBWEEKLY
-  category: Politics
-  title: Will there be more than 195 transit calls through the Bab el-Mandeb Strait from Dec 7, 202
-  reward_per_day: 10588.24
-  period_days: 1.42
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 1489.0
-  open_interest: 20657.03
-  best_yes_bid: 0.07
-  best_no_bid: 0.92
-  spread: 0.01
-  depth_near_best_yes: 2292.05
-  depth_near_best_no: 1411.0
-  crowding: 1.41
-  capital_for_target: 990.0
-  naive_share: 0.304
-  naive_usd_day: 3216.3
-  naive_daily_return: 3.2488
-- ticker: KXBABELMANDEBWEEKLY-26DEC20-T175
-  series: KXBABELMANDEBWEEKLY
-  category: Politics
-  title: Will there be more than 175 transit calls through the Bab el-Mandeb Strait from Dec 14, 20
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 0.0
-  open_interest: 31.0
-  best_yes_bid: 0.77
-  best_no_bid: 0.21
-  spread: 0.02
-  depth_near_best_yes: 1818.45
-  depth_near_best_no: 2278.95
-  crowding: 1.82
-  capital_for_target: 980.0
-  naive_share: 0.305
-  naive_usd_day: 3049.76
-  naive_daily_return: 3.112
-- ticker: KXHORMUZWEEKLY-26DEC13-T21
-  series: KXHORMUZWEEKLY
-  category: Politics
-  title: 'Will there be more than 21 transit calls through the Strait of Hormuz from Dec 7, 2026 to '
-  reward_per_day: 14823.53
-  period_days: 1.42
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 137.64
-  open_interest: 3944.17
-  best_yes_bid: 0.11
-  best_no_bid: 0.88
-  spread: 0.01
-  depth_near_best_yes: 1370.0
-  depth_near_best_no: 3977.49
-  crowding: 1.37
-  capital_for_target: 990.0
-  naive_share: 0.201
-  naive_usd_day: 2978.11
-  naive_daily_return: 3.0082
-- ticker: KXHORMUZPEAK-26DEC13-T6
-  series: KXHORMUZPEAK
-  category: Politics
-  title: Will the highest single-day number of transit calls through the Strait of Hormuz be more t
-  reward_per_day: 10588.24
-  period_days: 1.42
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 1763.5
-  open_interest: 8107.09
-  best_yes_bid: 0.37
-  best_no_bid: 0.62
-  spread: 0.01
-  depth_near_best_yes: 7.0
-  depth_near_best_no: 2573.82
-  crowding: 0.01
-  capital_for_target: 990.0
-  naive_share: 0.28
-  naive_usd_day: 2962.72
-  naive_daily_return: 2.9926
-- ticker: KXHORMUZWEEKLY-26DEC13-T14
-  series: KXHORMUZWEEKLY
-  category: Politics
-  title: 'Will there be more than 14 transit calls through the Strait of Hormuz from Dec 7, 2026 to '
-  reward_per_day: 10588.24
-  period_days: 1.42
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 1933.64
-  open_interest: 5342.09
-  best_yes_bid: 0.71
-  best_no_bid: 0.23
-  spread: 0.06
-  depth_near_best_yes: 1703.6
-  depth_near_best_no: 2608.2799999999997
-  crowding: 1.7
-  capital_for_target: 940.0
-  naive_share: 0.277
-  naive_usd_day: 2934.43
-  naive_daily_return: 3.1217
-- ticker: KXBABELMANDEBWEEKLY-26DEC20-T180
-  series: KXBABELMANDEBWEEKLY
-  category: Politics
-  title: Will there be more than 180 transit calls through the Bab el-Mandeb Strait from Dec 14, 20
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 40.1
-  open_interest: 40.1
-  best_yes_bid: 0.62
-  best_no_bid: 0.34
-  spread: 0.04
-  depth_near_best_yes: 2415.45
-  depth_near_best_no: 1899.03
-  crowding: 1.9
-  capital_for_target: 960.0
-  naive_share: 0.293
-  naive_usd_day: 2927.87
-  naive_daily_return: 3.0499
-- ticker: KXHORMUZWEEKLY-26DEC20-T15
-  series: KXHORMUZWEEKLY
-  category: Politics
-  title: Will there be more than 15 transit calls through the Strait of Hormuz from Dec 14, 2026 to
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 1637.14
-  open_interest: 1433.9
-  best_yes_bid: 0.75
-  best_no_bid: 0.16
-  spread: 0.09
-  depth_near_best_yes: 1617.8700000000001
-  depth_near_best_no: 2489.8300000000004
-  crowding: 1.62
-  capital_for_target: 910.0
-  naive_share: 0.287
-  naive_usd_day: 2865.47
-  naive_daily_return: 3.1489
-- ticker: KXAPRPOTUS-26DEC18-37.5
-  series: KXAPRPOTUS
-  category: Politics
-  title: Will the President's approval rating be between 37.4 and 37.6 according to RealClearPoliti
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 1446.02
-  open_interest: 5137.98
-  best_yes_bid: 0.14
-  best_no_bid: 0.83
-  spread: 0.03
-  depth_near_best_yes: 2494.0
-  depth_near_best_no: 865.4000000000001
-  crowding: 0.87
-  capital_for_target: 970.0
-  naive_share: 0.286
-  naive_usd_day: 2862.05
-  naive_daily_return: 2.9506
-- ticker: KXHORMUZPEAK-26DEC13-T4
-  series: KXHORMUZPEAK
-  category: Politics
-  title: Will the highest single-day number of transit calls through the Strait of Hormuz be more t
-  reward_per_day: 10588.24
-  period_days: 1.42
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 1510.24
-  open_interest: 4759.97
-  best_yes_bid: 0.85
-  best_no_bid: 0.13
-  spread: 0.02
-  depth_near_best_yes: 2730.52
-  depth_near_best_no: 449.33
-  crowding: 0.45
-  capital_for_target: 980.0
-  naive_share: 0.268
-  naive_usd_day: 2838.27
-  naive_daily_return: 2.8962
-- ticker: KXACTBLUETOP-26DEC18-GHIN
-  series: KXACTBLUETOP
-  category: Politics
-  title: Will Gina Hinojosa be the top ActBlue fundraiser on Dec 18 at 10:00 AM ET?
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 10274.57
-  open_interest: 15290.73
-  best_yes_bid: 0.16
-  best_no_bid: 0.8
-  spread: 0.04
-  depth_near_best_yes: 2552.7
-  depth_near_best_no: 645.48
-  crowding: 0.65
-  capital_for_target: 960.0
-  naive_share: 0.281
-  naive_usd_day: 2814.76
-  naive_daily_return: 2.932
-- ticker: KXPANAMAWEEKLY-26DEC20-T193
-  series: KXPANAMAWEEKLY
-  category: Politics
-  title: Will there be more than 193 transit calls through the Panama Canal from Dec 14, 2026 to De
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 500.0
-  open_interest: 855.11
-  best_yes_bid: 0.45
-  best_no_bid: 0.52
-  spread: 0.03
-  depth_near_best_yes: 1337.45
-  depth_near_best_no: 2628.01
-  crowding: 1.34
-  capital_for_target: 970.0
-  naive_share: 0.276
-  naive_usd_day: 2756.33
-  naive_daily_return: 2.8416
-- ticker: KXBABELMANDEBWEEKLY-26DEC20-T190
-  series: KXBABELMANDEBWEEKLY
-  category: Politics
-  title: Will there be more than 190 transit calls through the Bab el-Mandeb Strait from Dec 14, 20
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 1816.44
-  open_interest: 1791.44
-  best_yes_bid: 0.31
-  best_no_bid: 0.67
-  spread: 0.02
-  depth_near_best_yes: 1486.31
-  depth_near_best_no: 2807.84
-  crowding: 1.49
-  capital_for_target: 980.0
-  naive_share: 0.263
-  naive_usd_day: 2626.16
-  naive_daily_return: 2.6798
-- ticker: KXTRUMPNOMNUM-26DEC13-T5
-  series: KXTRUMPNOMNUM
-  category: Politics
-  title: Will there be at least 5 presidential nominations sent to the Senate in the week of Dec 13
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 828.05
-  open_interest: 1803.47
-  best_yes_bid: 0.13
-  best_no_bid: 0.82
-  spread: 0.05
-  depth_near_best_yes: 2777.5400000000004
-  depth_near_best_no: 2828.2
-  crowding: 2.78
-  capital_for_target: 950.0
-  naive_share: 0.261
-  naive_usd_day: 2612.19
-  naive_daily_return: 2.7497
-- ticker: KXEOWEEK-26DEC19-3
-  series: KXEOWEEK
-  category: Politics
-  title: Will the President sign at least 3 Executive Orders between Dec 13, 2026 and Dec 19, 2026?
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 14.89
-  open_interest: 14.89
-  best_yes_bid: 0.15
-  best_no_bid: 0.81
-  spread: 0.04
-  depth_near_best_yes: 2702.0
-  depth_near_best_no: 2849.2
-  crowding: 2.7
-  capital_for_target: 960.0
-  naive_share: 0.26
-  naive_usd_day: 2597.94
-  naive_daily_return: 2.7062
-- ticker: KXBABELMANDEBWEEKLY-26DEC20-T185
-  series: KXBABELMANDEBWEEKLY
-  category: Politics
-  title: Will there be more than 185 transit calls through the Bab el-Mandeb Strait from Dec 14, 20
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 998.01
-  open_interest: 918.41
-  best_yes_bid: 0.49
-  best_no_bid: 0.5
-  spread: 0.01
-  depth_near_best_yes: 0.3
-  depth_near_best_no: 2871.01
-  crowding: 0.0
-  capital_for_target: 990.0
-  naive_share: 0.258
-  naive_usd_day: 2583.31
-  naive_daily_return: 2.6094
-- ticker: KXEOWEEK-26DEC19-1
-  series: KXEOWEEK
-  category: Politics
-  title: Will the President sign at least 1 Executive Order between Dec 13, 2026 and Dec 19, 2026?
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 48.74
-  open_interest: 32.21
-  best_yes_bid: 0.6
-  best_no_bid: 0.15
-  spread: 0.25
-  depth_near_best_yes: 3046.73
-  depth_near_best_no: 950.84
-  crowding: 0.95
-  capital_for_target: 750.0
-  naive_share: 0.247
-  naive_usd_day: 2471.13
-  naive_daily_return: 3.2948
-- ticker: KXHORMUZWEEKLY-26DEC13-T13
-  series: KXHORMUZWEEKLY
-  category: Politics
-  title: 'Will there be more than 13 transit calls through the Strait of Hormuz from Dec 7, 2026 to '
-  reward_per_day: 10588.24
-  period_days: 1.42
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 3911.91
-  open_interest: 22185.17
-  best_yes_bid: 0.9
-  best_no_bid: 0.06
-  spread: 0.04
-  depth_near_best_yes: 3365.35
-  depth_near_best_no: 2171.44
-  crowding: 2.17
-  capital_for_target: 960.0
-  naive_share: 0.229
-  naive_usd_day: 2425.52
-  naive_daily_return: 2.5266
+  yes_depth: 6401.02
+  no_depth: 1634.5900000000001
+  qualifies_now: true
+  plan: YES improve one tick @0.16; NO improve one tick @0.62
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 780.0
+  return_per_day: 0.1357
+  volume_24h: 1349.48
+  open_interest: 11122.28
 - ticker: KXPANAMAWEEKLY-26DEC13-T197
   series: KXPANAMAWEEKLY
   category: Politics
   title: Will there be more than 197 transit calls through the Panama Canal from Dec 7, 2026 to Dec
-  reward_per_day: 10588.24
+  kind: series_lip
+  reward_per_day: 105.88
   period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
   target_size: 1000.0
   discount_bps: 5000.0
-  volume_24h: 583.86
-  open_interest: 621.98
   best_yes_bid: 0.08
   best_no_bid: 0.87
   spread: 0.05
-  depth_near_best_yes: 3375.8
-  depth_near_best_no: 22.0
-  crowding: 0.02
-  capital_for_target: 950.0
-  naive_share: 0.229
-  naive_usd_day: 2419.73
-  naive_daily_return: 2.5471
-- ticker: KXRT-AVE-82
-  series: KXRT
-  category: Entertainment
-  title: 'Avengers: Doomsday Rotten Tomatoes score?'
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 47643.26
-  open_interest: 130399.8
-  best_yes_bid: 0.37
-  best_no_bid: 0.62
-  spread: 0.01
-  depth_near_best_yes: 655.71
-  depth_near_best_no: 3265.02
-  crowding: 0.66
-  capital_for_target: 990.0
-  naive_share: 0.234
-  naive_usd_day: 2344.65
-  naive_daily_return: 2.3683
-- ticker: KXHORMUZWEEKLY-26DEC20-T21
+  yes_depth: 4509.91
+  no_depth: 2307.48
+  qualifies_now: true
+  plan: YES improve one tick @0.09; NO improve one tick @0.88
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 970.0
+  return_per_day: 0.1092
+  volume_24h: 583.86
+  open_interest: 621.98
+- ticker: KXHORMUZWEEKLY-26DEC13-T18
   series: KXHORMUZWEEKLY
   category: Politics
-  title: Will there be more than 21 transit calls through the Strait of Hormuz from Dec 14, 2026 to
-  reward_per_day: 10000.0
-  period_days: 1.0
+  title: 'Will there be more than 18 transit calls through the Strait of Hormuz from Dec 7, 2026 to '
+  kind: series_lip
+  reward_per_day: 105.88
+  period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
   target_size: 1000.0
   discount_bps: 5000.0
-  volume_24h: 20.0
-  open_interest: 342.19
-  best_yes_bid: 0.26
-  best_no_bid: 0.73
-  spread: 0.01
-  depth_near_best_yes: 3286.0
-  depth_near_best_no: 8.0
-  crowding: 0.01
-  capital_for_target: 990.0
-  naive_share: 0.233
-  naive_usd_day: 2333.18
-  naive_daily_return: 2.3567
+  best_yes_bid: 0.35
+  best_no_bid: 0.61
+  spread: 0.04
+  yes_depth: 6262.5
+  no_depth: 6298.45
+  qualifies_now: true
+  plan: YES improve one tick @0.36; NO improve one tick @0.62
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 980.0
+  return_per_day: 0.108
+  volume_24h: 2842.39
+  open_interest: 5675.01
+- ticker: KXBABELMANDEBWEEKLY-26DEC13-T185
+  series: KXBABELMANDEBWEEKLY
+  category: Politics
+  title: Will there be more than 185 transit calls through the Bab el-Mandeb Strait from Dec 7, 202
+  kind: series_lip
+  reward_per_day: 105.88
+  period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.44
+  best_no_bid: 0.37
+  spread: 0.19
+  yes_depth: 5613.01
+  no_depth: 2163.34
+  qualifies_now: true
+  plan: YES improve one tick @0.45; NO improve one tick @0.38
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 830.0
+  return_per_day: 0.1276
+  volume_24h: 7221.56
+  open_interest: 17572.95
+- ticker: KXSUEZWEEKLY-26DEC13-T310
+  series: KXSUEZWEEKLY
+  category: Politics
+  title: Will there be more than 310 transit calls through the Suez Canal from Dec 7, 2026 to Dec 1
+  kind: series_lip
+  reward_per_day: 105.88
+  period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.66
+  best_no_bid: 0.2
+  spread: 0.14
+  yes_depth: 7444.9800000000005
+  no_depth: 2755.49
+  qualifies_now: true
+  plan: YES improve one tick @0.67; NO improve one tick @0.21
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 880.0
+  return_per_day: 0.1203
+  volume_24h: 1262.62
+  open_interest: 5462.64
+- ticker: KXHORMUZWEEKLY-26DEC13-T13
+  series: KXHORMUZWEEKLY
+  category: Politics
+  title: 'Will there be more than 13 transit calls through the Strait of Hormuz from Dec 7, 2026 to '
+  kind: series_lip
+  reward_per_day: 105.88
+  period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.9
+  best_no_bid: 0.06
+  spread: 0.04
+  yes_depth: 3917.35
+  no_depth: 4440.9800000000005
+  qualifies_now: true
+  plan: YES improve one tick @0.91; NO improve one tick @0.07
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 980.0
+  return_per_day: 0.108
+  volume_24h: 3911.91
+  open_interest: 22185.17
+- ticker: KXHORMUZPEAK-26DEC13-T9
+  series: KXHORMUZPEAK
+  category: Politics
+  title: Will the highest single-day number of transit calls through the Strait of Hormuz be more t
+  kind: series_lip
+  reward_per_day: 105.88
+  period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.03
+  best_no_bid: 0.92
+  spread: 0.05
+  yes_depth: 21569.11
+  no_depth: 5795.13
+  qualifies_now: true
+  plan: YES improve one tick @0.04; NO improve one tick @0.93
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 970.0
+  return_per_day: 0.1092
+  volume_24h: 35014.88
+  open_interest: 23176.34
+- ticker: KXBABELMANDEBWEEKLY-26DEC13-T175
+  series: KXBABELMANDEBWEEKLY
+  category: Politics
+  title: Will there be more than 175 transit calls through the Bab el-Mandeb Strait from Dec 7, 202
+  kind: series_lip
+  reward_per_day: 105.88
+  period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.79
+  best_no_bid: 0.15
+  spread: 0.06
+  yes_depth: 2125.86
+  no_depth: 3638.4
+  qualifies_now: true
+  plan: YES improve one tick @0.80; NO improve one tick @0.16
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 960.0
+  return_per_day: 0.1103
+  volume_24h: 8476.73
+  open_interest: 15141.19
+- ticker: KXHORMUZPEAK-26DEC13-T8
+  series: KXHORMUZPEAK
+  category: Politics
+  title: Will the highest single-day number of transit calls through the Strait of Hormuz be more t
+  kind: series_lip
+  reward_per_day: 105.88
+  period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.12
+  best_no_bid: 0.81
+  spread: 0.07
+  yes_depth: 6414.0
+  no_depth: 36972.16
+  qualifies_now: true
+  plan: YES improve one tick @0.13; NO improve one tick @0.82
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 950.0
+  return_per_day: 0.1115
+  volume_24h: 1132.0
+  open_interest: 2373.18
+- ticker: KXPANAMAWEEKLY-26DEC13-T195
+  series: KXPANAMAWEEKLY
+  category: Politics
+  title: Will there be more than 195 transit calls through the Panama Canal from Dec 7, 2026 to Dec
+  kind: series_lip
+  reward_per_day: 105.88
+  period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.21
+  best_no_bid: 0.74
+  spread: 0.05
+  yes_depth: 11010.8
+  no_depth: 8608.45
+  qualifies_now: true
+  plan: YES improve one tick @0.22; NO improve one tick @0.75
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 970.0
+  return_per_day: 0.1092
+  volume_24h: 3716.76
+  open_interest: 3420.6
+- ticker: KXSUEZWEEKLY-26DEC13-T315
+  series: KXSUEZWEEKLY
+  category: Politics
+  title: Will there be more than 315 transit calls through the Suez Canal from Dec 7, 2026 to Dec 1
+  kind: series_lip
+  reward_per_day: 105.88
+  period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.48
+  best_no_bid: 0.4
+  spread: 0.12
+  yes_depth: 4707.51
+  no_depth: 4246.8
+  qualifies_now: true
+  plan: YES improve one tick @0.49; NO improve one tick @0.41
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 900.0
+  return_per_day: 0.1176
+  volume_24h: 1521.62
+  open_interest: 3307.86
+- ticker: KXPANAMAWEEKLY-26DEC13-T190
+  series: KXPANAMAWEEKLY
+  category: Politics
+  title: Will there be more than 190 transit calls through the Panama Canal from Dec 7, 2026 to Dec
+  kind: series_lip
+  reward_per_day: 105.88
+  period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.75
+  best_no_bid: 0.22
+  spread: 0.03
+  yes_depth: 3751.62
+  no_depth: 4777.41
+  qualifies_now: true
+  plan: YES improve one tick @0.76; NO improve one tick @0.23
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 990.0
+  return_per_day: 0.107
+  volume_24h: 907.24
+  open_interest: 3910.46
+- ticker: KXBABELMANDEBWEEKLY-26DEC13-T180
+  series: KXBABELMANDEBWEEKLY
+  category: Politics
+  title: Will there be more than 180 transit calls through the Bab el-Mandeb Strait from Dec 7, 202
+  kind: series_lip
+  reward_per_day: 105.88
+  period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.62
+  best_no_bid: 0.26
+  spread: 0.12
+  yes_depth: 4355.08
+  no_depth: 7936.38
+  qualifies_now: true
+  plan: YES improve one tick @0.63; NO improve one tick @0.27
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 900.0
+  return_per_day: 0.1176
+  volume_24h: 1027.72
+  open_interest: 19363.92
+- ticker: KXHORMUZWEEKLY-26DEC13-T14
+  series: KXHORMUZWEEKLY
+  category: Politics
+  title: 'Will there be more than 14 transit calls through the Strait of Hormuz from Dec 7, 2026 to '
+  kind: series_lip
+  reward_per_day: 105.88
+  period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.71
+  best_no_bid: 0.23
+  spread: 0.06
+  yes_depth: 2655.6
+  no_depth: 9666.95
+  qualifies_now: true
+  plan: YES improve one tick @0.72; NO improve one tick @0.24
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 960.0
+  return_per_day: 0.1103
+  volume_24h: 1933.64
+  open_interest: 5342.09
+- ticker: KXSUEZWEEKLY-26DEC13-T340
+  series: KXSUEZWEEKLY
+  category: Politics
+  title: Will there be more than 340 transit calls through the Suez Canal from Dec 7, 2026 to Dec 1
+  kind: series_lip
+  reward_per_day: 105.88
+  period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.06
+  best_no_bid: 0.85
+  spread: 0.09
+  yes_depth: 9346.01
+  no_depth: 5658.0599999999995
+  qualifies_now: true
+  plan: YES improve one tick @0.07; NO improve one tick @0.86
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 930.0
+  return_per_day: 0.1139
+  volume_24h: 7316.01
+  open_interest: 7688.01
+- ticker: KXHORMUZWEEKLY-26DEC13-T20
+  series: KXHORMUZWEEKLY
+  category: Politics
+  title: 'Will there be more than 20 transit calls through the Strait of Hormuz from Dec 7, 2026 to '
+  kind: series_lip
+  reward_per_day: 105.88
+  period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.15
+  best_no_bid: 0.78
+  spread: 0.07
+  yes_depth: 7135.7
+  no_depth: 3323.83
+  qualifies_now: true
+  plan: YES improve one tick @0.16; NO improve one tick @0.79
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 950.0
+  return_per_day: 0.1115
+  volume_24h: 10866.95
+  open_interest: 9757.91
 - ticker: KXHORMUZWEEKLY-26DEC13-T23
   series: KXHORMUZWEEKLY
   category: Politics
   title: 'Will there be more than 23 transit calls through the Strait of Hormuz from Dec 7, 2026 to '
-  reward_per_day: 10588.24
+  kind: series_lip
+  reward_per_day: 105.88
   period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
   target_size: 1000.0
   discount_bps: 5000.0
-  volume_24h: 4061.74
-  open_interest: 7265.39
   best_yes_bid: 0.04
   best_no_bid: 0.93
   spread: 0.03
-  depth_near_best_yes: 2510.0
-  depth_near_best_no: 3564.06
-  crowding: 2.51
-  capital_for_target: 970.0
-  naive_share: 0.219
-  naive_usd_day: 2319.92
-  naive_daily_return: 2.3917
+  yes_depth: 5565.0
+  no_depth: 6990.54
+  qualifies_now: true
+  plan: YES improve one tick @0.05; NO improve one tick @0.94
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 990.0
+  return_per_day: 0.107
+  volume_24h: 4061.74
+  open_interest: 7265.39
+- ticker: KXHORMUZPEAK-26DEC13-T5
+  series: KXHORMUZPEAK
+  category: Politics
+  title: Will the highest single-day number of transit calls through the Strait of Hormuz be more t
+  kind: series_lip
+  reward_per_day: 105.88
+  period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.56
+  best_no_bid: 0.38
+  spread: 0.06
+  yes_depth: 2744.0
+  no_depth: 34031.64
+  qualifies_now: true
+  plan: YES improve one tick @0.57; NO improve one tick @0.39
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 960.0
+  return_per_day: 0.1103
+  volume_24h: 617.67
+  open_interest: 4539.02
+- ticker: KXSUEZWEEKLY-26DEC13-T305
+  series: KXSUEZWEEKLY
+  category: Politics
+  title: Will there be more than 305 transit calls through the Suez Canal from Dec 7, 2026 to Dec 1
+  kind: series_lip
+  reward_per_day: 105.88
+  period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.74
+  best_no_bid: 0.08
+  spread: 0.18
+  yes_depth: 4430.72
+  no_depth: 62445.6
+  qualifies_now: true
+  plan: YES improve one tick @0.75; NO improve one tick @0.09
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 840.0
+  return_per_day: 0.1261
+  volume_24h: 64.85
+  open_interest: 800.24
+- ticker: KXBABELMANDEBWEEKLY-26DEC13-T170
+  series: KXBABELMANDEBWEEKLY
+  category: Politics
+  title: Will there be more than 170 transit calls through the Bab el-Mandeb Strait from Dec 7, 202
+  kind: series_lip
+  reward_per_day: 105.88
+  period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.85
+  best_no_bid: 0.08
+  spread: 0.07
+  yes_depth: 5518.89
+  no_depth: 15372.93
+  qualifies_now: true
+  plan: YES improve one tick @0.86; NO improve one tick @0.09
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 950.0
+  return_per_day: 0.1115
+  volume_24h: 11318.88
+  open_interest: 9747.22
+- ticker: KXHORMUZPEAK-26DEC13-T7
+  series: KXHORMUZPEAK
+  category: Politics
+  title: Will the highest single-day number of transit calls through the Strait of Hormuz be more t
+  kind: series_lip
+  reward_per_day: 105.88
+  period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.13
+  best_no_bid: 0.84
+  spread: 0.03
+  yes_depth: 11132.79
+  no_depth: 4333.95
+  qualifies_now: true
+  plan: YES improve one tick @0.14; NO improve one tick @0.85
+  our_share: 1.0
+  our_usd_day: 105.88
+  capital: 990.0
+  return_per_day: 0.107
+  volume_24h: 1375.81
+  open_interest: 3675.14
+- ticker: KXSUEZWEEKLY-26DEC13-T300
+  series: KXSUEZWEEKLY
+  category: Politics
+  title: Will there be more than 300 transit calls through the Suez Canal from Dec 7, 2026 to Dec 1
+  kind: series_lip
+  reward_per_day: 105.88
+  period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.92
+  best_no_bid: 0.06
+  spread: 0.02
+  yes_depth: 2888.2
+  no_depth: 64135.0
+  qualifies_now: true
+  plan: YES improve one tick @0.93; NO join best @0.06
+  our_share: 0.998
+  our_usd_day: 105.62
+  capital: 990.0
+  return_per_day: 0.1067
+  volume_24h: 313.37
+  open_interest: 2608.21
+- ticker: KXHORMUZWEEKLY-26DEC13-T17
+  series: KXHORMUZWEEKLY
+  category: Politics
+  title: 'Will there be more than 17 transit calls through the Strait of Hormuz from Dec 7, 2026 to '
+  kind: series_lip
+  reward_per_day: 105.88
+  period_days: 1.42
+  ends: '2026-12-15T15:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.4
+  best_no_bid: 0.59
+  spread: 0.01
+  yes_depth: 5670.47
+  no_depth: 5444.09
+  qualifies_now: true
+  plan: YES join best @0.40; NO join best @0.59
+  our_share: 0.993
+  our_usd_day: 105.09
+  capital: 990.0
+  return_per_day: 0.1062
+  volume_24h: 6967.77
+  open_interest: 9299.67
+- ticker: KXHORMUZMAX-26DEC20-DEC20
+  series: KXHORMUZMAX
+  category: Politics
+  title: Will December 20 be the day with the most transit calls through the Strait of Hormuz (12/1
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.05
+  best_no_bid: 0.88
+  spread: 0.07
+  yes_depth: 99847.01
+  no_depth: 43218.01
+  qualifies_now: true
+  plan: YES improve one tick @0.06; NO improve one tick @0.89
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 950.0
+  return_per_day: 0.1053
+  volume_24h: 1000.0
+  open_interest: 500.0
+- ticker: KXHORMUZPEAK-26DEC20-T4
+  series: KXHORMUZPEAK
+  category: Politics
+  title: Will the highest single-day number of transit calls through the Strait of Hormuz be more t
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.77
+  best_no_bid: 0.14
+  spread: 0.09
+  yes_depth: 6555.82
+  no_depth: 5290.34
+  qualifies_now: true
+  plan: YES improve one tick @0.78; NO improve one tick @0.15
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 930.0
+  return_per_day: 0.1075
+  volume_24h: 729.03
+  open_interest: 709.41
+- ticker: KXHORMUZPEAK-26DEC20-T7
+  series: KXHORMUZPEAK
+  category: Politics
+  title: Will the highest single-day number of transit calls through the Strait of Hormuz be more t
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.15
+  best_no_bid: 0.75
+  spread: 0.1
+  yes_depth: 13910.07
+  no_depth: 2134.48
+  qualifies_now: true
+  plan: YES improve one tick @0.16; NO improve one tick @0.76
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 920.0
+  return_per_day: 0.1087
+  volume_24h: 1196.86
+  open_interest: 4036.08
+- ticker: KXHORMUZWEEKLY-26DEC20-T13
+  series: KXHORMUZWEEKLY
+  category: Politics
+  title: Will there be more than 13 transit calls through the Strait of Hormuz from Dec 14, 2026 to
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.83
+  best_no_bid: 0.13
+  spread: 0.04
+  yes_depth: 7205.58
+  no_depth: 3451.85
+  qualifies_now: true
+  plan: YES improve one tick @0.84; NO improve one tick @0.14
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 980.0
+  return_per_day: 0.102
+  volume_24h: 822.84
+  open_interest: 818.72
+- ticker: KXSUEZWEEKLY-26DEC20-T315
+  series: KXSUEZWEEKLY
+  category: Politics
+  title: 'Will there be more than 315 transit calls through the Suez Canal from Dec 14, 2026 to Dec '
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.48
+  best_no_bid: 0.46
+  spread: 0.06
+  yes_depth: 53582.270000000004
+  no_depth: 34739.02
+  qualifies_now: true
+  plan: YES improve one tick @0.49; NO improve one tick @0.47
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 960.0
+  return_per_day: 0.1042
+  volume_24h: 0.0
+  open_interest: 160.56
+- ticker: KXSUEZWEEKLY-26DEC20-T310
+  series: KXSUEZWEEKLY
+  category: Politics
+  title: 'Will there be more than 310 transit calls through the Suez Canal from Dec 14, 2026 to Dec '
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.6
+  best_no_bid: 0.36
+  spread: 0.04
+  yes_depth: 2720.9
+  no_depth: 33672.02
+  qualifies_now: true
+  plan: YES improve one tick @0.61; NO improve one tick @0.37
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 980.0
+  return_per_day: 0.102
+  volume_24h: 1712.76
+  open_interest: 628.81
+- ticker: KXAPRPOTUS-26DEC18-37.0
+  series: KXAPRPOTUS
+  category: Politics
+  title: Will the President's approval rating be below 37.1 according to RealClearPolitics?
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.06
+  best_no_bid: 0.91
+  spread: 0.03
+  yes_depth: 22152.8
+  no_depth: 1457.5800000000002
+  qualifies_now: true
+  plan: YES improve one tick @0.07; NO improve one tick @0.92
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 990.0
+  return_per_day: 0.101
+  volume_24h: 5439.03
+  open_interest: 3191.93
+- ticker: KXHORMUZWEEKLY-26DEC20-T14
+  series: KXHORMUZWEEKLY
+  category: Politics
+  title: Will there be more than 14 transit calls through the Strait of Hormuz from Dec 14, 2026 to
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.74
+  best_no_bid: 0.17
+  spread: 0.09
+  yes_depth: 88330.7
+  no_depth: 3267.81
+  qualifies_now: true
+  plan: YES improve one tick @0.75; NO improve one tick @0.18
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 930.0
+  return_per_day: 0.1075
+  volume_24h: 168.0
+  open_interest: 168.0
+- ticker: KXHORMUZPEAK-26DEC20-T5
+  series: KXHORMUZPEAK
+  category: Politics
+  title: Will the highest single-day number of transit calls through the Strait of Hormuz be more t
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.51
+  best_no_bid: 0.43
+  spread: 0.06
+  yes_depth: 57678.0
+  no_depth: 32623.64
+  qualifies_now: true
+  plan: YES improve one tick @0.52; NO improve one tick @0.44
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 960.0
+  return_per_day: 0.1042
+  volume_24h: 806.17
+  open_interest: 914.53
+- ticker: KXHORMUZMAX-26DEC20-DEC15
+  series: KXHORMUZMAX
+  category: Politics
+  title: Will December 15 be the day with the most transit calls through the Strait of Hormuz (12/1
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.06
+  best_no_bid: 0.84
+  spread: 0.1
+  yes_depth: 131289.01
+  no_depth: 46557.01
+  qualifies_now: true
+  plan: YES improve one tick @0.07; NO improve one tick @0.85
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 920.0
+  return_per_day: 0.1087
+  volume_24h: 0.0
+  open_interest: 0.0
+- ticker: KXBABELMANDEBWEEKLY-26DEC20-T170
+  series: KXBABELMANDEBWEEKLY
+  category: Politics
+  title: Will there be more than 170 transit calls through the Bab el-Mandeb Strait from Dec 14, 20
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.87
+  best_no_bid: 0.1
+  spread: 0.03
+  yes_depth: 57444.060000000005
+  no_depth: 19591.25
+  qualifies_now: true
+  plan: YES improve one tick @0.88; NO improve one tick @0.11
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 990.0
+  return_per_day: 0.101
+  volume_24h: 0.0
+  open_interest: 2.23
+- ticker: KXAPRPOTUS-26DEC18-37.5
+  series: KXAPRPOTUS
+  category: Politics
+  title: Will the President's approval rating be between 37.4 and 37.6 according to RealClearPoliti
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.14
+  best_no_bid: 0.83
+  spread: 0.03
+  yes_depth: 5941.0
+  no_depth: 2348.03
+  qualifies_now: true
+  plan: YES improve one tick @0.15; NO improve one tick @0.84
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 990.0
+  return_per_day: 0.101
+  volume_24h: 1446.02
+  open_interest: 5137.98
+- ticker: KXHORMUZWEEKLY-26DEC20-T25
+  series: KXHORMUZWEEKLY
+  category: Politics
+  title: Will there be more than 25 transit calls through the Strait of Hormuz from Dec 14, 2026 to
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.06
+  best_no_bid: 0.82
+  spread: 0.12
+  yes_depth: 81512.90999999999
+  no_depth: 2382.2
+  qualifies_now: true
+  plan: YES improve one tick @0.07; NO improve one tick @0.83
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 900.0
+  return_per_day: 0.1111
+  volume_24h: 0.0
+  open_interest: 2.1
+- ticker: KXTRUMPNOMNUM-26DEC13-T5
+  series: KXTRUMPNOMNUM
+  category: Politics
+  title: Will there be at least 5 presidential nominations sent to the Senate in the week of Dec 13
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.13
+  best_no_bid: 0.82
+  spread: 0.05
+  yes_depth: 8335.54
+  no_depth: 4692.93
+  qualifies_now: true
+  plan: YES improve one tick @0.14; NO improve one tick @0.83
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 970.0
+  return_per_day: 0.1031
+  volume_24h: 828.05
+  open_interest: 1803.47
+- ticker: KXEOWEEK-26DEC19-4
+  series: KXEOWEEK
+  category: Politics
+  title: Will the President sign at least 4 Executive Orders between Dec 13, 2026 and Dec 19, 2026?
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.06
+  best_no_bid: 0.9
+  spread: 0.04
+  yes_depth: 12939.03
+  no_depth: 56774.63
+  qualifies_now: true
+  plan: YES improve one tick @0.07; NO improve one tick @0.91
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 980.0
+  return_per_day: 0.102
+  volume_24h: 0.0
+  open_interest: 6.68
+- ticker: KXHORMUZWEEKLY-26DEC20-T18
+  series: KXHORMUZWEEKLY
+  category: Politics
+  title: Will there be more than 18 transit calls through the Strait of Hormuz from Dec 14, 2026 to
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.39
+  best_no_bid: 0.48
+  spread: 0.13
+  yes_depth: 57116.82
+  no_depth: 33142.46
+  qualifies_now: true
+  plan: YES improve one tick @0.40; NO improve one tick @0.49
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 890.0
+  return_per_day: 0.1124
+  volume_24h: 0.0
+  open_interest: 0.0
+- ticker: KXTRUMPNOMNUM-26DEC13-T1
+  series: KXTRUMPNOMNUM
+  category: Politics
+  title: Will there be at least 1 presidential nomination sent to the Senate in the week of Dec 13,
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.3
+  best_no_bid: 0.67
+  spread: 0.03
+  yes_depth: 14449.88
+  no_depth: 3659.6
+  qualifies_now: true
+  plan: YES improve one tick @0.31; NO improve one tick @0.68
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 990.0
+  return_per_day: 0.101
+  volume_24h: 85.28
+  open_interest: 977.49
+- ticker: KXEOWEEK-26DEC19-1
+  series: KXEOWEEK
+  category: Politics
+  title: Will the President sign at least 1 Executive Order between Dec 13, 2026 and Dec 19, 2026?
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.6
+  best_no_bid: 0.15
+  spread: 0.25
+  yes_depth: 55627.73
+  no_depth: 2857.84
+  qualifies_now: true
+  plan: YES improve one tick @0.61; NO improve one tick @0.16
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 770.0
+  return_per_day: 0.1299
+  volume_24h: 48.74
+  open_interest: 32.21
+- ticker: KXHORMUZPEAK-26DEC20-T9
+  series: KXHORMUZPEAK
+  category: Politics
+  title: Will the highest single-day number of transit calls through the Strait of Hormuz be more t
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.04
+  best_no_bid: 0.86
+  spread: 0.1
+  yes_depth: 197858.0
+  no_depth: 51235.009999999995
+  qualifies_now: true
+  plan: YES improve one tick @0.05; NO improve one tick @0.87
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 920.0
+  return_per_day: 0.1087
+  volume_24h: 1000.0
+  open_interest: 998.0
+- ticker: KXRT-DUNE-80
+  series: KXRT
+  category: Entertainment
+  title: 'Dune: Part Three Rotten Tomatoes score?'
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.21
+  best_no_bid: 0.75
+  spread: 0.04
+  yes_depth: 8850.36
+  no_depth: 16658.45
+  qualifies_now: true
+  plan: YES improve one tick @0.22; NO improve one tick @0.76
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 980.0
+  return_per_day: 0.102
+  volume_24h: 50742.86
+  open_interest: 232179.7
+- ticker: KXHORMUZWEEKLY-26DEC20-T22
+  series: KXHORMUZWEEKLY
+  category: Politics
+  title: Will there be more than 22 transit calls through the Strait of Hormuz from Dec 14, 2026 to
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.15
+  best_no_bid: 0.71
+  spread: 0.14
+  yes_depth: 16037.28
+  no_depth: 4028.2
+  qualifies_now: true
+  plan: YES improve one tick @0.16; NO improve one tick @0.72
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 880.0
+  return_per_day: 0.1136
+  volume_24h: 0.0
+  open_interest: 1.27
+- ticker: KXHORMUZWEEKLY-26DEC20-T35
+  series: KXHORMUZWEEKLY
+  category: Politics
+  title: Will there be more than 35 transit calls through the Strait of Hormuz from Dec 14, 2026 to
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.05
+  best_no_bid: 0.92
+  spread: 0.03
+  yes_depth: 2691.01
+  no_depth: 7472.99
+  qualifies_now: true
+  plan: YES improve one tick @0.06; NO improve one tick @0.93
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 990.0
+  return_per_day: 0.101
+  volume_24h: 4108.0
+  open_interest: 59.0
+- ticker: KXHORMUZWEEKLY-26DEC20-T15
+  series: KXHORMUZWEEKLY
+  category: Politics
+  title: Will there be more than 15 transit calls through the Strait of Hormuz from Dec 14, 2026 to
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.75
+  best_no_bid: 0.16
+  spread: 0.09
+  yes_depth: 3118.87
+  no_depth: 6004.96
+  qualifies_now: true
+  plan: YES improve one tick @0.76; NO improve one tick @0.17
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 930.0
+  return_per_day: 0.1075
+  volume_24h: 1637.14
+  open_interest: 1433.9
+- ticker: KXAPRPOTUS-26DEC18-38.1
+  series: KXAPRPOTUS
+  category: Politics
+  title: Will the President's approval rating be between 38.0 and 38.2 according to RealClearPoliti
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.21
+  best_no_bid: 0.74
+  spread: 0.05
+  yes_depth: 7805.93
+  no_depth: 9563.800000000001
+  qualifies_now: true
+  plan: YES improve one tick @0.22; NO improve one tick @0.75
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 970.0
+  return_per_day: 0.1031
+  volume_24h: 249.47
+  open_interest: 1558.88
+- ticker: KXACTBLUETOP-26DEC18-GHIN
+  series: KXACTBLUETOP
+  category: Politics
+  title: Will Gina Hinojosa be the top ActBlue fundraiser on Dec 18 at 10:00 AM ET?
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.16
+  best_no_bid: 0.8
+  spread: 0.04
+  yes_depth: 10494.699999999999
+  no_depth: 11735.56
+  qualifies_now: true
+  plan: YES improve one tick @0.17; NO improve one tick @0.81
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 980.0
+  return_per_day: 0.102
+  volume_24h: 10274.57
+  open_interest: 15290.73
+- ticker: KXRT-AVE-70
+  series: KXRT
+  category: Entertainment
+  title: 'Avengers: Doomsday Rotten Tomatoes score?'
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.69
+  best_no_bid: 0.27
+  spread: 0.04
+  yes_depth: 961.38
+  no_depth: 34782.49
+  qualifies_now: false
+  plan: YES improve one tick @0.70; NO improve one tick @0.28
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 980.0
+  return_per_day: 0.102
+  volume_24h: 25140.99
+  open_interest: 95132.0
+- ticker: KXHORMUZPEAK-26DEC20-T8
+  series: KXHORMUZPEAK
+  category: Politics
+  title: Will the highest single-day number of transit calls through the Strait of Hormuz be more t
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.05
+  best_no_bid: 0.79
+  spread: 0.16
+  yes_depth: 71643.0
+  no_depth: 1391.4099999999999
+  qualifies_now: true
+  plan: YES improve one tick @0.06; NO improve one tick @0.80
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 860.0
+  return_per_day: 0.1163
+  volume_24h: 161.32
+  open_interest: 71.16
+- ticker: KXAPRPOTUS-26DEC18-38.4
+  series: KXAPRPOTUS
+  category: Politics
+  title: Will the President's approval rating be between 38.3 and 38.5 according to RealClearPoliti
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.14
+  best_no_bid: 0.81
+  spread: 0.05
+  yes_depth: 6785.2
+  no_depth: 4870.099999999999
+  qualifies_now: true
+  plan: YES improve one tick @0.15; NO improve one tick @0.82
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 970.0
+  return_per_day: 0.1031
+  volume_24h: 1353.93
+  open_interest: 1983.11
+- ticker: KXSUEZWEEKLY-26DEC20-T330
+  series: KXSUEZWEEKLY
+  category: Politics
+  title: 'Will there be more than 330 transit calls through the Suez Canal from Dec 14, 2026 to Dec '
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.17
+  best_no_bid: 0.79
+  spread: 0.04
+  yes_depth: 6039.28
+  no_depth: 5695.08
+  qualifies_now: true
+  plan: YES improve one tick @0.18; NO improve one tick @0.80
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 980.0
+  return_per_day: 0.102
+  volume_24h: 1303.0
+  open_interest: 1270.15
+- ticker: KXHORMUZMAX-26DEC20-DEC18
+  series: KXHORMUZMAX
+  category: Politics
+  title: Will December 18 be the day with the most transit calls through the Strait of Hormuz (12/1
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.06
+  best_no_bid: 0.84
+  spread: 0.1
+  yes_depth: 89333.01
+  no_depth: 44522.01
+  qualifies_now: true
+  plan: YES improve one tick @0.07; NO improve one tick @0.85
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 920.0
+  return_per_day: 0.1087
+  volume_24h: 0.0
+  open_interest: 0.0
 - ticker: KXSUEZWEEKLY-26DEC20-T300
   series: KXSUEZWEEKLY
   category: Politics
   title: 'Will there be more than 300 transit calls through the Suez Canal from Dec 14, 2026 to Dec '
-  reward_per_day: 10000.0
+  kind: series_lip
+  reward_per_day: 100.0
   period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
   target_size: 1000.0
   discount_bps: 5000.0
-  volume_24h: 560.66
-  open_interest: 686.85
   best_yes_bid: 0.78
   best_no_bid: 0.18
   spread: 0.04
-  depth_near_best_yes: 3482.96
-  depth_near_best_no: 1445.18
-  crowding: 1.45
-  capital_for_target: 960.0
-  naive_share: 0.223
-  naive_usd_day: 2230.67
-  naive_daily_return: 2.3236
-- ticker: KXHORMUZWEEKLY-26DEC13-T22
-  series: KXHORMUZWEEKLY
-  category: Politics
-  title: 'Will there be more than 22 transit calls through the Strait of Hormuz from Dec 7, 2026 to '
-  reward_per_day: 14823.53
-  period_days: 1.42
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 1337.53
-  open_interest: 3048.38
-  best_yes_bid: 0.1
-  best_no_bid: 0.88
-  spread: 0.02
-  depth_near_best_yes: 1829.3
-  depth_near_best_no: 5825.73
-  crowding: 1.83
-  capital_for_target: 980.0
-  naive_share: 0.147
-  naive_usd_day: 2171.71
-  naive_daily_return: 2.216
+  yes_depth: 4202.2
+  no_depth: 17853.57
+  qualifies_now: true
+  plan: YES improve one tick @0.79; NO improve one tick @0.19
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 980.0
+  return_per_day: 0.102
+  volume_24h: 560.66
+  open_interest: 686.85
 - ticker: KXEOWEEK-26DEC19-2
   series: KXEOWEEK
   category: Politics
   title: Will the President sign at least 2 Executive Orders between Dec 13, 2026 and Dec 19, 2026?
-  reward_per_day: 10000.0
+  kind: series_lip
+  reward_per_day: 100.0
   period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
   target_size: 1000.0
   discount_bps: 5000.0
-  volume_24h: 0.0
-  open_interest: 0.0
   best_yes_bid: 0.29
   best_no_bid: 0.18
   spread: 0.53
-  depth_near_best_yes: 3757.44
-  depth_near_best_no: 11.0
-  crowding: 0.01
-  capital_for_target: 470.0
-  naive_share: 0.21
-  naive_usd_day: 2101.97
-  naive_daily_return: 4.4723
-- ticker: KXTRUMPPHOTO-26DEC20-5
-  series: KXTRUMPPHOTO
-  category: Politics
-  title: Will the number of distinct days with a Getty Images editorial photo of Trump be exactly 5
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 1.0
-  open_interest: 2369.01
-  best_yes_bid: 0.34
-  best_no_bid: 0.64
-  spread: 0.02
-  depth_near_best_yes: 3508.12
-  depth_near_best_no: 3818.4
-  crowding: 3.51
-  capital_for_target: 980.0
-  naive_share: 0.208
-  naive_usd_day: 2075.38
-  naive_daily_return: 2.1177
-- ticker: KXTRUMPPHOTO-26DEC20-T4
-  series: KXTRUMPPHOTO
-  category: Politics
-  title: Will the number of distinct days with a Getty Images editorial photo of Trump be fewer tha
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 857.06
-  open_interest: 6397.84
-  best_yes_bid: 0.12
-  best_no_bid: 0.86
-  spread: 0.02
-  depth_near_best_yes: 3828.0
-  depth_near_best_no: 2050.02
-  crowding: 2.05
-  capital_for_target: 980.0
-  naive_share: 0.207
-  naive_usd_day: 2071.25
-  naive_daily_return: 2.1135
-- ticker: KXRT-ART-92
-  series: KXRT
-  category: Entertainment
-  title: Artificial Rotten Tomatoes score?
-  reward_per_day: 10000.0
-  period_days: 1.0
-  target_size: 1000.0
-  discount_bps: 5000.0
-  volume_24h: 1434.75
-  open_interest: 3223.83
-  best_yes_bid: 0.2
-  best_no_bid: 0.79
-  spread: 0.01
-  depth_near_best_yes: 3954.77
-  depth_near_best_no: 2916.3799999999997
-  crowding: 2.92
-  capital_for_target: 990.0
-  naive_share: 0.202
-  naive_usd_day: 2018.26
-  naive_daily_return: 2.0386
-- ticker: KXOPENSOURCESHARE-26DEC18-T57.2
-  series: KXOPENSOURCESHARE
-  category: Science and Technology
-  title: Will Open vs. Closed Token Volume (open weights share) for Dec 17, 2026 be above 57.2%?
-  reward_per_day: 2063.0
-  period_days: 3.88
-  target_size: 1000.0
-  discount_bps: 5000.0
+  yes_depth: 5483.4400000000005
+  no_depth: 2805.84
+  qualifies_now: true
+  plan: YES improve one tick @0.30; NO improve one tick @0.19
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 490.0
+  return_per_day: 0.2041
   volume_24h: 0.0
   open_interest: 0.0
-  best_yes_bid: 0.08
-  best_no_bid: 0.29
-  spread: 0.63
-  depth_near_best_yes: 23.0
-  depth_near_best_no: 1.0
-  crowding: 0.0
-  capital_for_target: 370.0
-  naive_share: 0.978
-  naive_usd_day: 2016.62
-  naive_daily_return: 5.4503
-- ticker: KXRT-DUNE-77
-  series: KXRT
-  category: Entertainment
-  title: 'Dune: Part Three Rotten Tomatoes score?'
-  reward_per_day: 10000.0
+- ticker: KXHORMUZMAX-26DEC20-DEC17
+  series: KXHORMUZMAX
+  category: Politics
+  title: Will December 17 be the day with the most transit calls through the Strait of Hormuz (12/1
+  kind: series_lip
+  reward_per_day: 100.0
   period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
   target_size: 1000.0
   discount_bps: 5000.0
-  volume_24h: 40523.4
-  open_interest: 133806.16
-  best_yes_bid: 0.67
-  best_no_bid: 0.32
-  spread: 0.01
-  depth_near_best_yes: 747.6800000000001
-  depth_near_best_no: 3991.09
-  crowding: 0.75
-  capital_for_target: 990.0
-  naive_share: 0.2
-  naive_usd_day: 2003.57
-  naive_daily_return: 2.0238
+  best_yes_bid: 0.06
+  best_no_bid: 0.84
+  spread: 0.1
+  yes_depth: 116289.01
+  no_depth: 44097.01
+  qualifies_now: true
+  plan: YES improve one tick @0.07; NO improve one tick @0.85
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 920.0
+  return_per_day: 0.1087
+  volume_24h: 0.0
+  open_interest: 0.0
+- ticker: KXBABELMANDEBWEEKLY-26DEC20-T205
+  series: KXBABELMANDEBWEEKLY
+  category: Politics
+  title: Will there be more than 205 transit calls through the Bab el-Mandeb Strait from Dec 14, 20
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.07
+  best_no_bid: 0.9
+  spread: 0.03
+  yes_depth: 39412.29
+  no_depth: 31571.19
+  qualifies_now: true
+  plan: YES improve one tick @0.08; NO improve one tick @0.91
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 990.0
+  return_per_day: 0.101
+  volume_24h: 0.0
+  open_interest: 527.17
+- ticker: KXHORMUZWEEKLY-26DEC20-T27
+  series: KXHORMUZWEEKLY
+  category: Politics
+  title: Will there be more than 27 transit calls through the Strait of Hormuz from Dec 14, 2026 to
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.04
+  best_no_bid: 0.89
+  spread: 0.07
+  yes_depth: 85279.93
+  no_depth: 6864.7
+  qualifies_now: true
+  plan: YES improve one tick @0.05; NO improve one tick @0.90
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 950.0
+  return_per_day: 0.1053
+  volume_24h: 0.0
+  open_interest: 2.08
+- ticker: KXHORMUZWEEKLY-26DEC20-T12
+  series: KXHORMUZWEEKLY
+  category: Politics
+  title: Will there be more than 12 transit calls through the Strait of Hormuz from Dec 14, 2026 to
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.92
+  best_no_bid: 0.04
+  spread: 0.04
+  yes_depth: 9350.67
+  no_depth: 89806.37
+  qualifies_now: true
+  plan: YES improve one tick @0.93; NO improve one tick @0.05
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 980.0
+  return_per_day: 0.102
+  volume_24h: 311.62
+  open_interest: 312.65
+- ticker: KXEOWEEK-26DEC19-3
+  series: KXEOWEEK
+  category: Politics
+  title: Will the President sign at least 3 Executive Orders between Dec 13, 2026 and Dec 19, 2026?
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.15
+  best_no_bid: 0.81
+  spread: 0.04
+  yes_depth: 4553.0
+  no_depth: 54585.2
+  qualifies_now: true
+  plan: YES improve one tick @0.16; NO improve one tick @0.82
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 980.0
+  return_per_day: 0.102
+  volume_24h: 14.89
+  open_interest: 14.89
+- ticker: KXAPRPOTUS-26DEC18-38.7
+  series: KXAPRPOTUS
+  category: Politics
+  title: Will the President's approval rating be between 38.6 and 38.8 according to RealClearPoliti
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.08
+  best_no_bid: 0.88
+  spread: 0.04
+  yes_depth: 16456.809999999998
+  no_depth: 4536.1
+  qualifies_now: true
+  plan: YES improve one tick @0.09; NO improve one tick @0.89
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 980.0
+  return_per_day: 0.102
+  volume_24h: 2138.95
+  open_interest: 4029.55
+- ticker: KXHORMUZWEEKLY-26DEC20-T30
+  series: KXHORMUZWEEKLY
+  category: Politics
+  title: Will there be more than 30 transit calls through the Strait of Hormuz from Dec 14, 2026 to
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.03
+  best_no_bid: 0.92
+  spread: 0.05
+  yes_depth: 103925.17
+  no_depth: 12354.01
+  qualifies_now: true
+  plan: YES improve one tick @0.04; NO improve one tick @0.93
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 970.0
+  return_per_day: 0.1031
+  volume_24h: 0.0
+  open_interest: 1.17
+- ticker: KXPANAMAWEEKLY-26DEC20-T195
+  series: KXPANAMAWEEKLY
+  category: Politics
+  title: Will there be more than 195 transit calls through the Panama Canal from Dec 14, 2026 to De
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.33
+  best_no_bid: 0.63
+  spread: 0.04
+  yes_depth: 12792.2
+  no_depth: 25016.39
+  qualifies_now: true
+  plan: YES improve one tick @0.34; NO improve one tick @0.64
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 980.0
+  return_per_day: 0.102
+  volume_24h: 89.48
+  open_interest: 48.74
+- ticker: KXHORMUZMAX-26DEC20-DEC19
+  series: KXHORMUZMAX
+  category: Politics
+  title: Will December 19 be the day with the most transit calls through the Strait of Hormuz (12/1
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.06
+  best_no_bid: 0.84
+  spread: 0.1
+  yes_depth: 89456.01
+  no_depth: 43460.01
+  qualifies_now: true
+  plan: YES improve one tick @0.07; NO improve one tick @0.85
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 920.0
+  return_per_day: 0.1087
+  volume_24h: 0.0
+  open_interest: 0.0
+- ticker: KXHORMUZMAX-26DEC20-DEC16
+  series: KXHORMUZMAX
+  category: Politics
+  title: Will December 16 be the day with the most transit calls through the Strait of Hormuz (12/1
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.06
+  best_no_bid: 0.84
+  spread: 0.1
+  yes_depth: 116289.01
+  no_depth: 46563.01
+  qualifies_now: true
+  plan: YES improve one tick @0.07; NO improve one tick @0.85
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 920.0
+  return_per_day: 0.1087
+  volume_24h: 0.0
+  open_interest: 0.0
+- ticker: KXHORMUZMAX-26DEC20-DEC14
+  series: KXHORMUZMAX
+  category: Politics
+  title: Will December 14 be the day with the most transit calls through the Strait of Hormuz (12/1
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.39
+  best_no_bid: 0.38
+  spread: 0.23
+  yes_depth: 7430.64
+  no_depth: 3108.65
+  qualifies_now: true
+  plan: YES improve one tick @0.40; NO improve one tick @0.39
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 790.0
+  return_per_day: 0.1266
+  volume_24h: 3256.03
+  open_interest: 2712.05
+- ticker: KXRT-AVE-75
+  series: KXRT
+  category: Entertainment
+  title: 'Avengers: Doomsday Rotten Tomatoes score?'
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.61
+  best_no_bid: 0.36
+  spread: 0.03
+  yes_depth: 1575.05
+  no_depth: 33951.63
+  qualifies_now: true
+  plan: YES improve one tick @0.62; NO improve one tick @0.37
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 990.0
+  return_per_day: 0.101
+  volume_24h: 11710.59
+  open_interest: 124439.52
+- ticker: KXSUEZWEEKLY-26DEC20-T305
+  series: KXSUEZWEEKLY
+  category: Politics
+  title: 'Will there be more than 305 transit calls through the Suez Canal from Dec 14, 2026 to Dec '
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.71
+  best_no_bid: 0.23
+  spread: 0.06
+  yes_depth: 9412.9
+  no_depth: 13853.63
+  qualifies_now: true
+  plan: YES improve one tick @0.72; NO improve one tick @0.24
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 960.0
+  return_per_day: 0.1042
+  volume_24h: 765.06
+  open_interest: 209.47
+- ticker: KXPANAMAWEEKLY-26DEC20-T193
+  series: KXPANAMAWEEKLY
+  category: Politics
+  title: Will there be more than 193 transit calls through the Panama Canal from Dec 14, 2026 to De
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.45
+  best_no_bid: 0.52
+  spread: 0.03
+  yes_depth: 6454.5
+  no_depth: 10145.01
+  qualifies_now: true
+  plan: YES improve one tick @0.46; NO improve one tick @0.53
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 990.0
+  return_per_day: 0.101
+  volume_24h: 500.0
+  open_interest: 855.11
+- ticker: KXHORMUZPEAK-26DEC20-T6
+  series: KXHORMUZPEAK
+  category: Politics
+  title: Will the highest single-day number of transit calls through the Strait of Hormuz be more t
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.3
+  best_no_bid: 0.67
+  spread: 0.03
+  yes_depth: 18483.07
+  no_depth: 52873.07
+  qualifies_now: true
+  plan: YES improve one tick @0.31; NO improve one tick @0.68
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 990.0
+  return_per_day: 0.101
+  volume_24h: 4.63
+  open_interest: 47.41
+- ticker: KXBABELMANDEBWEEKLY-26DEC20-T180
+  series: KXBABELMANDEBWEEKLY
+  category: Politics
+  title: Will there be more than 180 transit calls through the Bab el-Mandeb Strait from Dec 14, 20
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.62
+  best_no_bid: 0.34
+  spread: 0.04
+  yes_depth: 3306.7
+  no_depth: 8579.03
+  qualifies_now: true
+  plan: YES improve one tick @0.63; NO improve one tick @0.35
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 980.0
+  return_per_day: 0.102
+  volume_24h: 40.1
+  open_interest: 40.1
+- ticker: KXTRUMPVH-26DEC18-T36.9
+  series: KXTRUMPVH
+  category: Politics
+  title: 'Will Donald Trump''s VoteHub approval polling average be above 36.9% at 10:00 AM ET on Dec '
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.13
+  best_no_bid: 0.84
+  spread: 0.03
+  yes_depth: 6015.88
+  no_depth: 4602.13
+  qualifies_now: true
+  plan: YES improve one tick @0.14; NO improve one tick @0.85
+  our_share: 1.0
+  our_usd_day: 100.0
+  capital: 990.0
+  return_per_day: 0.101
+  volume_24h: 5510.03
+  open_interest: 4206.06
+- ticker: KXHORMUZWEEKLY-26DEC20-T23
+  series: KXHORMUZWEEKLY
+  category: Politics
+  title: Will there be more than 23 transit calls through the Strait of Hormuz from Dec 14, 2026 to
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.15
+  best_no_bid: 0.83
+  spread: 0.02
+  yes_depth: 16246.019999999999
+  no_depth: 2635.9
+  qualifies_now: true
+  plan: YES improve one tick @0.16; NO join best @0.83
+  our_share: 1.0
+  our_usd_day: 99.95
+  capital: 990.0
+  return_per_day: 0.101
+  volume_24h: 0.49
+  open_interest: 1006.38
+- ticker: KXBABELMANDEBWEEKLY-26DEC20-T190
+  series: KXBABELMANDEBWEEKLY
+  category: Politics
+  title: Will there be more than 190 transit calls through the Bab el-Mandeb Strait from Dec 14, 20
+  kind: series_lip
+  reward_per_day: 100.0
+  period_days: 1.0
+  ends: '2026-12-15T05:00:00Z'
+  target_size: 1000.0
+  discount_bps: 5000.0
+  best_yes_bid: 0.31
+  best_no_bid: 0.67
+  spread: 0.02
+  yes_depth: 6943.3099999999995
+  no_depth: 3377.84
+  qualifies_now: true
+  plan: YES improve one tick @0.32; NO join best @0.67
+  our_share: 0.998
+  our_usd_day: 99.8
+  capital: 990.0
+  return_per_day: 0.1008
+  volume_24h: 1816.44
+  open_interest: 1791.44
