@@ -5,43 +5,25 @@ runs_per_day: 2            # 2026-12-14: Danny asked for more digging; the scout
 timeout_s: 2700            # one scan is one metered `claude -p` session with web search
 max_seen_in_prompt: 250    # names of known opportunities passed to the scout so it does not repeat them
 
-# One angle per run, least recently used first. Edit freely: this is where discovery effort goes.
+# One defined category per run, least recently used first (Danny, 2026-12-14: the scout finds more examples
+# inside defined categories; new categories come from research sessions with Danny, not from the scout).
 angles:
-  - New money windows. Laws, court rulings, refund regimes, settlement funds, incentive programs,
-    platform launches and revenue-share changes from the last 12 months that pay whoever moves first.
-  - B2B marketplace gaps. Feature requests with many votes on vendor trackers (jira.atlassian.com,
-    monday.com, HubSpot Ideas, Salesforce IdeaExchange, Zendesk, Microsoft, Slack, Zoom, Figma, Airtable),
-    with no marketplace app that serves them well. Atlassian Forge apps keep 100% of the first $1M.
-  - Finder and referral programs that pay for public-data leads. Covers tariff refunds, duty drawback,
-    unclaimed money, overassessments, overpayments, settlement claims, and the partner firms that collect.
-  - Government-paid finder programs where independent analysis of public data qualifies. Covers SEC,
-    CFTC, IRS, FinCEN (AML and sanctions, program new in 2026), DOJ pilot, antitrust, state false-claims
-    acts, customs evasion, and which analyses have actually been paid.
-  - Data products sold through data marketplaces and institutional subscriptions (AWS Data Exchange,
-    Snowflake Marketplace, Datarade, Dewey, library vendors). Covers who buys, at what price, and what is
-    missing.
-  - Forced migrations. Platform end-of-life dates that force paying customers to replace software
-    (Atlassian Data Center EOL 2029-03-28; the new Outlook dropping COM add-ins; other vendor sunsets).
-    Find replacements that are missing or rated poorly, sold in the marketplace the customers already use.
-    Use initiatives/scout/data/atlassian_gaps.yaml when it exists.
-  - Alternative data for investment funds. Unstructured public documents (local planning agendas,
-    utility commission filings, court and agency dockets) turned into structured, timely signals that funds
-    license through Neudata, Eagle Alpha or data marketplaces. Check that the signal is not already sold.
-  - Rescue pools. A platform deadline that forces every app or integration to change (framework sunset,
-    auth change, API version removal, host shutdown) where paid apps keep paying customers through a store
-    that can transfer listings. Count the paid apps whose owners stopped shipping before the deadline, the
-    store's transfer process, and its fee change. Copy the method of initiatives/connect_rescue (Atlassian Connect).
-  - Shutdown windfalls. A paid product or platform closing with paying users and no named replacement (use
-    shutdown trackers, changelogs and status pages). Check whether a replacement or migration tool can be
-    in front of those users before the shutdown date, and how many paying users there are. For a small paid
-    SaaS that announces it is closing, the better move is often to take it over for a revenue share and let
-    agents run it, so count its paying customers and find the founder's public contact.
-  - Thin marketplaces. B2B app marketplaces with paying buyers and few apps per customer (monday.com,
-    Zendesk, Pipedrive, Webflow, Wix, Xero, Intuit, Procore, Clio, Autodesk, Onshape, Stripe and others).
-    Measure apps per paying customer and, inside a marketplace, categories where the leading app is rated
-    under 3.5 stars or no app exists. Count alternatives per niche the way atlassian_connect.yaml does.
-  - Open search. Anything new this month that meets every requirement, especially things an agent can do
-    that were impossible or uneconomic a year ago.
+  - "Rescue pools: app stores, plugin marketplaces and integration directories with a forced change dated in the next
+    3-15 months (framework sunset, auth or token change, API version removal, host shutdown, mandatory rewrite)
+    that will stop paid apps working unless their owners rewrite them. Live examples, which do not count as new
+    finds - Atlassian Connect (ends 2027-01-31) and Shopify (tokens 2027-01-01/04-01, script tags 2027-03-01,
+    Gadget.dev offline 2027-03-31). For each new platform report the date and what breaks, whether the platform
+    bills customers, how a listing moves to a new owner, any fee change, how many paid apps are affected, and how
+    an LLM-free script could list them (public API, sitemap, directory pages)."
+  - "Shutdown takeovers: small paid software products (B2B SaaS, plugins, add-ons, integrations) that announced in
+    the last 60 days that they will shut down, with paying customers and no named successor. For each report the
+    product, the shutdown date, why it is closing, signs of paying customers (pricing page, reviews, customer
+    counts), the founder's published business contact, and whether agents could run it after a revenue-share
+    takeover. Sources - shutdown trackers, founders' posts, changelogs, status pages, Product Hunt, Hacker News."
+  - "Rescue-pool scale: for the live platforms (Atlassian Connect, Shopify) and any platform already in
+    opportunities.yaml, find what the LLM-free miners miss - sister stores with the same deadline (for example
+    Bitbucket Connect), owners selling apps publicly (Acquire.com, Flippa, broker listings, forum posts), and
+    lists or trackers of apps that have not migrated. Report each as an example with its source."
 
 notify:
   min_score: 3.8           # urgent ping (rule new_opportunity_min_value_usd) only at or above this score
