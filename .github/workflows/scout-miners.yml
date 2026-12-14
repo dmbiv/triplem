@@ -17,7 +17,7 @@ permissions:
   contents: write  # commits miner data back to the repo
 
 concurrency:
-  group: triplem-scout-miners
+  group: triplem-scout-miners-${{ github.event.inputs.only || 'all' }}
   cancel-in-progress: false
 
 jobs:
@@ -54,7 +54,7 @@ jobs:
       - name: Shopify App Store crawl, second half (polite; about 3 hours)
         if: env.ONLY == 'shopify-b'
         timeout-minutes: 330
-        run: python -m initiatives.scout.miners.shopify_apps --full --offset 8600 --max 9000 --delay 1.0
+        run: python -m initiatives.scout.miners.shopify_apps --full --offset 8600 --max 9000 --delay 1.6
       - name: JetBrains Marketplace probe
         if: env.ONLY == 'jetbrains-probe'
         run: python -m initiatives.scout.miners.jetbrains_paid --probe
