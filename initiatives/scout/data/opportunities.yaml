@@ -17,15 +17,16 @@ opportunities:
   est_reasoning: Power law. The first app is likely $0-5k in year one; a portfolio of apps aimed at proven, unserved
     votes is the bet. The first job measures demand before building.
   crowding:
-    summary: 'About 6,000 cloud apps (3,700 public Forge apps) versus 22,546 on Shopify. Mature gaps are taken:
-      issue templates has a dozen-plus vendors and an incumbent near 5,000 installs (July 2026). The JRA project
-      alone has 4,911 unresolved suggestions, so each one needs its own Marketplace check. Atlassian''s own list
-      of 115 Jira DC apps that won''t be built for Cloud already names a Cloud alternative for 113, so the documented
-      gaps are taken; the open gaps are DC apps whose vendors have not committed and categories with weak cloud
-      alternatives. Miner: initiatives/scout/miners/atlassian_gaps.py ranks DC-only apps by installs.'
-    competitor_count: 6000
-    oldest_competitor: '2012'
-    verdict: contested
+    summary: 'Measured 2026-12-14 with LLM-free miners (initiatives/scout/data/atlassian_gaps.yaml, atlassian_connect.yaml).
+      Data Center: 353 of the 400 most-installed DC apps already have a Cloud version; the 45 without are Atlassian''s
+      own tools, admin utilities that cannot exist in Cloud, or apps rebuilt under new listings. Connect sunset
+      (2027-01-31): of the 1,500 most-installed cloud apps, 214 are still Connect and 164 have not shipped since
+      the March 2026 freeze, but only 45 of those are paid (13,433 installs), and a Marketplace search finds a median
+      of 10 Forge alternatives each, led by established vendors; only one has at most one alternative (a free 197-install
+      vendor integration). 8,134 cloud apps in total.'
+    competitor_count: 8134
+    oldest_competitor: null
+    verdict: crowded
   danny_one_time:
   - Atlassian developer account and Marketplace partner profile under Waveletic LLC (Atlassian staff say paid apps
     need a registered business)
@@ -58,12 +59,18 @@ opportunities:
     openness: 3
     autonomy: 4
     speed: 2
-  score: 3.1
-  status: new
+  score: 2.5
+  status: 'no'
   found: '2026-12-14T04:39:34Z'
   run_id: seed-chat-2026-12-14
   angle: seed from chat research
   notion_page: 4360394d-f800-81fa-b372-e5034062de98
+  history:
+  - at: '2026-12-14T12:21:12Z'
+    from: new
+    to: 'no'
+    via: scout:measured-2026-12-14
+    note: Measured crowded (Data Center and Connect miners). Danny can reverse with decide <id> go.
 - id: fincen-and-doj-sanctions-and-aml-tips-from-open-source-analy
   name: FinCEN and DOJ sanctions and AML tips from open-source analysis
   one_liner: Agents analyze public trade, shipping and corporate-registry data for sanctions evasion and money laundering,
@@ -357,6 +364,18 @@ rejected:
   reason: Consumer mobile apps; excluded category.
   run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
+- name: Atlassian Data Center to Cloud replacement apps
+  reason: 'Measured: 353 of the top 400 DC apps already ship Cloud versions; the rest are native features, admin-only
+    tools or relisted apps.'
+- name: Atlassian Connect orphan replacements
+  reason: 'Measured: 45 paid stale Connect apps (13,433 installs) with a median of 10 Forge alternatives each; Atlassian
+    says over 95% of paid app seats already moved to Forge.'
+- name: AI PDF accessibility remediation for public entities (ADA Title II, 2027/2028)
+  reason: Real demand ($4-25/page, many city and county RFPs), but AWS open-sourced an AI remediation pipeline and
+    AI vendors already sell via Carahsoft and AWS Marketplace; sold through RFP bids and needs per-bid submissions.
+- name: Shopify apps orphaned by the Q1 2027 deadlines (expiring tokens 2027-01-01, script tags 2027-03-01)
+  reason: App removals rose to about 6% of the store per quarter, but the Shopify App Store has many alternatives
+    in every category.
 angles_last_used:
   615633d1fc: '2026-12-14T11:48:34Z'
 scans:

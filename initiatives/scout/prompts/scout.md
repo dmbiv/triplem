@@ -61,6 +61,14 @@ Use counts you can actually find: marketplace listing counts, install counts, cl
 of firms advertising the same service, and dated launch posts. A candidate with no measured crowding is not
 reportable. If the field is crowded, put it in `rejected` with the numbers.
 
+## Measured crowding, not impressions (2026-12-14)
+
+Three plausible ideas died on counts tonight: Atlassian Data Center replacements (353 of the top 400 already
+had Cloud versions), Atlassian Connect orphans (a median of 10 Forge alternatives each) and AI PDF remediation
+(AWS open-sourced the pipeline). For any candidate that is a product in a niche, search for alternatives in
+the niche itself and report the count, the leader's installs or customers, and its rating. Three or more
+established alternatives means crowded.
+
 ## Where to look (structures that need no audience)
 
 1. **Marketplaces that bring the buyers.** These include B2B app, plugin and integration marketplaces
