@@ -99,8 +99,16 @@ def mine(check_top: int) -> dict[str, Any]:
         else:
             by_key[k]["products"] = sorted(set(by_key[k]["products"]) | {r["application"]})
     ranked = sorted(by_key.values(), key=lambda r: -r["installs"])
+    errors = 0
     for i, r in enumerate(ranked[:check_top]):
-        raw, info = latest_cloud(r["key"])
+        try:
+            raw, info = latest_cloud(r["key"])
+        except Exception as exc:  # one bad record must not lose the whole run
+            errors += 1
+            r["error"] = str(exc)[:200]
+            if errors > 50:
+                raise
+            continue
         r.update(info)
         if raw is not None and len(raws["version_samples"]) < 6 and (i < 3 or info.get("descriptor_json")):
             raws["version_samples"].append({"key": r["key"], "raw": raw})
@@ -123,6 +131,7 @@ def mine(check_top: int) -> dict[str, Any]:
         "stale_paid": len(paid),
         "stale_installs_total": sum(r["installs"] for r in orphans),
         "descriptor_json_in_checked": sum(1 for r in checked if r.get("descriptor_json")),
+        "errors": errors,
         "orphans": orphans,
         "all_checked": [{k: r.get(k) for k in ("key", "name", "installs", "release_date", "payment_model",
                                                 "descriptor_json", "products")} for r in checked],

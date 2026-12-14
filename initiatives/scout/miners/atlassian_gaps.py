@@ -42,8 +42,8 @@ def get(path: str, params: dict[str, Any] | None = None, *, retries: int = 3) ->
             with urllib.request.urlopen(req, timeout=30) as resp:  # noqa: S310 (fixed https host)
                 return resp.status, json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
-            if exc.code == 404:
-                return 404, None
+            if exc.code in (404, 410):  # missing, or removed from the Marketplace
+                return exc.code, None
             if exc.code == 400:
                 detail = exc.read().decode("utf-8", "replace")[:500]
                 raise RuntimeError(f"400 from {url}: {detail}") from exc
