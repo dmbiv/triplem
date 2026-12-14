@@ -3,8 +3,9 @@
 opportunities:
 - id: atlassian-forge-apps-built-from-top-voted-jira-atlassian-com
   name: Atlassian Forge apps built from top-voted jira.atlassian.com suggestions
-  one_liner: Agents mine Atlassian's public suggestion tracker for features with many votes and no good Marketplace
-    app, build Forge apps that fill them, and sell them through the Atlassian Marketplace, which brings the buyers.
+  one_liner: Agents find paid Atlassian apps that customers must replace when Data Center reaches end of life (no
+    new DC sales since 2026-03-30, read-only on 2029-03-28), plus top-voted unmet suggestions, and build Forge apps
+    sold through the Atlassian Marketplace, which brings enterprise buyers.
   structure: marketplace
   payer: Atlassian Marketplace customers (Paid via Atlassian, per-user subscriptions)
   payment_terms: 0% revenue share on eligible Forge app revenue up to $1M lifetime per partner from Jan 1, 2026
@@ -18,7 +19,10 @@ opportunities:
   crowding:
     summary: 'About 6,000 cloud apps (3,700 public Forge apps) versus 22,546 on Shopify. Mature gaps are taken:
       issue templates has a dozen-plus vendors and an incumbent near 5,000 installs (July 2026). The JRA project
-      alone has 4,911 unresolved suggestions, so each one needs its own Marketplace check.'
+      alone has 4,911 unresolved suggestions, so each one needs its own Marketplace check. Atlassian''s own list
+      of 115 Jira DC apps that won''t be built for Cloud already names a Cloud alternative for 113, so the documented
+      gaps are taken; the open gaps are DC apps whose vendors have not committed and categories with weak cloud
+      alternatives. Miner: initiatives/scout/miners/atlassian_gaps.py ranks DC-only apps by installs.'
     competitor_count: 6000
     oldest_competitor: '2012'
     verdict: contested
@@ -39,13 +43,15 @@ opportunities:
   - Atlassian app review adds weeks
   - installs depend on Marketplace search rank
   - support load if an app catches on
-  first_step: Pull the top 300 unresolved JRACLOUD/CONFCLOUD/JSDCLOUD suggestions by votes and score each against
-    existing Marketplace apps (installs, rating, last update).
+  first_step: Run the scout-miners workflow (DC apps with no Cloud version, ranked by installs), then check the
+    top 30 against existing Cloud alternatives (installs, rating, last update) and pick 2-3 to build.
   sources:
   - https://www.atlassian.com/blog/development/updates-to-marketplace-revenue-share-2026
   - https://www.atlassian.com/blog/teamwork/atlassian-marketplace-7-billion
   - https://jira.atlassian.com/projects/JRA/summary/statistics
   - https://community.atlassian.com/forums/App-Central-articles/No-issue-templates-in-Jira-only-project-templates-Our-2026/ba-p/3258839
+  - https://www.atlassian.com/blog/developer/from-data-center-to-cloud-the-next-chapter-for-marketplace-apps
+  - https://confluence.atlassian.com/kb/cloud-alternatives-to-your-jira-marketplace-data-center-server-apps-1130372893.html
   scores:
     money: 3
     evidence: 3
@@ -165,6 +171,60 @@ opportunities:
   run_id: seed-chat-2026-12-14
   angle: seed from chat research
   notion_page: 4360394d-f800-817b-8a8b-ca7527613eb5
+- id: alternative-datasets-from-public-documents-licensed-to-inves
+  name: Alternative datasets from public documents, licensed to investment funds
+  one_liner: Agents turn unstructured public documents (local planning and zoning agendas, utility commission filings,
+    agency dockets) into structured, point-in-time signals that funds license through Neudata, Eagle Alpha and data
+    marketplaces.
+  structure: marketplace
+  payer: Hedge funds and asset managers licensing data (discovered via Neudata/Eagle Alpha scouting and data marketplaces)
+  payment_terms: Annual data licenses; Neudata finds most useful datasets priced $25k-$150k a year (https://www.thewealthadvisor.com/article/how-much-are-managers-paying-data).
+  payment_evidence: 'Investment managers spent about $2.8B on alternative data in 2025, up 17% (Neudata, Feb 2026:
+    https://www.neudata.co/intelligence/the-state-of-the-alternative-data-market-in-2026).'
+  est_annual_usd_low: 0
+  est_annual_usd_high: 150000
+  est_reasoning: One fund license can be $25k-$150k a year; the hard parts are a signal nobody sells, 3-5 years
+    of point-in-time history, and slow trials.
+  crowding:
+    summary: Neudata tracks 2,805 datasets and several hundred launched in 2025; the report also finds less crowding
+      per dataset on average. Generic signals (jobs, app data, imports, web traffic) are taken; AI-extracted signals
+      from local government and regulatory documents are thinner.
+    competitor_count: 2805
+    oldest_competitor: null
+    verdict: contested
+  danny_one_time:
+  - sign data license agreements and compliance questionnaires (agents draft answers)
+  - a data-marketplace provider account under the LLC
+  danny_recurring:
+  - occasional fund trial questions by email (agents draft)
+  capital_usd: 0
+  days_to_first_dollar: 180
+  agent_work: Crawl and parse documents, build the history, keep the feed updated, write the methodology and sample
+    files.
+  llm_in_product: own_use_only
+  adult_account_needed: true
+  account_note: License agreements signed by the LLC.
+  risks:
+  - long fund trial cycles
+  - funds require clean provenance (no scraping behind logins or against site terms)
+  - signal may not backtest
+  first_step: Pick one signal (for example data-center and large-load approvals in local planning agendas mapped
+    to companies), build 3 years of history, and test whether it leads public news.
+  sources:
+  - https://www.neudata.co/intelligence/the-state-of-the-alternative-data-market-in-2026
+  - https://www.thewealthadvisor.com/article/how-much-are-managers-paying-data
+  scores:
+    money: 4
+    evidence: 4
+    openness: 3
+    autonomy: 3
+    speed: 1
+  score: 3.3
+  status: new
+  found: '2026-12-14T11:14:39Z'
+  run_id: chat-2026-12-14-am
+  angle: chat deep pass
+  notion_page: null
 rejected:
 - name: Justin Sun Prize Lean formalization
   reason: 'Killed 2026-12-14: every target taken. plby/lean-proofs holds 600+ Erdős proofs; 130 of 131 remaining
@@ -213,4 +273,34 @@ rejected:
   reason: Excluded by Danny.
   run_id: seed-chat-2026-12-14
   at: '2026-12-14T04:39:34Z'
+- name: DLA DIBBS automated bidding
+  reason: About 72% of parts on open DIBBS solicitations are restricted to approved sources (Sep 2026); bid software
+    (FedOpp, Cleat) already sells; fulfillment and CMMC/NIST paperwork.
+  run_id: chat-2026-12-14-am
+  at: '2026-12-14T11:14:39Z'
+- name: Business unclaimed-property recovery (finder)
+  reason: Crowded by KPMG, Crowe, apexanalytix, DMA and many finders; per-state registration (IL license with background
+    check); Ohio bars finders from contacting owners until funds sit 2 years; needs cold outreach.
+  run_id: chat-2026-12-14-am
+  at: '2026-12-14T11:14:39Z'
+- name: Bankruptcy court unclaimed funds finder
+  reason: Same finder economics and outreach as state unclaimed property; funds locators already work it.
+  run_id: chat-2026-12-14-am
+  at: '2026-12-14T11:14:39Z'
+- name: Salesforce AgentExchange / Microsoft Agent Store agents
+  reason: Enterprise ISV marketplaces with 10,000+ listings and long sales cycles.
+  run_id: chat-2026-12-14-am
+  at: '2026-12-14T11:14:39Z'
+- name: ChatGPT app directory
+  reason: No in-app digital-goods monetization (link-out only); consumer-facing.
+  run_id: chat-2026-12-14-am
+  at: '2026-12-14T11:14:39Z'
+- name: Settlement claim filing for businesses
+  reason: Claims firms (Chicago Clearing and others) already monitor every settlement; needs client relationships.
+  run_id: chat-2026-12-14-am
+  at: '2026-12-14T11:14:39Z'
+- name: IEEPA refund finding for small importers
+  reason: A proposed class order (Nov 2026) would refund all importers automatically with interest.
+  run_id: chat-2026-12-14-am
+  at: '2026-12-14T11:14:39Z'
 angles_last_used: {}

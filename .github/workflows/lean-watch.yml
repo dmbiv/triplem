@@ -4,8 +4,7 @@
 name: lean-watch
 
 on:
-  schedule:
-    - cron: "41 11,23 * * *"   # 06:41 / 18:41 ET in winter
+  # Lean factory killed 2026-12-14: schedule removed (manual runs only) to stop spending Actions minutes.
   workflow_dispatch:
 
 permissions:

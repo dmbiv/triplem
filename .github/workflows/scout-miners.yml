@@ -1,0 +1,40 @@
+# Scout miners: LLM-free data pulls that give the scout hard evidence (no Claude calls, no plan usage).
+# Runs where the public APIs are reachable (the scheduled Claude sessions' network blocks most sites).
+name: scout-miners
+
+on:
+  schedule:
+    - cron: "17 13 * * 1"   # Mondays 08:17 ET in winter
+  workflow_dispatch:
+
+permissions:
+  contents: write  # commits initiatives/scout/data back to the repo
+
+concurrency:
+  group: triplem-scout-miners
+  cancel-in-progress: false
+
+jobs:
+  mine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pyyaml
+      - name: Atlassian Data Center to Cloud migration gaps
+        run: python -m initiatives.scout.miners.atlassian_gaps --check-top 400
+      - name: Commit miner data
+        run: |
+          git config user.name "triplem-scout-miners"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add initiatives/scout/data/
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "scout-miners: $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do
+            if git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            sleep $((i * 5))
+          done
+          exit 1
