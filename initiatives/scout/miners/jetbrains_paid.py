@@ -120,11 +120,23 @@ def main(argv: list[str] | None = None) -> int:
                 "id": pid, "name": p.get("name"), "pricing": pricing, "downloads": p.get("downloads"),
                 "rating": p.get("rating"), "vendor": (p.get("vendor") or {}).get("name") if isinstance(p.get("vendor"), dict) else p.get("vendor"),
                 "link": API + (p.get("link") or f"/plugin/{pid}"), "latest_version": up.get("version"),
-                "latest_date": up.get("cdate"), "since": since, "until": until, "until_branch": ub,
+                "latest_date": (datetime.fromtimestamp(int(up["cdate"]) / 1000, UTC).date().isoformat()
+                                if str(up.get("cdate") or "").isdigit() else None),
+                "since": since, "until": until, "until_branch": ub,
                 "stranded": ub is not None and ub < CURRENT_BRANCH,
             })
             time.sleep(0.3)
     stranded = [r for r in rows if r["stranded"]]
+    for r in stranded:  # public business contact only: never addresses or phone numbers
+        st, pl = get(f"/api/plugins/{r['id']}")
+        v = (pl or {}).get("vendor") or {}
+        r["vendor_public"] = v.get("publicName") or r.get("vendor")
+        r["vendor_url"] = v.get("url")
+        r["vendor_page"] = API + v["link"] if v.get("link") else None
+        r["vendor_email"] = v.get("email") if v.get("showEmail") else None
+        r["vendor_verified"] = v.get("isVerified")
+        r["trial_days"] = ((pl or {}).get("purchaseInfo") or {}).get("trialPeriod")
+        time.sleep(0.3)
     doc = {"generated": datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z"),
            "current_branch": CURRENT_BRANCH, "paid_or_freemium": len(rows), "stranded": len(stranded),
            "stranded_rows": sorted(stranded, key=lambda r: -(r.get("downloads") or 0)),
@@ -132,7 +144,8 @@ def main(argv: list[str] | None = None) -> int:
     OUT.write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=120), encoding="utf-8")
     print(f"{len(rows)} paid/freemium plugins; {len(stranded)} have no build for {CURRENT_BRANCH} (2026.3)")
     for r in doc["stranded_rows"][:40]:
-        print(f"  {str(r['downloads']):>9}  {r['pricing']:8}  until {str(r['until'])[:12]:12}  {str(r['name'])[:45]}  | {r['vendor']}")
+        print(f"  {str(r['downloads']):>9}  {r['pricing']:8}  until {str(r['until'])[:12]:12}  last {r.get('latest_date')}  "
+              f"{str(r['name'])[:42]}  | {r.get('vendor_public')}  {'@' if r.get('vendor_email') else ''}")
     return 0
 
 
