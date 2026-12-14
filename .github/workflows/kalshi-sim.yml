@@ -29,8 +29,8 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: initiatives/kalshi_lip/data/state.json.gz
-          key: kalshi-state-${{ github.run_id }}
-          restore-keys: kalshi-state-
+          key: kalshi-state-v2-${{ github.run_id }}
+          restore-keys: kalshi-state-v2-
       - name: Seed from the daily backup if the cache was empty
         run: |
           d=initiatives/kalshi_lip/data
@@ -42,7 +42,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: initiatives/kalshi_lip/data/state.json.gz
-          key: kalshi-state-${{ github.run_id }}
+          key: kalshi-state-v2-${{ github.run_id }}
       - name: Commit summary (hourly) and state backup (daily)
         if: always()
         run: |

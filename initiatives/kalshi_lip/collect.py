@@ -37,7 +37,8 @@ BASES = ["https://external-api.kalshi.com/trade-api/v2", "https://api.elections.
 UA = "triplem-sim/1.0 (read-only research on public market data)"
 DELAY = 0.08
 MAX_BOOKS = 2000          # incentivized markets read per run (highest pool first); positions are always read
-MAX_TRADE_PAGES = 400     # 1000 trades a page
+MAX_TRADE_PAGES = 400     # 1000 trades a page (whole-exchange pull, fallback)
+MAX_PAGES_PER_TICKER = 30 # per quoted market
 STRATEGIES = ("fair", "wide", "cheap")
 BUDGETS = [2500, 5000, 10000, 25000, 50000, 100000]
 
@@ -143,27 +144,44 @@ def fetch_programs():
     return progs
 
 
-def fetch_trades(since: float, until: float):
-    out, cursor, pages = defaultdict(list), None, 0
-    while pages < MAX_TRADE_PAGES:
-        d = get("/markets/trades", {"min_ts": int(since), "max_ts": int(until), "limit": 1000, "cursor": cursor})
-        if not d:
-            break
-        pages += 1
-        for t in d.get("trades") or []:
-            if t.get("is_block_trade"):
-                continue
-            side = t.get("taker_outcome_side") or t.get("taker_side")
-            out[t.get("ticker")].append({"count": num(t.get("count_fp") or t.get("count")),
-                                         "yes_price": round(num(t.get("yes_price_dollars")), 4),
-                                         "no_price": round(num(t.get("no_price_dollars")), 4),
-                                         "taker": side, "t": ts(t["created_time"]) if t.get("created_time") else 0})
-        cursor = d.get("cursor")
-        if not cursor:
-            break
+def fetch_trades(since: float, until: float, tickers=None):
+    """Trade prints in (since, until]. With tickers, pull per market so busy unrelated markets (sports) can't
+    crowd ours out of the page budget; a market that still hits MAX_PAGES_PER_TICKER is reported truncated."""
+    out = defaultdict(list)
+    pages, truncated = 0, False
+
+    def pull(params, cap):
+        nonlocal pages
+        cursor, n = None, 0
+        while n < cap:
+            d = get("/markets/trades", {**params, "min_ts": int(since), "max_ts": int(until), "limit": 1000,
+                                        "cursor": cursor})
+            if not d:
+                break
+            n += 1
+            pages += 1
+            for t in d.get("trades") or []:
+                if t.get("is_block_trade"):
+                    continue
+                side = t.get("taker_outcome_side") or t.get("taker_side")
+                out[t.get("ticker")].append({"count": num(t.get("count_fp") or t.get("count")),
+                                             "yes_price": round(num(t.get("yes_price_dollars")), 4),
+                                             "no_price": round(num(t.get("no_price_dollars")), 4),
+                                             "taker": side, "t": ts(t["created_time"]) if t.get("created_time") else 0})
+            cursor = d.get("cursor")
+            if not cursor:
+                return False
+        return n >= cap
+
+    if tickers:
+        for tk in sorted(tickers):
+            truncated |= pull({"ticker": tk}, MAX_PAGES_PER_TICKER)
+            time.sleep(DELAY / 2)
+    else:
+        truncated = pull({}, MAX_TRADE_PAGES)
     for v in out.values():
         v.sort(key=lambda x: x["t"])
-    return out, pages, pages >= MAX_TRADE_PAGES
+    return out, pages, truncated
 
 
 def fetch_markets(tickers):
@@ -197,7 +215,11 @@ def step(st):
     since = st["last_ts"] or now
     st["started"] = st["started"] or now
     # 1-3: fills, rewards and settlement for the interval since the last run
-    trades, pages, truncated = ({}, 0, False) if first else fetch_trades(since, now)
+    ours = set()
+    for s_ in STRATEGIES:
+        ours |= set(st["quotes"][s_])
+        ours |= set(st["books"][s_]["positions"])
+    trades, pages, truncated = ({}, 0, False) if first else fetch_trades(since, now, ours)
     st["trade_pages"] += pages
     st["trades_seen"] += sum(len(v) for v in trades.values())
     if truncated:
