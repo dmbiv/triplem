@@ -49,12 +49,11 @@ plan_usage:
   # (from `claude -p --output-format json`), calibrated weekly against Danny's /usage reading.
   triplem_max_share_of_week: 0.65     # DANNY: leave 35% of the weekly limit for your own use
   shares:                             # split of triplem's portion; must sum to 1.0
-    scout: 0.35                       # 2026-12-14: Lean factory killed; Danny asked for discovery-heavy
-    nih_cluster: 0.20                 # NEI
-    kaggle_search: 0.15
+    scout: 0.55                       # 2026-12-14 (chat): Danny gave "unlimited time and resources to dig"; NIH/Kaggle paused
+    connect_rescue: 0.15              # 2026-12-14: Danny said Go
     dispatcher: 0.10
     other: 0.20                       # includes building whatever Danny marks Go in Opportunities
-  premium_priority: [scout, nih_cluster]   # when usage is tight, these run first
+  premium_priority: [connect_rescue, scout]   # when usage is tight, these run first
   calibration: >-
     Each Sunday Danny enters his weekly /usage percentage in Notion. The ledger converts tokens used that
     week into tokens-per-percent and sets next week's per-initiative token budgets from the shares above.

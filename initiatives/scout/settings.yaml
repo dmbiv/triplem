@@ -1,7 +1,7 @@
 # Scout: continuous discovery of background money-makers (initiatives/scout/README.md).
 # Model and effort come from hub/config.yaml (role researcher); the plan budget is the `scout` share.
 
-runs_per_day: 1            # the dispatcher runs `scan` once a day while the scout budget lasts
+runs_per_day: 2            # 2026-12-14: Danny asked for more digging; the scout budget still caps it
 timeout_s: 2700            # one scan is one metered `claude -p` session with web search
 max_seen_in_prompt: 250    # names of known opportunities passed to the scout so it does not repeat them
 
@@ -27,6 +27,13 @@ angles:
   - Alternative data for investment funds. Unstructured public documents (local planning agendas,
     utility commission filings, court and agency dockets) turned into structured, timely signals that funds
     license through Neudata, Eagle Alpha or data marketplaces. Check that the signal is not already sold.
+  - Rescue pools. A platform deadline that forces every app or integration to change (framework sunset,
+    auth change, API version removal, host shutdown) where paid apps keep paying customers through a store
+    that can transfer listings. Count the paid apps whose owners stopped shipping before the deadline, the
+    store's transfer process, and its fee change. Copy the method of initiatives/connect_rescue (Atlassian Connect).
+  - Shutdown windfalls. A paid product or platform closing with paying users and no named replacement (use
+    shutdown trackers, changelogs and status pages). Check whether a replacement or migration tool can be
+    in front of those users before the shutdown date, and how many paying users there are.
   - Thin marketplaces. B2B app marketplaces with paying buyers and few apps per customer (monday.com,
     Zendesk, Pipedrive, Webflow, Wix, Xero, Intuit, Procore, Clio, Autodesk, Onshape, Stripe and others).
     Measure apps per paying customer and, inside a marketplace, categories where the leading app is rated

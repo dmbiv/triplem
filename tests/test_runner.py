@@ -15,7 +15,7 @@ from core.claude_runner import (
 from core.ledger import Ledger
 
 NOON = datetime(2026, 12, 9, 17, 0, tzinfo=UTC)  # Wed 12:00 ET, outside quiet hours
-SCOUT_BUDGET = 20.0 * 0.65 * 0.35  # provisional Pro capacity x triplem share x scout share
+SCOUT_BUDGET = 20.0 * 0.65 * 0.55  # provisional Pro capacity x triplem share x scout share
 
 
 def at_noon():
