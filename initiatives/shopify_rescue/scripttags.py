@@ -216,16 +216,59 @@ def summarize() -> int:
             if "@" in e:
                 doms.add(registered(e.split("@", 1)[1]))
         for dom in doms - {"gmail.com", "shopify.com", "outlook.com", "yahoo.com", "hotmail.com"}:
+            if dom in GENERIC or any(dom.endswith("." + g) or dom == g for g in GENERIC):
+                continue  # shared hosting (storage.googleapis.com, *.herokuapp.com) says nothing about the vendor
             by_dom[dom].append(a)
+    # Fallback: name tokens. Many apps serve scripts from a brand domain that differs from the
+    # privacy-policy host (e.g. rebuyengine.com vs rebuy's site), so also match brand tokens of 5+ letters.
+    stop = {"cloudfront", "amazonaws", "shopify", "static", "assets", "widget", "widgets", "scripts", "storage",
+            "jsdelivr", "googleapis", "cdnjs", "unpkg", "azureedge", "herokuapp", "firebaseapp", "cloudflare",
+            "akamaized", "fastly", "github", "netlify", "vercel", "googletagmanager", "google", "facebook",
+            "apps", "store", "stores", "online", "commerce", "digital", "solutions", "studio", "media", "tools",
+            "labs", "group", "global", "services", "software", "technologies", "marketing", "shopapps"}
+
+    def toks(text: str) -> set[str]:
+        return {t for t in re.split(r"[^a-z0-9]+", (text or "").lower()) if len(t) >= 5 and t not in stop}
+
+    # Match only on the vendor's own identity (developer name, privacy host), never on app names:
+    # integration apps name the brands they connect to ("Snapchat Pixels", "Trustpilot reviews").
+    by_tok: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    by_squash: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for a in load_apps():
+        dev = a.get("developer") or ""
+        t = toks(dev)
+        if a.get("privacy_host"):
+            t |= toks(registered(a["privacy_host"]).rsplit(".", 1)[0])
+        for x in t:
+            by_tok[x].append(a)
+        sq = re.sub(r"[^a-z0-9]", "", dev.lower())
+        if len(sq) >= 5:
+            by_squash[sq].append(a)
+
+    def token_match(dom: str) -> list[dict[str, Any]]:
+        core = dom.rsplit(".", 1)[0]
+        squashed = re.sub(r"[^a-z0-9]", "", core.lower())
+        found = {a.get("handle"): a for a in by_squash.get(squashed, [])}
+        if not found:
+            for t in toks(core):
+                for a in by_tok.get(t, []):
+                    found[a.get("handle")] = a
+        return sorted(found.values(), key=lambda a: -(a.get("reviews") or 0))
+
     rows = []
     for dom, n in per_domain.most_common(400):
         apps = by_dom.get(dom, [])
+        how = "domain" if apps else None
+        if not apps and dom not in GENERIC and not any(dom.endswith(g) for g in GENERIC):
+            apps = token_match(dom)
+            how = "name token" if apps else None
         rows.append({
-            "script_domain": dom, "stores": n,
+            "script_domain": dom, "stores": n, "match": how,
             "hosts": sorted({h for h in per_host if registered(h) == dom})[:5],
             "example_stores": sorted({x for h in per_host if registered(h) == dom for x in examples[h]})[:3],
             "apps": [{"handle": a.get("handle"), "name": a.get("name"), "developer": a.get("developer"),
-                      "pricing": a.get("pricing"), "reviews": a.get("reviews"), "gadget": a.get("gadget")}
+                      "pricing": a.get("pricing"), "reviews": a.get("reviews"), "gadget": a.get("gadget"),
+                      "support_emails": (a.get("support_emails") or [])[:2], "privacy_host": a.get("privacy_host")}
                      for a in apps[:4]],
         })
     gadget_hosts = sorted(h for h in per_host if h.endswith(".gadget.app"))
