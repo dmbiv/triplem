@@ -15,6 +15,16 @@ initiatives:
     model_roles: [researcher]
     kill_date: 2027-02-15   # keep if Danny has marked at least two opportunities Go by then
 
+  - id: connect_rescue
+    name: Rescue abandoned paid Atlassian Connect apps (take over or co-migrate to Forge)
+    rank: 1
+    status: building
+    owner: both   # agents find, draft, migrate and support; Danny sends offers and signs transfers
+    schedule: dispatcher (offers, replies, migrations); scout-miners workflow refreshes targets weekly
+    notes: Danny marked Go in chat 2026-12-14. Opportunity initiatives/scout/data/opportunities.yaml#rescue-abandoned-paid-atlassian-connect-apps-take-over-move-. Connect support ends 2027-01-31; 45 paid Connect apps have not shipped since the 2026-03-31 freeze, 19 from vendors that shipped nothing at all since then. Offers are revenue share with nothing upfront. Pipeline in initiatives/connect_rescue/README.md.
+    model_roles: [researcher, builder]
+    kill_date: 2027-02-08   # keep if at least one app is transferred or two owners are negotiating
+
   - id: regen_factory
     name: NIH ReGen drug-repurposing evidence packages (cardiovascular)
     rank: 1

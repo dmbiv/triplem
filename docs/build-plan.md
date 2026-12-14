@@ -82,3 +82,23 @@ it) and the always-on box (`infra/lean-box/`, not yet run). Not done: no real pr
 Bittensor is parked: inference that outside validators trigger can't run on Danny's plan.
 
 Only after Phases 0-4 run on schedule.
+
+## Phase 7 — Connect rescue (from 2026-12-14; Danny said Go)
+
+Goal: own the paid Atlassian apps whose owners stopped shipping before Connect support ends (2027-01-31),
+move each to Forge under its existing listing (customers and reviews stay; Atlassian's cut goes from 25% to 0%
+up to $1M lifetime), and run them with agents. Full pipeline: initiatives/connect_rescue/README.md.
+
+1. Targets (LLM-free, GitHub Actions): scout-miners keeps initiatives/scout/data/connect_rescue_targets.yaml
+   current; `enrich` adds each vendor's public contact, recent reviews and the Connect descriptor (modules,
+   scopes) so every app gets a Forge-feasibility note.
+2. Offers: one short email per vendor, drafted by agents, sent by Danny in one batch (Your Move). Walked-away
+   vendors get the hand-over offer; vendors still shipping other apps get the co-migration offer.
+3. Deals: agents draft the term sheet and transfer agreement from the vendor's reply; Danny (or a parent, for
+   the LLC) signs; the transfer goes through Atlassian's partner-to-partner ticket.
+4. Migration factory: per app, agents port the Connect modules to Forge (Forge Remote where the app keeps a
+   backend), test on a dev site, deploy from GitHub Actions with the Forge CLI token, and publish the Forge
+   version as the listing's latest version.
+5. Run: agents answer support, ship fixes and watch Marketplace sales; kill any app whose revenue does not
+   cover its upkeep.
+

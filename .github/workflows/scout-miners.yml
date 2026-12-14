@@ -4,11 +4,17 @@ name: scout-miners
 
 on:
   schedule:
-    - cron: "17 13 * * 1"   # Mondays 08:17 ET in winter
+    - cron: "17 13 * * 1"   # Mondays 08:17 ET in winter: full refresh
   workflow_dispatch:
+    inputs:
+      only:
+        description: "Which miners to run"
+        type: choice
+        default: all
+        options: [all, atlassian, rescue]
 
 permissions:
-  contents: write  # commits initiatives/scout/data back to the repo
+  contents: write  # commits miner data back to the repo
 
 concurrency:
   group: triplem-scout-miners
@@ -17,7 +23,9 @@ concurrency:
 jobs:
   mine:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
+    env:
+      ONLY: ${{ github.event.inputs.only || 'all' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,18 +33,24 @@ jobs:
           python-version: "3.11"
       - run: pip install pyyaml
       - name: Atlassian Data Center to Cloud migration gaps
+        if: env.ONLY == 'all' || env.ONLY == 'atlassian'
         run: python -m initiatives.scout.miners.atlassian_gaps --check-top 400
       - name: Atlassian Connect orphans (Connect end of support 2027-01-31)
+        if: env.ONLY == 'all' || env.ONLY == 'atlassian'
         run: python -m initiatives.scout.miners.atlassian_connect --check-top 1500
       - name: Connect rescue targets (owners, activity, prices)
+        if: env.ONLY == 'all' || env.ONLY == 'atlassian'
         run: python -m initiatives.scout.miners.connect_rescue
+      - name: Connect rescue enrichment (contacts, reviews, descriptors)
+        if: env.ONLY == 'all' || env.ONLY == 'atlassian' || env.ONLY == 'rescue'
+        run: python -m initiatives.connect_rescue.enrich
       - name: Commit miner data
         run: |
           git config user.name "triplem-scout-miners"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add initiatives/scout/data/
+          git add initiatives/scout/data/ initiatives/connect_rescue/data/
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
-          git commit -m "scout-miners: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git commit -m "scout-miners ($ONLY): $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4; do
             if git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
             sleep $((i * 5))
