@@ -90,7 +90,60 @@ def latest_cloud(key: str) -> tuple[dict[str, Any] | None, dict[str, Any]]:
     return body, info
 
 
-def mine(check_top: int) -> dict[str, Any]:
+STOP = {"for", "jira", "confluence", "cloud", "service", "management", "jsm", "app", "apps", "the", "and", "free",
+        "lite", "pro", "official", "plugin", "add-on", "addon", "macro", "macros", "in", "of", "to", "with", "by",
+        "&", "-", "+", "|", "a", "an", "your", "on", "connector", "integration", "(official)", "(deprecated)"}
+
+
+def queries_for(r: dict[str, Any]) -> list[str]:
+    def words(text: str) -> list[str]:
+        return [w for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9.+#-]*", text or "") if w.lower() not in STOP]
+    name = words(r.get("name", ""))
+    tag = words(r.get("tagline", ""))
+    out = []
+    if name:
+        out.append(" ".join(name[:3]))
+    if tag:
+        out.append(" ".join(tag[:3]))
+    return [q for i, q in enumerate(out) if q and q not in out[:i]]
+
+
+def alternatives(orphans: list[dict[str, Any]], framework_of: dict[str, str]) -> None:
+    """For each Connect app, count Forge apps that come up in a Marketplace search for what it does."""
+    import urllib.parse
+    for r in orphans:
+        found: dict[str, dict] = {}
+        for q in queries_for(r):
+            for app in (r.get("products") or ["jira"])[:2]:
+                try:
+                    _, body = get("/addons", {"text": q, "hosting": "cloud", "application": app, "limit": 10})
+                except Exception:
+                    continue
+                for a in ((body or {}).get("_embedded") or {}).get("addons") or []:
+                    s_ = summarize(a, app)
+                    if s_["key"] != r["key"] and s_["installs"] >= 50:
+                        found.setdefault(s_["key"], s_)
+                time.sleep(0.2)
+        alts = []
+        for k, a in found.items():
+            if k not in framework_of:
+                try:
+                    _, info = latest_cloud(k)
+                    framework_of[k] = info.get("framework", "unknown")
+                except Exception:
+                    framework_of[k] = "unknown"
+                time.sleep(0.1)
+            if framework_of[k] == "forge":
+                alts.append(a)
+        alts.sort(key=lambda a: -a["installs"])
+        r["alt_queries"] = queries_for(r)
+        r["forge_alternatives"] = len(alts)
+        r["forge_alt_installs"] = sum(a["installs"] for a in alts)
+        r["top_forge_alts"] = [f"{a['name'][:60]} ({a['vendor'][:30]}, {a['installs']} installs, "
+                               f"{(a['rating'] or 0):.1f}*/{a['reviews']})" for a in alts[:3]]
+
+
+def mine(check_top: int, alts: bool = True) -> dict[str, Any]:
     rows, raws = [], {"addon_list_samples": [], "version_samples": []}
     for app in APPS:
         got, first = list_cloud_apps(app)
@@ -128,6 +181,10 @@ def mine(check_top: int) -> dict[str, Any]:
 
     stale_rows = [r for r in checked if stale(r)]
     orphans = [r for r in checked if r.get("framework") == "connect"]
+    for r in orphans:
+        r["stale"] = stale(r)
+    if alts:
+        alternatives(orphans, {r["key"]: r.get("framework", "unknown") for r in checked})
     paid = [r for r in orphans if (r.get("payment_model") or "").lower() not in ("", "free")]
     RAW.write_text(json.dumps(raws, indent=1)[:2_000_000], encoding="utf-8")
     return {
@@ -152,8 +209,9 @@ def mine(check_top: int) -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--check-top", type=int, default=1500)
+    p.add_argument("--no-alts", action="store_true")
     a = p.parse_args(argv)
-    doc = mine(a.check_top)
+    doc = mine(a.check_top, alts=not a.no_alts)
     DATA.mkdir(parents=True, exist_ok=True)
     OUT.write_text("# Written by initiatives/scout/miners/atlassian_connect.py (LLM-free). Cloud apps whose latest\n"
                    "# release predates the 2026-03-31 Connect update freeze, ranked by installs.\n"
@@ -161,9 +219,15 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{doc['cloud_apps_listed']} cloud apps; checked top {doc['checked']}: {doc['framework_counts']}; "
           f"Connect-only {doc['connect_only']} ({doc['connect_only_installs']:,} installs), paid {doc['connect_only_paid']} "
           f"({doc['connect_only_paid_installs']:,} installs)")
-    for r in doc["orphans"][:60]:
-        print(f"  {r['installs']:>6}  {str(r.get('payment_model'))[:10]:10}  {str(r.get('release_date'))[:10]}  "
-              f"{r['name'][:55]}  ({r['vendor'][:28]})")
+    for r in doc["orphans"][:80]:
+        print(f"  {r['installs']:>6}  {str(r.get('payment_model'))[:9]:9}  {str(r.get('release_date'))[:10]}"
+              f"{' S' if r.get('stale') else '  '}  alts={r.get('forge_alternatives', '?'):<3} "
+              f"{r['name'][:50]}  ({r['vendor'][:24]})")
+    gaps = [r for r in doc["orphans"] if r.get("stale") and r.get("forge_alternatives", 9) <= 1]
+    print(f"\nStale Connect apps with at most one Forge alternative in search: {len(gaps)}")
+    for r in gaps[:40]:
+        print(f"  {r['installs']:>6}  {str(r.get('payment_model'))[:9]:9}  {r['name'][:60]}  q={r.get('alt_queries')}"
+              f"  alts={r.get('top_forge_alts')}")
     return 0
 
 
