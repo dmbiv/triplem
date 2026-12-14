@@ -11,7 +11,8 @@ import pytest
 import yaml
 from conftest import success
 
-from initiatives.lean_factory import catalog, claim, erdos, jobs, lean, progress, project, prover, sources, targets
+from initiatives.lean_factory import (catalog, claim, erdos, jobs, lean, prior_art, progress, project, prover,
+                                     sources, targets)
 
 INDEX = """
 | No. | Problem | Current status | Lean proof | Eligible to claim | Solver claim status | Lean claim status |
@@ -298,6 +299,9 @@ def upstream(tmp_path, monkeypatch, awards):
     fc = {4: erdos.parse_fc_file(FC_FILE, 4, "FormalConjectures/ErdosProblems/4.lean")}
     db = {4: {"informal_status": {"state": "proved"}, "formal_status": {"state": "unformalized"}}}
     monkeypatch.setattr(jobs, "_upstream_data", lambda: (fc_dir, db, fc))
+    # prior art: no corpus, no PRs (tests that need hits patch these again)
+    monkeypatch.setattr(prior_art, "corpus_checkouts", lambda refresh=True: [])
+    monkeypatch.setattr(prior_art, "search_prs", lambda jsp, retries=2: [])
     row = targets.classify(awards["JSP-000045"], targets.Matcher(fc).match(awards["JSP-000045"]), db, fc)
     targets.write({"targets": [row]})
     return dirs
@@ -320,6 +324,7 @@ def test_screen_records_verdict_and_sketch(upstream, fake_claude):
     assert argv[argv.index("--model") + 1] == "claude-opus-5-5" and argv[argv.index("--effort") + 1] == "high"
     assert "Erdős #4" in call["stdin"] and "theorem erdos_4" in call["stdin"]
     assert "--json-schema" in argv
+    assert "Prize-repo PRs naming this id: 0" in call["stdin"]
     # a known formal proof means someone already holds priority: dropped
     fake_claude.queue([(_structured({**SCREEN_GO, "formal_proof_found": "https://x/y"}), 0)])
     assert jobs.screen("JSP-000045")["state"] == "dropped"
@@ -364,3 +369,60 @@ def test_watch_marks_target_lost_when_someone_else_records_a_proof(upstream, mon
     report = watch.run(search_prs=False)
     assert progress.get("JSP-000045")["state"] == "lost"
     assert {"jsp": "JSP-000045", "lost": True} in report["events"]
+
+
+# ------------------------------------------------------------------------------- prior art (LLM-free)
+
+
+def _corpus(tmp_path, numbers):
+    d = tmp_path / "corpus"
+    (d / "src/latest/ErdosProblems").mkdir(parents=True)
+    for n in numbers:
+        (d / f"src/latest/ErdosProblems/Erdos{n}.lean").write_text("theorem t : True := trivial\n")
+    spec = {"name": "x/proofs", "url": "https://github.com/x/proofs", "ref": "main",
+            "erdos_paths": ["src/latest/ErdosProblems/Erdos{n}.lean"]}
+    return [(spec, d)]
+
+
+def _pr(n, title, created="2026-09-20"):
+    return {"number": n, "state": "closed", "title": title, "created": created, "merged": False,
+            "url": f"https://github.com/TheJustinSunPrize/awards/pull/{n}"}
+
+
+def test_prior_art_rules(tmp_path):
+    co = _corpus(tmp_path, [4])
+    sure = {"jsp": "JSP-000045", "erdos": {"number": 4, "match": "explicit"}}
+    fuzzy = {"jsp": "JSP-000045", "erdos": {"number": 4, "match": "candidate"}}
+    res = prior_art.evaluate(sure, co, [])
+    assert res["blocked"] and res["corpus"] == ["https://github.com/x/proofs/blob/main/src/latest/ErdosProblems/Erdos4.lean"]
+    res = prior_art.evaluate(fuzzy, co, [])  # an unconfirmed match is only a lead
+    assert not res["blocked"] and res["corpus"] and "lead" in prior_art.block_text(res)
+    res = prior_art.evaluate(fuzzy, [], [_pr(1, "docs: update problem status")])  # not a formalization
+    assert not res["blocked"] and res["prs_total"] == 1 and res["prs_competing_count"] == 0
+    res = prior_art.evaluate(fuzzy, [], [_pr(2, "JSP-000045: register Lean formalization (plby/lean-proofs)"),
+                                         _pr(3, "Formalise JSP-000045", created="2026-09-18")])
+    assert res["blocked"] and res["prs_competing_count"] == 2 and "oldest 2026-09-18" in res["reasons"][0]
+
+
+def test_screen_with_prior_art_spends_no_claude_call(upstream, fake_claude, monkeypatch):
+    monkeypatch.setattr(prior_art, "search_prs", lambda jsp, retries=2: [_pr(7, f"{jsp}: Lean formalization")])
+    doc = jobs.screen("JSP-000045")
+    assert doc["state"] == "dropped" and doc["prior_art"]["blocked"]
+    assert "no screening call" in doc["history"][-1]["note"]
+    assert fake_claude.calls == []
+    assert prior_art.load()["JSP-000045"]["blocked"]  # cached: a block is never re-checked
+
+
+def test_screen_queue_skips_blocked_and_stops_when_search_is_down(upstream, monkeypatch):
+    assert [t["jsp"] for t in jobs.screen_queue(3)] == ["JSP-000045"]
+    prior_art.save({"JSP-000045": {**prior_art.load()["JSP-000045"], "blocked": True}})
+    assert jobs.screen_queue(3) == []
+    prior_art.save({})
+
+    def down(jsp, retries=2):
+        raise prior_art.Unavailable("HTTP 403")
+
+    monkeypatch.setattr(prior_art, "search_prs", down)
+    assert jobs.screen_queue(3) == []  # never screen blind
+    with pytest.raises(prior_art.Unavailable):
+        jobs.screen("JSP-000045")

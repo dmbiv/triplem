@@ -3,7 +3,8 @@
   targets [--no-refresh]                 rebuild data/targets.yaml from the prize catalog, Erdős DB, formal-conjectures
   list [--n 20]                          working queue with tier, state and flags
   status                                 targets by state, and what is waiting for Danny
-  screen [JSP ...] [--n N]               researcher screens targets (confirms match, feasibility, proof sketch)
+  prior-art [JSP ...] [--recheck]        LLM-free: public proof corpora + prize-repo PRs; writes data/prior_art.yaml
+  screen [JSP ...] [--n N]               researcher screens targets that pass prior-art (match, feasibility, sketch)
   prepare [JSP] [--next N]               statement (formal-conjectures verbatim, or drafted), verifier review,
                                          FIDELITY.md for Danny; without JSP, the next N screened targets
   approve JSP --sha SHA --via VIA        record Danny's fidelity approval (dispatcher, from the ticked Notion task)
@@ -26,7 +27,7 @@ import sys
 from pathlib import Path
 
 from core import claude_runner, config
-from initiatives.lean_factory import jobs, progress, project, prover, sources, targets
+from initiatives.lean_factory import jobs, prior_art, progress, project, prover, sources, targets
 
 
 def _print(obj) -> None:
@@ -69,16 +70,34 @@ def cmd_status(args) -> int:
             waiting.append({"jsp": d["jsp"], "action": "submit claim PR",
                             "file": f"{d['claim']['folder']}/SUBMIT.md"})
     counts = targets.load().get("counts")
-    _print({"targets": counts, "by_state": by, "waiting_for_danny": waiting,
+    _print({"targets": counts, "prior_art": prior_art.summary(), "by_state": by, "waiting_for_danny": waiting,
             "proofs_remote": sources.settings()["proofs_repo"].get("remote")})
+    return 0
+
+
+def cmd_prior_art(args) -> int:
+    rows = targets.load().get("targets", [])
+    rows = [t for t in rows if t["jsp"] in args.jsp] if args.jsp else [t for t in rows if t["tier"] != "X"]
+    try:
+        doc = prior_art.check_all(rows, use_cache=not args.recheck)
+    except prior_art.Unavailable as exc:
+        print(f"blocked: {exc}", file=sys.stderr)
+        return 2
+    clear = sorted(j for j, v in doc.items() if not v.get("blocked"))
+    _print({**prior_art.summary(doc), "clear_targets": clear})
     return 0
 
 
 def cmd_screen(args) -> int:
     ids = args.jsp or [t["jsp"] for t in jobs.screen_queue(args.n or sources.settings()["targets"]["screen_top_n"])]
+    if not ids:
+        print("nothing to screen: every unscreened target has prior art (data/prior_art.yaml) or was screened")
     for jsp in ids:
         doc = jobs.screen(jsp)
-        print(f"{jsp}: {doc['state']} ({(doc.get('screen') or {}).get('recommendation')})")
+        if doc.get("screen"):
+            print(f"{jsp}: {doc['state']} ({doc['screen'].get('recommendation')})")
+        else:
+            print(f"{jsp}: {doc['state']} (prior art, no screening call)")
     return 0
 
 
@@ -162,6 +181,9 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("list")
     s.add_argument("--n", type=int, default=20)
     sub.add_parser("status")
+    s = sub.add_parser("prior-art")
+    s.add_argument("jsp", nargs="*")
+    s.add_argument("--recheck", action="store_true", help="ignore cached results")
     s = sub.add_parser("screen")
     s.add_argument("jsp", nargs="*")
     s.add_argument("--n", type=int)
@@ -193,7 +215,7 @@ def main(argv: list[str] | None = None) -> int:
     args = p.parse_args(argv)
     try:
         return globals()[f"cmd_{args.cmd.replace('-', '_')}"](args)
-    except claude_runner.Stopped as exc:
+    except (claude_runner.Stopped, prior_art.Unavailable) as exc:
         print(f"blocked: {exc}", file=sys.stderr)
         return 2
     except (claude_runner.RunnerError, ValueError, KeyError, PermissionError, FileNotFoundError) as exc:

@@ -22,12 +22,12 @@ initiatives:
   - id: lean_factory
     name: Justin Sun Prize Lean autoformalization factory
     rank: 2
-    status: building
+    status: paused   # 2026-12-14: no target without prior art (see notes); keep-or-kill is Danny's call
     owner: agent
     payout: per-problem amounts set by sponsor (not in the awards repo); the 100%-to-formalizer rule is not confirmed in the awards repo (MathDB pilot splits Solution 50 / Lean 30 / Exposition 20); paid in USDT/USDC
     links: [https://hejustinsun.com/prize, https://github.com/TheJustinSunPrize/awards]
     schedule: always-on box (prove/loop); dispatcher (screen, prepare); GitHub Actions lean-watch.yml twice a day
-    notes: Code in initiatives/lean_factory (built 2026-12-10). 292 Solved problems with no Lean proof; ~161 look formalized elsewhere (tier X). Earliest selected public commit wins; claim PRs come from Danny's GitHub account. Needs the public proofs repo and the box before proof search runs. No age limit.
+    notes: Code in initiatives/lean_factory (built 2026-12-10). 292 Solved problems with no Lean proof recorded in the catalog. Paused 2026-12-14 because the field is already taken. plby/lean-proofs (Codex + GPT-5.6 Sol) has public Lean proofs of 614 Erdős problems, including all 6 targets screened on 12-13/14. The LLM-free prior-art check (run prior-art; data/prior_art.yaml) found competing Lean PRs on the prize repo for 130 of the 131 targets outside tier X, with the oldest in September 2026 for 127 of them. The one left is Hilbert's 16th problem (JSP-001058), which OpenAI claims with a partial Lean formalization and the catalog marks not eligible to claim. The prize repo has 5,174 PRs and 53 merged. The earliest selected public commit wins, so a proof finished now arrives months late. Screening now runs the prior-art check first and spends no Claude call on a taken target. Spent before the pause was 6 screens, $2.05 list-equivalent. No age limit.
     model_roles: [lean_statement, lean_prover, verifier]
     kill_date: 2027-02-03   # stop if nothing accepted within ~8 weeks of launch
 

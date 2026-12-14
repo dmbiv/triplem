@@ -98,8 +98,11 @@ carry the JSP id, so match open Your Move tasks on it and never create a second 
   Effort Medium, Effort level Small, with the steps from that SUBMIT.md (link it on GitHub). If SUBMIT.md says
   NOT READY, put its reason in the task instead.
 - **Screening** (web research only, no Lean): when fewer than 3 targets are `screened` (go), in
-  `statement_review`, `approved` or `proving`, run `python -m initiatives.lean_factory.run screen --n 2`. Each
-  target is one metered researcher call; exit code 2 means the budget or a rate limit stopped it.
+  `statement_review`, `approved` or `proving`, run `python -m initiatives.lean_factory.run screen --n 2`. It
+  runs the LLM-free prior-art check first (public proof corpora and prize-repo PRs, cached in
+  `data/prior_art.yaml`) and makes a researcher call only for targets with no prior art. "nothing to screen"
+  means every target is taken: do nothing more for Lean this run. Exit code 2 means the budget, a rate limit,
+  or an unavailable GitHub search stopped it.
 - **prepare, prove and loop run on the always-on box only** (Lean, Mathlib, ~30 GB). Do not install Lean in a
   dispatcher session.
 

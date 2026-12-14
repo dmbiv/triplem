@@ -20,7 +20,7 @@ from typing import Any
 import yaml
 
 from core import claude_runner, runs
-from initiatives.lean_factory import erdos, lean, progress, project, sources, targets
+from initiatives.lean_factory import erdos, lean, prior_art, progress, project, sources, targets
 
 INITIATIVE = "lean_factory"
 PROMPTS = sources.PKG / "prompts"
@@ -113,18 +113,48 @@ def _upstream_data() -> tuple[Path, dict[int, dict[str, Any]], dict[int, erdos.F
 
 
 def screen_queue(n: int) -> list[dict[str, Any]]:
+    """The next n unscreened targets that pass the LLM-free prior-art check. Targets with prior art are
+    skipped (recorded in data/prior_art.yaml), so no screening call is spent on them. If the PR search is
+    unavailable, the queue stops there rather than screen on a guess."""
     order = {"A": 0, "B": 1, "C": 2, "X": 3}
     rows = [t for t in targets.load().get("targets", []) if not (progress.load(t["jsp"]) or {}).get("screen")]
     rows = [t for t in rows if t["tier"] != "X" or not t.get("confirmed")]  # confirmed X: formal proof exists
-    return sorted(rows, key=lambda t: (order[t["tier"]], -t["prelim_score"], t["jsp"]))[:n]
+    rows.sort(key=lambda t: (order[t["tier"]], -t["prelim_score"], t["jsp"]))
+    out: list[dict[str, Any]] = []
+    cache = prior_art.load()
+    checkouts = None
+    for row in rows:
+        if len(out) >= n:
+            break
+        hit = cache.get(row["jsp"])
+        if hit and hit.get("blocked"):
+            continue
+        if checkouts is None:
+            checkouts = prior_art.corpus_checkouts(refresh=False)
+        try:
+            res = prior_art.check(row, checkouts=checkouts, cache=cache)
+        except prior_art.Unavailable as exc:
+            print(f"prior-art check unavailable, stopping the queue: {exc}")
+            break
+        if not res["blocked"]:
+            out.append(row)
+    return out
 
 
 def screen(jsp: str) -> dict[str, Any]:
     row = targets.get(jsp)
     if not row:
         raise KeyError(f"{jsp} is not in data/targets.yaml (run `targets` first)")
+    pa = prior_art.check(row)  # LLM-free; raises Unavailable rather than let a screen run blind
+    if pa["blocked"]:
+        doc = progress.get(jsp)
+        doc["prior_art"] = pa
+        progress.transition(doc, "dropped", ("prior art (LLM-free, no screening call): " + "; ".join(pa["reasons"]))[:300])
+        progress.save(doc)
+        return doc
     fc_dir, db, fc = _upstream_data()
-    prompt = render("screen", target=target_block(row), candidates=candidates_block(row, fc_dir, db, fc))
+    prompt = render("screen", target=target_block(row), candidates=candidates_block(row, fc_dir, db, fc),
+                    prior_art=prior_art.block_text(pa))
     sources.cache_dir().mkdir(parents=True, exist_ok=True)
     with runs.run(INITIATIVE, f"screen:{jsp}") as r:
         res = claude_runner.run(prompt, role="researcher", initiative=INITIATIVE, run_id=r.run_id,

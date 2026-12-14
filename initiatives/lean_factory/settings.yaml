@@ -33,8 +33,18 @@ publish:
   auto_push: true                 # push a proof to proofs_repo.remote as soon as it passes the local checks
   software_heritage: true         # ask archive.softwareheritage.org to archive the repo after each push (independent timestamp)
 
+prior_art:   # LLM-free check run before any screening call (prior_art.py); a hit means priority is already taken
+  corpora:   # public Lean proof collections, shallow-cloned into cache_dir/corpus/
+    - name: plby/lean-proofs        # 614 Erdős proofs on 2026-12-14 (Codex + GPT-5.6 Sol), plus arXiv/MathOverflow
+      url: https://github.com/plby/lean-proofs
+      ref: main
+      erdos_paths: ["src/latest/ErdosProblems/Erdos{n}.lean", "ErdosProblems/Erdos{n}.md"]
+  pr_search: true                   # GitHub search of TheJustinSunPrize/awards PRs naming the JSP id
+  pr_title_pattern: '(?i)\blean\b|formali[sz]'
+  max_age_days: 7                   # re-check a clear result after this long (a block is never re-checked)
+
 targets:
-  screen_top_n: 5                 # targets the researcher screens per `screen` job (each is one Opus call with web search)
+  screen_top_n: 5                # targets the researcher screens per `screen` job (each is one Opus call with web search)
 
 watch:
   claimant_markers: []            # extra strings that identify Danny's claims in the prize registers (e.g. his GitHub

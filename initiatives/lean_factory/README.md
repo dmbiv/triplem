@@ -3,6 +3,17 @@
 Formalizes already-solved problems from the Justin Sun Prize catalog in Lean 4, publishes each finished proof to
 a public repo the moment it passes (the commit is the priority anchor), and prepares the claim PR for Danny.
 
+## Status (2026-12-14): paused, no target left
+
+Six screens (12-13/14, $2.05 list-equivalent) produced nothing to attempt: five drops and one hold. All six
+problems already have public Lean formalizations in github.com/plby/lean-proofs, a collection of 614 Erdős
+proofs made with Codex and GPT-5.6 Sol (Erdős #570 there is 18k lines, with no sorry and no axiom). The
+screener missed two of them, JSP-000267 (Erdős #321) and JSP-000460 (Erdős #570), and called them unformalized.
+The prior-art check now runs first and costs nothing: a local clone of the corpus plus a GitHub
+search of the prize repo's PRs. See `data/prior_art.yaml` for its results across the whole target list. The
+earliest selected public commit wins a claim, so any proof finished now loses to commits made months ago.
+Resume only if `run prior-art` reports clear targets (for example, newly solved problems).
+
 ## How the prize works (read from the prize's repo, 2026-12-10)
 
 Source: github.com/TheJustinSunPrize/awards (the prize website hejustinsun.com is not reachable from triplem's cloud
@@ -26,6 +37,8 @@ sessions; its GitHub repo carries the rules).
 
 ```
 targets (LLM-free)     catalog + Erdős DB + formal-conjectures -> data/targets.yaml, tiers A/B/C/X
+prior-art (LLM-free)   public proof corpora (plby/lean-proofs) + prize-repo PRs -> data/prior_art.yaml; a hit skips
+                       the target before any Claude call
 screen (researcher)    confirm the Erdős match, solved status, no prior formal proof, feasibility; proof sketch
 prepare                Statement.lean: formal-conjectures statement verbatim (type_of%) or drafted (lean_statement)
   + review (verifier)  adversarial fidelity review -> work/<JSP>/FIDELITY.md
@@ -60,7 +73,8 @@ screening confirms the match.
 python -m initiatives.lean_factory.run targets            # rebuild the target list
 python -m initiatives.lean_factory.run list               # queue
 python -m initiatives.lean_factory.run status             # by state + what waits for Danny
-python -m initiatives.lean_factory.run screen --n 3       # researcher (web) on the top unscreened targets
+python -m initiatives.lean_factory.run prior-art          # LLM-free: who already has a proof or a claim PR
+python -m initiatives.lean_factory.run screen --n 3       # researcher (web) on the top targets with no prior art
 python -m initiatives.lean_factory.run prepare JSP-000096 # needs a proofs checkout with Lean
 python -m initiatives.lean_factory.run approve JSP-000096 --sha <sha256> --via notion:<task id>
 python -m initiatives.lean_factory.run prove JSP-000096   # proof search (box)

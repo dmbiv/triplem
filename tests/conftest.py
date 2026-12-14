@@ -44,7 +44,11 @@ def hub(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Hub:
     monkeypatch.setenv("TRIPLEM_SOURCE", "test")
     for name in SECRET_ENV:
         monkeypatch.delenv(name, raising=False)
-    return Hub(root)
+    hub = Hub(root)
+    # The tests exercise lean_factory as a running initiative; the live registry may have it paused.
+    hub.edit("registry.yaml", lambda r: [i.__setitem__("status", "building") for i in r["initiatives"]
+                                         if i["id"] == "lean_factory"])
+    return hub
 
 
 class FakeClaude:
