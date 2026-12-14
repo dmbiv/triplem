@@ -549,6 +549,10 @@ rejected:
 - name: WooCommerce.com Marketplace extensions left incompatible with HPOS or block checkout
   reason: Woo sells extensions as annual subscriptions, but lapsed or incompatible extensions keep running, HPOS stays technically
     optional, and no vendor-to-vendor product transfer is documented.
+- name: AWS Marketplace AMI products restricted for known vulnerabilities
+  reason: AWS restricts affected versions from new subscribers while current ones keep running, but moving a product to an
+    unrelated seller is not documented (only subsidiary authorization inside one company), and packaged open-source AMIs are
+    already a crowded seller niche.
 angles_last_used:
   615633d1fc: '2026-12-14T11:48:34Z'
 scans:
