@@ -76,6 +76,14 @@ def parse(url, page):
     m = re.search(r'"releaseDate"\s*:\s*"([^"]+)"', page) or re.search(r'"datePublished"\s*:\s*"([^"]+)"', page)
     if m:
         row["released_iso"] = m.group(1)
+    m = re.search(r'theme-id-value="(\d+)"', page)
+    row["theme_id"] = int(m.group(1)) if m else None
+    m = re.search(r'Designed by ([^<]{1,80})', page) or re.search(r'by <a[^>]*href="#ReleaseNotes"[^>]*>([^<]{1,80})', page)
+    if m and not row.get("developer"):
+        row["developer"] = m.group(1).strip()
+    m = re.search(r'Version ([0-9][0-9.]*)(?:<[^>]*>|\s|&bull;|•|·)*((?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d)', page)
+    if m:
+        row["version"], row["version_date"] = m.group(1), m.group(2)
     return row
 
 
