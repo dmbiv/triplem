@@ -47,6 +47,28 @@ ASSUME = {
         "our_share_comigration": 0.25,
         "platform_fee": 0.0,                         # Shopify takes 0% of a new partner's first $1M lifetime
     },
+    "tips": {
+        "verified_tips_per_year": (6, 24),
+        "tip_leads_to_covered_action": (0.005, 0.03),    # sanctions over $1M; no public base rate for outsider tips
+        "median_sanctions_usd": 10_000_000,               # lognormal, sigma 1.5
+        "award_share": (0.10, 0.30),                      # FinCEN NPRM / DOJ pilot ranges
+        "years_from_tip_to_payment": (3, 7),              # SEC median is several years; FinCEN rule not final
+    },
+    "drawback_leads": {
+        "partner_pays_for_cold_leads": 0.3,               # unknown; the opportunity's first step tests this
+        "leads_per_month": (20, 100),
+        "lead_becomes_client": (0.01, 0.05),
+        "median_refund_per_client_year": 40_000,          # lognormal, sigma 1.2
+        "firm_fee_of_refund": (0.20, 0.30),
+        "our_share_of_firm_fee": (0.10, 0.25),
+        "months_paid_in_year_one": (3, 7),                # drawback claims pay out months after filing
+    },
+    "alt_data": {
+        "signal_sells_in_year_one": (0.10, 0.30),
+        "licenses_if_it_sells": (1, 2),
+        "price_per_license_year": (25_000, 75_000),       # Neudata: most useful datasets $25k-$150k
+        "months_paid_in_year_one": (1, 4),                # 6-9 months to build history and run trials
+    },
 }
 
 
@@ -124,6 +146,53 @@ def shopify_model():
     return draw, {}
 
 
+def tips_model():
+    a = ASSUME["tips"]
+
+    def draw(rng):
+        five = 0.0
+        for year in range(2):  # tips sent in years 1-2 can pay inside five years
+            for _ in range(int(u(rng, a["verified_tips_per_year"]))):
+                if rng.random() < u(rng, a["tip_leads_to_covered_action"]):
+                    lag = u(rng, a["years_from_tip_to_payment"])
+                    if year + lag <= 5:
+                        sanctions = max(1_000_001, rng.lognormvariate(math.log(a["median_sanctions_usd"]), 1.5))
+                        five += sanctions * u(rng, a["award_share"])
+        return 0.0, five  # year one is always $0: no program pays within a year of the tip
+
+    return draw
+
+
+def drawback_model():
+    a = ASSUME["drawback_leads"]
+
+    def draw(rng):
+        if rng.random() >= a["partner_pays_for_cold_leads"]:
+            return 0.0
+        months = u(rng, a["months_paid_in_year_one"])
+        clients = sum(1 for _ in range(int(u(rng, a["leads_per_month"]) * months))
+                      if rng.random() < u(rng, a["lead_becomes_client"]))
+        tot = 0.0
+        for _ in range(clients):
+            refund = rng.lognormvariate(math.log(a["median_refund_per_client_year"]), 1.2)
+            tot += refund * u(rng, a["firm_fee_of_refund"]) * u(rng, a["our_share_of_firm_fee"]) * months / 12 / 2
+        return tot
+
+    return draw
+
+
+def altdata_model():
+    a = ASSUME["alt_data"]
+
+    def draw(rng):
+        if rng.random() >= u(rng, a["signal_sells_in_year_one"]):
+            return 0.0
+        n = int(round(u(rng, a["licenses_if_it_sells"])))
+        return sum(u(rng, a["price_per_license_year"]) for _ in range(n)) * u(rng, a["months_paid_in_year_one"]) / 12
+
+    return draw
+
+
 def kalshi_measured():
     p = ROOT / "initiatives/kalshi_lip/data/summary.yaml"
     if not p.exists():
@@ -140,6 +209,7 @@ def run():
     rng = random.Random(20261214)
     c_draw, c_meta = connect_model()
     s_draw, _ = shopify_model()
+    t_draw, d_draw, a_draw = tips_model(), drawback_model(), altdata_model()
     rows = defaultdict(list)
     wins = defaultdict(list)
     for _ in range(N):
@@ -150,6 +220,10 @@ def run():
         rows["total_zero_capital"].append(c + s)
         wins["connect_rescue"].append(cw)
         wins["shopify_rescue"].append(sw)
+        t1, t5 = t_draw(rng)
+        rows["tips_five_year_cumulative"].append(t5)
+        rows["drawback_leads"].append(d_draw(rng))
+        rows["alt_data"].append(a_draw(rng))
     summ = {}
     for k, xs in rows.items():
         summ[k] = {"p10": round(pct(xs, 0.10)), "p50": round(pct(xs, 0.50)), "p90": round(pct(xs, 0.90)),
@@ -178,8 +252,8 @@ def run():
     doc = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "worlds": N,
            "year_one_usd": summ, "connect_inputs": c_meta, "assumptions": ASSUME,
            "kalshi_simulator": kalshi_measured(),
-           "not_modeled_yet": {"tips (SEC/DOJ/FinCEN)": "awards pay 3-7 years after a tip; year one is $0",
-                               "duty drawback leads, alt data": "not marked Go"}}
+           "notes": {"tips": "no program pays within a year of a tip; the row shows five-year totals",
+                     "kalshi": "live trading needs capital; see kalshi_simulator for measured $/day by budget"}}
     OUT_YAML.write_text(yaml.safe_dump(doc, sort_keys=False, width=120))
     lines = ["# Year-one earnings simulation", "",
              f"Generated {doc['generated']} from {N:,} simulated worlds (`python -m initiatives.scout.earnings_sim`).",
@@ -188,7 +262,10 @@ def run():
              "|---|---|---|---|---|---|---|"]
     names = {"connect_rescue": "Atlassian Connect rescue", "shopify_rescue": "Shopify rescue",
              "total_zero_capital": "Both (no capital needed)",
-             "total_if_acceptance_halved": "Both, if owners accept half as often"}
+             "total_if_acceptance_halved": "Both, if owners accept half as often",
+             "tips_five_year_cumulative": "Sanctions/AML tips (5-year total; year one is $0)",
+             "drawback_leads": "Duty drawback leads (not Go yet)",
+             "alt_data": "Alt data for funds (not Go yet)"}
     for k, v in summ.items():
         lines.append(f"| {names[k]} | ${v['p10']:,} | ${v['p50']:,} | ${v['p90']:,} | ${v['mean']:,} | "
                      f"{v['p_zero']:.0%} | {v['p_over_100k']:.0%} |")

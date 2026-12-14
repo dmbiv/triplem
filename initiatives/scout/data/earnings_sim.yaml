@@ -1,29 +1,50 @@
-generated: '2026-12-14T22:42:43+00:00'
+generated: '2026-12-14T22:46:00+00:00'
 worlds: 20000
 year_one_usd:
   connect_rescue:
-    p10: 21357
-    p50: 114488
-    p90: 369537
-    mean: 164245
+    p10: 21053
+    p50: 114986
+    p90: 367725
+    mean: 163625
     p_zero: 0.006
-    p_over_100k: 0.549
+    p_over_100k: 0.548
     apps_won_p50: 7
   shopify_rescue:
-    p10: 8497
-    p50: 31200
-    p90: 88282
-    mean: 42818
+    p10: 8498
+    p50: 30866
+    p90: 87483
+    mean: 42789
     p_zero: 0.0
     p_over_100k: 0.073
     apps_won_p50: 18
   total_zero_capital:
-    p10: 53347
-    p50: 159781
-    p90: 421050
-    mean: 207063
+    p10: 52640
+    p50: 158308
+    p90: 418491
+    mean: 206413
     p_zero: 0.0
     p_over_100k: 0.715
+  tips_five_year_cumulative:
+    p10: 0
+    p50: 0
+    p90: 1700518
+    mean: 1246310
+    p_zero: 0.825
+    p_over_100k: 0.175
+  drawback_leads:
+    p10: 0
+    p50: 0
+    p90: 7884
+    mean: 2186
+    p_zero: 0.697
+    p_over_100k: 0.0
+  alt_data:
+    p10: 0
+    p50: 0
+    p90: 14235
+    mean: 3241
+    p_zero: 0.797
+    p_over_100k: 0.0
   total_if_acceptance_halved:
     p10: 15177
     p50: 65404
@@ -76,7 +97,48 @@ assumptions:
     our_share_handover: 0.75
     our_share_comigration: 0.25
     platform_fee: 0.0
+  tips:
+    verified_tips_per_year:
+    - 6
+    - 24
+    tip_leads_to_covered_action:
+    - 0.005
+    - 0.03
+    median_sanctions_usd: 10000000
+    award_share: &id002
+    - 0.1
+    - 0.3
+    years_from_tip_to_payment: &id001
+    - 3
+    - 7
+  drawback_leads:
+    partner_pays_for_cold_leads: 0.3
+    leads_per_month:
+    - 20
+    - 100
+    lead_becomes_client:
+    - 0.01
+    - 0.05
+    median_refund_per_client_year: 40000
+    firm_fee_of_refund:
+    - 0.2
+    - 0.3
+    our_share_of_firm_fee:
+    - 0.1
+    - 0.25
+    months_paid_in_year_one: *id001
+  alt_data:
+    signal_sells_in_year_one: *id002
+    licenses_if_it_sells:
+    - 1
+    - 2
+    price_per_license_year:
+    - 25000
+    - 75000
+    months_paid_in_year_one:
+    - 1
+    - 4
 kalshi_simulator: null
-not_modeled_yet:
-  tips (SEC/DOJ/FinCEN): awards pay 3-7 years after a tip; year one is $0
-  duty drawback leads, alt data: not marked Go
+notes:
+  tips: no program pays within a year of a tip; the row shows five-year totals
+  kalshi: live trading needs capital; see kalshi_simulator for measured $/day by budget
