@@ -19,7 +19,7 @@ def test_write_read_roundtrip(hub):
 
 def test_failure_streak_pings_once_per_streak():
     def finish(result, minutes):
-        r = runs.Run(initiative="lean_factory", job="prove", started=NOON)
+        r = runs.Run(initiative="scout", job="prove", started=NOON)
         r.set(result, f"{result} at {minutes}")
         runs.finish(r, now=NOON + timedelta(minutes=minutes))
 
@@ -51,14 +51,14 @@ def test_checkin_calibrates_capacity():
     led = Ledger()
     assert "provisional" in led.capacity(NOON).basis
     for day in range(5):  # $10 of metered usage in the week before the check-in
-        runs.write({"kind": "usage", "run_id": f"r{day}", "initiative": "lean_factory", "cost_usd": 2.0},
+        runs.write({"kind": "usage", "run_id": f"r{day}", "initiative": "scout", "cost_usd": 2.0},
                    now=NOON - timedelta(days=day + 1))
     assert record_checkin("2026-12-09", 25, "Pro", now=NOON) is not None  # 25%
     assert record_checkin("2026-12-09", 30, "Pro", now=NOON) is None  # same week: ignored
     led.ingest(now=NOON)
     cap = led.capacity(NOON + timedelta(minutes=1))
     assert cap.units == pytest.approx(40.0) and "calibrated" in cap.basis
-    assert led.budget("lean_factory", NOON + timedelta(minutes=1)) == pytest.approx(40 * 0.65 * 0.45)
+    assert led.budget("scout", NOON + timedelta(minutes=1)) == pytest.approx(40 * 0.65 * 0.35)
 
 
 def test_tiny_usage_does_not_calibrate():
@@ -82,4 +82,4 @@ def test_unlisted_initiatives_share_other_bucket():
     led.ingest(now=NOON)
     assert led.status("tariff_referral", NOON).bucket == "other"
     assert led.status("other", NOON).used == pytest.approx(0.3)
-    assert led.status("lean_factory", NOON).used == 0
+    assert led.status("scout", NOON).used == 0

@@ -9,6 +9,12 @@ data_sources:
   deadlines:   collection://4310394d-f800-812d-9ec3-000b91c0e8fe
   runs:        collection://4310394d-f800-811e-b8a6-000b80d10d5d
   usage_checkins: collection://4310394d-f800-81b6-b4de-000bed013b7b
+  opportunities: collection://4360394d-f800-81b9-8886-000b6c6735a3   # scout finds; Danny sets Status Go/No
+
+# Opportunities rows (one per scout opportunity, matched on Scout ID): Name, Status (New, Go, No, Building,
+# Live, Killed), Score, Year one low/high, Crowding, Kind, Your tasks, Capital, Days to first dollar,
+# Summary, Evidence, Found, Scout ID; page body = `notion_body` from initiatives/scout. Danny edits Status only.
+opportunities_database: 4360394d-f800-811b-9a5c-e05e9c0198c5
 
 # Human tasks ("Your Move") live in Danny's main Tasks database, not a separate one, so his existing
 # daily planner schedules them onto his calendar. Every triplem task MUST have:
@@ -31,3 +37,4 @@ initiative_pages:   # registry id -> Notion page id
   davidson:          4310394d-f800-81e6-a51e-f8717a3eda00
   fill_ins:          4310394d-f800-819f-a277-dd3d4d1672f2
   tip_pipeline:      4310394d-f800-8137-b3bc-cde6dccf075b
+  scout:             4360394d-f800-81c7-9d2f-d06676d8ac19

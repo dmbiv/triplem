@@ -1,0 +1,35 @@
+# Scout: continuous discovery of background money-makers (initiatives/scout/README.md).
+# Model and effort come from hub/config.yaml (role researcher); the plan budget is the `scout` share.
+
+runs_per_day: 1            # the dispatcher runs `scan` once a day while the scout budget lasts
+timeout_s: 2700            # one scan is one metered `claude -p` session with web search
+max_seen_in_prompt: 250    # names of known opportunities passed to the scout so it does not repeat them
+
+# One angle per run, least recently used first. Edit freely: this is where discovery effort goes.
+angles:
+  - New money windows. Laws, court rulings, refund regimes, settlement funds, incentive programs,
+    platform launches and revenue-share changes from the last 12 months that pay whoever moves first.
+  - B2B marketplace gaps. Feature requests with many votes on vendor trackers (jira.atlassian.com,
+    monday.com, HubSpot Ideas, Salesforce IdeaExchange, Zendesk, Microsoft, Slack, Zoom, Figma, Airtable),
+    with no marketplace app that serves them well. Atlassian Forge apps keep 100% of the first $1M.
+  - Finder and referral programs that pay for public-data leads. Covers tariff refunds, duty drawback,
+    unclaimed money, overassessments, overpayments, settlement claims, and the partner firms that collect.
+  - Government-paid finder programs where independent analysis of public data qualifies. Covers SEC,
+    CFTC, IRS, FinCEN (AML and sanctions, program new in 2026), DOJ pilot, antitrust, state false-claims
+    acts, customs evasion, and which analyses have actually been paid.
+  - Data products sold through data marketplaces and institutional subscriptions (AWS Data Exchange,
+    Snowflake Marketplace, Datarade, Dewey, library vendors). Covers who buys, at what price, and what is
+    missing.
+  - Open search. Anything new this month that meets every requirement, especially things an agent can do
+    that were impossible or uneconomic a year ago.
+
+notify:
+  min_score: 3.8           # urgent ping (rule new_opportunity_min_value_usd) only at or above this score
+                           # and when year-one high estimate >= that rule's dollar value and crowding is not crowded
+
+weights:                   # total score = weighted mean of the scout's 1-5 scores
+  money: 0.25
+  evidence: 0.25
+  openness: 0.2
+  autonomy: 0.2
+  speed: 0.1

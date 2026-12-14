@@ -5,6 +5,16 @@
 
 initiatives:
 
+  - id: scout
+    name: Scout (continuous discovery of background money-makers)
+    rank: 1
+    status: running
+    owner: agent
+    schedule: dispatcher, once a day while the scout budget lasts (initiatives/scout/settings.yaml)
+    notes: Started 2026-12-14 after Danny killed the Lean factory and asked for autonomous, discovery-heavy work with no competitions, scholarships or Apify. Every candidate needs payment evidence and a measured crowding check. Danny decides Go/No in Notion > Opportunities; Go items become initiatives the dispatcher builds.
+    model_roles: [researcher]
+    kill_date: 2027-02-15   # keep if Danny has marked at least two opportunities Go by then
+
   - id: regen_factory
     name: NIH ReGen drug-repurposing evidence packages (cardiovascular)
     rank: 1
@@ -22,7 +32,7 @@ initiatives:
   - id: lean_factory
     name: Justin Sun Prize Lean autoformalization factory
     rank: 2
-    status: paused   # 2026-12-14: no target without prior art (see notes); keep-or-kill is Danny's call
+    status: killed   # 2026-12-14: Danny killed it in chat (every target already taken; see notes)
     owner: agent
     payout: per-problem amounts set by sponsor (not in the awards repo); the 100%-to-formalizer rule is not confirmed in the awards repo (MathDB pilot splits Solution 50 / Lean 30 / Exposition 20); paid in USDT/USDC
     links: [https://hejustinsun.com/prize, https://github.com/TheJustinSunPrize/awards]
@@ -34,7 +44,7 @@ initiatives:
   - id: metaculus_bot
     name: Metaculus FutureEval forecasting bot
     rank: 3
-    status: building
+    status: paused   # 2026-12-14: competition/scholarship/grant; Danny said no more of these. Kill or keep is his call
     repo: dmbiv/forecast-bot
     owner: agent
     payout: ~$175K/yr across seasons, MiniBench, Market Pulse; Ramp bank transfer after resolution
@@ -50,7 +60,7 @@ initiatives:
   - id: nih_cluster
     name: NIH prizes - NOURISH, NEI Vision Precision
     rank: 4
-    status: building   # 2026-12-09: NOURISH prototype, swarm and package draft in outputs/nih_cluster/2027-01-08
+    status: paused   # 2026-12-14: competition/scholarship/grant; Danny said no more of these. Kill or keep is his call
     owner: both
     links:
       - https://nourishchallenge.org/
@@ -67,7 +77,7 @@ initiatives:
   - id: kaggle_search
     name: Evolutionary code-search loop on auto-scored Kaggle contests
     rank: 5
-    status: planned
+    status: paused   # 2026-12-14: competition/scholarship/grant; Danny said no more of these. Kill or keep is his call
     owner: agent
     links:
       - https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation
@@ -99,7 +109,7 @@ initiatives:
   - id: emergent_ventures
     name: Emergent Ventures application
     rank: 8
-    status: planned
+    status: paused   # 2026-12-14: competition/scholarship/grant; Danny said no more of these. Kill or keep is his call
     owner: human
     deadlines:
       - { date: 2026-12-20, what: Submit (rolling; about one-week turnaround) }
@@ -107,7 +117,7 @@ initiatives:
   - id: davidson
     name: Davidson Fellows (swim biomechanics wearable)
     rank: 9
-    status: planned
+    status: paused   # 2026-12-14: competition/scholarship/grant; Danny said no more of these. Kill or keep is his call
     owner: human
     links: [https://www.davidsongifted.org/fellows-scholarship/]
     deadlines:
@@ -117,7 +127,7 @@ initiatives:
   - id: fill_ins
     name: Battlecode 2027, cash hackathons, Apify Actors + Stripe endpoint, Poki game
     rank: 10
-    status: planned
+    status: paused   # 2026-12-14: competition/scholarship/grant; Danny said no more of these. Kill or keep is his call
     owner: both
     deadlines:
       - { date: 2026-12-14, what: Starfield Labs Dark Factory hackathon runs Dec 14-21 }

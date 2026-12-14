@@ -61,6 +61,8 @@ no multi-source SQL, and single-source SQL draws on a shared workspace quota.
 3. The next unfinished phase in docs/build-plan.md (check what actually exists in the repo).
 4. Kill-date reviews.
 
+The scout scan (section 5) runs every day regardless of this order, as long as its budget lasts.
+
 Skip paused, killed, and done initiatives. Never start a phase before the phases it depends on.
 `python -m core.ledger status` shows each initiative's remaining weekly plan budget.
 
@@ -77,34 +79,29 @@ Skip paused, killed, and done initiatives. Never start a phase before the phases
   its usage is not metered.
 - Never rerun a premium job that already succeeded (check `runs/`).
 
-### Lean factory (initiatives/lean_factory/README.md)
+### Scout (initiatives/scout/README.md): discovery comes first
 
-Every run, unless lean_factory is paused or killed: `python -m initiatives.lean_factory.run status`. Task names
-carry the JSP id, so match open Your Move tasks on it and never create a second task for the same item.
+Danny wants this system discovery-heavy, with as few tasks for him as possible. No competitions,
+scholarships, grants or Apify: those are out (the scout prompt enforces it).
 
-- **Fidelity checks** (`waiting_for_danny`, action `fidelity check`): one task per target, titled
-  `Lean: check statement JSP-xxxxxx`, due in 3 days, Effort Medium, Effort level Small. Description: the GitHub
-  link to `FIDELITY.md` on `main`, the line `sha256: <sha256>`, and: "Read the plain-English version and the
-  Lean statement against the original problem. If they say the same thing, mark this task Done. If not, add a
-  comment starting with `No:` saying what is wrong, and leave it open."
-  - Task Done: `python -m initiatives.lean_factory.run approve <JSP> --sha <sha256 from the task> --via notion:<task page id>`.
-    If it fails because the statement changed since the task was written, comment that on the task and create a
-    new one for the current statement.
-  - Comment starting `No:` on an open task: `python -m initiatives.lean_factory.run reject <JSP> --note "<comment>"`,
-    then mark the task Done.
-- **No faithful statement after 3 attempts**: a task asking Danny to drop it or reject with a note. His answer
-  becomes `drop <JSP> --note ...` or `reject <JSP> --note ...`.
-- **Claim ready** (action `submit claim PR`): a task titled `Lean: submit claim PR JSP-xxxxxx`, due in 3 days,
-  Effort Medium, Effort level Small, with the steps from that SUBMIT.md (link it on GitHub). If SUBMIT.md says
-  NOT READY, put its reason in the task instead.
-- **Screening** (web research only, no Lean): when fewer than 3 targets are `screened` (go), in
-  `statement_review`, `approved` or `proving`, run `python -m initiatives.lean_factory.run screen --n 2`. It
-  runs the LLM-free prior-art check first (public proof corpora and prize-repo PRs, cached in
-  `data/prior_art.yaml`) and makes a researcher call only for targets with no prior art. "nothing to screen"
-  means every target is taken: do nothing more for Lean this run. Exit code 2 means the budget, a rate limit,
-  or an unavailable GitHub search stopped it.
-- **prepare, prove and loop run on the always-on box only** (Lean, Mathlib, ~30 GB). Do not install Lean in a
-  dispatcher session.
+- **Scan:** if no `scout` run with job `scan` has started today (Eastern time; check `runs/`), run
+  `python -m initiatives.scout.run scan`. It is one metered researcher session with web search. Exit code 2
+  means the scout budget or a rate limit stopped it: note it and move on.
+- **Notion sync:** `python -m initiatives.scout.run pending-notion` lists opportunities with no Notion row.
+  For each one, create a row in the Opportunities data source (`data_sources.opportunities` in
+  hub/notion.yaml) with the listed properties and `body` as the page content. Then run
+  `python -m initiatives.scout.run set-notion <id> <page id>`.
+- **Danny's decisions:** query Opportunities. For each row whose Status differs from the repo (`list`), run
+  `python -m initiatives.scout.run decide <Scout ID> <go|no|killed> --via notion:<page id>`. Notion wins for
+  Go/No; the repo wins for Building/Live (update Notion to match).
+- **Go:** turn the opportunity into an initiative in the same run. Add a registry entry (status building,
+  owner agent, kill date 8 weeks out, notes linking `initiatives/scout/data/opportunities.yaml#<id>`). Write
+  its build plan to `docs/build-plan.md` as a new phase. Start the opportunity's `first_step` with one
+  builder sub-agent, and set the opportunity to `building`. Put every step that needs Danny (accounts,
+  agreements, signatures) into **one** Your Move task per opportunity, with all steps in order.
+- **Weekly:** in the Sunday digest, list the week's new opportunities by score, one line each.
+
+The Lean factory is killed (2026-12-14): every target already had someone else's proof. Do nothing for it.
 
 ## 6. Commit, push, and hand off
 

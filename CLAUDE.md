@@ -15,6 +15,12 @@ as Danny's decision; don't route around it.
 How Danny wants to be treated: lead with what is good, keep caveats to one line, no hedging, no
 eligibility essays. Be blunt about what is not working and kill it.
 
+Direction since 2026-12-14: discovery first. The scout (`initiatives/scout`) finds background money-makers
+daily, and Danny only marks them Go or No in Notion > Opportunities. No competitions, prizes, scholarships,
+grants or Apify. Keep Danny's tasks to the minimum: batch everything he must do for one initiative into one
+Your Move task. Every new idea gets a measured crowding check before any build: the Lean factory died
+because nobody counted competitors first.
+
 ## The system (details: docs/architecture.md)
 
 - **Repo = brain.** Code, config, the task registry, and submission-ready outputs live here.

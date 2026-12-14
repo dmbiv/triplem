@@ -1,0 +1,216 @@
+# Scout opportunities (initiatives/scout). Written by `python -m initiatives.scout.run`.
+# status: new | go | no | building | live | killed. Danny decides go/no in Notion (Opportunities).
+opportunities:
+- id: atlassian-forge-apps-built-from-top-voted-jira-atlassian-com
+  name: Atlassian Forge apps built from top-voted jira.atlassian.com suggestions
+  one_liner: Agents mine Atlassian's public suggestion tracker for features with many votes and no good Marketplace
+    app, build Forge apps that fill them, and sell them through the Atlassian Marketplace, which brings the buyers.
+  structure: marketplace
+  payer: Atlassian Marketplace customers (Paid via Atlassian, per-user subscriptions)
+  payment_terms: 0% revenue share on eligible Forge app revenue up to $1M lifetime per partner from Jan 1, 2026
+    (https://www.atlassian.com/blog/development/updates-to-marketplace-revenue-share-2026)
+  payment_evidence: Atlassian reports $7B in lifetime Marketplace app sales across 6,000+ cloud apps (https://www.atlassian.com/blog/teamwork/atlassian-marketplace-7-billion).
+    No per-app revenue data for new solo vendors found yet.
+  est_annual_usd_low: 0
+  est_annual_usd_high: 50000
+  est_reasoning: Power law. The first app is likely $0-5k in year one; a portfolio of apps aimed at proven, unserved
+    votes is the bet. The first job measures demand before building.
+  crowding:
+    summary: 'About 6,000 cloud apps (3,700 public Forge apps) versus 22,546 on Shopify. Mature gaps are taken:
+      issue templates has a dozen-plus vendors and an incumbent near 5,000 installs (July 2026). The JRA project
+      alone has 4,911 unresolved suggestions, so each one needs its own Marketplace check.'
+    competitor_count: 6000
+    oldest_competitor: '2012'
+    verdict: contested
+  danny_one_time:
+  - Atlassian developer account and Marketplace partner profile under Waveletic LLC (Atlassian staff say paid apps
+    need a registered business)
+  - payout bank details
+  - a Forge CLI token stored as a secret
+  danny_recurring: []
+  capital_usd: 0
+  days_to_first_dollar: 75
+  agent_work: Rank suggestions by votes and recency, check Marketplace coverage, build and test the app, deploy
+    with the Forge CLI, list it, answer support email, ship fixes.
+  llm_in_product: none
+  adult_account_needed: true
+  account_note: Marketplace partner agreement and payouts go to the LLC.
+  risks:
+  - Atlassian app review adds weeks
+  - installs depend on Marketplace search rank
+  - support load if an app catches on
+  first_step: Pull the top 300 unresolved JRACLOUD/CONFCLOUD/JSDCLOUD suggestions by votes and score each against
+    existing Marketplace apps (installs, rating, last update).
+  sources:
+  - https://www.atlassian.com/blog/development/updates-to-marketplace-revenue-share-2026
+  - https://www.atlassian.com/blog/teamwork/atlassian-marketplace-7-billion
+  - https://jira.atlassian.com/projects/JRA/summary/statistics
+  - https://community.atlassian.com/forums/App-Central-articles/No-issue-templates-in-Jira-only-project-templates-Our-2026/ba-p/3258839
+  scores:
+    money: 3
+    evidence: 3
+    openness: 3
+    autonomy: 4
+    speed: 2
+  score: 3.1
+  status: new
+  found: '2026-12-14T04:39:34Z'
+  run_id: seed-chat-2026-12-14
+  angle: seed from chat research
+  notion_page: 4360394d-f800-81fa-b372-e5034062de98
+- id: fincen-and-doj-sanctions-and-aml-tips-from-open-source-analy
+  name: FinCEN and DOJ sanctions and AML tips from open-source analysis
+  one_liner: Agents analyze public trade, shipping and corporate-registry data for sanctions evasion and money laundering,
+    and the verification swarm checks every fact before Danny signs a tip. The government pays 10-30% of sanctions
+    over $1M.
+  structure: government_finder
+  payer: FinCEN whistleblower program (AML and sanctions) and DOJ Corporate Whistleblower Awards Pilot
+  payment_terms: 'FinCEN NPRM of Mar 30, 2026: awards 10-30% of collected sanctions over $1M, mandatory once eligible,
+    from a $300M revolving fund; non-employees and non-US residents eligible; tips portal open since Feb 13, 2026
+    (https://www.fincen.gov/whistleblower-program). DOJ pilot: up to 30% of the first $100M forfeited; sanctions
+    offenses added in 2025.'
+  payment_evidence: 'FinCEN has not paid yet (rule not final). Comparable programs pay: IRS whistleblower awards
+    were $123.5M in FY2024; SEC orders in 2026 include awards such as about $400,000.'
+  est_annual_usd_low: 0
+  est_annual_usd_high: 1000000
+  est_reasoning: 'Lottery-shaped and slow: awards come years after a tip, if enforcement collects over $1M. One
+    award would dwarf everything else here.'
+  crowding:
+    summary: 'New program: portal opened Feb 2026, NPRM Mar 2026, no awards yet. No public count of tips. Professional
+      OSINT sanctions analysts exist but are not tip filers.'
+    competitor_count: null
+    oldest_competitor: '2026-02-13'
+    verdict: open
+  danny_one_time:
+  - FinCEN tip portal access
+  danny_recurring:
+  - read and sign each verified tip under penalty of perjury (at most monthly)
+  capital_usd: 0
+  days_to_first_dollar: 1000
+  agent_work: Continuous screening of public trade/vessel/corporate data, dossier building, verification swarm,
+    tip draft.
+  llm_in_product: own_use_only
+  adult_account_needed: false
+  account_note: ''
+  risks:
+  - 'tips must be accurate: sworn statements'
+  - payout timing is years
+  - rule not final
+  first_step: 'Fold into the planned tip_pipeline initiative: define the first screen (for example vessels with
+    sanctioned-port calls and US-linked owners) and the verification steps.'
+  sources:
+  - https://www.fincen.gov/whistleblower-program
+  - https://www.lw.com/en/insights/fincen-proposes-regulations-to-implement-whistleblower-program-4-key-takeaways
+  - https://www.jdsupra.com/legalnews/300-million-reasons-to-talk-fincen-3751298/
+  scores:
+    money: 5
+    evidence: 2
+    openness: 4
+    autonomy: 3
+    speed: 1
+  score: 3.25
+  status: new
+  found: '2026-12-14T04:39:34Z'
+  run_id: seed-chat-2026-12-14
+  angle: seed from chat research
+  notion_page: 4360394d-f800-812c-98e2-ff4cc72a196e
+- id: duty-drawback-leads-for-drawback-firms-importers-that-also-e
+  name: Duty drawback leads for drawback firms (importers that also export)
+  one_liner: Agents match US importers with their own export shipments in public manifest data, estimate unclaimed
+    drawback, and pass leads to a drawback firm's partner program, which does the outreach and filing.
+  structure: finder_referral
+  payer: Drawback service firms with partner programs (e.g. Freight Right)
+  payment_terms: Freight Right partner programs cover duty drawback with customizable commissions (https://freightright.com/);
+    exact rate not published.
+  payment_evidence: 'Industry and CBP-cited estimates: about 70-80% of eligible drawback (about $15B a year) goes
+    unclaimed, and 2026''s Section 122 surcharge and forced-labor duties are drawback-eligible. No published referral
+    payout found.'
+  est_annual_usd_low: 0
+  est_annual_usd_high: 20000
+  est_reasoning: Referral fees are a share of the firm's fee on refunds that average thousands per entry; the open
+    question is whether a firm pays for cold, data-derived leads.
+  crowding:
+    summary: Many drawback providers advertise (ranked '5 best drawback services 2026' lists); partner programs
+      target advisors who already have client relationships.
+    competitor_count: null
+    oldest_competitor: null
+    verdict: contested
+  danny_one_time:
+  - sign one partner agreement
+  danny_recurring: []
+  capital_usd: 0
+  days_to_first_dollar: 120
+  agent_work: Match import and export manifests, estimate refunds, deliver lead files on the partner's intake.
+  llm_in_product: own_use_only
+  adult_account_needed: true
+  account_note: Partner agreement signed by the LLC.
+  risks:
+  - partners may not pay for cold leads
+  - export manifest coverage is partial
+  first_step: Ask two drawback firms (through Danny, one email each) whether they pay for data-derived leads and
+    at what rate before building.
+  sources:
+  - https://www.flexport.com/solutions/claim-tariff-refunds/index.md
+  - https://lightsource.ai/blog/duty-drawback-practical-guide-recovering-import-duties-2026
+  - https://www.inddist.com/supply-chain/article/22975355/which-2026-tariffs-can-manufacturers-recover
+  scores:
+    money: 3
+    evidence: 2
+    openness: 2
+    autonomy: 4
+    speed: 2
+  score: 2.65
+  status: new
+  found: '2026-12-14T04:39:34Z'
+  run_id: seed-chat-2026-12-14
+  angle: seed from chat research
+  notion_page: 4360394d-f800-817b-8a8b-ca7527613eb5
+rejected:
+- name: Justin Sun Prize Lean formalization
+  reason: 'Killed 2026-12-14: every target taken. plby/lean-proofs holds 600+ Erdős proofs; 130 of 131 remaining
+    targets have competing Lean PRs, mostly since Sep 2026.'
+  run_id: seed-chat-2026-12-14
+  at: '2026-12-14T04:39:34Z'
+- name: Shopify App Store apps
+  reason: 'Crowded: 22,546 apps, median under $1k/month, top 1% take about 72% of revenue (RevenueHunt, Jun 2026);
+    app count grows about 28% a year.'
+  run_id: seed-chat-2026-12-14
+  at: '2026-12-14T04:39:34Z'
+- name: IEEPA tariff refund referrals
+  reason: 'Crowded: Flexport, FedEx, DHL, Freight Right and Tariff Refund Agency all run refund programs; partner
+    programs want advisors with clients; about 41% already paid out.'
+  run_id: seed-chat-2026-12-14
+  at: '2026-12-14T04:39:34Z'
+- name: Unclaimed business property research referrals (DMAX)
+  reason: 'Tested by GPT: an $189k matched pool pays $756-945 once at full collection.'
+  run_id: seed-chat-2026-12-14
+  at: '2026-12-14T04:39:34Z'
+- name: Commercial property tax overassessment referrals
+  reason: 'Tested by GPT: $18,461 a year of owner savings across 3 cases; fees negotiated per case.'
+  run_id: seed-chat-2026-12-14
+  at: '2026-12-14T04:39:34Z'
+- name: Industrial auction finder leads from WARN notices
+  reason: 'Tested by GPT: public notices arrive about a month after the auctioneer is engaged.'
+  run_id: seed-chat-2026-12-14
+  at: '2026-12-14T04:39:34Z'
+- name: Grid forecasting for Elia/Predico
+  reason: A ranked competition; excluded.
+  run_id: seed-chat-2026-12-14
+  at: '2026-12-14T04:39:34Z'
+- name: Reasoning data, RL tasks or agent environments for AI labs (Sciloop, HUD, HackerRank)
+  reason: 'Excluded: Claude may not be used to build training data for competing models.'
+  run_id: seed-chat-2026-12-14
+  at: '2026-12-14T04:39:34Z'
+- name: Railway template kickbacks
+  reason: 'Tested by GPT: median $0 in year one for new listings.'
+  run_id: seed-chat-2026-12-14
+  at: '2026-12-14T04:39:34Z'
+- name: TryBounty agent jobs
+  reason: Gig work with no steady queue.
+  run_id: seed-chat-2026-12-14
+  at: '2026-12-14T04:39:34Z'
+- name: Apify Actors and paid API endpoints
+  reason: Excluded by Danny.
+  run_id: seed-chat-2026-12-14
+  at: '2026-12-14T04:39:34Z'
+angles_last_used: {}

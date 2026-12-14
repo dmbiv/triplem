@@ -45,9 +45,11 @@ def hub(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Hub:
     for name in SECRET_ENV:
         monkeypatch.delenv(name, raising=False)
     hub = Hub(root)
-    # The tests exercise lean_factory as a running initiative; the live registry may have it paused.
+    # Tests exercise these initiatives' code as if they were running; the live registry may have them
+    # paused or killed. bittensor_miner stays paused (a test relies on that).
+    running = {"lean_factory", "nih_cluster", "kaggle_search", "metaculus_bot"}
     hub.edit("registry.yaml", lambda r: [i.__setitem__("status", "building") for i in r["initiatives"]
-                                         if i["id"] == "lean_factory"])
+                                         if i["id"] in running])
     return hub
 
 
