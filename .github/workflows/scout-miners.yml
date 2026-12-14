@@ -17,7 +17,7 @@ concurrency:
 jobs:
   mine:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,6 +26,8 @@ jobs:
       - run: pip install pyyaml
       - name: Atlassian Data Center to Cloud migration gaps
         run: python -m initiatives.scout.miners.atlassian_gaps --check-top 400
+      - name: Atlassian Connect orphans (Connect end of support 2027-01-31)
+        run: python -m initiatives.scout.miners.atlassian_connect --check-top 1500
       - name: Commit miner data
         run: |
           git config user.name "triplem-scout-miners"
