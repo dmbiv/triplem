@@ -1,0 +1,115 @@
+"""Shopify Theme Store census: how many themes, at what prices, how much demand (reviews), and how recently
+new themes were accepted. LLM-free, polite, public pages only.
+
+    python -m initiatives.scout.miners.shopify_themes   # -> data/shopify_themes.yaml
+"""
+from __future__ import annotations
+
+import html as htmllib
+import json
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parents[1] / "data"
+UA = "triplem-scout/1.0 (research; polite crawler)"
+BASE = "https://themes.shopify.com"
+
+
+def fetch(url, tries=3):
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,*/*"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.status, r.read(3_000_000).decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 503) and i < tries - 1:
+                time.sleep(15 * (i + 1))
+                continue
+            return e.code, ""
+        except Exception:
+            time.sleep(3 * (i + 1))
+    return 0, ""
+
+
+def theme_links(listing: str) -> set[str]:
+    return set(re.findall(r'href="(/themes/[a-z0-9-]+/(?:styles|presets)/[a-z0-9-]+)"', listing)) | \
+        set(re.findall(r'href="(/themes/[a-z0-9-]+)"', listing))
+
+
+def parse(url, page):
+    row = {"url": url, "theme": url.split("/themes/")[1].split("/")[0]}
+    for m in re.finditer(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', page, re.S):
+        try:
+            d = json.loads(m.group(1))
+        except ValueError:
+            continue
+        for x in d if isinstance(d, list) else [d]:
+            if isinstance(x, dict) and x.get("@type") in ("Product", "SoftwareApplication", "CreativeWork"):
+                row["name"] = x.get("name")
+                ar = x.get("aggregateRating") or {}
+                row["rating"] = ar.get("ratingValue")
+                row["reviews"] = ar.get("reviewCount") or ar.get("ratingCount")
+                off = x.get("offers") or {}
+                off = off[0] if isinstance(off, list) and off else off
+                row["price"] = off.get("price") if isinstance(off, dict) else None
+                b = x.get("brand") or x.get("author") or {}
+                row["developer"] = b.get("name") if isinstance(b, dict) else b
+    if not row.get("name"):
+        m = re.search(r"<title>(.*?)</title>", page, re.S)
+        row["name"] = htmllib.unescape(m.group(1)).strip() if m else None
+    if row.get("price") is None:
+        m = re.search(r"\$(\d{2,3}(?:\.\d\d)?)\s*USD", page)
+        row["price"] = float(m.group(1)) if m else None
+    if row.get("reviews") is None:
+        m = re.search(r"\((\d[\d,]*)\s+reviews?\)", page) or re.search(r"(\d[\d,]*)\s+reviews?", page)
+        row["reviews"] = int(m.group(1).replace(",", "")) if m else None
+    m = re.search(r"(\d{1,3})%\s+positive", page)
+    row["positive_pct"] = int(m.group(1)) if m else None
+    for label in ("Last updated", "Released", "Version"):
+        m = re.search(label + r"[^<]{0,40}</[^>]+>\s*<[^>]+>\s*([^<]{3,40})<", page)
+        if m:
+            row[label.lower().replace(" ", "_")] = m.group(1).strip()
+    m = re.search(r'"releaseDate"\s*:\s*"([^"]+)"', page) or re.search(r'"datePublished"\s*:\s*"([^"]+)"', page)
+    if m:
+        row["released_iso"] = m.group(1)
+    return row
+
+
+def main() -> int:
+    DATA.mkdir(parents=True, exist_ok=True)
+    links = set()
+    for sort in ("popular", "newest"):
+        for page in range(1, 30):
+            st, lst = fetch(f"{BASE}/themes?page={page}&sort_by={sort}")
+            new = {l for l in theme_links(lst)}
+            if st != 200 or not (new - links):
+                break
+            links |= new
+            time.sleep(1.0)
+    themes = sorted({l.split("/styles/")[0].split("/presets/")[0] for l in links})
+    rows = []
+    for t in themes:
+        st, page = fetch(BASE + t)
+        if page:
+            rows.append(parse(BASE + t, page))
+        time.sleep(1.0)
+    paid = [r for r in rows if (r.get("price") or 0) > 0]
+    rev = sorted(int(r["reviews"]) for r in rows if isinstance(r.get("reviews"), (int, float)))
+    import yaml
+    doc = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "themes": len(rows),
+           "paid_themes": len(paid), "median_price": sorted(r["price"] for r in paid)[len(paid) // 2] if paid else None,
+           "reviews_total": sum(rev), "reviews_median": rev[len(rev) // 2] if rev else None,
+           "developers": len({r.get("developer") for r in rows if r.get("developer")}),
+           "rows": sorted(rows, key=lambda r: -(r.get("reviews") or 0))}
+    (DATA / "shopify_themes.yaml").write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=120))
+    print({k: v for k, v in doc.items() if k != "rows"})
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

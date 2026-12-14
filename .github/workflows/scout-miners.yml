@@ -11,7 +11,7 @@ on:
         description: "Which miners to run"
         type: choice
         default: all
-        options: [all, atlassian, rescue, shopify-probe, shopify-a, shopify-b, jetbrains-probe, jetbrains, kalshi, wix-probe, wix]
+        options: [all, atlassian, rescue, shopify-probe, shopify-a, shopify-b, jetbrains-probe, jetbrains, kalshi, wix-probe, wix, shopify-themes]
 
 permissions:
   contents: write  # commits miner data back to the repo
@@ -72,6 +72,10 @@ jobs:
         if: env.ONLY == 'wix'
         timeout-minutes: 120
         run: python -m initiatives.scout.miners.wix_apps --full --delay 1.0
+      - name: Shopify Theme Store census
+        if: env.ONLY == 'shopify-themes'
+        timeout-minutes: 60
+        run: python -m initiatives.scout.miners.shopify_themes
       - name: Commit miner data
         if: always()  # keep checkpointed partial data when a long crawl times out
         run: |
