@@ -114,8 +114,11 @@ def parse(url: str, page: str) -> dict:
     if m and not row.get("price"):
         row["price"] = float(re.sub(r"[^\d.]", "", m.group(1)))
     row["free"] = bool(re.search(r"\bFree\b(?! trial)", t[:3000])) and not row.get("price")
-    cats = re.findall(r'href="https://woocommerce\.com/product-category/([a-z0-9/-]+)/?"', page)
-    row["categories"] = sorted(set(c.strip("/") for c in cats))[:12]
+    crumbs = [c for c in (row.get("breadcrumbs") or []) if c]
+    # Marketplace > WooCommerce extensions > Conversion > Recovering orders > <product>
+    path = crumbs[1:-1] if len(crumbs) > 2 else []
+    row["categories"] = [" > ".join(path[:2])] if len(path) >= 2 else [" > ".join(path)] if path else []
+    row["subcategory"] = " > ".join(path[:3]) if len(path) >= 3 else None
     return row
 
 
@@ -125,6 +128,8 @@ def summarize(rows: list[dict]) -> dict:
     for r in rows:
         for c in r.get("categories") or ["(none)"]:
             by_cat[c].append(r)
+        if r.get("subcategory"):
+            by_cat[r["subcategory"]].append(r)
     cats = {}
     for c, rs in by_cat.items():
         rv = [r.get("reviews") or 0 for r in rs]
