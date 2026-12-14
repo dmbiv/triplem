@@ -104,6 +104,21 @@ def facets() -> int:
         vals.setdefault(key, [])
         if val not in vals[key]:
             vals[key].append(val)
+    # the "applied filters" bar lists every filter value in order: price, industries, catalog sizes, features
+    order = list(dict.fromkeys(re.findall(r'data-filter-value="([a-z0-9-]+)"', first)))
+    group = None
+    for v in order:
+        if v in ("free", "paid"):
+            continue
+        if v in ("one", "few", "some", "lots"):
+            group = "catalog-size"
+        elif group is None:
+            group = "industry"
+        elif group == "catalog-size" and v not in ("one", "few", "some", "lots"):
+            group = "features"
+        vals.setdefault(group, [])
+        if v not in vals[group]:
+            vals[group].append(v)
     page_text = htmllib.unescape(first)
     for m in re.finditer(r'"(industry|catalog[-_]size|features|layout|design)"\s*:\s*\[(.*?)\]', page_text, re.S):
         key = m.group(1).replace("_", "-")
