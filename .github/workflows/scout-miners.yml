@@ -11,7 +11,7 @@ on:
         description: "Which miners to run"
         type: choice
         default: all
-        options: [all, atlassian, rescue, shopify-probe, shopify-a, shopify-b, jetbrains-probe, jetbrains, kalshi]
+        options: [all, atlassian, rescue, shopify-probe, shopify-a, shopify-b, jetbrains-probe, jetbrains, kalshi, wix-probe, wix]
 
 permissions:
   contents: write  # commits miner data back to the repo
@@ -65,6 +65,13 @@ jobs:
         if: env.ONLY == 'kalshi'
         timeout-minutes: 90
         run: python -m initiatives.scout.miners.kalshi_incentives --resnap 25
+      - name: Wix App Market probe
+        if: env.ONLY == 'wix-probe'
+        run: python -m initiatives.scout.miners.wix_apps --probe
+      - name: Wix App Market census
+        if: env.ONLY == 'wix'
+        timeout-minutes: 120
+        run: python -m initiatives.scout.miners.wix_apps --full --delay 1.0
       - name: Commit miner data
         if: always()  # keep checkpointed partial data when a long crawl times out
         run: |
