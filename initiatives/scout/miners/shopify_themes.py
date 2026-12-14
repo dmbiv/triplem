@@ -37,8 +37,7 @@ def fetch(url, tries=3):
 
 
 def theme_links(listing: str) -> set[str]:
-    return set(re.findall(r'href="(/themes/[a-z0-9-]+/(?:styles|presets)/[a-z0-9-]+)"', listing)) | \
-        set(re.findall(r'href="(/themes/[a-z0-9-]+)"', listing))
+    return set(re.findall(r'href="(/themes/[a-z0-9-]+)/(?:styles|presets)/[a-z0-9-]+[^"]*"', listing))
 
 
 def parse(url, page):
@@ -84,7 +83,7 @@ def main() -> int:
     DATA.mkdir(parents=True, exist_ok=True)
     links = set()
     for sort in ("popular", "newest"):
-        for page in range(1, 30):
+        for page in range(1, 80):
             st, lst = fetch(f"{BASE}/themes?page={page}&sort_by={sort}")
             new = {l for l in theme_links(lst)}
             if st != 200 or not (new - links):
@@ -98,10 +97,12 @@ def main() -> int:
         (DATA / "shopify_themes_probe.json").write_text(json.dumps({"status": st, "len": len(lst), "hrefs": hrefs[:400],
                                                                     "head": lst[:3000]}, indent=1))
     rows = []
-    for t in themes:
+    for i, t in enumerate(themes):
         st, page = fetch(BASE + t)
         if page:
             rows.append(parse(BASE + t, page))
+            if i == 0:
+                (DATA / "shopify_themes_page_sample.html").write_text(page[:400000])
         time.sleep(1.0)
     paid = [r for r in rows if (r.get("price") or 0) > 0]
     rev = sorted(int(r["reviews"]) for r in rows if isinstance(r.get("reviews"), (int, float)))

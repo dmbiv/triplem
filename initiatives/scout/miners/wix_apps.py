@@ -177,6 +177,8 @@ def main(argv=None) -> int:
                                        "applicationCategory", "appId", "_api/", "graphql")},
                "script_srcs": re.findall(r'<script[^>]+src="([^"]+)"', page)[:40],
                "state_names": list(page_state(page).keys()),
+               "queries": [{"key": q.get("queryKey"), "data": json.dumps((q.get("state") or {}).get("data"))[:2500]}
+                           for q in (page_state(page).get("__REACT_QUERY_STATE__") or {}).get("queries", [])][:20],
                "state_top_keys": {k: (list(v.keys())[:40] if isinstance(v, dict) else type(v).__name__)
                                   for k, v in page_state(page).items()}}
         (DATA / "wix_probe.json").write_text(json.dumps(out, indent=1)[:600000])
