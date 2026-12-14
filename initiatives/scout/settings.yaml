@@ -7,6 +7,7 @@ max_seen_in_prompt: 250    # names of known opportunities passed to the scout so
 
 # One defined category per run, least recently used first (Danny, 2026-12-14: the scout finds more examples
 # inside defined categories; new categories come from research sessions with Danny, not from the scout).
+# Shutdown takeovers were dropped on 2026-12-14 after measurement (see the rejection in opportunities.yaml).
 angles:
   - "Rescue pools: app stores, plugin marketplaces and integration directories with a forced change dated in the next
     3-15 months (framework sunset, auth or token change, API version removal, host shutdown, mandatory rewrite)
@@ -15,11 +16,6 @@ angles:
     Gadget.dev offline 2027-03-31). For each new platform report the date and what breaks, whether the platform
     bills customers, how a listing moves to a new owner, any fee change, how many paid apps are affected, and how
     an LLM-free script could list them (public API, sitemap, directory pages)."
-  - "Shutdown takeovers: small paid software products (B2B SaaS, plugins, add-ons, integrations) that announced in
-    the last 60 days that they will shut down, with paying customers and no named successor. For each report the
-    product, the shutdown date, why it is closing, signs of paying customers (pricing page, reviews, customer
-    counts), the founder's published business contact, and whether agents could run it after a revenue-share
-    takeover. Sources - shutdown trackers, founders' posts, changelogs, status pages, Product Hunt, Hacker News."
   - "Rescue-pool scale: for the live platforms (Atlassian Connect, Shopify) and any platform already in
     opportunities.yaml, find what the LLM-free miners miss - sister stores with the same deadline (for example
     Bitbucket Connect), owners selling apps publicly (Acquire.com, Flippa, broker listings, forum posts), and
