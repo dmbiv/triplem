@@ -66,8 +66,41 @@ def sitemap_urls(start: list[str], limit: int = 200) -> list[str]:
     return sorted(set(out))
 
 
+def page_state(page: str) -> dict:
+    """Wix inlines page data as window.__NAME__ = JSON.parse(__decodeBase64('...'))."""
+    import base64
+    out = {}
+    for name, b64 in re.findall(r"window\.(__[A-Z0-9_]+__)\s*=\s*JSON\.parse\(__decodeBase64\('([A-Za-z0-9+/=]+)'\)\)", page):
+        try:
+            out[name] = json.loads(base64.b64decode(b64).decode("utf-8", "replace"))
+        except (ValueError, UnicodeDecodeError):
+            continue
+    return out
+
+
+def find_keys(obj, keys, path="", hits=None, depth=0):
+    hits = [] if hits is None else hits
+    if depth > 12 or len(hits) > 200:
+        return hits
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k in keys and not isinstance(v, (dict, list)):
+                hits.append((path + "/" + k, v))
+            find_keys(v, keys, path + "/" + k, hits, depth + 1)
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj[:50]):
+            find_keys(v, keys, f"{path}[{i}]", hits, depth + 1)
+    return hits
+
+
 def parse_app(url: str, page: str) -> dict:
     row = {"url": url, "slug": url.rstrip("/").rsplit("/", 1)[-1]}
+    stt = page_state(page)
+    want = {"averageRating", "totalReviews", "reviewsCount", "totalCount", "rating", "name", "appName",
+            "companyName", "developerName", "pricingType", "type", "installs", "totalInstalls", "category",
+            "slug", "teaser", "isWixApp", "freeTrialDays", "price", "currency", "publishedDate", "createdDate"}
+    hits = find_keys(stt, want)
+    row["_state_hits"] = [(p, (str(v)[:80])) for p, v in hits[:60]]
     for m in re.finditer(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', page, re.S):
         try:
             d = json.loads(m.group(1))
@@ -142,7 +175,10 @@ def main(argv=None) -> int:
                "contexts": {kw: [page[max(0, i - 300): i + 300] for i in [m.start() for m in re.finditer(re.escape(kw), page)][:2]]
                             for kw in ("reviews", "rating", "__INITIAL", "window.__", "teaser", "pricing", "installs",
                                        "applicationCategory", "appId", "_api/", "graphql")},
-               "script_srcs": re.findall(r'<script[^>]+src="([^"]+)"', page)[:40]}
+               "script_srcs": re.findall(r'<script[^>]+src="([^"]+)"', page)[:40],
+               "state_names": list(page_state(page).keys()),
+               "state_top_keys": {k: (list(v.keys())[:40] if isinstance(v, dict) else type(v).__name__)
+                                  for k, v in page_state(page).items()}}
         (DATA / "wix_probe.json").write_text(json.dumps(out, indent=1)[:600000])
         print(json.dumps({k: v for k, v in out.items() if k not in ("app_keys_seen", "app_ldjson")}, indent=1)[:4000])
         return 0

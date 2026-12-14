@@ -92,6 +92,11 @@ def main() -> int:
             links |= new
             time.sleep(1.0)
     themes = sorted({l.split("/styles/")[0].split("/presets/")[0] for l in links})
+    if not themes:  # dump the first listing page so the link pattern can be fixed
+        st, lst = fetch(f"{BASE}/themes?page=1&sort_by=popular")
+        hrefs = sorted(set(re.findall(r'href="([^"]{1,120})"', lst)))
+        (DATA / "shopify_themes_probe.json").write_text(json.dumps({"status": st, "len": len(lst), "hrefs": hrefs[:400],
+                                                                    "head": lst[:3000]}, indent=1))
     rows = []
     for t in themes:
         st, page = fetch(BASE + t)
