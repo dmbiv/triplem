@@ -11,7 +11,7 @@ on:
         description: "Which miners to run"
         type: choice
         default: all
-        options: [all, atlassian, rescue]
+        options: [all, atlassian, rescue, shopify-probe, shopify-full]
 
 permissions:
   contents: write  # commits miner data back to the repo
@@ -23,7 +23,7 @@ concurrency:
 jobs:
   mine:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 350
     env:
       ONLY: ${{ github.event.inputs.only || 'all' }}
     steps:
@@ -44,6 +44,13 @@ jobs:
       - name: Connect rescue enrichment (contacts, reviews, descriptors)
         if: env.ONLY == 'all' || env.ONLY == 'atlassian' || env.ONLY == 'rescue'
         run: python -m initiatives.connect_rescue.enrich
+      - name: Shopify App Store probe (robots, sitemap, sample pages)
+        if: env.ONLY == 'shopify-probe'
+        run: python -m initiatives.scout.miners.shopify_apps --probe 25
+      - name: Shopify App Store full crawl (polite; hours)
+        if: env.ONLY == 'shopify-full'
+        timeout-minutes: 330
+        run: python -m initiatives.scout.miners.shopify_apps --full --delay 1.2
       - name: Commit miner data
         run: |
           git config user.name "triplem-scout-miners"
