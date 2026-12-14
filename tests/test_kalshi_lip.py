@@ -1,0 +1,91 @@
+"""Kalshi liquidity-reward simulator: scoring, quoting, fills, settlement, and one offline collector step."""
+import json
+
+from initiatives.kalshi_lip import collect, sim
+
+
+def test_side_share_improving_owns_the_side():
+    assert sim.side_share([(0.41, 5000)], 0.42, 1000, 1000) == (1.0, True)
+
+
+def test_side_share_joining_a_full_level_scores_nothing():
+    assert sim.side_share([(0.41, 5000)], 0.41, 1000, 1000) == (0.0, True)
+
+
+def test_side_share_partial_queue():
+    share, ok = sim.side_share([(0.41, 300)], 0.41, 1000, 1000)
+    assert ok and abs(share - 0.7) < 1e-9
+
+
+def test_side_short_of_target_excludes_snapshot():
+    assert sim.side_share([(0.41, 300)], None, 0, 1000) == (0.0, False)
+
+
+def test_discount_below_reference():
+    # others: 200 at 0.50 sets the reference (target/5 = 200); our 1000 at 0.48 is two ticks below -> weight 0.25
+    share, ok = sim.side_share([(0.50, 200)], 0.48, 1000, 1000)
+    assert ok
+    assert abs(share - (800 * 0.25) / (200 + 800 * 0.25)) < 1e-9
+
+
+def test_plan_fair_improves_inside_midpoint():
+    q = sim.plan_quote([(0.41, 5000)], [(0.55, 4000)], 1000, "fair")
+    assert (q.yes_price, q.no_price, q.share) == (0.42, 0.56, 1.0)
+    assert q.yes_price + q.no_price < 1  # never crosses itself
+
+
+def test_plan_fair_skips_one_sided_book_wide_fills_it():
+    assert sim.plan_quote([(0.99, 4000)], [], 1000, "fair") is None
+    q = sim.plan_quote([(0.99, 4000)], [], 1000, "wide")
+    assert q.yes_price is None and q.no_price == 0.01 and q.share == 0.5
+
+
+def test_fills_through_and_at_price():
+    q = sim.Quote(0.42, 0.56, 0, 300, 1000, 1.0, "")
+    pos = sim.Position()
+    trades = [{"count": 400, "yes_price": 0.40, "no_price": 0.60, "taker": "no", "t": 1},   # through our YES bid
+              {"count": 500, "yes_price": 0.44, "no_price": 0.56, "taker": "yes", "t": 2}]  # at our NO bid, 300 ahead
+    left_y, left_n = sim.apply_fills(q, trades, pos)
+    assert pos.yes == 400 and abs(pos.yes_cost - 168) < 1e-9
+    assert pos.no == 200 and left_n == 800 and left_y == 600
+
+
+def test_settlement():
+    pos = sim.Position(yes=400, yes_cost=168, no=200, no_cost=112)
+    assert abs(sim.settle(pos, "yes") - (400 - 280)) < 1e-9
+    assert abs(sim.settle(pos, "no") - (200 - 280)) < 1e-9
+
+
+def test_collector_step_offline(monkeypatch, tmp_path):
+    monkeypatch.setattr(collect, "DATA", tmp_path)
+    monkeypatch.setattr(collect, "STATE", tmp_path / "state.json.gz")
+    monkeypatch.setattr(collect, "SUMMARY", tmp_path / "summary.yaml")
+    monkeypatch.setattr(collect, "RUNS", tmp_path / "runs.jsonl")
+    clock = {"now": 1_800_000_000.0}
+    monkeypatch.setattr(collect.time, "time", lambda: clock["now"])
+    monkeypatch.setattr(collect.time, "sleep", lambda s: None)
+    prog = {"incentive_type": "liquidity", "paid_out": False, "market_ticker": "KXTEST-1", "series_ticker": "KXTEST",
+            "start_date": "2027-01-01T00:00:00Z", "end_date": "2027-02-01T00:00:00Z",
+            "period_reward": 31 * 100 * 10000, "target_size_fp": "1000.00"}  # $100 a day for 31 days
+
+    def fake_get(path, params=None, tries=5):
+        if path == "/incentive_programs":
+            return {"incentive_programs": [prog]}
+        if path == "/markets":
+            return {"markets": [{"ticker": "KXTEST-1", "status": "active", "result": ""}]}
+        if path.endswith("/orderbook"):
+            return {"orderbook_fp": {"yes_dollars": [["0.4100", "5000.00"]], "no_dollars": [["0.5500", "4000.00"]]}}
+        if path == "/markets/trades":
+            return {"trades": [], "cursor": ""}
+        return None
+
+    monkeypatch.setattr(collect, "get", fake_get)
+    st = collect.load_state()
+    assert collect.step(st)
+    assert st["quotes"]["fair"]["KXTEST-1"]["share"] == 1.0
+    clock["now"] += 3600  # one hour later, no trades: full share of one hour of a $100/day pool
+    assert collect.step(st)
+    assert abs(st["books"]["fair"]["rewards"] - 100 / 24) < 1e-6
+    collect.report(st)
+    assert (tmp_path / "summary.yaml").exists()
+    assert json.loads((tmp_path / "runs.jsonl").read_text().splitlines()[-1])["fair_quotes"] == 1

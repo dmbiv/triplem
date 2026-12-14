@@ -1,0 +1,365 @@
+"""Shadow-run Kalshi liquidity rewards on live public data. Read-only, LLM-free, no account, no orders.
+
+Every run (GitHub Actions, every 30 minutes):
+1. Fill the quotes we "posted" last run against the real trade prints since then (sim.apply_fills).
+2. Credit the reward we would have earned over that interval (pool rate x our share x time resting).
+3. Settle positions in markets that have resolved, at the real result.
+4. Read fresh order books for the incentivized markets and post new hypothetical quotes (sim.plan_quote).
+Two strategies run side by side: 'fair' (never bid through the midpoint; skip empty sides) and 'wide'
+(also fills empty sides at 1c, which Kalshi's formula pays for). Results: data/summary.yaml.
+
+    python -m initiatives.kalshi_lip.collect            # one step
+    python -m initiatives.kalshi_lip.collect --report   # rebuild the summary from state only
+"""
+from __future__ import annotations
+
+import argparse
+import gzip
+import json
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from collections import defaultdict
+from dataclasses import asdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+from initiatives.kalshi_lip.sim import Position, Quote, apply_fills, plan_quote, settle
+
+HERE = Path(__file__).resolve().parent
+DATA = HERE / "data"
+STATE = DATA / "state.json.gz"
+SUMMARY = DATA / "summary.yaml"
+RUNS = DATA / "runs.jsonl"
+BASES = ["https://external-api.kalshi.com/trade-api/v2", "https://api.elections.kalshi.com/trade-api/v2"]
+UA = "triplem-sim/1.0 (read-only research on public market data)"
+DELAY = 0.11
+MAX_BOOKS = 3000          # incentivized markets read per run (highest pool first); positions are always read
+MAX_TRADE_PAGES = 400     # 1000 trades a page
+STRATEGIES = ("fair", "wide")
+BUDGETS = [2500, 5000, 10000, 25000, 50000, 100000]
+
+
+def log(*a):
+    print(*a, file=sys.stderr, flush=True)
+
+
+def get(path, params=None, tries=5):
+    q = "?" + urllib.parse.urlencode({k: v for k, v in (params or {}).items() if v is not None}) if params else ""
+    for base in BASES:
+        for i in range(tries):
+            try:
+                req = urllib.request.Request(base + path + q, headers={"User-Agent": UA, "Accept": "application/json"})
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    time.sleep(DELAY)
+                    return json.loads(r.read().decode())
+            except urllib.error.HTTPError as e:
+                if e.code in (429, 500, 502, 503, 504):
+                    time.sleep(2 * (i + 1))
+                    continue
+                if e.code == 404:
+                    return None
+                break
+            except Exception:
+                time.sleep(2 * (i + 1))
+    return None
+
+
+def num(x, d=0.0):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return d
+
+
+def ts(s):
+    return datetime.fromisoformat(str(s).replace("Z", "+00:00")).timestamp()
+
+
+def levels(side):
+    out = []
+    for lv in side or []:
+        try:
+            p, q = float(lv[0]), float(lv[1])
+        except (TypeError, ValueError, IndexError):
+            continue
+        if p > 1.0:
+            p /= 100
+        out.append((round(p, 4), q))
+    return sorted(out, key=lambda x: -x[0])
+
+
+def pos_of(d):
+    return Position(**{k: v for k, v in (d or {}).items() if k in Position.__dataclass_fields__})
+
+
+def load_state():
+    if STATE.exists():
+        with gzip.open(STATE, "rt") as f:
+            return json.load(f)
+    return {"started": None, "last_ts": None, "runs": 0, "quotes": {s: {} for s in STRATEGIES},
+            "books": {s: {"rewards": 0.0, "realized": 0.0, "settled": 0, "positions": {}, "reward_by": {},
+                          "realized_by": {}, "dollar_hours_by": {}, "fills": 0} for s in STRATEGIES},
+            "programs_seen": {}, "trade_pages": 0, "trades_seen": 0, "notes": []}
+
+
+def save_state(st):
+    DATA.mkdir(parents=True, exist_ok=True)
+    tmp = STATE.with_suffix(".tmp")
+    with gzip.open(tmp, "wt") as f:
+        json.dump(st, f)
+    tmp.replace(STATE)
+
+
+def fetch_programs():
+    d = get("/incentive_programs", {"status": "active", "limit": 10000}) or {}
+    progs = {}
+    for p in d.get("incentive_programs") or []:
+        if p.get("incentive_type") != "liquidity" or p.get("paid_out"):
+            continue
+        try:
+            start, end = ts(p["start_date"]), ts(p["end_date"])
+        except (KeyError, ValueError):
+            continue
+        pool = num(p.get("period_reward")) / 10000  # centi-cents -> dollars
+        t = p.get("market_ticker")
+        if not t or end <= start:
+            continue
+        prog = {"start": start, "end": end, "per_sec": pool / (end - start), "target": num(p.get("target_size_fp"), 0),
+                "series": p.get("series_ticker") or t.split("-")[0]}
+        # a market can carry overlapping programs; keep them all
+        progs.setdefault(t, []).append(prog)
+    return progs
+
+
+def fetch_trades(since: float, until: float):
+    out, cursor, pages = defaultdict(list), None, 0
+    while pages < MAX_TRADE_PAGES:
+        d = get("/markets/trades", {"min_ts": int(since), "max_ts": int(until), "limit": 1000, "cursor": cursor})
+        if not d:
+            break
+        pages += 1
+        for t in d.get("trades") or []:
+            if t.get("is_block_trade"):
+                continue
+            side = t.get("taker_outcome_side") or t.get("taker_side")
+            out[t.get("ticker")].append({"count": num(t.get("count_fp") or t.get("count")),
+                                         "yes_price": round(num(t.get("yes_price_dollars")), 4),
+                                         "no_price": round(num(t.get("no_price_dollars")), 4),
+                                         "taker": side, "t": ts(t["created_time"]) if t.get("created_time") else 0})
+        cursor = d.get("cursor")
+        if not cursor:
+            break
+    for v in out.values():
+        v.sort(key=lambda x: x["t"])
+    return out, pages, pages >= MAX_TRADE_PAGES
+
+
+def fetch_markets(tickers):
+    out = {}
+    tickers = list(tickers)
+    for i in range(0, len(tickers), 100):
+        d = get("/markets", {"tickers": ",".join(tickers[i:i + 100]), "limit": 1000}) or {}
+        for m in d.get("markets") or []:
+            out[m.get("ticker")] = m
+    return out
+
+
+def overlap_reward(progs, t0, t1):
+    """Pool dollars paid by a market's programs between t0 and t1 (sum over overlapping programs)."""
+    tot, target = 0.0, 0.0
+    for p in progs or []:
+        a, b = max(t0, p["start"]), min(t1, p["end"])
+        if b > a:
+            tot += p["per_sec"] * (b - a)
+            target = max(target, p["target"])
+    return tot, target
+
+
+def step(st):
+    now = time.time()
+    progs = fetch_programs()
+    if not progs:
+        log("no programs returned; aborting this step")
+        return False
+    first = st["last_ts"] is None
+    since = st["last_ts"] or now
+    st["started"] = st["started"] or now
+    # 1-3: fills, rewards and settlement for the interval since the last run
+    trades, pages, truncated = ({}, 0, False) if first else fetch_trades(since, now)
+    st["trade_pages"] += pages
+    st["trades_seen"] += sum(len(v) for v in trades.values())
+    if truncated:
+        st["notes"].append(f"{datetime.now(timezone.utc).isoformat()} trade pull truncated at {pages} pages")
+    held = set()
+    for s in STRATEGIES:
+        bk = st["books"][s]
+        for t, qd in list(st["quotes"][s].items()):
+            q = Quote(**qd)
+            old = bk["positions"].get(t, {})
+            pos = pos_of(old)
+            left_y, left_n = apply_fills(q, trades.get(t, []), pos)
+            if pos.fills:
+                bk["positions"][t] = {**asdict(pos), **({"mid": old["mid"]} if "mid" in old else {})}
+            # reward: our slice x pool paid over the interval, scaled by how much of our size stayed resting
+            pool, _ = overlap_reward(progs.get(t) or st["programs_seen"].get(t), since, now)
+            rest = []
+            if q.yes_price is not None:
+                rest.append((q.size + left_y) / 2 / q.size)
+            if q.no_price is not None:
+                rest.append((q.size + left_n) / 2 / q.size)
+            frac = min(rest) if rest else 0.0
+            earned = q.share * pool * frac
+            bk["rewards"] += earned
+            ser = t.split("-")[0]
+            bk["reward_by"][ser] = bk["reward_by"].get(ser, 0.0) + earned
+            # capital resting during the interval (dollar-hours) for return-on-capital
+            cap = q.size * ((q.yes_price or 0) + (q.no_price or 0)) + pos.capital()
+            bk["dollar_hours_by"][t] = bk["dollar_hours_by"].get(t, 0.0) + cap * (now - since) / 3600
+        held |= set(bk["positions"].keys())
+    # settlement for markets where either strategy holds a position
+    if held:
+        mk = fetch_markets(held)
+        for s in STRATEGIES:
+            bk = st["books"][s]
+            for t in list(bk["positions"].keys()):
+                m = mk.get(t) or {}
+                res = (m.get("result") or "").lower()
+                if m.get("status") in ("settled", "finalized", "determined") and res in ("yes", "no"):
+                    pnl = settle(pos_of(bk["positions"][t]), res)
+                    bk["realized"] += pnl
+                    ser = t.split("-")[0]
+                    bk["realized_by"][ser] = bk["realized_by"].get(ser, 0.0) + pnl
+                    bk["settled"] += 1
+                    bk["fills"] += bk["positions"][t].get("fills", 0)
+                    del bk["positions"][t]
+                    st["quotes"][s].pop(t, None)
+                elif m:
+                    bk["positions"][t]["mid"] = _mid(m)
+    # 4: fresh books and new quotes
+    ranked = sorted(progs.items(), key=lambda kv: -sum(p["per_sec"] for p in kv[1]))
+    want = [t for t, _ in ranked[:MAX_BOOKS]]
+    want += [t for t in held if t not in set(want)]
+    live = fetch_markets(want)
+    for s in STRATEGIES:
+        st["quotes"][s] = {}
+    skipped_closed = 0
+    for t in want:
+        pr = progs.get(t)
+        if not pr:
+            continue
+        if (live.get(t) or {}).get("status") not in ("active", "open"):
+            skipped_closed += 1  # Kalshi excludes snapshots while a market is not open for trading
+            continue
+        target = max(p["target"] for p in pr)
+        d = get(f"/markets/{urllib.parse.quote(t)}/orderbook", {"depth": 30})
+        if not d:
+            continue
+        ob = d.get("orderbook_fp") or d.get("orderbook") or {}
+        yes, no = levels(ob.get("yes_dollars") or ob.get("yes")), levels(ob.get("no_dollars") or ob.get("no"))
+        for s in STRATEGIES:
+            q = plan_quote(yes, no, target, s)
+            if q and q.share > 0:
+                st["quotes"][s][t] = asdict(q)
+    st["programs_seen"] = {t: v for t, v in progs.items() if t in set(want)}
+    st["last_ts"] = now
+    st["runs"] += 1
+    with RUNS.open("a") as f:
+        f.write(json.dumps({"at": datetime.fromtimestamp(now, timezone.utc).isoformat(timespec="seconds"),
+                            "interval_min": round((now - since) / 60, 1), "programs": len(progs),
+                            "books": len(want), "skipped_not_open": skipped_closed,
+                            "trade_pages": pages, "truncated": truncated,
+                            **{f"{s}_quotes": len(st["quotes"][s]) for s in STRATEGIES},
+                            **{f"{s}_rewards": round(st["books"][s]["rewards"], 2) for s in STRATEGIES}}) + "\n")
+    return True
+
+
+def _mid(m):
+    yb, ya = num(m.get("yes_bid_dollars"), None), num(m.get("yes_ask_dollars"), None)
+    if yb is not None and ya is not None and ya > 0:
+        return round((yb + ya) / 2, 4)
+    return num(m.get("last_price_dollars"), 0.5)
+
+
+def report(st):
+    import yaml
+    hours = ((st["last_ts"] or 0) - (st["started"] or 0)) / 3600 if st["started"] else 0
+    days = max(hours / 24, 1e-9)
+    out = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+           "simulated_hours": round(hours, 1), "runs": st["runs"], "trades_seen": st["trades_seen"],
+           "method": ("Real Kalshi books every ~30 min, real trade prints for fills, real results for settlement. "
+                      "Our quotes sit behind all existing size at the same price. Rewards use Kalshi's LIP formula "
+                      "with the book held constant between snapshots, scaled down for fills. Read-only: no orders."),
+           "strategies": {}}
+    for s in STRATEGIES:
+        bk = st["books"][s]
+        unreal = 0.0
+        open_cap = 0.0
+        for t, p in bk["positions"].items():
+            pos = pos_of(p)
+            unreal += pos.value(p.get("mid", 0.5)) - pos.cost()
+            open_cap += pos.capital()
+        rest_cap = sum(q["size"] * ((q["yes_price"] or 0) + (q["no_price"] or 0)) for q in st["quotes"][s].values())
+        dh = bk["dollar_hours_by"]
+        avg_cap = sum(dh.values()) / max(hours, 1e-9)
+        net = bk["rewards"] + bk["realized"] + unreal
+        # per-market net, for capital budgets (ranked by net per dollar-hour; ex post, so optimistic)
+        per = defaultdict(lambda: [0.0, 0.0])
+        for ser, v in bk["reward_by"].items():
+            per[ser][0] += v
+        for ser, v in bk["realized_by"].items():
+            per[ser][0] += v
+        cap_ser = defaultdict(float)
+        for t, v in dh.items():
+            cap_ser[t.split("-")[0]] += v / max(hours, 1e-9)
+        ranked = sorted(((ser, per[ser][0] / days, cap_ser.get(ser, 0.0)) for ser in set(per) | set(cap_ser)),
+                        key=lambda x: -(x[1] / x[2]) if x[2] > 0 else 0)
+        budgets = {}
+        for b in BUDGETS:
+            used = got = 0.0
+            for ser, perday, cap in ranked:
+                if cap <= 0 or perday <= 0:
+                    continue
+                if used + cap > b:
+                    got += perday * (b - used) / cap
+                    used = b
+                    break
+                used += cap
+                got += perday
+            budgets[f"${b:,}"] = {"usd_per_day": round(got, 2), "usd_per_year": round(got * 365)}
+        out["strategies"][s] = {
+            "rewards": round(bk["rewards"], 2), "realized_pnl": round(bk["realized"], 2),
+            "unrealized_pnl_at_mid": round(unreal, 2), "net": round(net, 2),
+            "net_per_day": round(net / days, 2), "markets_quoted_now": len(st["quotes"][s]),
+            "open_positions": len(bk["positions"]), "settled_markets": bk["settled"],
+            "avg_capital_in_use": round(avg_cap, 2), "capital_now": round(rest_cap + open_cap, 2),
+            "net_return_per_day_on_avg_capital": round(net / days / avg_cap, 5) if avg_cap else None,
+            "by_capital_budget_ex_post": budgets,
+            "top_series_by_net": [{"series": ser, "net_per_day": round(v, 2), "avg_capital": round(c, 2)}
+                                  for ser, v, c in sorted(ranked, key=lambda x: -x[1])[:25]],
+            "worst_series_by_net": [{"series": ser, "net_per_day": round(v, 2), "avg_capital": round(c, 2)}
+                                    for ser, v, c in sorted(ranked, key=lambda x: x[1])[:10]],
+        }
+    out["notes"] = st["notes"][-10:]
+    SUMMARY.write_text(yaml.safe_dump(out, sort_keys=False, width=120))
+    log("summary written", SUMMARY)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--report", action="store_true")
+    a = ap.parse_args()
+    DATA.mkdir(parents=True, exist_ok=True)
+    st = load_state()
+    if not a.report:
+        if not step(st):
+            return 1
+        save_state(st)
+    report(st)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
