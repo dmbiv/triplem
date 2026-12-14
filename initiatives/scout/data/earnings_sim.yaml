@@ -1,0 +1,82 @@
+generated: '2026-12-14T22:42:43+00:00'
+worlds: 20000
+year_one_usd:
+  connect_rescue:
+    p10: 21357
+    p50: 114488
+    p90: 369537
+    mean: 164245
+    p_zero: 0.006
+    p_over_100k: 0.549
+    apps_won_p50: 7
+  shopify_rescue:
+    p10: 8497
+    p50: 31200
+    p90: 88282
+    mean: 42818
+    p_zero: 0.0
+    p_over_100k: 0.073
+    apps_won_p50: 18
+  total_zero_capital:
+    p10: 53347
+    p50: 159781
+    p90: 421050
+    mean: 207063
+    p_zero: 0.0
+    p_over_100k: 0.715
+  total_if_acceptance_halved:
+    p10: 15177
+    p50: 65404
+    p90: 231704
+    mean: 103266
+    p_zero: 0.0
+    p_over_100k: 0.336
+connect_inputs:
+  vendors_offered: 34
+  apps_offered: 41
+  installs_offered: 12828
+assumptions:
+  connect:
+    paid_fraction_of_installs:
+    - 0.3
+    - 0.6
+    median_users_per_paying_site: 25
+    vendor_accepts_handover:
+    - 0.05
+    - 0.2
+    vendor_accepts_comigration:
+    - 0.02
+    - 0.08
+    revenue_kept_through_move:
+    - 0.6
+    - 0.95
+    months_paid_in_year_one:
+    - 7
+    - 10
+    our_share_handover: 0.75
+    our_share_comigration: 0.25
+    platform_fee: 0.0
+  shopify:
+    paid_apps_that_miss_deadlines_and_reach_us:
+    - 150
+    - 600
+    median_monthly_gross_per_app: 250
+    owner_accepts_handover:
+    - 0.015
+    - 0.05
+    owner_accepts_comigration:
+    - 0.01
+    - 0.03
+    revenue_kept:
+    - 0.4
+    - 0.85
+    months_paid_in_year_one:
+    - 5
+    - 9
+    our_share_handover: 0.75
+    our_share_comigration: 0.25
+    platform_fee: 0.0
+kalshi_simulator: null
+not_modeled_yet:
+  tips (SEC/DOJ/FinCEN): awards pay 3-7 years after a tip; year one is $0
+  duty drawback leads, alt data: not marked Go
