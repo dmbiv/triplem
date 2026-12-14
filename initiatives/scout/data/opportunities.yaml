@@ -300,6 +300,66 @@ opportunities:
     from: go
     to: building
     via: chat:2026-12-14T16:20Z
+- id: rescue-shopify-apps-that-miss-the-q1-2027-deadlines-take-ove
+  name: Rescue Shopify apps that miss the Q1 2027 deadlines (take over or co-migrate)
+  one_liner: 'Same play as the Atlassian rescue, in a store about ten times bigger: public Shopify apps still on
+    non-expiring offline tokens are delisted on 2027-01-01 and their API calls fail with 403 from 2027-04-01, script
+    tags stop running on 2027-03-01, and Gadget.dev goes offline on 2027-03-31. Owners who will not migrate get
+    a revenue share for handing the app over or for letting agents do the migration.'
+  structure: marketplace
+  payer: Existing paying merchants of the rescued apps, billed through Shopify
+  payment_terms: Shopify pays partners for app charges; 0% revenue share on a partner's first $1M lifetime, then
+    15%.
+  payment_evidence: FE International puts simple utility Shopify apps at 1.8x-3.5x earnings in 2026 and established
+    apps at 4x-7x, so app revenue is real and transferable; a Spocket guide puts cumulative Shopify app developer
+    revenue above $1.5B.
+  est_annual_usd_low: 30000
+  est_annual_usd_high: 500000
+  est_reasoning: 17,145 app pages are listed; app removals already run near 6% of the store per quarter. If a few
+    dozen removed paid apps with merchants come over at $500-5,000 a month each, the range is reachable.
+  crowding:
+    summary: Shopify app M&A is active (PE roll-ups, saas.group, Acquire.com), but buyers target healthy apps at
+      multiples. Owners of apps facing a forced rewrite they will not do are a thinner niche, and a revenue share
+      with nothing upfront competes with selling for zero.
+    competitor_count: null
+    oldest_competitor: null
+    verdict: contested
+  danny_one_time:
+  - Shopify Partner account under Waveletic LLC (adult account holder)
+  - approve each batch of offer emails
+  danny_recurring:
+  - sign each transfer agreement; Shopify Partner Support moves public apps on request
+  capital_usd: 0
+  days_to_first_dollar: 60
+  agent_work: Crawl the store weekly, diff it to catch delisted paid apps from Jan 1, find each developer's public
+    support contact, draft offers, migrate tokens, theme app extensions and Gadget backends, run support.
+  llm_in_product: none
+  adult_account_needed: true
+  account_note: Partner account and payouts under the LLC.
+  risks:
+  - delisted apps lose merchants fast
+  - Shopify Partner Support decides transfers case by case
+  - a buyer already past $1M lifetime pays 15% from day one
+  first_step: Finish the full crawl (running on GitHub Actions now), store every paid app's developer contact, then
+    diff the store on Jan 2 and weekly after to catch delisted apps and send offers within days.
+  sources:
+  - https://community.shopify.dev/t/two-shopify-deadlines-land-9-weeks-apart-in-q1-2027-i-think-a-lot-of-apps-won-t-make-it-past-them/38711
+  - https://witscode.com/blogs/shopify-script-tags-deadlines-2027
+  - https://teifi.com/blogs/news/gadget-dev-shutdown-shopify-app-migration
+  - https://www.feinternational.com/blog/how-to-sell-a-shopify-app-in-2026-valuation-buyers-and-transfer
+  - https://www.spocket.co/blogs/how-to-exit-a-shopify-app-acquisition
+  scores:
+    money: 4
+    evidence: 3
+    openness: 3
+    autonomy: 3
+    speed: 3
+  score: 3.25
+  status: new
+  found: '2026-12-14T16:30:33Z'
+  run_id: chat-2026-12-14-shopify
+  angle: 'chat: rescue pools'
+  notion_page: 4360394d-f800-8144-896b-e3dfe9d409c0
 rejected:
 - name: Justin Sun Prize Lean formalization
   reason: 'Killed 2026-12-14: every target taken. plby/lean-proofs holds 600+ Erdős proofs; 130 of 131 remaining
