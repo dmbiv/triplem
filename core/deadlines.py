@@ -20,7 +20,7 @@ from typing import Any
 
 from core import config, notify, runs
 
-INACTIVE = {"killed", "done"}
+INACTIVE = {"killed", "done", "paused"}  # paused work never pings
 
 
 @dataclass

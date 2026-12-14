@@ -215,6 +215,14 @@ def outbox(days: float = 14, now: datetime | None = None) -> list[dict[str, Any]
     return [recs[-1] for recs in notices(days=days, now=now).values() if recs[-1]["status"] == "outbox"]
 
 
+def cancel(key: str, reason: str, now: datetime | None = None) -> None:
+    """Stop a notice for good: never sent, retried, or listed in the digest (e.g. its initiative was killed)."""
+    last = notices(now=now).get(key, [{}])[-1]
+    runs.write({"kind": "notice", "key": key, "rule": last.get("rule", "?"), "level": last.get("level", "urgent"),
+                "title": last.get("title", ""), "message": last.get("message", ""), "status": "cancelled",
+                "reason": reason[:200]}, now=now)
+
+
 def mark_delivered(key: str, via: str, now: datetime | None = None) -> None:
     last = notices(now=now).get(key, [{}])[-1]
     runs.write({"kind": "notice", "key": key, "rule": last.get("rule", "?"), "level": last.get("level", "urgent"),
@@ -273,7 +281,7 @@ def build_digest(now: datetime | None = None) -> str:
     lines.append("")
 
     recent = notices(days=7, now=now)
-    fyis = [r[-1] for r in recent.values() if r[-1].get("level") == "digest"]
+    fyis = [r[-1] for r in recent.values() if r[-1].get("level") == "digest" and r[-1].get("status") != "cancelled"]
     if fyis:
         lines.append("## For your information")
         lines += [f"- {r['title']}: {r['message'][:200]}" for r in fyis]
@@ -334,6 +342,9 @@ def main(argv: list[str] | None = None) -> int:
     pd.add_argument("--if-due", action="store_true", help="only on the configured day, at/after the time")
     pd.add_argument("--print", action="store_true", help="print the digest instead of sending it")
     sub.add_parser("outbox", help="undelivered urgent notices (JSON)")
+    pc = sub.add_parser("cancel", help="stop a notice for good (killed initiative, skipped task)")
+    pc.add_argument("--key", required=True)
+    pc.add_argument("--reason", required=True)
     pm = sub.add_parser("mark-delivered", help="record that an outbox notice reached Danny another way")
     pm.add_argument("--key", required=True)
     pm.add_argument("--via", required=True)
@@ -353,6 +364,9 @@ def main(argv: list[str] | None = None) -> int:
         print(build_digest() if args.print else digest(if_due=args.if_due), end="" if args.print else "\n")
     elif args.cmd == "outbox":
         print(json.dumps(outbox(), indent=2))
+    elif args.cmd == "cancel":
+        cancel(args.key, args.reason)
+        print(f"cancelled {args.key}")
     elif args.cmd == "mark-delivered":
         mark_delivered(args.key, args.via)
     elif args.cmd == "test":
