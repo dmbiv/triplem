@@ -1,0 +1,2408 @@
+{
+ "addon_list_samples": [
+  {
+   "_links": {
+    "self": {
+     "href": "/rest/2/addons/com.onresolve.jira.groovy.groovyrunner"
+    },
+    "alternate": {
+     "href": "/apps/6820/scriptrunner-for-jira?tab=overview",
+     "type": "text/html"
+    },
+    "categories": [
+     {
+      "href": "/rest/2/addonCategories/1"
+     },
+     {
+      "href": "/rest/2/addonCategories/13"
+     },
+     {
+      "href": "/rest/2/addonCategories/5"
+     },
+     {
+      "href": "/rest/2/addonCategories/11"
+     }
+    ],
+    "distribution": {
+     "href": "/rest/2/addons/com.onresolve.jira.groovy.groovyrunner/distribution"
+    },
+    "logo": {
+     "href": "/rest/2/assets/73ebab0a-b3e9-4697-9322-9539f5c27965"
+    },
+    "reviews": [
+     {
+      "href": "/rest/2/addons/com.onresolve.jira.groovy.groovyrunner/reviews{?sort,offset,limit}",
+      "templated": true
+     },
+     {
+      "href": "/apps/6820/scriptrunner-for-jira?tab=reviews",
+      "type": "text/html"
+     }
+    ],
+    "vendor": {
+     "href": "/rest/2/vendors/81"
+    },
+    "versions": {
+     "href": "/rest/2/addons/com.onresolve.jira.groovy.groovyrunner/versions"
+    }
+   },
+   "_embedded": {
+    "categories": [
+     {
+      "_links": {
+       "self": {
+        "href": "/rest/2/addonCategories/1"
+       }
+      },
+      "name": "Admin tools"
+     },
+     {
+      "_links": {
+       "self": {
+        "href": "/rest/2/addonCategories/11"
+       }
+      },
+      "name": "Workflow"
+     },
+     {
+      "_links": {
+       "self": {
+        "href": "/rest/2/addonCategories/13"
+       }
+      },
+      "name": "Custom fields"
+     },
+     {
+      "_links": {
+       "self": {
+        "href": "/rest/2/addonCategories/5"
+       }
+      },
+      "name": "IT & helpdesk"
+     }
+    ],
+    "distribution": {
+     "bundled": false,
+     "bundledCloud": false,
+     "downloads": 1305828,
+     "totalInstalls": 33801,
+     "totalUsers": -1
+    },
+    "logo": {
+     "_links": {
+      "self": {
+       "href": "/rest/2/assets/73ebab0a-b3e9-4697-9322-9539f5c27965"
+      },
+      "image": {
+       "href": "https://marketplace.atlassian.com/product-listing/files/73ebab0a-b3e9-4697-9322-9539f5c27965?width=72&height=72",
+       "type": "image/png"
+      },
+      "unscaled": {
+       "href": "https://marketplace.atlassian.com/product-listing/files/73ebab0a-b3e9-4697-9322-9539f5c27965",
+       "type": "image/png"
+      },
+      "highRes": {
+       "href": "https://marketplace.atlassian.com/product-listing/files/73ebab0a-b3e9-4697-9322-9539f5c27965?width=144&height=144",
+       "type": "image/png"
+      },
+      "smallImage": {
+       "href": "https://marketplace.atlassian.com/product-listing/files/73ebab0a-b3e9-4697-9322-9539f5c27965?width=16&height=16",
+       "type": "image/png"
+      },
+      "smallHighResImage": {
+       "href": "https://marketplace.atlassian.com/product-listing/files/73ebab0a-b3e9-4697-9322-9539f5c27965?width=32&height=32",
+       "type": "image/png"
+      }
+     }
+    },
+    "reviews": {
+     "averageStars": 4.644068,
+     "count": 826
+    },
+    "vendor": {
+     "_links": {
+      "self": {
+       "href": "/rest/2/vendors/81"
+      },
+      "alternate": {
+       "href": "/vendors/81/the-adaptavist-group",
+       "type": "text/html"
+      },
+      "logo": {
+       "href": "https://marketplace.atlassian.com/rest/3/developer-space/aff18d36-1c84-42b0-95b0-1b38ff386a6f/listings/DEVELOPER_WEB/assets/8c537493-9a81-44dd-ad1c-cb1304a80e8c"
+      }
+     },
+     "_embedded": {
+      "logo": {
+       "_links": {
+        "self": {
+         "href": "/rest/2/assets/8c537493-9a81-44dd-ad1c-cb1304a80e8c"
+        },
+        "image": {
+         "href": "https://marketplace.atlassian.com/rest/3/developer-space/aff18d36-1c84-42b0-95b0-1b38ff386a6f/listings/DEVELOPER_WEB/assets/8c537493-9a81-44dd-ad1c-cb1304a80e8c?height=65&width=72",
+         "type": "image/png"
+        },
+        "unscaled": {
+         "href": "https://marketplace.atlassian.com/rest/3/developer-space/aff18d36-1c84-42b0-95b0-1b38ff386a6f/listings/DEVELOPER_WEB/assets/8c537493-9a81-44dd-ad1c-cb1304a80e8c",
+         "type": "image/png"
+        },
+        "highRes": {
+         "href": "https://marketplace.atlassian.com/rest/3/developer-space/aff18d36-1c84-42b0-95b0-1b38ff386a6f/listings/DEVELOPER_WEB/assets/8c537493-9a81-44dd-ad1c-cb1304a80e8c?height=131&width=144",
+         "type": "image/png"
+        },
+        "smallImage": {
+         "href": "https://marketplace.atlassian.com/rest/3/developer-space/aff18d36-1c84-42b0-95b0-1b38ff386a6f/listings/DEVELOPER_WEB/assets/8c537493-9a81-44dd-ad1c-cb1304a80e8c?height=65&width=72",
+         "type": "image/png"
+        },
+        "smallHighResImage": {
+         "href": "https://marketplace.atlassian.com/rest/3/developer-space/aff18d36-1c84-42b0-95b0-1b38ff386a6f/listings/DEVELOPER_WEB/assets/8c537493-9a81-44dd-ad1c-cb1304a80e8c?height=131&width=144",
+         "type": "image/png"
+        }
+       }
+      }
+     },
+     "name": "The Adaptavist Group",
+     "programs": {
+      "topVendor": {
+       "status": "not-requested"
+      }
+     }
+    },
+    "lastModified": "2026-12-03T17:44:57.592Z"
+   },
+   "id": "6820",
+   "name": "ScriptRunner for Jira",
+   "key": "com.onresolve.jira.groovy.groovyrunner",
+   "tagLine": "The must-have app for Jira admins of every technical background: the ultimate toolkit for unlimited automation and customisation",
+   "summary": "ScriptRunner is the top scripting, automation and customisation app: Automate workflows, build custom fields and integrations with Groovy scripts and enhanced JQL. Execute admin and workflow functions without having to write a complete add-on.",
+   "status": "public"
+  },
+  {
+   "_links": {
+    "self": {
+     "href": "/rest/2/addons/com.mxgraph.confluence.plugins.diagramly"
+    },
+    "alternate": {
+     "href": "/apps/1210933/draw-io-diagrams-uml-bpmn-aws-erd-flowcharts?tab=overview",
+     "type": "text/html"
+    },
+    "categories": [
+     {
+      "href": "/rest/2/addonCategories/2"
+     },
+     {
+      "href": "/rest/2/addonCategories/38"
+     },
+     {
+      "href": "/rest/2/addonCategories/40"
+     },
+     {
+      "href": "/rest/2/addonCategories/49"
+     }
+    ],
+    "distribution": {
+     "href": "/rest/2/addons/com.mxgraph.confluence.plugins.diagramly/distribution"
+    },
+    "logo": {
+     "href": "/rest/2/assets/b0cf758f-f708-4389-bfbc-cd0f16f98b50"
+    },
+    "reviews": [
+     {
+      "href": "/rest/2/addons/com.mxgraph.confluence.plugins.diagramly/reviews{?sort,offset,limit}",
+      "templated": true
+     },
+     {
+      "href": "/apps/1210933/draw-io-diagrams-uml-bpmn-aws-erd-flowcharts?tab=reviews",
+      "type": "text/html"
+     }
+    ],
+    "vendor": {
+     "href": "/rest/2/vendors/1210578"
+    },
+    "versions": {
+     "href": "/rest/2/addons/com.mxgraph.confluence.plugins.diagramly/versions"
+    }
+   },
+   "_embedded": {
+    "categories": [
+     {
+      "_links": {
+       "self": {
+        "href": "/rest/2/addonCategories/2"
+       }
+      },
+      "name": "Charts & diagramming"
+     },
+     {
+      "_links": {
+       "self": {
+        "href": "/rest/2/addonCategories/38"
+       }
+      },
+      "name": "Blueprints"
+     },
+     {
+      "_links": {
+       "self": {
+        "href": "/rest/2/addonCategories/40"
+       }
+      },
+      "name": "Macros"
+     },
+     {
+      "_links": {
+       "self": {
+        "href": "/rest/2/addonCategories/49"
+       }
+      },
+      "name": "Design tools"
+     }
+    ],
+    "distribution": {
+     "bundled": false,
+     "bundledCloud": false,
+     "downloads": 702313,
+     "totalInstalls": 59138,
+     "totalUsers": -1
+    },
+    "logo": {
+     "_links": {
+      "self": {
+       "href": "/rest/2/assets/b0cf758f-f708-4389-bfbc-cd0f16f98b50"
+      },
+      "image": {
+       "href": "https://marketplace.atlassian.com/product-listing/files/b0cf758f-f708-4389-bfbc-cd0f16f98b50?width=72&height=72",
+       "type": "image/png"
+      },
+      "unscaled": {
+       "href": "https://marketplace.atlassian.com/product-listing/files/b0cf758f-f708-4389-bfbc-cd0f16f98b50",
+       "type": "image/png"
+      },
+      "highRes": {
+       "href": "https://marketplace.atlassian.com/product-listing/files/b0cf758f-f708-4389-bfbc-cd0f16f98b50?width=144&height=144",
+       "type": "image/png"
+      },
+      "smallImage": {
+       "href": "https://marketplace.atlassian.com/product-listing/files/b0cf758f-f708-4389-bfbc-cd0f16f98b50?width=16&height=16",
+       "type": "image/png"
+      },
+      "smallHighResImage": {
+       "href": "https://marketplace.atlassian.com/product-listing/files/b0cf758f-f708-4389-bfbc-cd0f16f98b50?width=32&height=32",
+       "type": "image/png"
+      }
+     }
+    },
+    "reviews": {
+     "averageStars": 4.8082643,
+     "count": 1210
+    },
+    "vendor": {
+     "_links": {
+      "self": {
+       "href": "/rest/2/vendors/1210578"
+      },
+      "alternate": {
+       "href": "/vendors/1210578/seibert-draw-io",
+       "type": "text/html"
+      },
+      "logo": {
+       "href": "https://marketplace.atlassian.com/rest/3/developer-space/bfc3258c-03fd-47fc-a729-d3c43458a44b/listings/DEVELOPER_WEB/assets/05334414-be42-4180-9d78-f24d0d505130"
+      }
+     },
+     "_embedded": {
+      "logo": {
+       "_links": {
+        "self": {
+         "href": "/rest/2/assets/05334414-be42-4180-9d78-f24d0d505130"
+        },
+        "image": {
+         "href": "https://marketplace.atlassian.com/rest/3/developer-space/bfc3258c-03fd-47fc-a729-d3c43458a44b/listings/DEVELOPER_WEB/assets/05334414-be42-4180-9d78-f24d0d505130?height=72&width=72",
+         "type": "image/png"
+        },
+        "unscaled": {
+         "href": "https://marketplace.atlassian.com/rest/3/developer-space/bfc3258c-03fd-47fc-a729-d3c43458a44b/listings/DEVELOPER_WEB/assets/05334414-be42-4180-9d78-f24d0d505130",
+         "type": "image/png"
+        },
+        "highRes": {
+         "href": "https://marketplace.atlassian.com/rest/3/developer-space/bfc3258c-03fd-47fc-a729-d3c43458a44b/listings/DEVELOPER_WEB/assets/05334414-be42-4180-9d78-f24d0d505130?height=144&width=144",
+         "type": "image/png"
+        },
+        "smallImage": {
+         "href": "https://marketplace.atlassian.com/rest/3/developer-space/bfc3258c-03fd-47fc-a729-d3c43458a44b/listings/DEVELOPER_WEB/assets/05334414-be42-4180-9d78-f24d0d505130?height=72&width=72",
+         "type": "image/png"
+        },
+        "smallHighResImage": {
+         "href": "https://marketplace.atlassian.com/rest/3/developer-space/bfc3258c-03fd-47fc-a729-d3c43458a44b/listings/DEVELOPER_WEB/assets/05334414-be42-4180-9d78-f24d0d505130?height=144&width=144",
+         "type": "image/png"
+        }
+       }
+      }
+     },
+     "name": "Seibert - draw.io",
+     "programs": {
+      "topVendor": {
+       "status": "not-requested"
+      }
+     }
+    },
+    "lastModified": "2026-12-06T20:36:14.740Z"
+   },
+   "id": "1210933",
+   "name": "draw.io Diagrams | UML, BPMN, AWS, ERD, & Flowcharts",
+   "key": "com.mxgraph.confluence.plugins.diagramly",
+   "tagLine": "Create secure, user-friendly diagrams with the top-rated diagramming solution since 2013 and one of the first major apps on Forge",
+   "summary": "Create secure, user-friendly diagrams with the top-rated diagramming solution since 2013 and one of the first major apps on Forge.",
+   "status": "public"
+  }
+ ],
+ "version_samples": [
+  {
+   "key": "com.github.integration.production",
+   "raw": {
+    "_links": {
+     "self": {
+      "href": "/rest/2/addons/com.github.integration.production/versions/build/1001885"
+     },
+     "alternate": {
+      "href": "/apps/1219592/github-for-atlassian/version-history#b1001885",
+      "type": "text/html"
+     },
+     "hero": {
+      "href": "/rest/2/assets/2cf36fb9-b3c5-4370-8df5-f4e79c8f5dcb"
+     },
+     "functionalCategories": [],
+     "license": {
+      "href": "/rest/2/licenseTypes/commercial"
+     }
+    },
+    "_embedded": {
+     "artifact": {
+      "_links": {}
+     },
+     "functionalCategories": [],
+     "hero": {
+      "_links": {
+       "self": {
+        "href": "/rest/2/assets/2cf36fb9-b3c5-4370-8df5-f4e79c8f5dcb"
+       },
+       "image": {
+        "href": "https://marketplace.atlassian.com/product-listing/files/2cf36fb9-b3c5-4370-8df5-f4e79c8f5dcb?width=1600&height=900",
+        "type": "image/png"
+       },
+       "unscaled": {
+        "href": "https://marketplace.atlassian.com/product-listing/files/2cf36fb9-b3c5-4370-8df5-f4e79c8f5dcb?width=1600&height=900",
+        "type": "image/png"
+       },
+       "highRes": {
+        "href": "https://marketplace.atlassian.com/product-listing/files/2cf36fb9-b3c5-4370-8df5-f4e79c8f5dcb?width=3200&height=1800",
+        "type": "image/png"
+       }
+      }
+     },
+     "highlights": [
+      {
+       "_links": {
+        "screenshot": {
+         "href": "/rest/2/assets/62ccf6ff-c539-410f-ad0b-759c2d059066"
+        },
+        "thumbnail": {
+         "href": "/rest/2/assets/2914fa11-139a-45d2-963a-87a59e4396a0"
+        }
+       },
+       "_embedded": {
+        "screenshot": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/62ccf6ff-c539-410f-ad0b-759c2d059066"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/62ccf6ff-c539-410f-ad0b-759c2d059066?width=1600&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/62ccf6ff-c539-410f-ad0b-759c2d059066?width=1600&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/62ccf6ff-c539-410f-ad0b-759c2d059066?width=3200&height=1800",
+           "type": "image/png"
+          }
+         }
+        },
+        "thumbnail": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/2914fa11-139a-45d2-963a-87a59e4396a0"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/2914fa11-139a-45d2-963a-87a59e4396a0?width=1600&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/2914fa11-139a-45d2-963a-87a59e4396a0?width=1600&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/2914fa11-139a-45d2-963a-87a59e4396a0?width=3200&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "title": "Connect once, use everywhere",
+       "body": "<p>Connect GitHub to Atlassian to streamline the software development. A unified connector integrates and shares your GitHub development activity with Atlassian Teamwork Graph, enabling data use across your Atlassian apps.</p>",
+       "explanation": ""
+      },
+      {
+       "_links": {
+        "screenshot": {
+         "href": "/rest/2/assets/ebb624d0-9992-4ce4-a5b9-6431fff1246d"
+        },
+        "thumbnail": {
+         "href": "/rest/2/assets/f1ed1dbe-8a51-4663-9651-9d8ade8202bf"
+        }
+       },
+       "_embedded": {
+        "screenshot": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/ebb624d0-9992-4ce4-a5b9-6431fff1246d"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/ebb624d0-9992-4ce4-a5b9-6431fff1246d?width=1600&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/ebb624d0-9992-4ce4-a5b9-6431fff1246d?width=1600&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/ebb624d0-9992-4ce4-a5b9-6431fff1246d?width=3200&height=1800",
+           "type": "image/png"
+          }
+         }
+        },
+        "thumbnail": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/f1ed1dbe-8a51-4663-9651-9d8ade8202bf"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/f1ed1dbe-8a51-4663-9651-9d8ade8202bf?width=1600&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/f1ed1dbe-8a51-4663-9651-9d8ade8202bf?width=1600&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/f1ed1dbe-8a51-4663-9651-9d8ade8202bf?width=3200&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "title": "Trusted, real-time context across your SDLC",
+       "body": "<p>Use GitHub development and security data across your Atlassian apps, like Jira, Compass, Rovo, and more. Get end-to-end visibility of your work and SDLC, with the right context in the right place and at the right time.</p>",
+       "explanation": ""
+      },
+      {
+       "_links": {
+        "screenshot": {
+         "href": "/rest/2/assets/795d7f09-f42b-4c26-baf5-7c15861d7aaa"
+        },
+        "thumbnail": {
+         "href": "/rest/2/assets/70060621-c90d-4544-b7ad-937fb9d10837"
+        }
+       },
+       "_embedded": {
+        "screenshot": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/795d7f09-f42b-4c26-baf5-7c15861d7aaa"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/795d7f09-f42b-4c26-baf5-7c15861d7aaa?width=1600&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/795d7f09-f42b-4c26-baf5-7c15861d7aaa?width=1600&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/795d7f09-f42b-4c26-baf5-7c15861d7aaa?width=3200&height=1800",
+           "type": "image/png"
+          }
+         }
+        },
+        "thumbnail": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/70060621-c90d-4544-b7ad-937fb9d10837"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/70060621-c90d-4544-b7ad-937fb9d10837?width=1600&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/70060621-c90d-4544-b7ad-937fb9d10837?width=1600&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/70060621-c90d-4544-b7ad-937fb9d10837?width=3200&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "title": "Smarter automation, smoother development flow",
+       "body": "<p>Speed up software teams' progress with <a class=\"external-link\" href=\"https://support.atlassian.com/jira-software-cloud/docs/process-issues-with-smart-commits/\" rel=\"nofollow\">Smart Commits</a> and Jira Automation. Create branches directly from Jira to optimize processes and enhance collaboration with a searchable development context across Atlassian apps.</p>",
+       "explanation": ""
+      }
+     ],
+     "screenshots": [
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/b774c304-7ef3-4521-a5d5-d26ef3de0143"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/b774c304-7ef3-4521-a5d5-d26ef3de0143"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/b774c304-7ef3-4521-a5d5-d26ef3de0143?width=1600&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/b774c304-7ef3-4521-a5d5-d26ef3de0143?width=1600&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/b774c304-7ef3-4521-a5d5-d26ef3de0143?width=3200&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "View and manage pull requests and development metrics in Jira"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/dbd17c69-f6dc-46fe-bc57-3c9a3f2f39ea"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/dbd17c69-f6dc-46fe-bc57-3c9a3f2f39ea"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/dbd17c69-f6dc-46fe-bc57-3c9a3f2f39ea?width=1600&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/dbd17c69-f6dc-46fe-bc57-3c9a3f2f39ea?width=1600&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/dbd17c69-f6dc-46fe-bc57-3c9a3f2f39ea?width=3200&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "View development activity on work items"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/f8606833-7d19-4e78-91e4-f6c16e8b35d6"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/f8606833-7d19-4e78-91e4-f6c16e8b35d6"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/f8606833-7d19-4e78-91e4-f6c16e8b35d6?width=1600&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/f8606833-7d19-4e78-91e4-f6c16e8b35d6?width=1600&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/f8606833-7d19-4e78-91e4-f6c16e8b35d6?width=3200&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "Manage development work on your Jira board"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/47b4f5a7-7c7e-421d-b622-0c1bef8f183a"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/47b4f5a7-7c7e-421d-b622-0c1bef8f183a"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/47b4f5a7-7c7e-421d-b622-0c1bef8f183a?width=1600&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/47b4f5a7-7c7e-421d-b622-0c1bef8f183a?width=1600&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/47b4f5a7-7c7e-421d-b622-0c1bef8f183a?width=3200&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "Search for development data in Rovo"
+      }
+     ],
+     "license": {
+      "_links": {
+       "self": {
+        "href": "/rest/2/licenseTypes/commercial"
+       }
+      },
+      "key": "commercial",
+      "name": "Commercial"
+     }
+    },
+    "buildNumber": 1001885,
+    "name": "6.13.0",
+    "status": "public",
+    "paymentModel": "free",
+    "release": {
+     "date": "2026-12-07",
+     "releasedBy": "SYSTEM",
+     "beta": false,
+     "supported": true
+    },
+    "vendorLinks": {
+     "documentation": "https://support.atlassian.com/jira-cloud-administration/docs/integrate-jira-software-with-github/",
+     "license": "https://github.com/atlassian/github-for-jira/blob/main/LICENSE",
+     "eula": "https://www.atlassian.com/legal/software-license-agreement"
+    },
+    "compatibilities": [
+     {
+      "application": "jira",
+      "hosting": {
+       "cloud": true
+      }
+     }
+    ],
+    "text": {
+     "releaseSummary": "Minor version update",
+     "moreDetails": "<p><b>Connect with ease</b></p><ul class=\"alternate\"><li>Connect GitHub for Atlassian with <a class=\"external-link\" href=\"https://support.atlassian.com/jira-cloud-administration/docs/integrate-with-github/\" rel=\"nofollow\">GitHub Cloud</a>, <a class=\"external-link\" href=\"https://support.atlassian.com/jira-cloud-administration/docs/integrate-with-github/\" rel=\"nofollow\">GitHub Enterprise Cloud</a> and<a class=\"external-link\" href=\"https://support.atlassian.com/jira-cloud-administration/docs/connect-a-github-enterprise-server-account-to-jira-software/\" rel=\"nofollow\"> GitHub Enterprise Server</a>, or <a class=\"external-link\" href=\"https://support.atlassian.com/jira-cloud-administration/docs/manually-create-a-github-app/\" rel=\"nofollow\">manually create a GitHub app</a>.<li>Connect unlimited organizations and repositories.<li>Backfill data to keep your past work in sync.</ul><p><b>Eliminate context switching</b></p><ul class=\"alternate\"><li>Integrate and share data with Atlassian Teamwork Graph, so you can use this data with all your Atlassian apps.<li>Stay informed by listening to GitHub webhook events and updating Jira in real-time with development activity, including PRs, deployments, branches, builds, commits, and vulnerabilities.</ul><p><b>Keep developers in the flow</b></p><ul class=\"alternate\"><li>Use the <a class=\"external-link\" href=\"https://confluence.atlassian.com/jirasoftwarecloud/processing-issues-with-smart-commits-788960027.html\" rel=\"nofollow\">Smart Commits</a> to transition issues, add comments, and update time tracking information within Jira.<li>Enable two-way data sync to see development and work context consistently across Jira and GitHub.</ul><p><b>Enhance developer efficiency</b></p><ul class=\"alternate\"><li>Reduce manual effort with an option to make development context searchable with Rovo Search, Rovo Chat, and Rovo Agents.</ul>",
+     "releaseNotes": "Minor version update"
+    },
+    "static": false,
+    "deployable": true,
+    "deployment": {
+     "server": false,
+     "cloud": true,
+     "connect": false,
+     "autoUpdateAllowed": false,
+     "permissions": [],
+     "dataCenter": false
+    },
+    "cloud": {
+     "appId": "ari:cloud:ecosystem::app/5f650be3-608c-4d2a-97d8-ca08c425f916",
+     "appEnvironmentId": "810a8f11-2099-46fe-86ac-aa0dce8374be",
+     "appVersionId": "cfb78a57-a3d7-4d7a-a40e-68b06dbc7658",
+     "appScopes": [
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "delete:security:jira",
+       "name": "Allows the app to delete security information",
+       "description": "Allows the app to delete security information"
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "read:app-system-token",
+       "name": "Access and interact from outside of Atlassian",
+       "description": "Access and interact with your data from outside of Atlassian."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "read:jira-work",
+       "name": "View Jira issue data",
+       "description": "Read Jira project and issue data, search for issues, and objects associated with issues like attachments and worklogs."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "read:security:jira",
+       "name": "Allows the app to read security information",
+       "description": "Allows the app to read security information"
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "write:jira-work",
+       "name": "Create and manage issues",
+       "description": "Create and edit issues in Jira, post comments as the user, create worklogs, and delete issues."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "write:security:jira",
+       "name": "Allows the app to write security information",
+       "description": "Allows the app to write security information"
+      }
+     ]
+    },
+    "cloudComplianceBoundaries": [
+     "commercial"
+    ]
+   }
+  },
+  {
+   "key": "com.mxgraph.confluence.plugins.diagramly",
+   "raw": {
+    "_links": {
+     "self": {
+      "href": "/rest/2/addons/com.mxgraph.confluence.plugins.diagramly/versions/build/17001001030"
+     },
+     "alternate": {
+      "href": "/apps/1210933/draw-io-diagrams-uml-bpmn-aws-erd-flowcharts/version-history#b17001001030",
+      "type": "text/html"
+     },
+     "functionalCategories": [],
+     "license": {
+      "href": "/rest/2/licenseTypes/commercial"
+     }
+    },
+    "_embedded": {
+     "artifact": {
+      "_links": {}
+     },
+     "functionalCategories": [],
+     "highlights": [
+      {
+       "_links": {
+        "screenshot": {
+         "href": "/rest/2/assets/55f3f112-afcb-4885-b3cb-012d032a20c2"
+        },
+        "thumbnail": {
+         "href": "/rest/2/assets/55f3f112-afcb-4885-b3cb-012d032a20c2"
+        }
+       },
+       "_embedded": {
+        "screenshot": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/55f3f112-afcb-4885-b3cb-012d032a20c2"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/55f3f112-afcb-4885-b3cb-012d032a20c2?width=1478&height=841",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/55f3f112-afcb-4885-b3cb-012d032a20c2?width=1478&height=841",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/55f3f112-afcb-4885-b3cb-012d032a20c2?width=2956&height=1682",
+           "type": "image/png"
+          }
+         }
+        },
+        "thumbnail": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/55f3f112-afcb-4885-b3cb-012d032a20c2"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/55f3f112-afcb-4885-b3cb-012d032a20c2?width=1478&height=841",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/55f3f112-afcb-4885-b3cb-012d032a20c2?width=1478&height=841",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/55f3f112-afcb-4885-b3cb-012d032a20c2?width=2956&height=1682",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "title": "The diagramming tool for every team",
+       "body": "<p>Choose draw.io for powerful diagramming that brings clarity to any concept. From flowcharts to mind maps and UML to Mermaid diagrams, draw.io enhances your diagrams with diverse shape libraries, including AWS and ERD.</p>",
+       "explanation": "Choose draw.io for powerful diagramming that brings clarity to any concept. From flowcharts to mind maps and UML to Mermaid diagrams, draw.io enhances your diagrams with diverse shape libraries, including AWS and ERD."
+      },
+      {
+       "_links": {
+        "screenshot": {
+         "href": "/rest/2/assets/ce928dc2-456c-47f0-865e-f3c9bc4a4e2f"
+        },
+        "thumbnail": {
+         "href": "/rest/2/assets/ce928dc2-456c-47f0-865e-f3c9bc4a4e2f"
+        }
+       },
+       "_embedded": {
+        "screenshot": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/ce928dc2-456c-47f0-865e-f3c9bc4a4e2f"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/ce928dc2-456c-47f0-865e-f3c9bc4a4e2f?width=1478&height=841",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/ce928dc2-456c-47f0-865e-f3c9bc4a4e2f?width=1478&height=841",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/ce928dc2-456c-47f0-865e-f3c9bc4a4e2f?width=2956&height=1682",
+           "type": "image/png"
+          }
+         }
+        },
+        "thumbnail": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/ce928dc2-456c-47f0-865e-f3c9bc4a4e2f"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/ce928dc2-456c-47f0-865e-f3c9bc4a4e2f?width=1478&height=841",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/ce928dc2-456c-47f0-865e-f3c9bc4a4e2f?width=1478&height=841",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/ce928dc2-456c-47f0-865e-f3c9bc4a4e2f?width=2956&height=1682",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "title": "Why users prefer draw.io for their diagram needs",
+       "body": "<p>draw.io combines diagramming and whiteboarding in one app, enabling real-time collaboration with full Confluence integration. Customize templates and shapes to create, share, and edit diagrams directly within Confluence.</p>",
+       "explanation": "draw.io combines diagramming and whiteboarding in one app, enabling real-time collaboration with full Confluence integration. Customize templates and shapes to create, share, and edit diagrams directly within Confluence."
+      },
+      {
+       "_links": {
+        "screenshot": {
+         "href": "/rest/2/assets/8b2e48a0-5c3d-47b5-a288-02f2018e91cf"
+        },
+        "thumbnail": {
+         "href": "/rest/2/assets/8b2e48a0-5c3d-47b5-a288-02f2018e91cf"
+        }
+       },
+       "_embedded": {
+        "screenshot": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/8b2e48a0-5c3d-47b5-a288-02f2018e91cf"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/8b2e48a0-5c3d-47b5-a288-02f2018e91cf?width=1478&height=841",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/8b2e48a0-5c3d-47b5-a288-02f2018e91cf?width=1478&height=841",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/8b2e48a0-5c3d-47b5-a288-02f2018e91cf?width=2956&height=1682",
+           "type": "image/png"
+          }
+         }
+        },
+        "thumbnail": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/8b2e48a0-5c3d-47b5-a288-02f2018e91cf"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/8b2e48a0-5c3d-47b5-a288-02f2018e91cf?width=1478&height=841",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/8b2e48a0-5c3d-47b5-a288-02f2018e91cf?width=1478&height=841",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/8b2e48a0-5c3d-47b5-a288-02f2018e91cf?width=2956&height=1682",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "title": "AI Diagram Generator for Confluence with Rovo",
+       "body": "<p>Turn prompts, Confluence pages, or whiteboard photos into editable flowcharts, UML, BPMN, and architecture diagrams with AI. The draw.io Diagrams agent for Rovo also finds errors, fixes layouts, and translates diagrams.</p>",
+       "explanation": "Turn text prompts into diagrams with the draw.io Diagrams agent for Rovo: technical diagrams, mind maps, and more in seconds. Diagrams stay synced across Confluence."
+      }
+     ],
+     "screenshots": [
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/fcda7479-3438-4049-aad2-cbf7fc390713"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/fcda7479-3438-4049-aad2-cbf7fc390713"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/fcda7479-3438-4049-aad2-cbf7fc390713?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/fcda7479-3438-4049-aad2-cbf7fc390713?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/fcda7479-3438-4049-aad2-cbf7fc390713?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "The diagramming tool for every team"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/315d7495-1e17-448f-8f44-069e9d746a97"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/315d7495-1e17-448f-8f44-069e9d746a97"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/315d7495-1e17-448f-8f44-069e9d746a97?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/315d7495-1e17-448f-8f44-069e9d746a97?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/315d7495-1e17-448f-8f44-069e9d746a97?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "10 reasons why people choose draw.io"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/c73ba519-7d24-4b78-a30c-27a79815d443"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/c73ba519-7d24-4b78-a30c-27a79815d443"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/c73ba519-7d24-4b78-a30c-27a79815d443?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/c73ba519-7d24-4b78-a30c-27a79815d443?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/c73ba519-7d24-4b78-a30c-27a79815d443?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "10 reasons why people choose draw.io"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/43739f7f-bae2-4ca4-8820-6304035e43be"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/43739f7f-bae2-4ca4-8820-6304035e43be"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/43739f7f-bae2-4ca4-8820-6304035e43be?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/43739f7f-bae2-4ca4-8820-6304035e43be?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/43739f7f-bae2-4ca4-8820-6304035e43be?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "10 reasons why people choose draw.io"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/26d1be2f-0f54-4f99-9cbc-c2d245806858"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/26d1be2f-0f54-4f99-9cbc-c2d245806858"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/26d1be2f-0f54-4f99-9cbc-c2d245806858?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/26d1be2f-0f54-4f99-9cbc-c2d245806858?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/26d1be2f-0f54-4f99-9cbc-c2d245806858?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "Example BPMN 2.0 diagram"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/4921d019-3427-410b-91cf-dafb2d041f70"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/4921d019-3427-410b-91cf-dafb2d041f70"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/4921d019-3427-410b-91cf-dafb2d041f70?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/4921d019-3427-410b-91cf-dafb2d041f70?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/4921d019-3427-410b-91cf-dafb2d041f70?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "Example ERD diagram"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/c6b88f96-cf01-4bae-af01-a680cd1cb85c"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/c6b88f96-cf01-4bae-af01-a680cd1cb85c"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/c6b88f96-cf01-4bae-af01-a680cd1cb85c?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/c6b88f96-cf01-4bae-af01-a680cd1cb85c?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/c6b88f96-cf01-4bae-af01-a680cd1cb85c?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "Example flowchart diagram"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/399ae64a-85a1-4db5-acf2-a919fa1fe5db"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/399ae64a-85a1-4db5-acf2-a919fa1fe5db"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/399ae64a-85a1-4db5-acf2-a919fa1fe5db?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/399ae64a-85a1-4db5-acf2-a919fa1fe5db?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/399ae64a-85a1-4db5-acf2-a919fa1fe5db?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "Example swimlane digram"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/abe004c3-ee84-4f26-b3cc-6eefa42c169e"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/abe004c3-ee84-4f26-b3cc-6eefa42c169e"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/abe004c3-ee84-4f26-b3cc-6eefa42c169e?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/abe004c3-ee84-4f26-b3cc-6eefa42c169e?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/abe004c3-ee84-4f26-b3cc-6eefa42c169e?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "draw.io testimonial"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/09988938-ea0b-48e7-a111-a2e47b3d27dc"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/09988938-ea0b-48e7-a111-a2e47b3d27dc"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/09988938-ea0b-48e7-a111-a2e47b3d27dc?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/09988938-ea0b-48e7-a111-a2e47b3d27dc?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/09988938-ea0b-48e7-a111-a2e47b3d27dc?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "Example floorplan diagram"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/5d965016-45f6-455a-9e8b-518643d3f8b5"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/5d965016-45f6-455a-9e8b-518643d3f8b5"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/5d965016-45f6-455a-9e8b-518643d3f8b5?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/5d965016-45f6-455a-9e8b-518643d3f8b5?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/5d965016-45f6-455a-9e8b-518643d3f8b5?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "Example network diagram"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/97ac0126-1774-438d-a0e2-5d6d712ea42e"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/97ac0126-1774-438d-a0e2-5d6d712ea42e"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/97ac0126-1774-438d-a0e2-5d6d712ea42e?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/97ac0126-1774-438d-a0e2-5d6d712ea42e?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/97ac0126-1774-438d-a0e2-5d6d712ea42e?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "Example AWS diagram"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/8e3df8ec-fac5-4d74-8135-b0b42a88ed11"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/8e3df8ec-fac5-4d74-8135-b0b42a88ed11"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/8e3df8ec-fac5-4d74-8135-b0b42a88ed11?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/8e3df8ec-fac5-4d74-8135-b0b42a88ed11?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/8e3df8ec-fac5-4d74-8135-b0b42a88ed11?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "Example server rack diagram"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/01e0869d-4f3c-4265-a250-9ab14eb3ad88"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/01e0869d-4f3c-4265-a250-9ab14eb3ad88"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/01e0869d-4f3c-4265-a250-9ab14eb3ad88?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/01e0869d-4f3c-4265-a250-9ab14eb3ad88?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/01e0869d-4f3c-4265-a250-9ab14eb3ad88?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "Trust in draw.io"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/5bc1f887-d236-4ac1-810c-57526b5454a4"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/5bc1f887-d236-4ac1-810c-57526b5454a4"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/5bc1f887-d236-4ac1-810c-57526b5454a4?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/5bc1f887-d236-4ac1-810c-57526b5454a4?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/5bc1f887-d236-4ac1-810c-57526b5454a4?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "Example sequence diagram"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/89c6ab29-f3e6-4242-b9d9-ae3ecc2b2cbc"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/89c6ab29-f3e6-4242-b9d9-ae3ecc2b2cbc"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/89c6ab29-f3e6-4242-b9d9-ae3ecc2b2cbc?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/89c6ab29-f3e6-4242-b9d9-ae3ecc2b2cbc?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/89c6ab29-f3e6-4242-b9d9-ae3ecc2b2cbc?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "Example UML diagram"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/396d8567-a30e-407d-ac2f-fe435d642a14"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/396d8567-a30e-407d-ac2f-fe435d642a14"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/396d8567-a30e-407d-ac2f-fe435d642a14?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/396d8567-a30e-407d-ac2f-fe435d642a14?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/396d8567-a30e-407d-ac2f-fe435d642a14?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "Example wireframe"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/e8f849cd-3cf5-4a7e-b086-3e9275ab69c3"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/e8f849cd-3cf5-4a7e-b086-3e9275ab69c3"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/e8f849cd-3cf5-4a7e-b086-3e9275ab69c3?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/e8f849cd-3cf5-4a7e-b086-3e9275ab69c3?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/e8f849cd-3cf5-4a7e-b086-3e9275ab69c3?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "Example infographics diagram"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/c8d6e0a8-aefd-48d8-b5a0-d7411d5e5ec6"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/c8d6e0a8-aefd-48d8-b5a0-d7411d5e5ec6"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/c8d6e0a8-aefd-48d8-b5a0-d7411d5e5ec6?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/c8d6e0a8-aefd-48d8-b5a0-d7411d5e5ec6?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/c8d6e0a8-aefd-48d8-b5a0-d7411d5e5ec6?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "draw.io testimonial"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/7c96c52d-a0a1-43c4-86f0-8e52758b0ef6"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/7c96c52d-a0a1-43c4-86f0-8e52758b0ef6"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/7c96c52d-a0a1-43c4-86f0-8e52758b0ef6?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/7c96c52d-a0a1-43c4-86f0-8e52758b0ef6?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/7c96c52d-a0a1-43c4-86f0-8e52758b0ef6?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "Example Venn diagram"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/d860e43b-e334-4a5c-80f9-0efc005e5581"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/d860e43b-e334-4a5c-80f9-0efc005e5581"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/d860e43b-e334-4a5c-80f9-0efc005e5581?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/d860e43b-e334-4a5c-80f9-0efc005e5581?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/d860e43b-e334-4a5c-80f9-0efc005e5581?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "Example org chart diagram"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/cf888390-1460-4f36-9c12-8ccc1c528ed7"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/cf888390-1460-4f36-9c12-8ccc1c528ed7"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/cf888390-1460-4f36-9c12-8ccc1c528ed7?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/cf888390-1460-4f36-9c12-8ccc1c528ed7?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/cf888390-1460-4f36-9c12-8ccc1c528ed7?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "Example mind map"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/d9237202-7c64-4611-8ff8-e0a704c4bb15"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/d9237202-7c64-4611-8ff8-e0a704c4bb15"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/d9237202-7c64-4611-8ff8-e0a704c4bb15?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/d9237202-7c64-4611-8ff8-e0a704c4bb15?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/d9237202-7c64-4611-8ff8-e0a704c4bb15?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "Example electrical diagram"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/9232a344-5aea-4e50-9758-bb2cdfcc86ca"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/9232a344-5aea-4e50-9758-bb2cdfcc86ca"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/9232a344-5aea-4e50-9758-bb2cdfcc86ca?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/9232a344-5aea-4e50-9758-bb2cdfcc86ca?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/9232a344-5aea-4e50-9758-bb2cdfcc86ca?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "draw.io testimonial"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/14ca4243-67af-41b3-ada0-c919912844e2"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/14ca4243-67af-41b3-ada0-c919912844e2"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/14ca4243-67af-41b3-ada0-c919912844e2?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/14ca4243-67af-41b3-ada0-c919912844e2?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/14ca4243-67af-41b3-ada0-c919912844e2?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "draw.io is secure"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/a0fc3b5a-f7fb-4b4c-9b69-14f15bdd8486"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/a0fc3b5a-f7fb-4b4c-9b69-14f15bdd8486"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/a0fc3b5a-f7fb-4b4c-9b69-14f15bdd8486?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/a0fc3b5a-f7fb-4b4c-9b69-14f15bdd8486?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/a0fc3b5a-f7fb-4b4c-9b69-14f15bdd8486?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "draw.io is a Platinum Marketplace Partner"
+      },
+      {
+       "_links": {
+        "image": {
+         "href": "/rest/2/assets/0ec9ea15-fac5-4c6f-8384-5509ef871e64"
+        }
+       },
+       "_embedded": {
+        "image": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/0ec9ea15-fac5-4c6f-8384-5509ef871e64"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/0ec9ea15-fac5-4c6f-8384-5509ef871e64?width=1840&height=900",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/0ec9ea15-fac5-4c6f-8384-5509ef871e64?width=1840&height=900",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/0ec9ea15-fac5-4c6f-8384-5509ef871e64?width=3680&height=1800",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "caption": "draw.io Linktree"
+      }
+     ],
+     "license": {
+      "_links": {
+       "self": {
+        "href": "/rest/2/licenseTypes/commercial"
+       }
+      },
+      "key": "commercial",
+      "name": "Commercial"
+     }
+    },
+    "buildNumber": 17001001030,
+    "name": "7.15.0",
+    "status": "public",
+    "paymentModel": "atlassian",
+    "release": {
+     "date": "2026-12-13",
+     "releasedBy": "SYSTEM",
+     "beta": false,
+     "supported": true
+    },
+    "youtubeId": "4H3dlEuVJcI",
+    "vendorLinks": {
+     "documentation": "https://drawio-app.com/tutorials/",
+     "license": "https://drawio-app.com/cloud-end-user-license-agreement/",
+     "eula": "https://drawio-app.com/cloud-end-user-license-agreement/"
+    },
+    "compatibilities": [
+     {
+      "application": "confluence",
+      "hosting": {
+       "cloud": true
+      }
+     }
+    ],
+    "text": {
+     "releaseSummary": "Minor version update",
+     "moreDetails": "<p>You can use draw.io to <a class=\"external-link\" rel=\"nofollow\" href=\"https://drawio-app.com/examples/\">visualize everything</a>:</p><ul class=\"alternate\" type=\"disc\"><li data-parent=\"ul\">Process Modeling and Relationships (BPMN 2.0, ERD, Flowcharts, Swimlane diagrams\u2026)</li><li data-parent=\"ul\">Software Development and Networks (UML, UML 2.5, AWS, Azure, Cisco, GCP, IBM\u2026)</li><li data-parent=\"ul\">Administration (Org charts, Mindmaps, Floorplans, Infographics)</li><li data-parent=\"ul\">Ask Rovo to draw, edit, or fix diagrams with the <a class=\"external-link\" rel=\"nofollow\" href=\"https://drawio-app.com/blog/the-drawio-ai-agent-for-rovo/\">draw.io Diagrams agent</a></li><li data-parent=\"ul\">Create diagrams from Mermaid code</li><li data-parent=\"ul\">Meetings and Brainstormings (<a class=\"external-link\" rel=\"nofollow\" href=\"https://youtu.be/OfP764h1iUI\">with our whiteboard editor</a>)</li><li data-parent=\"ul\">And many more</li></ul><p>Versatility isn't the only reason why thousands of businesses and millions of users rely on draw.io. We offer <a class=\"external-link\" rel=\"nofollow\" href=\"https://drawio-app.com/security/\">enterprise-grade security</a> and privacy standards, including our&nbsp;<a class=\"external-link\" rel=\"nofollow\" href=\"https://drawio.link/datagovernance\">data governance program</a>, which exceeds Atlassian's security standards.</p><p>Switching from <a class=\"external-link\" rel=\"nofollow\" href=\"https://drawio-app.com/blog/a-comparison-of-draw-io-and-visio/\">Visio</a> or <a class=\"external-link\" rel=\"nofollow\" href=\"https://drawio-app.com/competitor-comparison/\">Gliffy</a> is easy. If you are running on Confluence Server or Data Center, there's also a smooth <a class=\"external-link\" rel=\"nofollow\" href=\"https://drawio-app.com/migration/\">migration path</a> to get your diagrams to Confluence Cloud.</p><p>Schedule a <a class=\"external-link\" rel=\"nofollow\" href=\"https://calendly.com/mydrawio\">free personal demo</a> now or <a class=\"external-link\" rel=\"nofollow\" href=\"https://linktr.ee/draw.io\">access our linktr.ee page to follow us on social media</a> and pick up some helpful tips and tricks.</p>",
+     "releaseNotes": "Minor version update"
+    },
+    "static": false,
+    "deployable": true,
+    "deployment": {
+     "server": false,
+     "cloud": true,
+     "connect": false,
+     "autoUpdateAllowed": false,
+     "permissions": [],
+     "dataCenter": false
+    },
+    "cloud": {
+     "appId": "ari:cloud:ecosystem::app/1afdce52-d22e-4d27-84db-5be989c3c83b",
+     "appEnvironmentId": "92d899e8-452f-4c9b-9f60-823ab11c8253",
+     "appVersionId": "1d156395-1f64-4c44-88cf-2a73e963acbc",
+     "appScopes": [
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "delete:attachment:confluence",
+       "name": "Delete attachments",
+       "description": "Delete attachments."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "delete:comment:confluence",
+       "name": "Delete comments",
+       "description": "Delete comments on content."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "delete:custom-content:confluence",
+       "name": "Delete custom content",
+       "description": "Delete custom content."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "read:attachment:confluence",
+       "name": "View and download content attachments",
+       "description": "View and download attachments of a page or blogpost that you have access to."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "read:comment:confluence",
+       "name": "View comments",
+       "description": "View comments on pages or blogposts."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "read:confluence-content.all",
+       "name": "Read Confluence detailed content",
+       "description": "Read all content, including content body (expansions permitted). Note, APIs using this scope may also return data allowed by read:confluence-space.summary. However, this scope is not a substitute for read:confluence-space.summary."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "read:confluence-content.permission",
+       "name": "Read content permission in Confluence",
+       "description": "View content permission in Confluence."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "read:confluence-content.summary",
+       "name": "Read Confluence content summary",
+       "description": "Read a summary of the content, which is the content without expansions. Note, APIs using this scope may also return data allowed by read:confluence-space.summary. However, this scope is not a substitute for read:confluence-space.summary."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "read:confluence-groups",
+       "name": "Read user groups",
+       "description": "Permits retrieval of user groups."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "read:confluence-space.summary",
+       "name": "Read Confluence space summary",
+       "description": "Read a summary of space information without expansions."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "read:confluence-user",
+       "name": "Read user",
+       "description": "View user information in Confluence that you have access to, including usernames, email adresses and profile pictures."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "read:content-details:confluence",
+       "name": "View content details",
+       "description": "View details regarding content and its associated properties."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "read:content.metadata:confluence",
+       "name": "View content summaries",
+       "description": "View information about the content. Note that this does not provide access to the content itself."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "read:custom-content:confluence",
+       "name": "View custom content",
+       "description": "View custom content."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "read:page:confluence",
+       "name": "View pages",
+       "description": "View page content."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "read:space:confluence",
+       "name": "View spaces",
+       "description": "View space details"
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "search:confluence",
+       "name": "Search Confluence content and space summaries",
+       "description": "Search Confluence. Note, APIs using this scope may also return data allowed by read:confluence-space.summary and read:confluence-content.summary. However, this scope is not a substitute for read:confluence-space.summary or read:confluence-content.summary."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "storage:app",
+       "name": "App Storage scope",
+       "description": "Read and write to app storage service"
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "write:attachment:confluence",
+       "name": "Create and update attachments",
+       "description": "Create and update attachments."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "write:comment:confluence",
+       "name": "Create and update comments",
+       "description": "Create and update comments on content."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "write:confluence-content",
+       "name": "Write Confluence content",
+       "description": "Permits the creation of pages, blogs, comments and questions."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "write:confluence-file",
+       "name": "Upload Confluence attachments",
+       "description": "Upload attachments."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "write:custom-content:confluence",
+       "name": "Create and update custom content",
+       "description": "Create and update custom content."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "write:page:confluence",
+       "name": "Create and update pages",
+       "description": "Create and update pages."
+      }
+     ]
+    },
+    "cloudComplianceBoundaries": [
+     "commercial"
+    ]
+   }
+  },
+  {
+   "key": "com.figma.jira-add-on",
+   "raw": {
+    "_links": {
+     "self": {
+      "href": "/rest/2/addons/com.figma.jira-add-on/versions/build/1000016"
+     },
+     "alternate": {
+      "href": "/apps/1217865/figma-for-jira/version-history#b1000016",
+      "type": "text/html"
+     },
+     "hero": {
+      "href": "/rest/2/assets/5bf8ccf4-ff0b-4d01-a180-ec5d01e30b00"
+     },
+     "artifact": {
+      "href": "/rest/2/assets/2ec12a7f-0725-464c-93b5-25b972a0fa51"
+     },
+     "functionalCategories": [],
+     "license": {
+      "href": "/rest/2/licenseTypes/commercial-free"
+     }
+    },
+    "_embedded": {
+     "artifact": {
+      "_links": {
+       "self": {
+        "href": "/rest/2/assets/2ec12a7f-0725-464c-93b5-25b972a0fa51"
+       },
+       "binary": {
+        "href": "https://marketplace.atlassian.com/download/apps/1217865/version/1000016/descriptor"
+       },
+       "remote": {
+        "href": "https://figma-for-jira.figma.com/atlassian-connect.json"
+       }
+      }
+     },
+     "functionalCategories": [],
+     "hero": {
+      "_links": {
+       "self": {
+        "href": "/rest/2/assets/5bf8ccf4-ff0b-4d01-a180-ec5d01e30b00"
+       },
+       "image": {
+        "href": "https://marketplace.atlassian.com/product-listing/files/5bf8ccf4-ff0b-4d01-a180-ec5d01e30b00?width=1920&height=1080",
+        "type": "image/png"
+       },
+       "unscaled": {
+        "href": "https://marketplace.atlassian.com/product-listing/files/5bf8ccf4-ff0b-4d01-a180-ec5d01e30b00?width=1920&height=1080",
+        "type": "image/png"
+       },
+       "highRes": {
+        "href": "https://marketplace.atlassian.com/product-listing/files/5bf8ccf4-ff0b-4d01-a180-ec5d01e30b00?width=3840&height=2160",
+        "type": "image/png"
+       }
+      }
+     },
+     "highlights": [
+      {
+       "_links": {
+        "screenshot": {
+         "href": "/rest/2/assets/7ab08b29-1ecd-4c0e-a984-6802da3905c9"
+        },
+        "thumbnail": {
+         "href": "/rest/2/assets/e211019b-3bbb-47a1-98e7-533cdcc65c0b"
+        }
+       },
+       "_embedded": {
+        "screenshot": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/7ab08b29-1ecd-4c0e-a984-6802da3905c9"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/7ab08b29-1ecd-4c0e-a984-6802da3905c9?width=1920&height=1080",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/7ab08b29-1ecd-4c0e-a984-6802da3905c9?width=1920&height=1080",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/7ab08b29-1ecd-4c0e-a984-6802da3905c9?width=3840&height=2160",
+           "type": "image/png"
+          }
+         }
+        },
+        "thumbnail": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/e211019b-3bbb-47a1-98e7-533cdcc65c0b"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/e211019b-3bbb-47a1-98e7-533cdcc65c0b?width=1898&height=1080",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/e211019b-3bbb-47a1-98e7-533cdcc65c0b?width=1898&height=1080",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/e211019b-3bbb-47a1-98e7-533cdcc65c0b?width=3796&height=2160",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "title": "Review designs directly in Jira",
+       "body": "<p>  Reduce context switching by linking Figma files to Jira issues and tracking \u201cReady for Dev\u201d status for linked designs </p>",
+       "explanation": ""
+      },
+      {
+       "_links": {
+        "screenshot": {
+         "href": "/rest/2/assets/5a8647ba-62fb-4e80-9db7-6f3421e57ba8"
+        },
+        "thumbnail": {
+         "href": "/rest/2/assets/1011f176-f9b5-4411-9e93-c78e6962d6e3"
+        }
+       },
+       "_embedded": {
+        "screenshot": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/5a8647ba-62fb-4e80-9db7-6f3421e57ba8"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/5a8647ba-62fb-4e80-9db7-6f3421e57ba8?width=1920&height=1080",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/5a8647ba-62fb-4e80-9db7-6f3421e57ba8?width=1920&height=1080",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/5a8647ba-62fb-4e80-9db7-6f3421e57ba8?width=3840&height=2160",
+           "type": "image/png"
+          }
+         }
+        },
+        "thumbnail": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/1011f176-f9b5-4411-9e93-c78e6962d6e3"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/1011f176-f9b5-4411-9e93-c78e6962d6e3?width=1898&height=1080",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/1011f176-f9b5-4411-9e93-c78e6962d6e3?width=1898&height=1080",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/1011f176-f9b5-4411-9e93-c78e6962d6e3?width=3796&height=2160",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "title": "Stay on top of updates in Jira",
+       "body": "<p>  Get notified in Jira when designs have been changed so you don\u2019t miss updates </p>",
+       "explanation": ""
+      },
+      {
+       "_links": {
+        "screenshot": {
+         "href": "/rest/2/assets/540fdc9a-8389-4808-a8b6-7e0c5af07dfd"
+        },
+        "thumbnail": {
+         "href": "/rest/2/assets/9e470bf9-72e8-4624-bcc1-1ea66be51d92"
+        }
+       },
+       "_embedded": {
+        "screenshot": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/540fdc9a-8389-4808-a8b6-7e0c5af07dfd"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/540fdc9a-8389-4808-a8b6-7e0c5af07dfd?width=1920&height=1080",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/540fdc9a-8389-4808-a8b6-7e0c5af07dfd?width=1920&height=1080",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/540fdc9a-8389-4808-a8b6-7e0c5af07dfd?width=3840&height=2160",
+           "type": "image/png"
+          }
+         }
+        },
+        "thumbnail": {
+         "_links": {
+          "self": {
+           "href": "/rest/2/assets/9e470bf9-72e8-4624-bcc1-1ea66be51d92"
+          },
+          "image": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/9e470bf9-72e8-4624-bcc1-1ea66be51d92?width=1898&height=1080",
+           "type": "image/png"
+          },
+          "unscaled": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/9e470bf9-72e8-4624-bcc1-1ea66be51d92?width=1898&height=1080",
+           "type": "image/png"
+          },
+          "highRes": {
+           "href": "https://marketplace.atlassian.com/product-listing/files/9e470bf9-72e8-4624-bcc1-1ea66be51d92?width=3796&height=2160",
+           "type": "image/png"
+          }
+         }
+        }
+       },
+       "title": "Save time in Jira",
+       "body": "<p>  Use Jira Query Language (JQL) to find issues linked to designs, or create design automations to improve workflows </p>",
+       "explanation": ""
+      }
+     ],
+     "screenshots": [],
+     "license": {
+      "_links": {
+       "self": {
+        "href": "/rest/2/licenseTypes/commercial-free"
+       }
+      },
+      "key": "commercial-free",
+      "name": "Commercial - no charge"
+     }
+    },
+    "buildNumber": 1000016,
+    "name": "1.0.16-AC",
+    "status": "public",
+    "paymentModel": "free",
+    "release": {
+     "date": "2025-08-19",
+     "releasedBy": "557057:a7694be8-4032-46e9-b890-6d41e77101b7",
+     "beta": false,
+     "supported": true
+    },
+    "youtubeId": "91nsuY0a6uA",
+    "vendorLinks": {
+     "documentation": "https://help.figma.com/hc/en-us/articles/360039827834-Jira-and-Figma",
+     "eula": "https://www.figma.com/tos"
+    },
+    "compatibilities": [
+     {
+      "application": "jira",
+      "hosting": {
+       "cloud": true
+      }
+     }
+    ],
+    "text": {
+     "releaseSummary": "Minor version update",
+     "moreDetails": "<p>      <b>Create a shared source of truth across Figma and Jira.</b> </p> <p>      Whether you\u2019re working in Figma or Jira, we\u2019re making it easier to get all the context you need to turn designs into code. </p> <p>      With the <b>Figma for Jira</b> app, you can link design files to Jira issues, expand previews to view designs, and get notified of design changes and \u201cReady for Dev\u201d status updates from Figma\u2013all within Jira. </p> <p>      You can speed up workflows further by using JQL search to find issues with linked Figma designs or by creating design automations in Jira to receive notifications about design changes, adjust issue statuses, and add labels to issues. </p> <p>      In addition, any Figma files that are linked to a Jira issue using the Figma for Jira app will show up as a Dev resource in Dev Mode, a new workspace for developers in Figma. </p> <p>      When you\u2019re working in Figma, use the <b><a href=\"https://www.figma.com/community/plugin/1220802563996996107/jira?utm_source=atlassian&amp;utm_medium=partnerships&amp;utm_campaign=appmarketplace\">Jira plugin for Dev Mode</a></b> to break designs down into tasks and keep your project in sync. </p> <p>      <i>By installing this app, you agree to Figma\u2019s <a href=\"https://www.figma.com/tos/\">terms of service</a> and <a href=\"https://www.figma.com/privacy/\">privacy policy</a>.</i> </p>",
+     "releaseNotes": "Minor version update"
+    },
+    "static": false,
+    "deployable": false,
+    "legacy": {
+     "vendorLinks": {}
+    },
+    "deployment": {
+     "server": false,
+     "cloud": true,
+     "connect": true,
+     "autoUpdateAllowed": true,
+     "permissions": [
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "DELETE",
+       "name": "Delete",
+       "description": "Delete data from the host application"
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "READ",
+       "name": "Read",
+       "description": "Read data from the host application"
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "WRITE",
+       "name": "Write",
+       "description": "Write data to the host application"
+      }
+     ],
+     "dataCenter": false
+    },
+    "cloudComplianceBoundaries": [
+     "commercial"
+    ]
+   }
+  }
+ ]
+}
