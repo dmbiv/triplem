@@ -44,7 +44,7 @@ def test_scan_records_scores_dedupes_and_pings(fake_claude):
     argv, prompt = call["argv"], call["stdin"]
     assert argv[argv.index("--model") + 1] == "claude-opus-5-5" and argv[argv.index("--effort") + 1] == "high"
     assert "WebSearch" in argv[argv.index("--allowed-tools") + 1] and "--json-schema" in argv
-    assert "B2B marketplace gaps" in prompt and "- Old idea (new)" in prompt and "Contest X (rejected" in prompt
+    assert "Shutdown takeovers" in prompt and "- Old idea (new)" in prompt and "Contest X (rejected" in prompt
     assert "Competitions, prizes" in prompt and "{seen}" not in prompt
     names = [o["name"] for o in res["added"]]
     assert names == ["Strong app gap", "Crowded thing"]  # "old  IDEA" is a duplicate of "Old idea"
