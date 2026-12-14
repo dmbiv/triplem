@@ -356,6 +356,73 @@ opportunities:
     from: go
     to: building
     via: chat:2026-12-14T16:40Z
+- id: kalshi-and-polymarket-us-liquidity-rewards-quote-long-tail-event-markets
+  name: Get paid to quote prediction markets (Kalshi and Polymarket US liquidity rewards)
+  one_liner: US prediction exchanges are paying for liquidity. Kalshi's public API listed 5,526 live liquidity programs on
+    2026-12-14 worth $102K a day (about $37M a year at that rate), each paying a fixed pool to whoever keeps the best 1,000-contract
+    quote on both sides. 515 of them ($10.5K a day) had a side nobody filled, and 335 of the 337 rechecked were still unfilled
+    25 minutes later. Agents write a fair-value model per series from its public resolution source (Rotten Tomatoes, IMF PortWatch,
+    BLS, NWS, YouTube, AAA), and a plain-code quoting engine collects the pools.
+  structure: exchange incentive program (market making)
+  payer: Kalshi (daily reward credits from per-market pools) plus the bid-ask spread on fills; Polymarket US runs a similar
+    program
+  payment_terms: Per market and period, a fixed pool ($1-1,000 a day; up to $10,000 a business day for the most volatile markets)
+    split by snapshot score. Once a second, each side scores the first Target Size contracts from the best bid (0.5x per tick
+    below the reference price). Snapshots where either side is short of Target Size pay nobody. Payouts of $1 or more are
+    credited daily, and an SSN must be on file above IRS reporting thresholds.
+  payment_evidence: Kalshi's help article and CFTC filings (program amended effective 2026-10-28) describe the payouts. Polymarket's
+    own Daily Rewards paid $306,055 a day across 18,171 markets on 2026-10-11, so maker programs do pay at scale.
+  est_annual_usd_low: 10000
+  est_annual_usd_high: 400000
+  est_reasoning: The measured pool is about $37M a year. A static upper bound for one entrant is $45K a day, but it ignores
+    everyone else's response and would need $5.3M of resting capital. A realistic small operation with $10-50K quoting data-driven
+    series keeps rewards minus losses to informed traders, which only the shadow run can measure.
+  crowding:
+    summary: 'Contested where the money is: the top 25 of 381 series hold half the pool, and the biggest (Rotten Tomatoes,
+      $10.5K a day) trade at a median 1-cent spread. Open at the edges: 515 programs had a short side, 105 YouTube-views programs
+      ($1.5K a day) were all short, and the formula has no spread limit on Kalshi. Kalshi''s own designated market makers
+      are barred from these rewards.'
+    competitor_count: null
+    oldest_competitor: null
+    verdict: contested
+  danny_one_time:
+  - 'after the shadow run: an adult''s Kalshi account funded with about $5-10K, plus an API key'
+  - your OK for the bot to place and cancel orders on its own (like the Metaculus exception)
+  danny_recurring: []
+  capital_usd: 10000
+  days_to_first_dollar: 21
+  agent_work: Snapshot every incentivized book and trade print (public API, read-only). Write one fair-value model per high-pool
+    series from its resolution source. Run a shadow quoting engine for two weeks that scores the rewards it would have earned
+    and the fills it would have taken. Then, only with Danny's OK and account, quote live under hard loss limits.
+  llm_in_product: none (Claude researches and writes the models; the quoting engine is plain code)
+  adult_account_needed: true
+  account_note: Kalshi members must be 18+ US persons; an adult holds the account. Ohio sports contracts may be restricted
+    (only 7% of the pool is sports).
+  risks:
+  - fills against better-informed traders can cost more than the rewards
+  - Kalshi's current program terms run to 2027-01-01 (extended before; Polymarket US's runs to 2027-11-18)
+  - real capital at risk; never trade on non-public information (CFTC fined a mention-market insider in 2026)
+  first_step: 'Two-week shadow run, read-only on public data: hourly book and trade snapshots, fair-value models for Rotten
+    Tomatoes, PortWatch chokepoints, CPI and YouTube views, and a simulated quoting P&L.'
+  sources:
+  - https://help.kalshi.com/incentive-programs/liquidity-incentive-program
+  - https://www.cftc.gov/filings/orgrules/rules10142633813.pdf
+  - https://docs.kalshi.com/api-reference/incentive-programs/get-incentives
+  - https://www.cftc.gov/filings/orgrules/rules11032642173.pdf
+  - https://0xinsider.com/learn/liquidity-rewards
+  - https://fiftycentdollars.substack.com/p/kalshis-new-liquidity-incentives
+  - initiatives/scout/data/kalshi_incentives.yaml
+  scores:
+    money: 5
+    evidence: 3
+    openness: 3
+    autonomy: 4
+    speed: 4
+  score: 3.8
+  status: new
+  found: '2026-12-14T22:17:58Z'
+  run_id: chat-2026-12-14-new-categories
+  angle: 'chat: exchange liquidity subsidies (new category)'
 rejected:
 - name: Justin Sun Prize Lean formalization
   reason: 'Killed 2026-12-14: every target taken. plby/lean-proofs holds 600+ Erdős proofs; 130 of 131 remaining targets have
