@@ -48,7 +48,7 @@ jobs:
         run: |
           d=initiatives/kalshi_lip/data
           m=$(date -u +%M); h=$(date -u +%H)
-          if [ "$m" -ge 30 ]; then echo "half-hour run: no commit"; exit 0; fi
+          if [ "$m" -ge 30 ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then echo "half-hour run: no commit"; exit 0; fi
           git config user.name "triplem-kalshi-sim"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ "$h" = "05" ] && [ -f $d/state.json.gz ]; then cp $d/state.json.gz $d/state_backup.json.gz; git add $d/state_backup.json.gz; fi
