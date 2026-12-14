@@ -13,11 +13,16 @@ do these migrations cheaply, so a revenue share with nothing upfront beats the o
 | Stage | Who | How |
 |---|---|---|
 | Baseline | GitHub Actions | `scout-miners` shopify-a/shopify-b crawled every listing once (Dec 14): name, developer, pricing, reviews, support emails, privacy-policy host. |
+| At risk | GitHub Actions | `shopify-scripttags` scans storefront homepages from the Tranco top 1M. Shopify lists every installed app's script tags in each page's `asyncLoad`; apps still there stop working on storefronts on 2027-03-01. `data/scripttags_summary.yaml` ranks script domains by store count and matches them to listings. |
 | Catch | GitHub Actions | `shopify-rescue` workflow (Jan 2, then Mondays) diffs the sitemap against the baseline; paid apps that vanish land in `data/removed.yaml`, ranked by reviews. |
-| Offer | agents draft, Danny sends | Same send page as the Connect rescue. The email never claims why an app left; it offers a hand-over or co-migration if the January changes were the reason. |
+| Offer | agents draft, Danny sends | One batch in early January: paid apps delisted on Jan 1 plus paid apps still on script tags. Same send page as the Connect rescue. The email never claims why an app left or that it is broken; it offers a hand-over or co-migration for the Q1 changes. |
 | Deal | Danny or a parent signs | Shopify Partner Support moves a public app between Partner organizations on request (proof of sale). |
-| Migrate | agents | Expiring offline tokens and token refresh; script tags to theme app extensions; Gadget backends to a plain Remix app on our hosting. |
+| Migrate | agents | Expiring offline tokens and token refresh; script tags to theme app extensions; Gadget backends to a plain React Router app on Render (account and API key are part of Danny's one Your Move). |
 | Run | agents | Support, fixes, billing watch. |
 
 Terms: same defaults as the Connect rescue (25% of net for 24 months on hand-over; 25% of revenue for 36 months on
 co-migration). Shopify charges a partner 0% on its first $1M lifetime revenue, then 15%.
+
+Fee lever for the pitch: an owner whose Partner organization is past $1M lifetime pays Shopify 15%; the same app
+under Waveletic's new organization pays 0% until our own first $1M, so a hand-over grows what both sides split.
+Shopify counts affiliated accounts together, so this only holds for a real change of owner.
