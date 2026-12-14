@@ -87,7 +87,50 @@ def parse(url, page):
     return row
 
 
+def facets() -> int:
+    """Count themes per industry, catalog-size and feature filter, joined to reviews from the census.
+
+    Writes data/shopify_theme_facets.yaml: for each filter value, how many themes carry it and how many reviews
+    those themes have in total and per theme (a demand proxy). Thin supply with strong reviews = a gap.
+    """
+    import yaml
+    st, first = fetch(f"{BASE}/themes")
+    vals: dict[str, list[str]] = {}
+    for key, val in re.findall(r'(industry|catalog-size|features)%5B%5D=([a-z0-9-]+)', first):
+        vals.setdefault(key, [])
+        if val not in vals[key]:
+            vals[key].append(val)
+    census = yaml.safe_load((DATA / "shopify_themes.yaml").read_text()) if (DATA / "shopify_themes.yaml").exists() else {}
+    by_slug = {r["theme"]: r for r in census.get("rows", [])}
+    out = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "filters": {}}
+    for key, values in vals.items():
+        for v in values:
+            slugs: set[str] = set()
+            for page in range(1, 30):
+                st, lst = fetch(f"{BASE}/themes?{key}%5B%5D={v}&page={page}")
+                new = {l.split("/themes/")[1] for l in theme_links(lst)} - slugs
+                if st != 200 or not new:
+                    break
+                slugs |= new
+                time.sleep(1.0)
+            rows = [by_slug[s] for s in slugs if s in by_slug]
+            rv = [r.get("reviews") or 0 for r in rows]
+            newer = [r for r in rows if (r.get("theme_id") or 0) >= 4000]
+            out["filters"][f"{key}={v}"] = {
+                "themes": len(slugs), "paid": sum(1 for r in rows if (r.get("price") or 0) > 0),
+                "reviews_total": sum(rv), "reviews_per_theme": round(sum(rv) / len(rv), 1) if rv else 0,
+                "themes_since_2025": len(newer), "median_price": sorted(r["price"] for r in rows if r.get("price"))[
+                    len([r for r in rows if r.get("price")]) // 2] if any(r.get("price") for r in rows) else None,
+                "top": sorted(((r.get("reviews") or 0), s) for s, r in ((s, by_slug.get(s, {})) for s in slugs))[-5:][::-1]}
+    (DATA / "shopify_theme_facets.yaml").write_text(yaml.safe_dump(out, sort_keys=False, allow_unicode=True, width=120))
+    print(yaml.safe_dump({k: {kk: vv for kk, vv in v.items() if kk != "top"} for k, v in out["filters"].items()},
+                         sort_keys=False))
+    return 0
+
+
 def main() -> int:
+    if "--facets" in sys.argv:
+        return facets()
     DATA.mkdir(parents=True, exist_ok=True)
     links = set()
     for sort in ("popular", "newest"):
