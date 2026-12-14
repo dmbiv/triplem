@@ -105,6 +105,18 @@ scholarships, grants or Apify: those are out (the scout prompt enforces it).
   agreements, signatures) into **one** Your Move task per opportunity, with all steps in order.
 - **Weekly:** in the Sunday digest, list the week's new opportunities by score, one line each.
 
+### Connect rescue (initiatives/connect_rescue/README.md)
+
+Danny sends every offer himself; never send, register or sign anything. Each run:
+- If the Your Move task "Connect rescue: send the 34 offer emails" is Done and the registry notes don't yet say
+  "offers sent", add "offers sent <date>" to the connect_rescue notes. Seven days after that date, fill
+  outputs/connect_rescue/templates/follow-up.md per vendor into outputs/connect_rescue/<date>-follow-ups/, build
+  its send page with `python -m initiatives.connect_rescue.send_page`, and create one Your Move task to send
+  them (follow up once, then stop).
+- Mondays the scout-miners workflow refreshes targets; if a new stale paid Connect app appears, draft its offer
+  into the next follow-up batch.
+- Vendor replies reach Claude only when Danny pastes them in chat; do nothing about deals on your own.
+
 The Lean factory is killed (2026-12-14): every target already had someone else's proof. Do nothing for it.
 
 ## 6. Commit, push, and hand off
