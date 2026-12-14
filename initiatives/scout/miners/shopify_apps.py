@@ -167,19 +167,36 @@ def main(argv: list[str] | None = None) -> int:
                   f"bfs={r.get('built_for_shopify')} from={r.get('from_usd_month')} {str(r.get('name'))[:40]} | {r.get('developer')}")
         return 0
     chunk = apps[a.offset: a.offset + a.max]
+    part = DATA / f"shopify_apps_{a.offset:05d}.json.gz"
     rows = []
+    if part.exists():  # resume: keep pages already parsed by an earlier (possibly timed-out) run
+        try:
+            with gzip.open(part, "rt", encoding="utf-8") as fh:
+                rows = [r for r in json.load(fh).get("rows", []) if r.get("name") or r.get("status") == 404]
+        except (OSError, ValueError):
+            rows = []
+    done = {r.get("url") for r in rows}
+    if done:
+        print(f"  resuming: {len(done)} pages already parsed", flush=True)
+
+    def save(final: bool = False) -> None:
+        stamp = datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
+        tmp = part.with_suffix(".tmp")
+        with gzip.open(tmp, "wt", encoding="utf-8") as fh:
+            json.dump({"generated": stamp, "offset": a.offset, "apps_listed": len(apps), "complete": final,
+                       "rows": rows}, fh)
+        tmp.replace(part)
+
     for i, u in enumerate(chunk):
-        if not rp.can_fetch(UA, u):
+        if u in done or not rp.can_fetch(UA, u):
             continue
         st, html = fetch(u)
         rows.append(parse_app(u, html) if html else {"url": u, "handle": u.rsplit("/", 1)[-1], "status": st})
         time.sleep(a.delay)
         if i % 500 == 0:
             print(f"  {a.offset + i}/{len(apps)}", flush=True)
-    stamp = datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
-    part = DATA / f"shopify_apps_{a.offset:05d}.json.gz"
-    with gzip.open(part, "wt", encoding="utf-8") as fh:
-        json.dump({"generated": stamp, "offset": a.offset, "apps_listed": len(apps), "rows": rows}, fh)
+            save()  # checkpoint, so a timeout loses at most 500 pages
+    save(final=True)
     paid = [r for r in rows if r.get("pricing") and "Free" not in (r.get("pricing") or "")]
     print(f"parsed {len(rows)} app pages ({a.offset}..{a.offset + len(chunk)} of {len(apps)}); "
           f"gadget links: {sum(1 for r in rows if r.get('gadget'))}; paid-looking: {len(paid)} -> {part.name}")

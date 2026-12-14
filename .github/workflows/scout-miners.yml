@@ -47,13 +47,13 @@ jobs:
       - name: Shopify App Store probe (robots, sitemap, sample pages)
         if: env.ONLY == 'shopify-probe'
         run: python -m initiatives.scout.miners.shopify_apps --probe 25
-      - name: Shopify App Store crawl, first half (polite; about 3 hours)
+      - name: Shopify App Store crawl, first half (polite; resumes from checkpoints)
         if: env.ONLY == 'shopify-a'
-        timeout-minutes: 330
+        timeout-minutes: 320
         run: python -m initiatives.scout.miners.shopify_apps --full --offset 0 --max 8600 --delay 1.0
-      - name: Shopify App Store crawl, second half (polite; about 3 hours)
+      - name: Shopify App Store crawl, second half (polite; resumes from checkpoints)
         if: env.ONLY == 'shopify-b'
-        timeout-minutes: 330
+        timeout-minutes: 320
         run: python -m initiatives.scout.miners.shopify_apps --full --offset 8600 --max 9000 --delay 1.6
       - name: JetBrains Marketplace probe
         if: env.ONLY == 'jetbrains-probe'
@@ -66,6 +66,7 @@ jobs:
         timeout-minutes: 90
         run: python -m initiatives.scout.miners.kalshi_incentives --resnap 25
       - name: Commit miner data
+        if: always()  # keep checkpointed partial data when a long crawl times out
         run: |
           git config user.name "triplem-scout-miners"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
