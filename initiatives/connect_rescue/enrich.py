@@ -15,6 +15,7 @@ data/raw_samples.json so field names can be checked.
 from __future__ import annotations
 
 import json
+import re
 import sys
 import time
 import urllib.error
@@ -65,20 +66,61 @@ def descriptor_summary(d: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def vendor_contact(vendor_id: str, raw: dict) -> dict[str, Any]:
-    _, v = get(f"/vendors/{vendor_id}")
-    v = v or {}
-    if "vendor" not in raw:
-        raw["vendor"] = v
-    cd = v.get("contactDetails") or {}
-    sd = v.get("supportDetails") or {}
-    out = {
-        "vendor_email": cd.get("emailAddress") or v.get("email"),
-        "vendor_home": cd.get("homePageUrl") or (((v.get("_links") or {}).get("homepage") or {}).get("href")),
-        "support_email": sd.get("emailAddress"),
-        "support_url": sd.get("url") or (((v.get("_links") or {}).get("support") or {}).get("href")),
-    }
-    return {k: val for k, val in out.items() if val}
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+SKIP_EMAIL = ("sentry", "example.", "wixpress", "@2x", ".png", ".jpg", "atlassian.com")
+
+
+def fetch_text(url: str) -> tuple[int, str]:
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (triplem-rescue)", "Accept": "*/*"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:  # noqa: S310 (public vendor pages)
+            return resp.status, resp.read(1_500_000).decode("utf-8", "replace")
+    except urllib.error.HTTPError as exc:
+        return exc.code, ""
+    except (urllib.error.URLError, TimeoutError):
+        return 0, ""
+
+
+def emails_in(text: str) -> list[str]:
+    found = []
+    for e in EMAIL.findall(text or ""):
+        e = e.strip(".").lower()
+        if not any(x in e for x in SKIP_EMAIL) and e not in found:
+            found.append(e)
+    return found[:5]
+
+
+def vendor_contact(vendor_id: str, key: str, vendor_page: str | None, raw: dict) -> dict[str, Any]:
+    """Public business contact: Marketplace vendor/app records first, then the vendor's public pages."""
+    out: dict[str, Any] = {}
+    for url in (f"https://marketplace.atlassian.com/rest/2/vendors/{vendor_id}",
+                f"https://marketplace.atlassian.com/rest/3/vendors/{vendor_id}"):
+        st, txt = fetch_text(url)
+        raw.setdefault("vendor_tries", []).append({"url": url, "status": st, "head": txt[:1500]})
+        if st == 200 and txt:
+            out.setdefault("vendor_record_emails", emails_in(txt))
+    _, addon = get(f"/addons/{urllib.parse.quote(key, safe='')}")
+    if addon and "addon" not in raw:
+        raw["addon"] = addon
+    links = [u for _, u in hrefs(addon or {})]
+    text = json.dumps(addon or {})
+    out["listing_emails"] = emails_in(text)
+    out["support_links"] = [u for u in links if any(w in u.lower() for w in ("support", "contact", "servicedesk",
+                                                                               "help", "jira", "atlassian.net"))][:4]
+    homes = [u for u in links if u.startswith("http") and "marketplace.atlassian.com" not in u]
+    if vendor_page:
+        st, html = fetch_text(vendor_page)
+        out["vendor_page_emails"] = emails_in(html)
+    for u in homes[:2]:
+        st, html = fetch_text(u)
+        if html:
+            out.setdefault("site_emails", [])
+            out["site_emails"] += [e for e in emails_in(html) if e not in out["site_emails"]]
+    best = (out.get("vendor_record_emails") or out.get("listing_emails") or out.get("vendor_page_emails")
+            or out.get("site_emails") or [])
+    if best:
+        out["contact_email"] = best[0]
+    return {k: v for k, v in out.items() if v}
 
 
 def recent_reviews(key: str) -> list[dict[str, Any]]:
@@ -113,7 +155,7 @@ def main() -> int:
         row = dict(r)
         try:
             if r.get("vendor_id"):
-                row.update(vendor_contact(str(r["vendor_id"]), raw))
+                row.update(vendor_contact(str(r["vendor_id"]), r["key"], r.get("vendor_page"), raw))
             row["recent_reviews"] = recent_reviews(r["key"])
             url, desc = connect_descriptor(r["key"], raw)
             row["descriptor_url"] = url
@@ -128,13 +170,13 @@ def main() -> int:
            "source": str(SRC.relative_to(HERE.parents[1])), "rows": rows}
     OUT.write_text("# Written by initiatives/connect_rescue/enrich.py (LLM-free). Public Marketplace data only.\n"
                    + yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=120), encoding="utf-8")
-    with_contact = sum(1 for r in rows if r.get("vendor_email") or r.get("support_email"))
+    with_contact = sum(1 for r in rows if r.get("contact_email"))
     with_desc = sum(1 for r in rows if (r.get("descriptor") or {}).get("modules"))
     print(f"{len(rows)} targets; contact found for {with_contact}; descriptor read for {with_desc}")
     for r in rows[:50]:
         d = r.get("descriptor") or {}
         print(f"  {r['installs']:>5} {'WALKED' if r.get('vendor_walked_away') else 'active':6} "
-              f"{'@' if (r.get('vendor_email') or r.get('support_email')) else ' '} "
+              f"{(r.get('contact_email') or '-')[:28]:28} "
               f"rev:{(r.get('recent_reviews') or [{}])[0].get('date', '-'):10} "
               f"mods:{','.join(sorted((d.get('modules') or {}).keys()))[:60]:60} {r['name'][:40]}")
     return 0
