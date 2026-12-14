@@ -35,6 +35,16 @@ initiatives:
     model_roles: [researcher, builder]
     kill_date: 2027-04-15   # keep if at least one app is transferred or three owners are negotiating
 
+  - id: kalshi_lip
+    name: Kalshi and Polymarket US liquidity rewards (simulate now, quote live once capital exists)
+    rank: 2
+    status: building
+    owner: agent   # simulation is fully autonomous and read-only; live trading needs Danny's account, capital and OK
+    schedule: kalshi-sim workflow every 30 minutes (public market data only)
+    notes: Danny said Go in chat 2026-12-14 ("build it out to see what we could be making") but live trading waits until other initiatives have produced capital (he is starting from $0). Opportunity initiatives/scout/data/opportunities.yaml#kalshi-and-polymarket-us-liquidity-rewards-quote-long-tail-event-markets. Kalshi listed 5,526 live liquidity programs worth $102K/day on Dec 14; 515 ($10.5K/day) had an unfilled side. The simulator scores Kalshi's LIP formula against real books, fills against real trade prints, and settles positions at real results. Code in initiatives/kalshi_lip.
+    model_roles: [builder]
+    kill_date: 2027-01-31   # report simulated $/day by capital level; keep if net is positive at $5-10K
+
   - id: regen_factory
     name: NIH ReGen drug-repurposing evidence packages (cardiovascular)
     rank: 1
