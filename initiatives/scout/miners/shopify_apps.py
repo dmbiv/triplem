@@ -97,29 +97,40 @@ def text_of(html: str) -> str:
     return unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html)))
 
 
+def meta(html: str, prop: str) -> str | None:
+    m = re.search(r'<meta[^>]+property="' + re.escape(prop) + r'"[^>]+content="([^"]*)"', html)
+    return unescape(m.group(1)) if m else None
+
+
 def parse_app(url: str, html: str) -> dict[str, Any]:
     row: dict[str, Any] = {"url": url, "handle": url.rsplit("/", 1)[-1]}
     for d in jsonld(html):
         if d.get("@type") in ("SoftwareApplication", "Product", "WebApplication"):
             row["name"] = d.get("name")
             ar = d.get("aggregateRating") or {}
-            row["rating"] = float(ar["ratingValue"]) if ar.get("ratingValue") else None
-            row["reviews"] = int(str(ar.get("ratingCount") or ar.get("reviewCount") or 0).replace(",", "") or 0)
+            if ar:
+                row["rating"] = float(ar["ratingValue"]) if ar.get("ratingValue") else None
+                row["reviews"] = int(str(ar.get("ratingCount") or ar.get("reviewCount") or 0).replace(",", "") or 0)
             author = d.get("author") or d.get("brand") or {}
             row["developer"] = author.get("name") if isinstance(author, dict) else (author or None)
-            offers = d.get("offers") or {}
-            if isinstance(offers, dict):
-                row["price_from"] = offers.get("price") or offers.get("lowPrice")
+    row["pricing"] = meta(html, "twitter:data1")
+    if "rating" not in row:
+        r = meta(html, "twitter:data2") or ""
+        m = re.match(r"([\d.]+)/5", r)
+        row["rating"] = float(m.group(1)) if m else None
     t = text_of(html)
+    if "reviews" not in row:
+        m = re.search(r"Reviews?\s*\((\d[\d,]*)\)", t)
+        row["reviews"] = int(m.group(1).replace(",", "")) if m else 0
     m = re.search(r"Launched\s+([A-Z][a-z]+ \d{1,2}, \d{4})", t)
     row["launched"] = m.group(1) if m else None
-    row["built_for_shopify"] = "Built for Shopify" in t
-    row["free_plan"] = bool(re.search(r"Free plan available|Free to install|^Free$", t))
-    m = re.search(r"From \$([\d,.]+)\s*/\s*month", t)
-    row["from_usd_month"] = float(m.group(1).replace(",", "")) if m else None
+    m = re.search(r'href="https?://([^/"]+)[^"]*"[^>]*>\s*Privacy policy', html)
+    row["privacy_host"] = m.group(1).lower() if m else None
     hosts = sorted({h.lower() for h in re.findall(r'href="https?://([^/"]+)', html)})
     row["gadget"] = any(h.endswith(".gadget.app") or h == "gadget.app" for h in hosts)
-    row["ext_hosts"] = [h for h in hosts if "shopify" not in h and "google" not in h][:8]
+    emails = sorted({e.lower() for e in re.findall(r'mailto:([^"?]+)', html)} - {"support@shopify.com"})
+    row["support_emails"] = [e for e in emails if "shopify" not in e][:3]
+    row["bfs_count"] = html.count("Built for Shopify")
     return row
 
 
@@ -129,6 +140,7 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--probe", type=int)
     g.add_argument("--full", action="store_true")
     p.add_argument("--max", type=int, default=20000)
+    p.add_argument("--offset", type=int, default=0)
     p.add_argument("--delay", type=float, default=1.2)
     a = p.parse_args(argv)
     DATA.mkdir(parents=True, exist_ok=True)
@@ -154,22 +166,23 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  {r.get('status')} {str(r.get('reviews')):>6} {str(r.get('rating')):>4} gadget={r.get('gadget')} "
                   f"bfs={r.get('built_for_shopify')} from={r.get('from_usd_month')} {str(r.get('name'))[:40]} | {r.get('developer')}")
         return 0
+    chunk = apps[a.offset: a.offset + a.max]
     rows = []
-    for i, u in enumerate(apps[: a.max]):
+    for i, u in enumerate(chunk):
         if not rp.can_fetch(UA, u):
             continue
         st, html = fetch(u)
-        if html:
-            rows.append(parse_app(u, html))
+        rows.append(parse_app(u, html) if html else {"url": u, "handle": u.rsplit("/", 1)[-1], "status": st})
         time.sleep(a.delay)
         if i % 500 == 0:
-            print(f"  {i}/{len(apps)}", flush=True)
-    doc = {"generated": datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z"),
-           "apps_listed": len(apps), "parsed": len(rows),
-           "gadget_hosted": sum(1 for r in rows if r.get("gadget")),
-           "rows": sorted(rows, key=lambda r: -(r.get("reviews") or 0))}
-    OUT.write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=120), encoding="utf-8")
-    print(f"parsed {len(rows)} of {len(apps)} app pages; Gadget-hosted signals: {doc['gadget_hosted']}")
+            print(f"  {a.offset + i}/{len(apps)}", flush=True)
+    stamp = datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
+    part = DATA / f"shopify_apps_{a.offset:05d}.json.gz"
+    with gzip.open(part, "wt", encoding="utf-8") as fh:
+        json.dump({"generated": stamp, "offset": a.offset, "apps_listed": len(apps), "rows": rows}, fh)
+    paid = [r for r in rows if r.get("pricing") and "Free" not in (r.get("pricing") or "")]
+    print(f"parsed {len(rows)} app pages ({a.offset}..{a.offset + len(chunk)} of {len(apps)}); "
+          f"gadget links: {sum(1 for r in rows if r.get('gadget'))}; paid-looking: {len(paid)} -> {part.name}")
     return 0
 
 
