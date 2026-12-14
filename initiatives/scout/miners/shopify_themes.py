@@ -96,10 +96,21 @@ def facets() -> int:
     import yaml
     st, first = fetch(f"{BASE}/themes")
     vals: dict[str, list[str]] = {}
-    for key, val in re.findall(r'(industry|catalog-size|features)%5B%5D=([a-z0-9-]+)', first):
+    (DATA / "shopify_themes_listing_sample.html").write_text(first[:600000])
+    pairs = re.findall(r'(industry|catalog-size|features)(?:%5B%5D|\[\])=([a-z0-9-]+)', first)
+    pairs += re.findall(r'name="(industry|catalog-size|features)\[\]"[^>]*?value="([a-z0-9-]+)"', first)
+    pairs += [(k, v) for v, k in re.findall(r'value="([a-z0-9-]+)"[^>]*?name="(industry|catalog-size|features)\[\]"', first)]
+    for key, val in pairs:
         vals.setdefault(key, [])
         if val not in vals[key]:
             vals[key].append(val)
+    page_text = htmllib.unescape(first)
+    for m in re.finditer(r'"(industry|catalog[-_]size|features|layout|design)"\s*:\s*\[(.*?)\]', page_text, re.S):
+        key = m.group(1).replace("_", "-")
+        for val in re.findall(r'"(?:value|handle|id|key|slug)"\s*:\s*"([a-z0-9-]+)"', m.group(2)):
+            vals.setdefault(key, [])
+            if val not in vals[key]:
+                vals[key].append(val)
     census = yaml.safe_load((DATA / "shopify_themes.yaml").read_text()) if (DATA / "shopify_themes.yaml").exists() else {}
     by_slug = {r["theme"]: r for r in census.get("rows", [])}
     out = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "filters": {}}
