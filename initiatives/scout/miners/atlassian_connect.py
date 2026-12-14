@@ -61,7 +61,14 @@ def framework_hints(raw: dict[str, Any]) -> dict[str, Any]:
         "mentions_forge": bool(re.search(r"(?i)forge", text)),
         "mentions_connect": bool(re.search(r"(?i)connect", text)),
     }
-    for key in ("frameworkDetails", "framework", "frameworkId", "isForge", "runsOnAtlassian"):
+    dep = raw.get("deployment") or {}
+    cloud = raw.get("cloud") or {}
+    hints["connect"] = dep.get("connect")                       # True on Connect descriptors
+    hints["forge_app_id"] = bool(cloud.get("appId"))            # Forge apps carry an ARI app id
+    hints["framework"] = ("connect" if dep.get("connect") and not cloud.get("appId") else
+                          "connect-on-forge" if dep.get("connect") else
+                          "forge" if cloud.get("appId") else "unknown")
+    for key in ("frameworkDetails", "frameworkId", "isForge", "runsOnAtlassian"):
         for container in (raw, raw.get("_embedded") or {}, raw.get("deployment") or {}):
             if key in container:
                 hints[key] = container[key]
@@ -119,7 +126,8 @@ def mine(check_top: int) -> dict[str, Any]:
         d = (r.get("release_date") or "")[:10]
         return bool(d) and date.fromisoformat(d) <= FREEZE
 
-    orphans = [r for r in checked if stale(r)]
+    stale_rows = [r for r in checked if stale(r)]
+    orphans = [r for r in checked if r.get("framework") == "connect"]
     paid = [r for r in orphans if (r.get("payment_model") or "").lower() not in ("", "free")]
     RAW.write_text(json.dumps(raws, indent=1)[:2_000_000], encoding="utf-8")
     return {
@@ -127,14 +135,17 @@ def mine(check_top: int) -> dict[str, Any]:
         "freeze_date": FREEZE.isoformat(),
         "cloud_apps_listed": len(by_key),
         "checked": len(checked),
-        "stale_since_freeze": len(orphans),
-        "stale_paid": len(paid),
-        "stale_installs_total": sum(r["installs"] for r in orphans),
-        "descriptor_json_in_checked": sum(1 for r in checked if r.get("descriptor_json")),
+        "framework_counts": {f: sum(1 for r in checked if r.get("framework") == f)
+                              for f in ("forge", "connect-on-forge", "connect", "unknown")},
+        "connect_only": len(orphans),
+        "connect_only_paid": len(paid),
+        "connect_only_installs": sum(r["installs"] for r in orphans),
+        "connect_only_paid_installs": sum(r["installs"] for r in paid),
+        "stale_since_freeze": len(stale_rows),
         "errors": errors,
         "orphans": orphans,
         "all_checked": [{k: r.get(k) for k in ("key", "name", "installs", "release_date", "payment_model",
-                                                "descriptor_json", "products")} for r in checked],
+                                                "framework", "products")} for r in checked],
     }
 
 
@@ -147,12 +158,12 @@ def main(argv: list[str] | None = None) -> int:
     OUT.write_text("# Written by initiatives/scout/miners/atlassian_connect.py (LLM-free). Cloud apps whose latest\n"
                    "# release predates the 2026-03-31 Connect update freeze, ranked by installs.\n"
                    + yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=120), encoding="utf-8")
-    print(f"{doc['cloud_apps_listed']} cloud apps; checked {doc['checked']}; {doc['stale_since_freeze']} with no release "
-          f"since {doc['freeze_date']} ({doc['stale_paid']} paid, {doc['stale_installs_total']:,} installs); "
-          f"{doc['descriptor_json_in_checked']} point at a Connect descriptor")
-    for r in doc["orphans"][:40]:
-        print(f"  {r['installs']:>6}  {str(r.get('payment_model'))[:10]:10}  {r['release_date'][:10]}  "
-              f"{'D' if r.get('descriptor_json') else ' '}  {r['name'][:55]}  ({r['vendor'][:28]})")
+    print(f"{doc['cloud_apps_listed']} cloud apps; checked top {doc['checked']}: {doc['framework_counts']}; "
+          f"Connect-only {doc['connect_only']} ({doc['connect_only_installs']:,} installs), paid {doc['connect_only_paid']} "
+          f"({doc['connect_only_paid_installs']:,} installs)")
+    for r in doc["orphans"][:60]:
+        print(f"  {r['installs']:>6}  {str(r.get('payment_model'))[:10]:10}  {str(r.get('release_date'))[:10]}  "
+              f"{r['name'][:55]}  ({r['vendor'][:28]})")
     return 0
 
 
