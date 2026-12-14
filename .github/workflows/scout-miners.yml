@@ -11,7 +11,7 @@ on:
         description: "Which miners to run"
         type: choice
         default: all
-        options: [all, atlassian, rescue, shopify-probe, shopify-a, shopify-b]
+        options: [all, atlassian, rescue, shopify-probe, shopify-a, shopify-b, jetbrains-probe, jetbrains]
 
 permissions:
   contents: write  # commits miner data back to the repo
@@ -55,6 +55,12 @@ jobs:
         if: env.ONLY == 'shopify-b'
         timeout-minutes: 330
         run: python -m initiatives.scout.miners.shopify_apps --full --offset 8600 --max 9000 --delay 1.0
+      - name: JetBrains Marketplace probe
+        if: env.ONLY == 'jetbrains-probe'
+        run: python -m initiatives.scout.miners.jetbrains_paid --probe
+      - name: JetBrains paid plugins stranded on old IDE builds
+        if: env.ONLY == 'jetbrains'
+        run: python -m initiatives.scout.miners.jetbrains_paid
       - name: Commit miner data
         run: |
           git config user.name "triplem-scout-miners"
