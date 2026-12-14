@@ -12,7 +12,7 @@ Every 30 minutes (`.github/workflows/kalshi-sim.yml`), `collect.py`:
 2. credits the reward our quotes would have earned (Kalshi's formula, book held constant between snapshots,
    scaled down for fills),
 3. settles positions at the real results,
-4. reads fresh books for the 3,000 largest pools and posts new hypothetical quotes.
+4. reads fresh books for the 2,000 largest pools and posts new hypothetical quotes.
 
 Two strategies run side by side:
 
