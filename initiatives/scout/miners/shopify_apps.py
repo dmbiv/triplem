@@ -106,7 +106,7 @@ def parse_app(url: str, html: str) -> dict[str, Any]:
             row["rating"] = float(ar["ratingValue"]) if ar.get("ratingValue") else None
             row["reviews"] = int(str(ar.get("ratingCount") or ar.get("reviewCount") or 0).replace(",", "") or 0)
             author = d.get("author") or d.get("brand") or {}
-            row["developer"] = author.get("name") if isinstance(author, dict) else None
+            row["developer"] = author.get("name") if isinstance(author, dict) else (author or None)
             offers = d.get("offers") or {}
             if isinstance(offers, dict):
                 row["price_from"] = offers.get("price") or offers.get("lowPrice")
@@ -141,8 +141,13 @@ def main(argv: list[str] | None = None) -> int:
         for u in sample:
             st, html = fetch(u)
             rows.append({"status": st, **(parse_app(u, html) if html else {"url": u})})
-            if len(raw["pages"]) < 2 and html:
-                raw["pages"].append({"url": u, "jsonld": jsonld(html), "text_head": text_of(html)[:3000]})
+            if len(raw["pages"]) < 4 and html:
+                ctx = {}
+                for kw in ("Built for Shopify", "built-for-shopify", "Launched", "Pricing", "Developer", "gadget",
+                           "Reviews (", "reviews", "Rating", "Privacy policy", "Support"):
+                    hits = [m.start() for m in re.finditer(re.escape(kw), html)][:3]
+                    ctx[kw] = [html[max(0, h - 250): h + 250] for h in hits]
+                raw["pages"].append({"url": u, "jsonld": jsonld(html), "contexts": ctx, "len": len(html)})
             time.sleep(a.delay)
         RAW.write_text(json.dumps({**raw, "rows": rows}, indent=1)[:1_500_000], encoding="utf-8")
         for r in rows:
