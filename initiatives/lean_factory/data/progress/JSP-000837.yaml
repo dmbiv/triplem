@@ -1,0 +1,46 @@
+jsp: JSP-000837
+state: dropped
+history:
+- at: '2026-12-14T02:45:01Z'
+  from: new
+  to: dropped
+  note: A complete public Lean proof already exists. It proves f(n)/n → 1/4 (Cipollini, van Doorn and Aristotle;
+    plby/lean-proofs, also at Woett/Lean-files) and is linked from formal-conjectures erdos_1005.variants.constant.
+    Someone else already holds priority.
+screen:
+  erdos_confirmed: 1005
+  erdos_evidence: 'The catalog entry''s title (local Farey segments where numerators and denominators move the same
+    way) and its references [Ma42] Mayer, [Er43] Erdős and [vD25b] van Doorn arXiv:2509.00121 match the Erdős #1005
+    docstring and reference list in formal-conjectures FormalConjectures/ErdosProblems/1005.lean exactly. The solver
+    credit is also the same: "Cipollini and GPT-5.5" proved van Doorn''s conjecture f(n) = (1/4+o(1))n. The catalog
+    also cites [Ci26] arXiv:2606.29361, but that paper is about Erdős #865 (the 5/8 pairwise-sums problem), so I
+    read it as a stray citation. I could not open erdosproblems.com/1005 because the proxy refused the connection.'
+  solved: true
+  solution_source: 'Cipollini and GPT-5.5 proved f(n)/n → 1/4. This settles van Doorn''s conjecture from arXiv:2509.00121
+    (2025), which had shown (1/12-o(1))n ≤ f(n) ≤ n/4+O(1). formal-conjectures records the result as erdos_1005.variants.constant.
+    The catalog marks it solved, which is correct and complete: the problem asks whether c exists, and the answer
+    is yes, with c = 1/4. I did not track down a separate preprint number for the Cipollini/GPT-5.5 proof. The [Ci26]
+    arXiv:2606.29361 citation in the catalog is about #865.'
+  formal_proof_found: https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos1005.lean#L44
+  fc_theorems:
+  - Erdos1005.erdos_1005
+  - Erdos1005.erdos_1005.variants.constant
+  statement_fit: exact
+  statement_fit_notes: 'erdos_1005 asks for some c > 0 with f(n)/n → c, which is exactly the catalog question. The
+    variant states c = 1/4 and implies the main theorem. f is defined as the minimum, over all Farey pairs x<y of
+    order n that are oppositely ordered, of the number of Farey fractions strictly between them. That matches ''largest
+    f with similarly ordered pairs within distance f''. If you count index differences, the off-by-one convention
+    is irrelevant for the asymptotic statement. The existing Lean proof proves the variant: Tendsto (f n / n) →
+    1/4. It is credited "Formalization by Ricky Cipollini and Wouter van Doorn with Aristotle (Harmonic)" and contains
+    no sorry in the top-level file.'
+  difficulty: 4
+  est_lean_lines: 3000
+  mathlib_gaps:
+  - Farey sequence basics (neighbour property bc-ad=1, mediants) not in Mathlib
+  - Counting Farey fractions in short intervals with asymptotic error terms
+  recommendation: drop
+  reason: A complete public Lean proof already exists. It proves f(n)/n → 1/4 (Cipollini, van Doorn and Aristotle;
+    plby/lean-proofs, also at Woett/Lean-files) and is linked from formal-conjectures erdos_1005.variants.constant.
+    Someone else already holds priority.
+  run_id: r-20261214T024430-9dcbc6
+  at: '2026-12-14T02:45:01Z'

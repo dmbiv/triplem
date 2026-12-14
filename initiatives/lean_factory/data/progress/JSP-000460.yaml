@@ -1,0 +1,94 @@
+jsp: JSP-000460
+state: screened
+history:
+- at: '2026-12-14T02:44:28Z'
+  from: new
+  to: screened
+  note: 'This is a good target: no public formal proof exists, and erdos_570 states the problem exactly. It is a
+    hold, though, because the proof is very expensive. Four separate research arguments have to be formalised:
+
+    - the triangle case (GoKl94/Si91);
+
+    - the even-cycle case (EFRS93);
+
+    - k=5, which rests on '
+screen:
+  erdos_confirmed: 570
+  erdos_evidence: 'The catalog title asks whether the Ramsey number of a cycle against any graph is at most twice
+    the graph''s edge count plus a correction. That is R(C_k,H) ≤ 2m+⌊(k−1)/2⌋, the statement of Erdős #570. The
+    catalog''s five publications match the references in the formal-conjectures erdos_570 docstring, which uses
+    the same erdosproblems.com bibliography keys: [EFRS93] for even k, [GoKl94] and [Si91] for k=3, [Ja99] for k=5,
+    and [CFMPP26] for odd k≥7. arXiv:2601.10238 itself says the problem appears as Problem 570 in the Erdős database.
+    #568 (Ramsey size-linearity in general) and #569 (the best constant c_k) are different questions. I could not
+    load erdosproblems.com/570 directly (the proxy refused it); the match rests on the docstring, the shared keys
+    and the paper''s own reference.'
+  solved: true
+  solution_source: 'The result is assembled from four sources, split by k:
+
+    - k=3: Sidorenko, J. Graph Theory 1991, and independently Goddard–Kleitman, Discrete Math. 1994 (doi 10.1016/0012-365X(94)90158-9).
+    They prove R(K3,G) ≤ 2m+1, which matches the bound ⌊(3−1)/2⌋=1.
+
+    - Even k: Erdős–Faudree–Rousseau–Schelp, "Ramsey size linear graphs", Combin. Probab. Comput. 2 (1993) 389–399,
+    for m large.
+
+    - k=5: Jayawardene, PhD thesis, University of Memphis, 1999. It is unpublished and hard to obtain.
+
+    - Odd k≥7: Cambie, Freschi, Morawski, Petrova and Pokrovskiy, "Ramsey number of a cycle versus a graph of a
+    given size", arXiv:2601.10238, v1 15 Jan 2026, Theorem 3 (for e(H) large relative to k). Key tool: Lemma 6,
+    R(P_k,H) ≤ |H|+k(χ(H)−1).
+
+
+    The catalog and formal-conjectures marking of "solved" is correct, but only as this union of sources. The odd-k≥7
+    part is a 2026 preprint that I could not confirm has been refereed. I also could not read the full PDF, because
+    the proxy refused arxiv.org.'
+  formal_proof_found: null
+  fc_theorems:
+  - 'FormalConjectures/ErdosProblems/570.lean: erdos_570'
+  statement_fit: exact
+  statement_fit_notes: 'erdos_570 states the problem exactly as asked:
+
+    - for every k≥3, eventually in m (∀ᶠ m in atTop);
+
+    - for every finite simple graph H with no isolated vertices (every degree positive) and with edgeSet.ncard =
+    m;
+
+    - graphRamsey (cycleGraph k) H ≤ 2m + (k−1)/2, where natural-number division is the floor.
+
+
+    Mathlib''s cycleGraph k is C_k for k≥3. The quantifier over all types W in Type is a universe-level detail that
+    matches the informal statement. The statement leaves the eventual threshold free to depend on k, which is correct
+    because the even-k and odd-k≥7 results are only for large m. One check is still needed: confirm that formal-conjectures''
+    graphRamsey uses the convention "every 2-colouring/graph on N vertices contains G or its complement contains
+    H". That is the standard R(G,H).'
+  difficulty: 5
+  est_lean_lines: 15000
+  mathlib_gaps:
+  - Off-diagonal graph Ramsey number API (graphRamsey) and its basic monotonicity and lower-bound constructions,
+    beyond formal-conjectures' definitions
+  - 'Path and cycle extremal results: Erdős–Gallai, Bondy–Simonovits-type even-cycle bounds, long paths and cycles
+    in dense graphs, Pósa rotation-extension'
+  - The Ramsey bound R(P_k,H) ≤ |H|+k(χ(H)−1) (CFMPP26 Lemma 6) and Ramsey-goodness arguments for cycles
+  - Chromatic-number and degeneracy lemmas for graphs with m edges (χ ≤ O(√m), sparse-graph decompositions)
+  - Goddard–Kleitman/Sidorenko inductive argument for triangles versus m-edge graphs
+  - 'Jayawardene''s k=5 case: the source is an unpublished 1999 thesis, so the proof would have to be found or rebuilt'
+  - Formalising the EFRS93 even-cycle argument and the full CFMPP26 odd-cycle paper (many pages of case analysis
+    with explicit constants such as n ≥ (10k)^4)
+  recommendation: hold
+  reason: 'This is a good target: no public formal proof exists, and erdos_570 states the problem exactly. It is
+    a hold, though, because the proof is very expensive. Four separate research arguments have to be formalised:
+
+    - the triangle case (GoKl94/Si91);
+
+    - the even-cycle case (EFRS93);
+
+    - k=5, which rests on Jayawardene''s unpublished 1999 Memphis thesis and is the blocking piece;
+
+    - odd k≥7, from a 2026 research preprint (CFMPP26) whose Lemma 6 path-Ramsey bound and goodness case analysis
+    have no Mathlib base.
+
+
+    Realistically this is 10k+ lines of Ramsey and extremal-cycle theory. Revisit if a formal proof of k=5 or a
+    single unified proof for all k turns up, or if the factory builds a path/cycle extremal-graph library first.
+    The k=3 case alone (R(K3,G) ≤ 2m+1) is a feasible stepping stone, but it does not discharge the theorem.'
+  run_id: r-20261214T024342-eafdc0
+  at: '2026-12-14T02:44:28Z'
