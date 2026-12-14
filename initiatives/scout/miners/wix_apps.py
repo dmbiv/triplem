@@ -137,7 +137,12 @@ def main(argv=None) -> int:
                "category_app_links": sorted(set(re.findall(r'/app-market/web-solution/[a-z0-9-]+', cat)))[:30],
                "app_status": st_a, "app_len": len(page), "app_parsed": parse_app(sample[0], page) if page else None,
                "app_ldjson": re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', page, re.S)[:2],
-               "app_keys_seen": sorted(set(re.findall(r'"([a-zA-Z]{4,30})"\s*:', page)))[:300]}
+               "app_keys_seen": sorted(set(re.findall(r'"([a-zA-Z]{4,30})"\s*:', page)))[:300],
+               "app_escaped_keys": sorted(set(re.findall(r'\\"([a-zA-Z]{4,30})\\"\s*:', page)))[:300],
+               "contexts": {kw: [page[max(0, i - 300): i + 300] for i in [m.start() for m in re.finditer(re.escape(kw), page)][:2]]
+                            for kw in ("reviews", "rating", "__INITIAL", "window.__", "teaser", "pricing", "installs",
+                                       "applicationCategory", "appId", "_api/", "graphql")},
+               "script_srcs": re.findall(r'<script[^>]+src="([^"]+)"', page)[:40]}
         (DATA / "wix_probe.json").write_text(json.dumps(out, indent=1)[:600000])
         print(json.dumps({k: v for k, v in out.items() if k not in ("app_keys_seen", "app_ldjson")}, indent=1)[:4000])
         return 0
