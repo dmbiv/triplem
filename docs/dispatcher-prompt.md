@@ -117,6 +117,13 @@ Danny sends every offer himself; never send, register or sign anything. Each run
   into the next follow-up batch.
 - Vendor replies reach Claude only when Danny pastes them in chat; do nothing about deals on your own.
 
+### Shopify rescue (initiatives/shopify_rescue/README.md)
+
+Never send, register or sign anything. When initiatives/shopify_rescue/data/removed.yaml has paid apps with
+`first_missing` newer than the last offer batch (see outputs/shopify_rescue/), draft one offer per developer with
+the Connect rescue tools (same terms; never claim why an app left the store), build the send page, and create one
+Your Move task to send the batch. At most one batch a week.
+
 The Lean factory is killed (2026-12-14): every target already had someone else's proof. Do nothing for it.
 
 ## 6. Commit, push, and hand off

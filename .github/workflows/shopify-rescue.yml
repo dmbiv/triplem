@@ -1,0 +1,39 @@
+# Shopify rescue: weekly sitemap diff to catch paid apps leaving the App Store (LLM-free, about 5 minutes).
+name: shopify-rescue
+
+on:
+  schedule:
+    - cron: "23 14 2 1 *"    # Jan 2, the day after the token delisting
+    - cron: "23 14 * * 1"    # every Monday
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: triplem-shopify-rescue
+  cancel-in-progress: false
+
+jobs:
+  diff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pyyaml
+      - run: python -m initiatives.shopify_rescue.diff --add-new 200
+      - name: Commit
+        run: |
+          git config user.name "triplem-shopify-rescue"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add initiatives/shopify_rescue/data/
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "shopify-rescue: diff $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4; do
+            if git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            sleep $((i * 5))
+          done
+          exit 1

@@ -102,3 +102,12 @@ up to $1M lifetime), and run them with agents. Full pipeline: initiatives/connec
 5. Run: agents answer support, ship fixes and watch Marketplace sales; kill any app whose revenue does not
    cover its upkeep.
 
+## Phase 8 — Shopify rescue (from 2026-12-14; Danny said Go)
+
+1. Baseline crawl of every App Store listing (done Dec 14, `scout-miners` shopify-a/shopify-b).
+2. `shopify-rescue` workflow: sitemap diff on Jan 2 and every Monday; paid apps that leave the store go to
+   initiatives/shopify_rescue/data/removed.yaml with their developer's public support contact.
+3. Offers through the Connect rescue send page, one batch a week while removals last.
+4. Migration playbooks for agents: expiring offline tokens, theme app extensions, Gadget re-platforming.
+5. Deals signed by Danny or a parent; Shopify Partner Support moves the app.
+

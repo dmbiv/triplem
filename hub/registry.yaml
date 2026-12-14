@@ -25,6 +25,16 @@ initiatives:
     model_roles: [researcher, builder]
     kill_date: 2027-02-08   # keep if at least one app is transferred or two owners are negotiating
 
+  - id: shopify_rescue
+    name: Rescue Shopify apps that miss the Q1 2027 deadlines (take over or co-migrate)
+    rank: 1
+    status: building
+    owner: both   # agents crawl, diff, draft and migrate; Danny sends offers and signs
+    schedule: shopify-rescue workflow (Jan 2, then Mondays); dispatcher drafts offers when removed.yaml grows
+    notes: Danny said Go in chat 2026-12-14. Opportunity initiatives/scout/data/opportunities.yaml#rescue-shopify-apps-that-miss-the-q1-2027-deadlines-take-ove. Baseline crawl of all 17,145 listings ran Dec 14. Pipeline in initiatives/shopify_rescue/README.md.
+    model_roles: [researcher, builder]
+    kill_date: 2027-04-15   # keep if at least one app is transferred or three owners are negotiating
+
   - id: regen_factory
     name: NIH ReGen drug-repurposing evidence packages (cardiovascular)
     rank: 1
