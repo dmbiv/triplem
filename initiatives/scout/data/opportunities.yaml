@@ -371,7 +371,8 @@ opportunities:
     below the reference price). Snapshots where either side is short of Target Size pay nobody. Payouts of $1 or more are
     credited daily, and an SSN must be on file above IRS reporting thresholds.
   payment_evidence: Kalshi's help article and CFTC filings (program amended effective 2026-10-28) describe the payouts. Polymarket's
-    own Daily Rewards paid $306,055 a day across 18,171 markets on 2026-10-11, so maker programs do pay at scale.
+    own Daily Rewards paid $306,055 a day across 18,171 markets on 2026-10-11, so maker programs do pay at scale. Polymarket
+    US opened public APIs and permissionless, user-sponsored liquidity rewards in 2026 (DeFi Rate).
   est_annual_usd_low: 10000
   est_annual_usd_high: 400000
   est_reasoning: The measured pool is about $37M a year. A static upper bound for one entrant is $45K a day, but it ignores
@@ -381,7 +382,9 @@ opportunities:
     summary: 'Contested where the money is: the top 25 of 381 series hold half the pool, and the biggest (Rotten Tomatoes,
       $10.5K a day) trade at a median 1-cent spread. Open at the edges: 515 programs had a short side, 105 YouTube-views programs
       ($1.5K a day) were all short, and the formula has no spread limit on Kalshi. Kalshi''s own designated market makers
-      are barred from these rewards.'
+      are barred from these rewards. Most of the pool sits in quiet markets: 3,697 programs (67%), carrying $54K a day, had
+      zero contracts traded in the prior 24 hours. In those, resting quotes rarely fill, so the cost is capital lock-up and
+      queue position rather than adverse selection.'
     competitor_count: null
     oldest_competitor: null
     verdict: contested
@@ -412,6 +415,7 @@ opportunities:
   - https://0xinsider.com/learn/liquidity-rewards
   - https://fiftycentdollars.substack.com/p/kalshis-new-liquidity-incentives
   - initiatives/scout/data/kalshi_incentives.yaml
+  - https://defirate.com/news/polymarket-launches-public-api-unlocks-permissionless-liquidity/
   scores:
     money: 5
     evidence: 3
@@ -745,6 +749,28 @@ rejected:
     revenue share. Parked until there is capital.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-14T21:32:06Z'
+- name: PJM/ERCOT virtual bidding (power-market trading)
+  reason: 'Forecasting edge exists, but PJM''s revised minimum capitalization applies from 2026-12-31: more than $2M tangible
+    net worth for non-FTR participants, or equivalent restricted collateral. Out of reach.'
+  run_id: chat-2026-12-14-new-categories
+  at: '2026-12-14T22:21:12Z'
+- name: UMA optimistic-oracle proposing and disputing for Polymarket
+  reason: Since UMIP-189 (Aug 2025), proposals on most new markets are limited to a UMA whitelist. A proposer posts a $750
+    bond for a $2-5 reward, Polymarket's own bots propose within minutes of close, and one wrong proposal costs about 150
+    right ones.
+  run_id: chat-2026-12-14-new-categories
+  at: '2026-12-14T22:21:12Z'
+- name: Shopify apps for CPSC eFiling certificates (mandatory 2026-07-08)
+  reason: Shopify added native CPSC eFiling product disclosures, carriers and brokers file the data, and the Product Registry
+    is a free CPSC tool. No app gap.
+  run_id: chat-2026-12-14-new-categories
+  at: '2026-12-14T22:21:12Z'
+- name: OSC (Ontario) whistleblower awards from SEDAR+ analysis
+  reason: Viable but small. Policy 15-601 counts critical analysis of public data, and awards are 5-15% of sanctions over
+    C$1M (up to C$5M), but the program paid C$9.33M to 11 whistleblowers in its first seven years, and only after cases close.
+    Fold into the tip pipeline when it starts; not a standalone initiative.
+  run_id: chat-2026-12-14-new-categories
+  at: '2026-12-14T22:21:12Z'
 angles_last_used:
   615633d1fc: '2026-12-14T11:48:34Z'
   c443e6aa80: '2026-12-14T17:50:42Z'
