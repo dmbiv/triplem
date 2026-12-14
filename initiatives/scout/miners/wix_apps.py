@@ -96,6 +96,31 @@ def find_keys(obj, keys, path="", hits=None, depth=0):
 def parse_app(url: str, page: str) -> dict:
     row = {"url": url, "slug": url.rstrip("/").rsplit("/", 1)[-1]}
     stt = page_state(page)
+    for q in (stt.get("__REACT_QUERY_STATE__") or {}).get("queries", []):
+        key = (q.get("queryKey") or [""])[0]
+        data = (q.get("state") or {}).get("data") or {}
+        if isinstance(key, str) and key.startswith("app-page-") and isinstance(data, dict) and data.get("app"):
+            app = data["app"]
+            rev = app.get("reviews") or {}
+            comp = app.get("company") or {}
+            pr = app.get("pricing") or {}
+            plans = pr.get("plans") or pr.get("pricingPlans") or []
+            row.update({"id": app.get("id"), "name": app.get("name"), "teaser": app.get("shortDescription"),
+                        "reviews": rev.get("totalCount"), "rating": rev.get("averageRating"),
+                        "developer": comp.get("name"), "developer_site": comp.get("website"),
+                        "developer_slug": comp.get("slug"),
+                        "premium_required": ((app.get("installation") or {}).get("requirements") or {}).get("premiumSite"),
+                        "built_in": (app.get("installation") or {}).get("isBuiltIn"),
+                        "pricing_keys": sorted(pr.keys())[:12],
+                        "pricing_type": pr.get("type") or pr.get("pricingType") or pr.get("label"),
+                        "free_plan": pr.get("isFreePlanAvailable") or pr.get("freePlanAvailable"),
+                        "trial_days": pr.get("trialDays") or pr.get("freeTrialDays"),
+                        "plans": len(plans) if isinstance(plans, list) else None,
+                        "categories": [c.get("slug") if isinstance(c, dict) else c
+                                       for c in (app.get("categories") or app.get("subCategories") or [])][:6],
+                        "made_by_wix": (comp.get("slug") or "").lower() in ("wix", "wix-com") or
+                                       (comp.get("name") or "").lower().startswith("wix")})
+            return row
     want = {"averageRating", "totalReviews", "reviewsCount", "totalCount", "rating", "name", "appName",
             "companyName", "developerName", "pricingType", "type", "installs", "totalInstalls", "category",
             "slug", "teaser", "isWixApp", "freeTrialDays", "price", "currency", "publishedDate", "createdDate"}
