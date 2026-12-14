@@ -44,8 +44,18 @@ ASYNC_RE = re.compile(r"function asyncLoad\(\)\s*\{.*?var urls\s*=\s*(\[.*?\]);"
 SECOND_LEVEL = {"co", "com", "net", "org", "gov", "edu", "ac", "or", "ne", "go"}
 
 
+# Shared hosting and CDN domains: many unrelated apps sit under them, so the full host identifies the app.
+GENERIC = {"amazonaws.com", "cloudfront.net", "b-cdn.net", "azureedge.net", "googleapis.com", "shopify.com",
+           "myshopify.com", "herokuapp.com", "vercel.app", "netlify.app", "fly.dev", "onrender.com",
+           "firebaseapp.com", "web.app", "appspot.com", "workers.dev", "pages.dev", "gadget.app",
+           "digitaloceanspaces.com", "jsdelivr.net", "unpkg.com", "cloudwaysapps.com", "azurewebsites.net",
+           "github.io", "ngrok.app", "railway.app", "render.com", "glitch.me", "replit.app"}
+
+
 def registered(host: str) -> str:
     parts = [p for p in host.lower().strip(".").split(".") if p]
+    if len(parts) >= 2 and ".".join(parts[-2:]) in GENERIC:
+        return ".".join(parts)
     if len(parts) >= 3 and len(parts[-1]) == 2 and parts[-2] in SECOND_LEVEL:
         return ".".join(parts[-3:])
     return ".".join(parts[-2:])
@@ -218,8 +228,10 @@ def summarize() -> int:
                       "pricing": a.get("pricing"), "reviews": a.get("reviews"), "gadget": a.get("gadget")}
                      for a in apps[:4]],
         })
+    gadget_hosts = sorted(h for h in per_host if h.endswith(".gadget.app"))
     doc = {"generated": datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z"),
            "scanned": stats.get("scanned", 0), "reached": stats.get("reached", 0),
+           "gadget_script_hosts": {h: per_host[h] for h in gadget_hosts},
            "shopify_stores": len(seen_shops),
            "stores_with_script_tags": sum(1 for s in stores if s.get("script_hosts")),
            "script_domains": len(per_domain), "matched_to_app_listing": sum(1 for r in rows if r["apps"]),
