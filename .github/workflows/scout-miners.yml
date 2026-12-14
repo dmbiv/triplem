@@ -11,7 +11,7 @@ on:
         description: "Which miners to run"
         type: choice
         default: all
-        options: [all, atlassian, rescue, shopify-probe, shopify-a, shopify-b, jetbrains-probe, jetbrains]
+        options: [all, atlassian, rescue, shopify-probe, shopify-a, shopify-b, jetbrains-probe, jetbrains, kalshi]
 
 permissions:
   contents: write  # commits miner data back to the repo
@@ -61,6 +61,10 @@ jobs:
       - name: JetBrains paid plugins stranded on old IDE builds
         if: env.ONLY == 'jetbrains'
         run: python -m initiatives.scout.miners.jetbrains_paid
+      - name: Kalshi maker incentives (public market data only; read-only)
+        if: env.ONLY == 'kalshi'
+        timeout-minutes: 90
+        run: python -m initiatives.scout.miners.kalshi_incentives
       - name: Commit miner data
         run: |
           git config user.name "triplem-scout-miners"
