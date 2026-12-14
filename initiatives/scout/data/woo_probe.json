@@ -1,0 +1,53 @@
+{
+ "product_urls": 1617,
+ "sample": [
+  "https://woocommerce.com/products/abandoned-cart-pro/",
+  "https://woocommerce.com/products/abandoned-cart-recovery-with-dynamic-coupons-for-woocommerce/",
+  "https://woocommerce.com/products/abandoned-cart-recovery/",
+  "https://woocommerce.com/products/abandoned-cart/",
+  "https://woocommerce.com/products/accessibility-checker/",
+  "https://woocommerce.com/products/account-funds/",
+  "https://woocommerce.com/products/aco-checkout-field-editor-and-manager-pro/",
+  "https://woocommerce.com/products/aco-pdf-invoices-and-packing-slips-for-woocommerce-pro/",
+  "https://woocommerce.com/products/acs-automatic-shipping-calculation/",
+  "https://woocommerce.com/products/acs-courier-voucher-for-woocommerce/",
+  "https://woocommerce.com/products/add-featured-videos-in-product-gallery/",
+  "https://woocommerce.com/products/add-multiple-variations-to-cart/",
+  "https://woocommerce.com/products/add-on-for-woocommerce-points-and-rewards/",
+  "https://woocommerce.com/products/add-on-image-mapper/",
+  "https://woocommerce.com/products/add-to-cart-custom-redirect/",
+  "https://woocommerce.com/products/added-to-cart-popup/",
+  "https://woocommerce.com/products/addify-smart-instagram-feed/",
+  "https://woocommerce.com/products/additional-terms-pro/",
+  "https://woocommerce.com/products/additional-variation-images-gallery/",
+  "https://woocommerce.com/products/address-autocomplete-for-woocommerce/"
+ ],
+ "status": 200,
+ "parsed": {
+  "url": "https://woocommerce.com/products/abandoned-cart-pro/",
+  "slug": "abandoned-cart-pro",
+  "breadcrumbs": [
+   "Marketplace",
+   "WooCommerce extensions",
+   "Conversion",
+   "Recovering orders",
+   "Abandoned Cart Pro"
+  ],
+  "name": "Abandoned Cart Pro",
+  "rating": null,
+  "reviews": 0,
+  "price": 279.0,
+  "vendor": "Tyche Softwares",
+  "last_updated": null,
+  "version": null,
+  "free": false,
+  "categories": [
+   "themes",
+   "woocommerce-extensions",
+   "woocommerce-extensions/conversion",
+   "woocommerce-extensions/conversion/recovering-orders",
+   "woocommerce-extensions/developed-by-woo"
+  ]
+ },
+ "head": "<!DOCTYPE html>\n<html lang=\"en-US\" itemscope=\"itemscope\" itemtype=\"http://schema.org/WebPage\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"theme-color\" content=\"#6108ce\"/>\n<link rel=\"profile\" href=\"http://gmpg.org/xfn/11\">\n<link rel=\"pingback\" href=\"https://woocommerce.com/xmlrpc.php\">\n\t\t<link rel=\"preconnect\" href=\"https://www.googletagmanager.com\">\n\t\t<link rel=\"preconnect\" href=\"https://www.google-analytics.com\">\n\t\t<link rel=\"stylesheet\" href=\"https://woocommerce.com/wp-content/themes/woo/fonts/font-awesome/css/core.min.css?v=7.2\" />\n<link rel=\"stylesheet\" href=\"https://woocommerce.com/wp-content/themes/woo/fonts/font-awesome/css/extra.min.css?v=7.2\" media=\"print\" onload=\"this.media='all'\" />\n<noscript><link rel=\"stylesheet\" href=\"https://woocommerce.com/wp-content/themes/woo/fonts/font-awesome/css/extra.min.css?v=7.2\" /></noscript>\n<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />\n<script data-logged-in=\"false\">\n/**\n * Remembers which chat the visitor used last, `piper` (Qualified) or `support`\n * (our support chat), so only one of them shows at a time. See\n * docs/qualified-chat-coordination.md.\n *\n * Printed inline at the top of <head>, before GTM loads Qualified and before\n * our support chat reopens, so Piper's events are caught from the first\n * interaction and each page starts in the right state. Qualified has no getter\n * for its own state, so this is the source of truth across page loads. It is\n * kept in localStorage for the visit (30 minutes since the last page), like\n * Qualified's own state, which follows the visitor across tabs.\n *\n * On PiperX, `setChatIsVisible` closes and opens Piper's panel rather than\n * hiding it, and its launcher always stays. While support is active we close\n * the panel and hide Piper's container with CSS, as Qualified recommends; the\n * conversation survives. Afterwards only the CSS is removed: reopening the\n * panel would push Piper on visitors who closed it or never used it. Hidden,\n * Piper can't be used, so her events then come from Piper reopening herself\n * (she does on each page after a conversation) and don't count.\n * While Piper is active, support forgets it was left open, so it doesn't\n * reopen over Piper.\n *\n * Piper's launcher sits where our support button does, so our button hides\n * while she shows; the header's support link remains. Qualified decides when\n * she shows (after a conversation she follows the visitor, but not always),\n * so we look at her container. On a page after she was used, our button\n * waits a few seconds for her before showing.\n */\n( function () {\n\tconst STORAGE_KEY = 'wccom-active-chat-agent';\n\tconst VISIT_MS = 30 * 60 * 1000;\n\tconst CHANGE_EVENT = 'wccom-active-chat-agent-change';\n\tconst AGENTS = [ 'piper', 'support' ];\n\tconst PIPER_ENGAGED_EVENTS = [\n\t\t'messengerOpened',\n\t\t'callStarted',\n\t\t'meetingOffered',\n\t];\n\tconst PIPER_RELEASED_EVENTS = [ 'messengerClosed', 'callEnded' ];\n\tconst HIDE_PIPER_STYLE_ID = 'wccom-hide-piper';\n\tconst PIPER_HOST_ID = 'qualified-multimodal-host';\n\t// Smaller boxes in Piper's container are screen reader text.\n\tconst PIPER_MIN_SIZE = 24;\n\t// How long our button waits for Piper on a page after she was used. She\n\t// showed about 4.5s after navigation on production.\n\tconst PIPER_WAIT_MS = 8000;\n\t// Piper is measured at most this often, letting her animations settle.\n\tconst PIPER_SETTLE_MS = 300;\n\t// What support reopens from: LAST_OPENED_LOCALSTORAGE_KEY in\n\t// `sticky-chat-box.js` and LOGGED_OUT_HELP_CENTER_OPEN_KEY in\n\t// `help-center.js`. This file is inlined, so it can't import them.\n\tconst AI_CHAT_OPEN_KEY = 'wccom-sticky-chatbox-last-opened';\n\tconst HELP_CENTER_OPEN_KEY =\n\t\t'logged_out_help_center_preferences_help_center_open';\n\tconst SUPPORT_LEFT_OPEN_KEYS = [ AI_CHAT_OPEN_KEY, HELP_CENTER_OPEN_KEY ];\n\tconst isLoggedIn = 'true' === document.currentScript?.dataset.loggedIn;\n\n\t// Qualified'"
+}
