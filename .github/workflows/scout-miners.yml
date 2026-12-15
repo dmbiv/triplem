@@ -124,7 +124,7 @@ jobs:
       - name: CFTC exchange incentive filings
         if: env.ONLY == 'cftc'
         timeout-minutes: 20
-        run: python -m initiatives.scout.miners.cftc_incentives --pages 12
+        run: python -m initiatives.scout.miners.cftc_incentives --pages 40
       - name: Commit miner data
         if: always()  # keep checkpointed partial data when a long crawl times out
         run: |
