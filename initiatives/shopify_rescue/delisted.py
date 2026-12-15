@@ -36,35 +36,98 @@ NOT_APPS = {"partners", "categories", "collections", "stories", "search", "sitem
             "recommendations", "compare", "built-for-shopify", "shopify", "app-store", "apps"}
 
 
-def cdx_pages(params: dict[str, Any]) -> int:
-    st, body = sa.fetch(CDX + "?" + urllib.parse.urlencode({**params, "showNumPages": "true"}))
+def cdx_rows(url: str, start: str, end: str, limit: int = 50) -> list[list[str]]:
+    """Captures of one exact URL in [start, end] (single-URL CDX queries are fast; prefix scans time out)."""
+    q = {"url": url, "from": start, "to": end, "output": "json", "fl": "original,timestamp,statuscode",
+         "filter": "statuscode:200", "limit": str(limit)}
+    st, body = sa.fetch(CDX + "?" + urllib.parse.urlencode(q))
     try:
-        return int(body.strip()) if st == 200 else 0
+        rows = json.loads(body) if st == 200 and body.strip() else []
     except ValueError:
-        return 0
+        return []
+    return [r for r in rows[1:]] if rows and rows[0] and rows[0][0] == "original" else rows
 
 
-def archived_handles(start: str = "20261001", end: str = "20261119") -> dict[str, str]:
-    """handle -> latest archived timestamp (status 200) between start and end."""
-    base = {"url": "apps.shopify.com/", "matchType": "prefix", "from": start, "to": end, "output": "json",
-            "fl": "original,timestamp,statuscode", "filter": "statuscode:200", "collapse": "urlkey"}
-    pages = max(1, cdx_pages(base))
-    out: dict[str, str] = {}
-    for page in range(pages):
-        st, body = sa.fetch(CDX + "?" + urllib.parse.urlencode({**base, "page": page}))
-        if st != 200 or not body.strip():
-            time.sleep(5)
-            continue
-        try:
-            rows = json.loads(body)
-        except ValueError:
-            continue
-        for row in rows[1:] if rows and rows[0] and rows[0][0] == "original" else rows:
-            m = HANDLE.match(row[0])
-            if m and m.group(1) not in NOT_APPS:
-                out[m.group(1)] = max(out.get(m.group(1), ""), row[1])
-        time.sleep(1.5)
+def handles_from(xml: str) -> set[str]:
+    out = set()
+    for loc in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", xml):
+        m = HANDLE.match(loc.split("?")[0].rstrip("/"))
+        if m and m.group(1) not in NOT_APPS:
+            out.add(m.group(1))
     return out
+
+
+def sitemap_handles(start: str, end: str) -> tuple[set[str], dict[str, Any]]:
+    """Handles listed in archived copies of the App Store sitemap (index and children) inside the window."""
+    info: dict[str, Any] = {"index_captures": 0, "children": 0, "children_archived": 0}
+    caps = cdx_rows("apps.shopify.com/sitemap.xml", start, end)
+    info["index_captures"] = len(caps)
+    if not caps:
+        return set(), info
+    ts = caps[-1][1]
+    st, xml = sa.fetch(f"https://web.archive.org/web/{ts}id_/https://apps.shopify.com/sitemap.xml")
+    children = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", xml) if "<sitemapindex" in xml else []
+    info["children"] = len(children)
+    handles = handles_from(xml) if "<urlset" in xml else set()
+    for child in children:
+        rows = cdx_rows(child, start, end, limit=5)
+        if not rows:
+            continue
+        info["children_archived"] += 1
+        st2, cx = sa.fetch(f"https://web.archive.org/web/{rows[-1][1]}id_/{child}")
+        if child.endswith(".gz") and cx:
+            pass  # fetch() already decompresses .gz bodies
+        handles |= handles_from(cx)
+        time.sleep(1.0)
+    return handles, info
+
+
+def commoncrawl_handles(start: str, end: str) -> tuple[set[str], dict[str, Any]]:
+    """Handles of app pages in Common Crawl crawls that ran inside the window (documented index API)."""
+    info: dict[str, Any] = {"crawls": []}
+    st, body = sa.fetch("https://index.commoncrawl.org/collinfo.json")
+    try:
+        crawls = json.loads(body) if st == 200 else []
+    except ValueError:
+        crawls = []
+    out: set[str] = set()
+    for c in crawls[:4]:  # newest first; the window only needs the last few
+        cid, api = c.get("id"), c.get("cdx-api")
+        if not cid or not api:
+            continue
+        q = {"url": "apps.shopify.com/*", "output": "json", "fl": "url,timestamp,status"}
+        st, n = sa.fetch(api + "?" + urllib.parse.urlencode({**q, "showNumPages": "true"}))
+        try:
+            pages = int(json.loads(n).get("pages", 1)) if st == 200 else 0
+        except (ValueError, AttributeError):
+            pages = 0
+        got = 0
+        for page in range(min(pages, 60)):
+            st, txt = sa.fetch(api + "?" + urllib.parse.urlencode({**q, "page": page}))
+            for line in txt.splitlines() if st == 200 else []:
+                try:
+                    r = json.loads(line)
+                except ValueError:
+                    continue
+                if str(r.get("status")) != "200" or not (start <= str(r.get("timestamp", ""))[:8] <= end):
+                    continue
+                m = HANDLE.match(str(r.get("url", "")).split("?")[0].rstrip("/"))
+                if m and m.group(1) not in NOT_APPS:
+                    out.add(m.group(1))
+                    got += 1
+            time.sleep(1.0)
+        info["crawls"].append({"id": cid, "pages": pages, "app_rows_in_window": got})
+    return out, info
+
+
+def archived_handles(start: str = "20261001", end: str = "20261119") -> tuple[dict[str, str], dict[str, Any]]:
+    """handle -> source tag; union of archived sitemaps and Common Crawl captures inside the window."""
+    sm, sm_info = sitemap_handles(start, end)
+    cc, cc_info = commoncrawl_handles(start, end)
+    out = {h: "sitemap" for h in sm}
+    for h in cc:
+        out.setdefault(h, "commoncrawl")
+    return out, {"sitemap": sm_info, "commoncrawl": cc_info, "from_sitemap": len(sm), "from_commoncrawl": len(cc)}
 
 
 def probe() -> int:
@@ -92,7 +155,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--max", type=int, default=4000)
     p.add_argument("--delay", type=float, default=1.2)
     a = p.parse_args(argv)
-    archived = archived_handles()
+    archived, sources = archived_handles()
+    print(json.dumps(sources), flush=True)
     baseline = {x.get("handle") for x in load_apps()}
     missing = sorted(h for h in archived if h not in baseline)
     print(f"archived app pages Oct 1-Nov 19: {len(archived)}; in Dec 14 crawl: {len(baseline)}; "
@@ -102,11 +166,14 @@ def main(argv: list[str] | None = None) -> int:
     for h in missing[: a.max]:
         live_url = f"{sa.BASE}/{h}"
         live_status, live_html = sa.fetch(live_url) if rp.can_fetch(sa.UA, live_url) else (None, "")
-        snap = f"https://web.archive.org/web/{archived[h]}id_/{live_url}"
-        st, html = sa.fetch(snap)
+        caps = cdx_rows(f"apps.shopify.com/{h}", "20260801", "20261119", limit=20)
+        st, html = (0, "")
+        if caps:
+            st, html = sa.fetch(f"https://web.archive.org/web/{caps[-1][1]}id_/{live_url}")
         unavailable = bool(re.search(r"not (currently )?available|no longer available", live_html or "", re.I))
         rec: dict[str, Any] = {"handle": h, "live_status": live_status, "live_says_unavailable": unavailable,
-                               "archived_at": archived[h], "archived_status": st}
+                               "found_via": archived[h], "archived_at": caps[-1][1] if caps else None,
+                               "archived_status": st}
         if html:
             rec.update({k: v for k, v in sa.parse_app(live_url, html).items() if k not in ("url",)})
             rec.update(parse_pointers(html))
@@ -116,7 +183,7 @@ def main(argv: list[str] | None = None) -> int:
     paid.sort(key=lambda r: -(r.get("reviews") or 0))
     out = {"generated": datetime.now(UTC).isoformat(timespec="seconds"),
            "window": "archived 2026-10-01..2026-11-19, missing from the 2026-12-14 crawl",
-           "archived_handles": len(archived), "missing": len(missing), "checked": len(rows),
+           "archived_handles": len(archived), "sources": sources, "missing": len(missing), "checked": len(rows),
            "paid_with_reviews": sum(1 for r in paid if (r.get("reviews") or 0) > 0),
            "note": "Missing also includes ordinary churn (apps removed for other reasons); "
                    "live_status 404 = page gone.",

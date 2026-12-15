@@ -12,6 +12,10 @@ on:
         type: choice
         default: all
         options: [all, atlassian, rescue, shopify-probe, shopify-a, shopify-b, jetbrains-probe, jetbrains, kalshi, wix-probe, wix, shopify-themes, shopify-theme-facets, woo-probe, woo, shopify-cats-probe, shopify-cats, polyus-probe, polyus, wporg, forecastex, atlassian-search, appstore, cftc-probe, cftc, railway, gemini, gemini-probe, shopify-atrisk, shopify-delisted, shopify-delisted-probe]
+      max:
+        description: "Item cap for miners that take one (shopify-delisted: pages to check; 0 = counts only)"
+        type: string
+        default: "0"
 
 permissions:
   contents: write  # commits miner data back to the repo
@@ -70,7 +74,7 @@ jobs:
       - name: Shopify apps delisted since mid-November (archived listings vs the Dec 14 crawl)
         if: env.ONLY == 'shopify-delisted'
         timeout-minutes: 150
-        run: python -m initiatives.shopify_rescue.delisted --max 4000 --delay 1.0
+        run: python -m initiatives.shopify_rescue.delisted --max ${{ github.event.inputs.max || 0 }} --delay 1.0
       - name: Archive CDX probe for the delisted finder
         if: env.ONLY == 'shopify-delisted-probe'
         timeout-minutes: 10
