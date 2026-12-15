@@ -20,3 +20,11 @@ def test_parse_pointers_keeps_developer_privacy_page_and_partner_page():
 def test_parse_pointers_ignores_shopify_footer_link():
     p = parse_pointers('<a href="https://www.shopify.com/legal/privacy">Privacy policy</a>')
     assert p["privacy_url"] is None
+
+
+def test_latest_review_ignores_launch_date_and_takes_newest():
+    from initiatives.shopify_rescue.contacts import latest_review
+    html = ("<dt>Launched</dt><dd>Launched March 3, 2021</dd> <h2>Reviews (12)</h2> "
+            "<div>June 2, 2025</div><div>November 30, 2024</div><div>March 3, 2021</div>")
+    assert latest_review(html) == "2025-06-02"
+    assert latest_review("<p>no reviews here</p>") is None

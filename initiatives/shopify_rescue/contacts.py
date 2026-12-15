@@ -39,6 +39,31 @@ def _href_before(html: str, label: str) -> str | None:
     return None
 
 
+MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+
+
+def latest_review(html: str) -> str | None:
+    """Newest review date shown on the listing (a lower bound on recent merchant activity), ISO date or None."""
+    i = html.find("Reviews (")
+    if i < 0:
+        i = html.find("reviews")
+    if i < 0:
+        return None
+    seg = html[i:]
+    launched = re.search(r"Launched\s+(" + MONTHS + r") \d{1,2}, \d{4}", html)
+    skip = launched.group(0).split("Launched")[-1].strip() if launched else None
+    dates = []
+    for m in re.finditer(r"\b(" + MONTHS + r") (\d{1,2}), (\d{4})\b", seg):
+        txt = m.group(0)
+        if txt == skip:
+            continue
+        try:
+            dates.append(datetime.strptime(txt, "%B %d, %Y").date())
+        except ValueError:
+            continue
+    return max(dates).isoformat() if dates else None
+
+
 def parse_pointers(html: str) -> dict[str, Any]:
     partner = re.search(r'href="(https://apps\.shopify\.com/partners/[a-z0-9-]+)', html)
     support = re.search(r"App support provided by\s+(.+?)\.?\s*</p>", html, re.S)
@@ -47,6 +72,7 @@ def parse_pointers(html: str) -> dict[str, Any]:
         "website": _href_before(html, "Website") or _href_before(html, "Developer website"),
         "partner_url": partner.group(1) if partner else None,
         "support_by": re.sub(r"\s+", " ", unescape(support.group(1))).strip() if support else None,
+        "latest_review": latest_review(html),
     }
 
 
@@ -80,12 +106,41 @@ def save(rows: dict[str, dict[str, Any]], total: int, final: bool) -> None:
     tmp.replace(OUT)
 
 
+def at_risk_pass(delay: float) -> int:
+    """Re-read only the at-risk apps (data/at_risk.yaml) for pointers and newest review date -> at_risk_activity.yaml."""
+    import yaml
+
+    base = Path(__file__).resolve().parent / "data"
+    ar = yaml.safe_load((base / "at_risk.yaml").read_text())
+    rp, _, _ = sa.robots()
+    out = []
+    for row in ar.get("at_risk", []):
+        url = row["url"]
+        if not rp.can_fetch(sa.UA, url):
+            continue
+        status, html = sa.fetch(url)
+        rec = {"app": row["app"], "developer": row["developer"], "sampled_stores": row["sampled_stores"],
+               "match": row["match"], "status": status}
+        if html:
+            rec.update(parse_pointers(html))
+        out.append(rec)
+        time.sleep(delay)
+    (base / "at_risk_activity.yaml").write_text(yaml.safe_dump(
+        {"generated": datetime.now(UTC).isoformat(timespec="seconds"), "apps": out}, sort_keys=False, width=140))
+    stale = [r for r in out if r.get("latest_review") and r["latest_review"] < "2026-01-01"]
+    print(f"at-risk apps read: {len(out)}; newest review before 2026: {len(stale)}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser()
+    p.add_argument("--at-risk", action="store_true", help="only the at-risk list, to a separate file")
     p.add_argument("--min-reviews", type=int, default=1)
     p.add_argument("--minutes", type=float, default=300)
     p.add_argument("--delay", type=float, default=1.0)
     a = p.parse_args(argv)
+    if a.at_risk:
+        return at_risk_pass(a.delay)
     todo = targets(a.min_reviews)
     rows = load_done()
     print(f"paid apps with >= {a.min_reviews} reviews: {len(todo)}; already done: {len(rows)}", flush=True)
