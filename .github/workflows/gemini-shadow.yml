@@ -1,0 +1,37 @@
+# Gemini Predictions: score a small two-sided quote against the real books every 3 hours (read-only, LLM-free).
+name: gemini-shadow
+
+on:
+  schedule:
+    - cron: "41 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: triplem-gemini-shadow
+  cancel-in-progress: false
+
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pyyaml websockets
+      - name: Score a 100-contract two-sided quote on every calm reward event
+        run: python -m initiatives.kalshi_lip.gemini_books
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "triplem-gemini-shadow"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add initiatives/kalshi_lip/data/gemini_books.yaml initiatives/kalshi_lip/data/gemini_books_history.jsonl
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "gemini-shadow: $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          exit 1

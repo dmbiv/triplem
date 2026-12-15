@@ -191,3 +191,16 @@ def test_gemini_static_skips_short_crypto_and_sports_and_funds_best_first():
     assert estimate(calm, 100, 100)["gross_usd_per_day"] == 50 + 50 * 100 / 1000
     first = budget_curve(calm, (100,))[0]
     assert first["events_quoted"] == 1 and first["gross_usd_per_day"] == 50
+
+
+def test_gemini_books_scores_join_best_and_shares_pool_across_contracts():
+    from initiatives.kalshi_lip.gemini_books import contract_scores, event_plan
+    cfg = {"min_spread_floor": "0.001", "spread_penalty_exponent": "2", "max_spread_cents": 10}
+    sc = contract_scores({"bids": [["0.40", "300"]], "asks": [["0.44", "300"]]}, cfg)
+    assert sc["mid"] == 0.42 and sc["bid"] == 0.40 and sc["ask"] == 0.44
+    assert abs(sc["ours"] / sc["others"] - 100 / 300) < 1e-9          # same distance, a third of the size
+    empty = contract_scores({"bids": [], "asks": []}, cfg, last=0.9)
+    assert empty["others"] == 0 and empty["bid"] == 0.89
+    plan = event_plan(50.0, [{"symbol": "A", **sc}, {"symbol": "B", **empty}])
+    assert plan[0]["contract"] == "B"                                   # the empty book is taken first
+    assert abs(plan[0]["share"] - 2e6 / (2e6 + 1.5e6)) < 1e-3           # A's makers still share the event pool
