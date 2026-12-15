@@ -215,17 +215,36 @@ def main(argv=None) -> int:
             app_urls += [ROOT + p for p in re.findall(r'/app-market/web-solution/[a-z0-9-]+', cat)]
             time.sleep(a.delay)
         app_urls = sorted(set(app_urls))
-    rows = []
+    out = DATA / "wix_apps.json.gz"
+    rows, done = [], set()
+    if out.exists():  # resume a crawl that timed out
+        try:
+            with gzip.open(out, "rt") as f:
+                prev = json.load(f)
+            if not prev.get("complete"):
+                rows = [r for r in prev.get("rows", []) if r.get("name")]
+                done = {r["url"] for r in rows}
+        except (OSError, ValueError):
+            rows = []
+
+    def save(complete: bool) -> None:
+        doc = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "apps_listed": len(app_urls),
+               "complete": complete, "rows": rows}
+        tmp = out.with_suffix(".tmp")
+        with gzip.open(tmp, "wt") as f:
+            json.dump(doc, f)
+        tmp.replace(out)
+
     for i, u in enumerate(app_urls[: a.max]):
+        if u in done:
+            continue
         st_a, page = fetch(u)
         rows.append(parse_app(u, page) if page else {"url": u, "status": st_a})
         time.sleep(a.delay)
         if i % 200 == 0:
             print(f"  {i}/{len(app_urls)}", flush=True)
-    doc = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "apps_listed": len(app_urls),
-           "rows": rows}
-    with gzip.open(DATA / "wix_apps.json.gz", "wt") as f:
-        json.dump(doc, f)
+            save(False)
+    save(True)
     rev = sorted((r.get("reviews") or 0) for r in rows if isinstance(r.get("reviews"), int))
     print(f"parsed {len(rows)} Wix app pages; with reviews: {len(rev)}; median reviews {rev[len(rev)//2] if rev else None}")
     return 0
