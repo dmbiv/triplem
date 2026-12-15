@@ -178,3 +178,16 @@ def test_series_category_unknown_is_blank(monkeypatch):
     st = {}
     assert c.series_category(st, "KXFOO") == ""
     assert st["series_cat"]["KXFOO"] == ""
+
+
+def test_gemini_static_skips_short_crypto_and_sports_and_funds_best_first():
+    from initiatives.kalshi_lip.static_gemini import budget_curve, calm_events, estimate
+    ev = [{"daily_pool": 500, "makers": 0, "category": "Bitcoin", "recurring_minutes": 5},
+          {"daily_pool": 50, "makers": 0, "category": "International", "recurring_minutes": None},
+          {"daily_pool": 50, "makers": 9, "category": "Presidential", "recurring_minutes": None},
+          {"daily_pool": 50, "makers": 1, "category": "Pro Football", "recurring_minutes": None}]
+    calm = calm_events(ev)
+    assert [e["category"] for e in calm] == ["International", "Presidential"]
+    assert estimate(calm, 100, 100)["gross_usd_per_day"] == 50 + 50 * 100 / 1000
+    first = budget_curve(calm, (100,))[0]
+    assert first["events_quoted"] == 1 and first["gross_usd_per_day"] == 50

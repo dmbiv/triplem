@@ -22,11 +22,11 @@ angles:
     lists or trackers of apps that have not migrated. Report each as an example with its source."
   - "Liquidity subsidies (Danny said Go 2026-12-14; simulate-only until there is capital): exchange programs that pay
     individuals for resting orders or market making with public parameters. Live examples, which do not count as
-    new - Kalshi's Liquidity Incentive Program (initiatives/kalshi_lip) and ForecastEx's (2026-12-05 to 2027-12-31).
+    new - Kalshi's Liquidity Incentive Program (initiatives/kalshi_lip), ForecastEx's (2026-12-05 to 2027-12-31) and Gemini Predictions' (two-sided, to 2027-10-31; pools and maker counts from the public API, miner `gemini`).
     Start from the LLM-free daily pull: initiatives/scout/data/cftc_incentives.yaml (every incentive-type rule filing,
     newest first, with first_seen) and initiatives/scout/data/cftc_docs/ (full filing text for every non-institutional
     exchange). Read the filings first seen since the last scan. Checked and closed on 2026-12-15, not new: Polymarket US
-    non-sports (max spread), Gemini (two-sided within a max spread), Ludlow (solo activation price), JuiceX and ElectronX
+    non-sports (max spread), Ludlow (solo activation price), JuiceX and ElectronX
     (enrolled or selected market makers), Kalshi sports-prop combo legs (filled maker volume on sports props). For each
     new one, report who is eligible (natural persons? US? FCM customers? approval needed?), whether scoring counts
     contracts or dollars, any price or spread limits, pool sizes, whether a public API lists the programs and books,

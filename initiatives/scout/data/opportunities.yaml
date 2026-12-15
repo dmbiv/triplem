@@ -350,7 +350,7 @@ opportunities:
     via: chat:2026-12-14T16:40Z
   sim_median_year_one: 31784
 - id: kalshi-and-polymarket-us-liquidity-rewards-quote-long-tail-event-markets
-  name: Get paid to quote prediction markets (Kalshi liquidity rewards; ForecastEx for 2027)
+  name: Get paid to quote prediction markets (Kalshi liquidity rewards; Gemini and ForecastEx for 2027)
   one_liner: US prediction exchanges are paying for liquidity. Kalshi's public API listed 5,526 live liquidity programs on 2026-12-14 worth $102K a day
     (about $37M a year at that rate), each paying a fixed pool to whoever keeps the best 1,000-contract quote on both sides. 515 of them ($10.5K a day)
     had a side nobody filled, and 335 of the 337 rechecked were still unfilled 25 minutes later. Agents write a fair-value model per series from its public
@@ -377,9 +377,12 @@ opportunities:
     Worth running only if Kalshi''s program lapses, and only if IBKR passes the rewards to its customers. Capital bootstrap (measured from CFTC filings
     2026-12-15): regulated venues run one-per-person welcome campaigns for natural persons, e.g. OG.com Markets ''Trade $25, Get $50'' and Polymarket US
     deposit/trade campaigns (capped at $25,000 per person per campaign, terms posted 24h before each campaign). Only the actual account holder can take
-    them. Third 2027 venue (checked 2026-12-15): Gemini Predictions pays daily pools of $10-$10,000 per pool through 2027-10-31, scored every minute, but
-    only on two-sided quotes of at least 100 contracts per side with the maker''s own bid-ask within $0.10, so each contract quoted ties up about $0.90-0.99
-    and the long-shot trick does not carry over. Worth a static estimate only if Kalshi''s program lapses.'
+    them. Gemini Predictions, measured 2026-12-15 (initiatives/kalshi_lip/data/static_gemini.yaml): 91 events carry $4,900/day of pools through 2027-10-31,
+    and Gemini publishes each event''s qualifying-maker count. Half the money ($2,385/day) sits on 5-60 minute crypto price markets with zero makers, which
+    are latency traps and are skipped. The other 52 non-sports events (political, international, commodity closes, movie scores) carry $2,180/day with a
+    median of 3-4 makers. Gemini pays only two-sided quotes (100+ contracts per side, own bid-ask within $0.10), so each market ties up about $95. If other
+    makers quote 300 contracts at the same distance from the mid: $100 -> ~$50/day, $500 -> ~$100/day, $1,000 -> ~$160/day, $2,500 -> ~$260/day, $5,000
+    -> ~$300/day, gross before fills. A second venue that outlives Kalshi''s 2027-01-01 terms.'
   crowding:
     summary: 'Contested where the money is: the top 25 of 381 series hold half the pool, and the biggest (Rotten Tomatoes, $10.5K a day) trade at a median
       1-cent spread. Open at the edges: 515 programs had a short side, 105 YouTube-views programs ($1.5K a day) were all short, and the formula has no spread
@@ -409,13 +412,14 @@ opportunities:
   - the cheap side fills when someone buys the near-certain side; each fill can cost the whole collateral on that market
   - 'Polymarket US does not carry over: 154 of its 213 programs are sports, and the non-sports ones mostly have a 4.5-5.5c max spread with 10-15k targets,
     which excludes long-shot markets (static check 2026-12-15: about $2 a period). Kalshi only for now.'
-  - 'the window may close: CFTC staff letter 26-23 (Aug 2026) pushed exchanges to stop rewarding non-bona-fide quoting, and Gemini Titan now pays only two-sided
-    quotes within a max spread of the same account. Kalshi''s terms (effective 2026-10-28) still have no price or spread limits, but the program expires
-    2027-01-01 and could be renewed with such rules; Kalshi can also revoke rewards it sees as abusive.'
   - ForecastEx pays FCM customers only if the FCM has arranged to pass rewards through; it is not yet confirmed that Interactive Brokers has. CFTC staff
     stayed an exchange incentive program for the first time on 2026-11-25 (OG.com), citing letter 26-23.
   - 'Ohio: the 6th Circuit (2026-09-25) let Ohio enforce its gambling law against Kalshi''s sports contracts, so an Ohio account should skip sports markets
     (about 7% of the pool). That also rules out Kalshi''s new sports-prop combo-legs program, which pays leg makers 10.25x the combo fees.'
+  - 'the window may close: CFTC staff letter 26-23 (Aug 2026) pushed exchanges to stop rewarding non-bona-fide quoting. Kalshi''s terms (effective 2026-10-28)
+    still have no price or spread limits but expire 2027-01-01 and could be renewed with such rules; Kalshi can also revoke rewards it sees as abusive.'
+  - 'Gemini''s two-sided rule means real fill risk: a 100-contract quote can lose up to about $90 if a taker with news lifts it, so only calm markets are
+    quoted and the shares above assume others do not quote tighter.'
   first_step: 'Two-week shadow run, read-only on public data: hourly book and trade snapshots, fair-value models for Rotten Tomatoes, PortWatch chokepoints,
     CPI and YouTube views, and a simulated quoting P&L.'
   sources:
@@ -430,6 +434,7 @@ opportunities:
   - https://www.cftc.gov/filings/orgrules/rules12092667473.pdf
   - https://forecastex.com/data
   - https://developer.gemini.com/prediction-markets/liquidity-rewards-program
+  - https://developer.gemini.com/rest-api/prediction-markets/rewards/list-liquidity-rewards-events
   scores:
     money: 5
     evidence: 3
