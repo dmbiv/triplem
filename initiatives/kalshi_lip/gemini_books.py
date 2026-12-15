@@ -165,6 +165,24 @@ def event_plan(pool: float, scored: list[dict]) -> list[dict]:
     return steps
 
 
+def averaged_curve(min_runs: int = 4) -> list[dict] | None:
+    """Mean $/day per capital level across the logged runs (None until there are min_runs of them)."""
+    if not HIST.exists():
+        return None
+    runs = [json.loads(x) for x in HIST.read_text().splitlines() if x.strip()]
+    runs = [r for r in runs if r.get("by_capital") and r.get("events_scored")]
+    if len(runs) < min_runs:
+        return None
+    caps = [c["capital_usd"] for c in runs[-1]["by_capital"]]
+    out = []
+    for cap in caps:
+        vals = [next((c["usd_per_day"] for c in r["by_capital"] if c["capital_usd"] == cap), None) for r in runs]
+        vals = [v for v in vals if v is not None]
+        out.append({"capital_usd": cap, "usd_per_day": round(sum(vals) / len(vals), 2), "runs": len(vals),
+                    "min": min(vals), "max": max(vals)})
+    return out
+
+
 def main() -> int:
     st, cfg = g.get("/liquidity-rewards/config")
     events, _ = g.list_events()
@@ -236,7 +254,12 @@ def main() -> int:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(yaml.safe_dump(out, sort_keys=False, width=140, allow_unicode=True))
     with HIST.open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps({"at": now, "events_scored": len(rows), "books": len(books), "by_capital": curve}) + "\n")
+        fh.write(json.dumps({"at": now, "events_scored": len(rows), "books": len(books), "by_capital": curve,
+                             "tape_trades": out["tape_trades"]}) + "\n")
+    avg = averaged_curve()
+    if avg:
+        out["by_capital_averaged"] = avg
+        OUT.write_text(yaml.safe_dump(out, sort_keys=False, width=140, allow_unicode=True))
     print(f"events {len(rows)} scored; books {len(books)}/{len(symbols)}; curve {curve}")
     return 0
 

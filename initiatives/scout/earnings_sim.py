@@ -350,8 +350,15 @@ def gemini_model():
     pts = [(0.0, 0.0)] + [(float(b["capital_usd"]), float(b["gross_usd_per_day"])) for b in st.get("by_capital_others_300") or []]
     pts += [(float(x["capital_usd"]), float(x["gross_usd_per_day"])) for x in st.get("scenarios") or []
             if x.get("others_per_side") == 300 and x.get("size_per_side", 0) > 100]
+    source = "static (others assumed at 300 contracts)"
+    bp = ROOT / "initiatives/kalshi_lip/data/gemini_books.yaml"
+    books = (yaml.safe_load(bp.read_text()) or {}) if bp.exists() else {}
+    if books.get("by_capital_averaged"):  # measured books, averaged over at least 4 runs, replace the guess
+        pts = [(0.0, 0.0)] + [(float(c["capital_usd"]), float(c["usd_per_day"])) for c in books["by_capital_averaged"]]
+        source = f"book-based, mean of {books['by_capital_averaged'][0]['runs']} runs"
     pts = sorted(set(pts))
-    meta = {"curve": pts, "program_daily_pool": st.get("program_total_daily_pool"), "calm": st.get("calm_non_sports")}
+    meta = {"curve": pts, "source": source, "program_daily_pool": st.get("program_total_daily_pool"),
+            "calm": st.get("calm_non_sports")}
 
     def per_day(capital: float) -> float:
         for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
