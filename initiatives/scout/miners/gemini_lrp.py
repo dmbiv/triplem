@@ -136,6 +136,13 @@ def main() -> int:
                 "Makers = qualifying maker count reported by Gemini for the event.",
     }
     OUT.write_text(yaml.safe_dump(out, sort_keys=False, width=140, allow_unicode=True))
+    calm = [r for r in non if not (r.get("recurring_minutes") and r["recurring_minutes"] <= 60)]
+    makers = sorted(r["makers"] for r in calm)
+    with (DATA / "gemini_lrp_history.jsonl").open("a", encoding="utf-8") as fh:  # one line per run: crowding trend
+        fh.write(json.dumps({"at": out["generated"], "events": len(rows), "daily_pool": out["all"]["daily_pool_total"],
+                             "calm_events": len(calm), "calm_pool": round(sum(r["daily_pool"] for r in calm), 2),
+                             "calm_median_makers": makers[len(makers) // 2] if makers else None,
+                             "calm_pool_0_makers": round(sum(r["daily_pool"] for r in calm if r["makers"] == 0), 2)}) + "\n")
     print(f"config {st_cfg}; events {len(rows)}; daily pools ${out['all']['daily_pool_total']:,.0f} "
           f"(non-sports ${out['non_sports']['daily_pool_total']:,.0f}); first page status {first and first['status']}")
     return 0
