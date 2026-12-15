@@ -30,7 +30,8 @@ FUNDED = ["klaviyo", "gorgias", "yotpo", "trustpilot", "attentive", "rebuy", "re
           "algolia", "nosto", "trusted shops", "growave", "junip", "reviews.io", "riskified", "intercom", "gelato",
           "zonos", "recart", "mulberry", "corso", "webkul", "charles", "angler", "sprii", "shipup", "salesfire",
           "shoppinggives", "zakeke", "octane", "hulkapps", "hulk apps", "channel corp", "common ninja",
-          "bluecore", "yottaa", "sailthru", "zeta", "mirasvit", "pushalert", "mageworx", "spurit"]
+          "bluecore", "yottaa", "sailthru", "zeta", "mirasvit", "pushalert", "mageworx", "spurit",
+          "activecampaign", "shiphero", "ecocart", "findify", "bloomreach"]
 
 
 def is_paid(pricing: str | None) -> bool:

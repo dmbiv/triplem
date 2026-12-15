@@ -111,6 +111,8 @@ def quiet_vendor_targets() -> list[dict[str, Any]]:
             continue
         if not r.get("privacy_url") or any(w in (r.get("developer") or "").lower() for w in FUNDED):
             continue
+        if (r.get("pricing") or "").strip().lower() in ("free", "free to install"):
+            continue  # no Shopify-billed plan, so nothing to share; any billing happens off Shopify
         dev = r.get("developer") or r["handle"]
         if dev not in best or (r.get("reviews") or 0) > (best[dev].get("reviews") or 0):
             best[dev] = r
