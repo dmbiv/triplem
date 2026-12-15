@@ -74,7 +74,13 @@ jobs:
       - name: Shopify apps delisted since mid-November (archived listings vs the Dec 14 crawl)
         if: env.ONLY == 'shopify-delisted'
         timeout-minutes: 150
-        run: python -m initiatives.shopify_rescue.delisted --max ${{ github.event.inputs.max || 0 }} --delay 1.0
+        run: |
+          python -m initiatives.shopify_rescue.delisted --max ${{ github.event.inputs.max || 0 }} --delay 1.0
+          if [ "${{ github.event.inputs.max || 0 }}" != "0" ]; then
+            python -m initiatives.shopify_rescue.offers --resolve
+            python -m initiatives.shopify_rescue.offers --date "$(date -u +%F)"
+            python -m initiatives.connect_rescue.send_page --date "$(date -u +%F)" --initiative shopify_rescue
+          fi
       - name: Archive CDX probe for the delisted finder
         if: env.ONLY == 'shopify-delisted-probe'
         timeout-minutes: 10
@@ -165,7 +171,7 @@ jobs:
         run: |
           git config user.name "triplem-scout-miners"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add initiatives/scout/data/ initiatives/connect_rescue/data/ initiatives/shopify_rescue/data/
+          git add initiatives/scout/data/ initiatives/connect_rescue/data/ initiatives/shopify_rescue/data/ outputs/shopify_rescue/
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "scout-miners ($ONLY): $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4; do
