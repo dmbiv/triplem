@@ -118,3 +118,12 @@ def test_quiet_vendor_targets(tmp_path, monkeypatch):
                                "comigration": {"waveletic_share_of_gross": 0.25, "months": 36}})
     assert "Alpha has 120 merchant reviews" in body and "If Alpha still needs" in body
     assert "broken" not in body.lower()
+
+
+def test_term_sheet_renders_both_options():
+    from initiatives.connect_rescue.term_sheet import render
+    offer = {"vendor": "Acme Apps", "apps": [{"name": "Acme Bundles: upsell"}]}
+    hand = render("shopify_rescue", offer, "handover", "Acme Apps Ltd", "2026-12-20")
+    assert "25% of the app's net revenue" in hand and "24 months" in hand and "Acme Bundles" in hand
+    co = render("connect_rescue", offer, "comigration", "Acme Apps Ltd", "2026-12-20")
+    assert "36 months" in co and "Forge" in co and "not binding" in co
