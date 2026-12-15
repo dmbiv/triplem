@@ -1,0 +1,22 @@
+from initiatives.shopify_rescue.contacts import parse_pointers
+
+HTML = """
+<h2 class="tw-text-heading-xl tw-mb-xl">     Support   </h2>   <div class="tw-flex">
+<p class="tw-text-body-sm tw-text-fg-secondary">       App support provided by Bytequest Softwares - 011BQ.     </p></div>
+<a class="x" href="https://apps.shopify.com/partners/bytequest-softwares">Bytequest</a>
+<a class="tw-group/link-component " href="https://www.011bq.com/privacy-policy/">             Privacy policy </a>
+<a class="footer" href="https://www.shopify.com/legal/privacy">     Privacy policy </a>
+"""
+
+
+def test_parse_pointers_keeps_developer_privacy_page_and_partner_page():
+    p = parse_pointers(HTML)
+    assert p["privacy_url"] == "https://www.011bq.com/privacy-policy/"
+    assert p["partner_url"] == "https://apps.shopify.com/partners/bytequest-softwares"
+    assert p["support_by"] == "Bytequest Softwares - 011BQ"
+    assert p["website"] is None
+
+
+def test_parse_pointers_ignores_shopify_footer_link():
+    p = parse_pointers('<a href="https://www.shopify.com/legal/privacy">Privacy policy</a>')
+    assert p["privacy_url"] is None
