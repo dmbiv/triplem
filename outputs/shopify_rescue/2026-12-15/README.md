@@ -1,6 +1,7 @@
 # Shopify rescue offers (prepared 2026-12-15)
 
-How to send: open `send.html`. Each card has the recipient, subject and full text, an "Open in Gmail" button with the
+How to send: open the send page, https://claude.ai/artifact/9sAJAesgTTLdvBPzMv2k8J (artifact slug
+47ca06d1-034b-4f63-881d-3da0b1b694eb; republish `send.html` there when batch 1 lands), or open `send.html`. Each card has the recipient, subject and full text, an "Open in Gmail" button with the
 draft filled in, a copy button, and a sent checkbox. Send from your own mail; nothing is sent automatically.
 
 - Batch 1: paid apps that left the App Store after mid-November (IP-allowlist delisting). Shopify uninstalls these
