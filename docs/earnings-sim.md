@@ -1,6 +1,6 @@
 # Year-one earnings simulation
 
-Generated 2026-12-15T01:28:29+00:00 from 20,000 simulated worlds (`python -m initiatives.scout.earnings_sim`).
+Generated 2026-12-15T04:57:14+00:00 from 20,000 simulated worlds (`python -m initiatives.scout.earnings_sim`).
 Dollars are Danny's cash in the first 12 months, after platform fees and partner shares.
 
 | Initiative | P10 | Median | P90 | Mean | Chance of $0 | Chance of $100K+ |
