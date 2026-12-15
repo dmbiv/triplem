@@ -78,7 +78,8 @@ ASSUME = {
         "sales_per_review": (20, 50),                # Impulse: ~63k live+historical stores (BuiltWith) / 1,307 reviews
         "cohort_age_months": 12,                     # census ids 4000-5000 (2025 to early 2026 launches)
         "price": 300,                                # census median paid price $320
-        "platform_fee": 0.15,                        # Theme Store revenue share since 2025-01-01
+        "platform_fee": 0.15,                        # developers keep 85% of theme sales; the $1M exemption is
+                                                     # apps-only (help.shopify.com/en/partners/how-to-earn, 2026-12-15)
     },
     "wix_apps": {
         "apps_built_year_one": (3, 6),               # small apps for thin jobs (size charts, options, tax, chat)
