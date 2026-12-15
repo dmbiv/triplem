@@ -1,425 +1,108 @@
-generated: '2026-12-14T23:56:41+00:00'
-simulated_hours: 1.2
-runs: 3
-trades_seen: 800000
+generated: '2026-12-15T00:07:29+00:00'
+simulated_hours: 0.0
+runs: 1
+trades_seen: 0
 method: 'Real Kalshi books every ~30 min, real trade prints for fills, real results for settlement. Our quotes sit behind
   all existing size at the same price. Rewards use Kalshi''s LIP formula with the book held constant between snapshots, scaled
   down for fills. Read-only: no orders.'
 strategies:
   fair:
-    rewards: 825.99
+    rewards: 0.0
     realized_pnl: 0.0
-    unrealized_pnl_at_mid: -246.42
-    net: 579.56
-    net_per_day: 12058.72
-    markets_quoted_now: 614
-    open_positions: 50
+    unrealized_pnl_at_mid: 0.0
+    net: 0.0
+    net_per_day: 0.0
+    markets_quoted_now: 604
+    open_positions: 0
     settled_markets: 0
-    avg_capital_in_use: 705198.64
-    capital_now: 590905.39
-    net_return_per_day_on_avg_capital: 0.0171
+    avg_capital_in_use: 0.0
+    capital_now: 575328.0
+    net_return_per_day_on_avg_capital: null
     by_capital_budget_ex_post:
       $2,500:
-        usd_per_day: 267.89
-        usd_per_year: 97780
+        usd_per_day: 0.0
+        usd_per_year: 0
       $5,000:
-        usd_per_day: 533.5
-        usd_per_year: 194728
+        usd_per_day: 0.0
+        usd_per_year: 0
       $10,000:
-        usd_per_day: 1064.13
-        usd_per_year: 388408
+        usd_per_day: 0.0
+        usd_per_year: 0
       $25,000:
-        usd_per_day: 2589.97
-        usd_per_year: 945337
+        usd_per_day: 0.0
+        usd_per_year: 0
       $50,000:
-        usd_per_day: 5014.0
-        usd_per_year: 1830111
+        usd_per_day: 0.0
+        usd_per_year: 0
       $100,000:
-        usd_per_day: 8351.56
-        usd_per_year: 3048321
-    top_series_by_net:
-    - series: KXHORMUZWEEKLY
-      net_per_day: 1395.64
-      avg_capital: 13972.57
-    - series: KXSUEZWEEKLY
-      net_per_day: 1187.96
-      avg_capital: 11906.95
-    - series: KXRT
-      net_per_day: 1155.76
-      avg_capital: 16775.42
-    - series: KXBABELMANDEBWEEKLY
-      net_per_day: 905.03
-      avg_capital: 10299.94
-    - series: KXHORMUZPEAK
-      net_per_day: 900.35
-      avg_capital: 10657.07
-    - series: KXHORMUZMAX
-      net_per_day: 897.46
-      avg_capital: 8447.07
-    - series: KXRAINNYE
-      net_per_day: 662.11
-      avg_capital: 45294.76
-    - series: KXOPENSOURCESHARE
-      net_per_day: 494.75
-      avg_capital: 17944.67
-    - series: KXEOWEEK
-      net_per_day: 400.0
-      avg_capital: 3840.0
-    - series: KXRAINCHRISTMAS
-      net_per_day: 357.95
-      avg_capital: 24847.74
-    - series: KXSOCCERTRANSFER
-      net_per_day: 319.33
-      avg_capital: 20013.54
-    - series: KXRIVNA
-      net_per_day: 280.08
-      avg_capital: 14077.68
-    - series: KXAPRPOTUS
-      net_per_day: 241.87
-      avg_capital: 3562.54
-    - series: KXTRUMPACT
-      net_per_day: 235.37
-      avg_capital: 2296.59
-    - series: KXPRECIPNIGHTSWEEKENDS
-      net_per_day: 225.83
-      avg_capital: 6538.0
-    - series: KXSNOWNYE
-      net_per_day: 220.91
-      avg_capital: 16566.46
-    - series: KXPRECIPDAYSWEEKDAYS
-      net_per_day: 203.96
-      avg_capital: 5198.84
-    - series: KXCOSTCC
-      net_per_day: 155.82
-      avg_capital: 11996.67
-    - series: KXSNOWCHRISTMAS
-      net_per_day: 141.51
-      avg_capital: 13666.19
-    - series: KXPANAMAWEEKLY
-      net_per_day: 136.87
-      avg_capital: 1266.82
-    - series: KXTRUMPNOMNUM
-      net_per_day: 135.37
-      avg_capital: 1323.05
-    - series: KXJEFFRIESVOTES
-      net_per_day: 131.25
-      avg_capital: 9680.0
-    - series: KXTRUTHSOCIAL
-      net_per_day: 125.97
-      avg_capital: 3196.72
-    - series: KXGPT
-      net_per_day: 117.75
-      avg_capital: 4873.54
-    - series: KXFASTARRAY
-      net_per_day: 115.84
-      avg_capital: 7253.79
-    worst_series_by_net:
-    - series: KXTEMUCC
-      net_per_day: 2.26
-      avg_capital: 343.05
-    - series: KXSTARSHIPDOCK
-      net_per_day: 4.5
-      avg_capital: 626.95
-    - series: KXGRAMBNA
-      net_per_day: 4.52
-      avg_capital: 633.41
-    - series: KXNERIVISITS
-      net_per_day: 4.91
-      avg_capital: 343.05
-    - series: KXCLAUDE
-      net_per_day: 6.33
-      avg_capital: 626.95
-    - series: KXSCOTUSPOWER
-      net_per_day: 7.08
-      avg_capital: 980.0
-    - series: KXAAAGASMAXM
-      net_per_day: 7.12
-      avg_capital: 980.0
-    - series: KXLUVA
-      net_per_day: 7.14
-      avg_capital: 970.0
-    - series: KXALKA
-      net_per_day: 7.14
-      avg_capital: 970.0
-    - series: KXKEYCONTRACT
-      net_per_day: 7.23
-      avg_capital: 970.0
+        usd_per_day: 0.0
+        usd_per_year: 0
+    top_series_by_net: []
+    worst_series_by_net: []
   wide:
-    rewards: 982.46
+    rewards: 0.0
     realized_pnl: 0.0
-    unrealized_pnl_at_mid: -246.42
-    net: 736.04
-    net_per_day: 15314.51
-    markets_quoted_now: 780
-    open_positions: 50
+    unrealized_pnl_at_mid: 0.0
+    net: 0.0
+    net_per_day: 0.0
+    markets_quoted_now: 772
+    open_positions: 0
     settled_markets: 0
-    avg_capital_in_use: 707427.3
-    capital_now: 592565.39
-    net_return_per_day_on_avg_capital: 0.02165
+    avg_capital_in_use: 0.0
+    capital_now: 577008.0
+    net_return_per_day_on_avg_capital: null
     by_capital_budget_ex_post:
       $2,500:
-        usd_per_day: 1384.89
-        usd_per_year: 505484
+        usd_per_day: 0.0
+        usd_per_year: 0
       $5,000:
-        usd_per_day: 1740.19
-        usd_per_year: 635168
+        usd_per_day: 0.0
+        usd_per_year: 0
       $10,000:
-        usd_per_day: 2406.44
-        usd_per_year: 878352
+        usd_per_day: 0.0
+        usd_per_year: 0
       $25,000:
-        usd_per_day: 4123.75
-        usd_per_year: 1505168
+        usd_per_day: 0.0
+        usd_per_year: 0
       $50,000:
-        usd_per_day: 6877.08
-        usd_per_year: 2510134
+        usd_per_day: 0.0
+        usd_per_year: 0
       $100,000:
-        usd_per_day: 11071.15
-        usd_per_year: 4040969
-    top_series_by_net:
-    - series: KXRT
-      net_per_day: 1905.76
-      avg_capital: 16925.42
-    - series: KXHORMUZWEEKLY
-      net_per_day: 1607.4
-      avg_capital: 14012.57
-    - series: KXSUEZWEEKLY
-      net_per_day: 1187.96
-      avg_capital: 11906.95
-    - series: KXHORMUZPEAK
-      net_per_day: 953.29
-      avg_capital: 10667.07
-    - series: KXBABELMANDEBWEEKLY
-      net_per_day: 923.75
-      avg_capital: 10303.47
-    - series: KXHORMUZMAX
-      net_per_day: 897.46
-      avg_capital: 8447.07
-    - series: KXRAINNYE
-      net_per_day: 662.11
-      avg_capital: 45294.76
-    - series: KXOPENSOURCESHARE
-      net_per_day: 614.89
-      avg_capital: 18061.13
-    - series: KXEOWEEK
-      net_per_day: 550.0
-      avg_capital: 3870.0
-    - series: KXRAINCHRISTMAS
-      net_per_day: 357.95
-      avg_capital: 24847.74
-    - series: KXSOCCERTRANSFER
-      net_per_day: 319.33
-      avg_capital: 20013.54
-    - series: KXRIVNA
-      net_per_day: 280.08
-      avg_capital: 14077.68
-    - series: KXAPRPOTUS
-      net_per_day: 241.87
-      avg_capital: 3562.54
-    - series: KXACTBLUETOP
-      net_per_day: 238.64
-      avg_capital: 1106.33
-    - series: KXTRUMPACT
-      net_per_day: 235.37
-      avg_capital: 2296.59
-    - series: KXPRECIPNIGHTSWEEKENDS
-      net_per_day: 225.83
-      avg_capital: 6538.0
-    - series: KXSNOWNYE
-      net_per_day: 220.91
-      avg_capital: 16566.46
-    - series: KXPRECIPDAYSWEEKDAYS
-      net_per_day: 203.96
-      avg_capital: 5198.84
-    - series: KXTRUMPNOMNUM
-      net_per_day: 185.37
-      avg_capital: 1333.05
-    - series: KXPANAMAWEEKLY
-      net_per_day: 174.32
-      avg_capital: 1273.9
-    - series: KXLLM1
-      net_per_day: 163.6
-      avg_capital: 3053.23
-    - series: KXCOSTCC
-      net_per_day: 155.82
-      avg_capital: 11996.67
-    - series: KXSNOWCHRISTMAS
-      net_per_day: 141.51
-      avg_capital: 13666.19
-    - series: KX30YMORTW
-      net_per_day: 140.27
-      avg_capital: 5752.87
-    - series: KXYTVIEWSW
-      net_per_day: 136.28
-      avg_capital: 1700.0
-    worst_series_by_net:
-    - series: KXTEMUCC
-      net_per_day: 2.26
-      avg_capital: 343.05
-    - series: KXSTARSHIPDOCK
-      net_per_day: 4.5
-      avg_capital: 626.95
-    - series: KXHEGSETHIMPEACH
-      net_per_day: 4.62
-      avg_capital: 6.46
-    - series: KXGRAMAOTY
-      net_per_day: 4.62
-      avg_capital: 6.46
-    - series: KXMUSICREPORT
-      net_per_day: 4.62
-      avg_capital: 6.46
-    - series: KXNEXTTEAMNFL
-      net_per_day: 4.62
-      avg_capital: 6.46
-    - series: KXNERIVISITS
-      net_per_day: 4.91
-      avg_capital: 343.05
-    - series: KXSCOTUSPOWER
-      net_per_day: 7.08
-      avg_capital: 980.0
-    - series: KXAAAGASMAXM
-      net_per_day: 7.12
-      avg_capital: 980.0
-    - series: KXLUVA
-      net_per_day: 7.14
-      avg_capital: 970.0
+        usd_per_day: 0.0
+        usd_per_year: 0
+    top_series_by_net: []
+    worst_series_by_net: []
   cheap:
-    rewards: 35.72
+    rewards: 0.0
     realized_pnl: 0.0
-    unrealized_pnl_at_mid: 0.09
-    net: 35.82
-    net_per_day: 745.2
-    markets_quoted_now: 164
-    open_positions: 2
+    unrealized_pnl_at_mid: 0.0
+    net: 0.0
+    net_per_day: 0.0
+    markets_quoted_now: 165
+    open_positions: 0
     settled_markets: 0
-    avg_capital_in_use: 1806.25
-    capital_now: 5117.26
-    net_return_per_day_on_avg_capital: 0.41257
+    avg_capital_in_use: 0.0
+    capital_now: 5067.0
+    net_return_per_day_on_avg_capital: null
     by_capital_budget_ex_post:
       $2,500:
-        usd_per_day: 743.3
-        usd_per_year: 271305
+        usd_per_day: 0.0
+        usd_per_year: 0
       $5,000:
-        usd_per_day: 743.3
-        usd_per_year: 271305
+        usd_per_day: 0.0
+        usd_per_year: 0
       $10,000:
-        usd_per_day: 743.3
-        usd_per_year: 271305
+        usd_per_day: 0.0
+        usd_per_year: 0
       $25,000:
-        usd_per_day: 743.3
-        usd_per_year: 271305
+        usd_per_day: 0.0
+        usd_per_year: 0
       $50,000:
-        usd_per_day: 743.3
-        usd_per_year: 271305
+        usd_per_day: 0.0
+        usd_per_year: 0
       $100,000:
-        usd_per_day: 743.3
-        usd_per_year: 271305
-    top_series_by_net:
-    - series: KXHORMUZPEAK
-      net_per_day: 97.03
-      avg_capital: 91.95
-    - series: KXHORMUZWEEKLY
-      net_per_day: 71.77
-      avg_capital: 60.12
-    - series: KXRT
-      net_per_day: 53.05
-      avg_capital: 24.76
-    - series: KXOPENSOURCESHARE
-      net_per_day: 47.42
-      avg_capital: 123.79
-    - series: KXYTVIEWSW
-      net_per_day: 39.13
-      avg_capital: 38.9
-    - series: KXPANAMAWEEKLY
-      net_per_day: 36.41
-      avg_capital: 17.68
-    - series: KXNYTAIMASSIVE
-      net_per_day: 33.69
-      avg_capital: 60.12
-    - series: KXBABELMANDEBWEEKLY
-      net_per_day: 18.72
-      avg_capital: 3.54
-    - series: KXSUEZWEEKLY
-      net_per_day: 18.7
-      avg_capital: 3.54
-    - series: KXAPRPOTUS
-      net_per_day: 17.68
-      avg_capital: 14.15
-    - series: KXKRCC
-      net_per_day: 17.68
-      avg_capital: 77.81
-    - series: KXLLM1
-      net_per_day: 15.32
-      avg_capital: 28.38
-    - series: KX30YMORTW
-      net_per_day: 12.89
-      avg_capital: 56.59
-    - series: KXZYNPOS
-      net_per_day: 12.82
-      avg_capital: 63.66
-    - series: KXCOSTCC
-      net_per_day: 12.65
-      avg_capital: 53.05
-    - series: KXHOUSEDEMLEADRUN
-      net_per_day: 10.1
-      avg_capital: 14.15
-    - series: KXRIDEARRAY
-      net_per_day: 10.1
-      avg_capital: 56.59
-    - series: KXAIAPPARRAY
-      net_per_day: 10.05
-      avg_capital: 49.51
-    - series: KXRIVNA
-      net_per_day: 9.95
-      avg_capital: 35.37
-    - series: KXTRUTHSOCIAL
-      net_per_day: 8.9
-      avg_capital: 17.68
-    - series: KXNBANEXTTEAM
-      net_per_day: 8.48
-      avg_capital: 49.51
-    - series: KXDGCC
-      net_per_day: 8.02
-      avg_capital: 38.9
-    - series: KXCLAUDEAPP
-      net_per_day: 7.58
-      avg_capital: 31.83
-    - series: KXSEPHORACC
-      net_per_day: 7.58
-      avg_capital: 42.44
-    - series: KXEBOLACOUNTRY
-      net_per_day: 7.53
-      avg_capital: 42.44
-    worst_series_by_net:
-    - series: KXWEEKSNUM1
-      net_per_day: 0.64
-      avg_capital: 3.54
-    - series: KXMCDCC
-      net_per_day: 2.24
-      avg_capital: 10.61
-    - series: KXTGTFT
-      net_per_day: 2.35
-      avg_capital: 17.68
-    - series: KXSCREWWORMCOUNT
-      net_per_day: 2.44
-      avg_capital: 17.68
-    - series: KXGEMINIAPP
-      net_per_day: 2.46
-      avg_capital: 17.68
-    - series: KXSGFT
-      net_per_day: 2.48
-      avg_capital: 7.07
-    - series: KXURBNCC
-      net_per_day: 2.53
-      avg_capital: 7.07
-    - series: KXUALCC
-      net_per_day: 2.53
-      avg_capital: 7.07
-    - series: KXHIMSCC
-      net_per_day: 2.53
-      avg_capital: 7.07
-    - series: KXTEMUCC
-      net_per_day: 2.53
-      avg_capital: 10.61
-notes:
-- 2026-12-14T23:27:11.209516+00:00 trade pull truncated at 400 pages
-- 2026-12-14T23:51:38.649825+00:00 trade pull truncated at 400 pages
+        usd_per_day: 0.0
+        usd_per_year: 0
+    top_series_by_net: []
+    worst_series_by_net: []
+notes: []
