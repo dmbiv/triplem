@@ -106,10 +106,31 @@ def warc_html(rec: dict[str, Any]) -> str:
     return parts[2].decode("utf-8", "replace") if len(parts) == 3 else ""
 
 
+CC_CACHE = Path(__file__).resolve().parent / "data" / "cc_app_records.json.gz"
+
+
+def cc_get(url: str, tries: int = 6) -> tuple[int, str]:
+    """Common Crawl's index throttles bursts (503): back off and retry patiently."""
+    st, body = 0, ""
+    for attempt in range(tries):
+        st, body = sa.fetch(url)
+        if st == 200:
+            return st, body
+        time.sleep(min(120, 15 * (attempt + 1)))
+    return st, body
+
+
 def commoncrawl_handles(start: str, end: str) -> tuple[set[str], dict[str, Any]]:
-    """Handles of app pages in Common Crawl crawls that ran inside the window (documented index API)."""
+    """Handles of app pages in Common Crawl crawls that ran inside the window (documented index API).
+    Results are cached in data/cc_app_records.json.gz so reruns do not hit the index again."""
+    import gzip
+
+    if CC_CACHE.exists():
+        cached = json.loads(gzip.decompress(CC_CACHE.read_bytes()))
+        RECORDS.update(cached["records"])
+        return set(cached["records"]), {"cached": True, **cached.get("info", {})}
     info: dict[str, Any] = {"crawls": []}
-    st, body = sa.fetch("https://index.commoncrawl.org/collinfo.json")
+    st, body = cc_get("https://index.commoncrawl.org/collinfo.json")
     try:
         crawls = json.loads(body) if st == 200 else []
     except ValueError:
@@ -120,14 +141,14 @@ def commoncrawl_handles(start: str, end: str) -> tuple[set[str], dict[str, Any]]
         if not cid or not api:
             continue
         q = {"url": "apps.shopify.com/*", "output": "json", "fl": "url,timestamp,status,filename,offset,length"}
-        st, n = sa.fetch(api + "?" + urllib.parse.urlencode({**q, "showNumPages": "true"}))
+        st, n = cc_get(api + "?" + urllib.parse.urlencode({**q, "showNumPages": "true"}))
         try:
             pages = int(json.loads(n).get("pages", 1)) if st == 200 else 0
         except (ValueError, AttributeError):
             pages = 0
         got = 0
         for page in range(min(pages, 60)):
-            st, txt = sa.fetch(api + "?" + urllib.parse.urlencode({**q, "page": page}))
+            st, txt = cc_get(api + "?" + urllib.parse.urlencode({**q, "page": page}))
             for line in txt.splitlines() if st == 200 else []:
                 try:
                     r = json.loads(line)
@@ -142,8 +163,11 @@ def commoncrawl_handles(start: str, end: str) -> tuple[set[str], dict[str, Any]]
                     if str(r.get("timestamp", "")) >= RECORDS.get(h, {}).get("timestamp", ""):
                         RECORDS[h] = {k: r.get(k) for k in ("timestamp", "filename", "offset", "length")}
                     got += 1
-            time.sleep(1.0)
+            time.sleep(3.0)
         info["crawls"].append({"id": cid, "pages": pages, "app_rows_in_window": got})
+        time.sleep(5.0)
+    if RECORDS:
+        CC_CACHE.write_bytes(gzip.compress(json.dumps({"records": RECORDS, "info": info}).encode()))
     return out, info
 
 
@@ -184,6 +208,9 @@ def main(argv: list[str] | None = None) -> int:
     a = p.parse_args(argv)
     archived, sources = archived_handles()
     print(json.dumps(sources), flush=True)
+    if not archived:
+        print("no archived handles (index unavailable?); keeping the previous output", flush=True)
+        return 1
     baseline = {x.get("handle") for x in load_apps()}
     missing = sorted(h for h in archived if h not in baseline)
     print(f"archived app pages Oct 1-Nov 19: {len(archived)}; in Dec 14 crawl: {len(baseline)}; "
