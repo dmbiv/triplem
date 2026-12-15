@@ -5,7 +5,7 @@ Every run (GitHub Actions, every 30 minutes):
 2. Credit the reward we would have earned over that interval (pool rate x our share x time resting).
 3. Settle positions in markets that have resolved, at the real result.
 4. Read fresh order books for the incentivized markets and post new hypothetical quotes (sim.plan_quote).
-Three strategies run side by side: 'cheap' (long-shot side only, a few cents of collateral per contract), 'fair' (never bid through the midpoint; skip empty sides) and 'wide'
+Four strategies run side by side: 'cheap' (long-shot side only, a few cents of collateral per contract), 'cheap_quiet' (the same, only in markets with at most 50 contracts traded in 24h, to cut fills), 'fair' (never bid through the midpoint; skip empty sides) and 'wide'
 (also fills empty sides at 1c, which Kalshi's formula pays for). Results: data/summary.yaml.
 
     python -m initiatives.kalshi_lip.collect            # one step
@@ -39,7 +39,8 @@ DELAY = 0.08
 MAX_BOOKS = 2000          # incentivized markets read per run (highest pool first); positions are always read
 MAX_TRADE_PAGES = 400     # 1000 trades a page (whole-exchange pull, fallback)
 MAX_PAGES_PER_TICKER = 30 # per quoted market
-STRATEGIES = ("fair", "wide", "cheap")
+STRATEGIES = ("fair", "wide", "cheap", "cheap_quiet")
+QUIET_MAX_24H = 50  # cheap_quiet: skip markets that traded more than this many contracts in the last 24h
 BUDGETS = [2500, 5000, 10000, 25000, 50000, 100000]
 
 
@@ -310,7 +311,11 @@ def step(st):
             if prev:
                 end = rescore(prev[0], yes, no, target)
                 adjust(st["books"][s], t, prev[1] * (end - prev[0].share) / 2)
-            q = plan_quote(yes, no, target, s)
+            if s == "cheap_quiet":
+                vol = num((live.get(t) or {}).get("volume_24h_fp") or (live.get(t) or {}).get("volume_24h"), 0)
+                q = plan_quote(yes, no, target, "cheap") if vol <= QUIET_MAX_24H else None
+            else:
+                q = plan_quote(yes, no, target, s)
             if q and q.share > 0:
                 st["quotes"][s][t] = asdict(q)
     # quotes whose market closed or dropped out: assume the share fell to zero by the end of the interval
