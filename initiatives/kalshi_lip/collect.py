@@ -97,6 +97,18 @@ def pos_of(d):
     return Position(**{k: v for k, v in (d or {}).items() if k in Position.__dataclass_fields__})
 
 
+def maker_rate(st: dict, series: str) -> float:
+    """0.0175 x the series' fee multiplier on series that charge maker fees, else 0 (cached in state)."""
+    fees = st.setdefault("series_fees", {})
+    if series not in fees:
+        d = get(f"/series/{urllib.parse.quote(series)}") or {}
+        sd = d.get("series") or d
+        ft = (sd.get("fee_type") or "").lower()
+        mult = num(sd.get("fee_multiplier"), 1.0) if sd.get("fee_multiplier") is not None else 1.0
+        fees[series] = 0.0175 * mult if "maker" in ft else 0.0
+    return fees[series]
+
+
 def rescore(q: Quote, yes, no, target: float) -> float:
     """Share our unchanged quote would have on a later book (others' orders moved; ours sits behind same-price size)."""
     sy, qy = side_share(yes, q.yes_price, q.size if q.yes_price is not None else 0, target)
@@ -246,7 +258,7 @@ def step(st):
             q = Quote(**qd)
             old = bk["positions"].get(t, {})
             pos = pos_of(old)
-            left_y, left_n = apply_fills(q, trades.get(t, []), pos)
+            left_y, left_n = apply_fills(q, trades.get(t, []), pos, maker_rate(st, t.split("-")[0]))
             if pos.fills:
                 bk["positions"][t] = {**asdict(pos), **({"mid": old["mid"]} if "mid" in old else {})}
             # reward: our slice x pool paid over the interval, scaled by how much of our size stayed resting

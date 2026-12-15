@@ -179,7 +179,14 @@ class Position:
         return self.yes_cost + self.no_cost
 
 
-def apply_fills(q: Quote, trades: list[dict], pos: Position) -> tuple[float, float]:
+def maker_fee(rate: float, qty: float, price: float) -> float:
+    """Kalshi maker fee on a fill: round up(rate x C x P x (1 - P)) to the cent; rate is 0 on most series."""
+    if rate <= 0 or qty <= 0:
+        return 0.0
+    return math.ceil(rate * qty * price * (1 - price) * 100 - 1e-9) / 100
+
+
+def apply_fills(q: Quote, trades: list[dict], pos: Position, fee_rate: float = 0.0) -> tuple[float, float]:
     """Fill our resting bids from real trade prints that would have reached them.
 
     A taker positioned for NO (taker_outcome_side == 'no') sells into YES bids at yes_price; a taker positioned
@@ -205,7 +212,7 @@ def apply_fills(q: Quote, trades: list[dict], pos: Position) -> tuple[float, flo
             if f > 0:
                 left_y -= f
                 pos.yes += f
-                pos.yes_cost += f * q.yes_price
+                pos.yes_cost += f * q.yes_price + maker_fee(fee_rate, f, q.yes_price)
                 pos.fills += 1
         elif t["taker"] == "yes" and left_n > 0:
             p = t["no_price"]
@@ -220,7 +227,7 @@ def apply_fills(q: Quote, trades: list[dict], pos: Position) -> tuple[float, flo
             if f > 0:
                 left_n -= f
                 pos.no += f
-                pos.no_cost += f * q.no_price
+                pos.no_cost += f * q.no_price + maker_fee(fee_rate, f, q.no_price)
                 pos.fills += 1
     return left_y, left_n
 

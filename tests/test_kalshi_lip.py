@@ -144,3 +144,13 @@ def test_collector_credits_average_of_start_and_end_share(monkeypatch, tmp_path)
     clock["now"] += 3600
     assert collect.step(st)
     assert abs(st["books"]["fair"]["rewards"] - 100 / 24 * 0.75) < 1e-6
+
+
+def test_maker_fee_rounds_up_and_lands_in_cost():
+    from initiatives.kalshi_lip import sim
+    assert sim.maker_fee(0.0, 1000, 0.5) == 0.0
+    assert sim.maker_fee(0.0175, 1000, 0.5) == 4.38  # 0.0175 x 1000 x 0.25 = 4.375 -> 4.38
+    q = sim.Quote(0.50, None, 0.0, 0.0, 1000, 1.0, "x")
+    pos = sim.Position()
+    sim.apply_fills(q, [{"count": 100, "yes_price": 0.49, "no_price": 0.51, "taker": "no", "t": 1}], pos, 0.0175)
+    assert pos.yes == 100 and abs(pos.yes_cost - (50.0 + 0.44)) < 1e-9  # 0.0175 x 100 x 0.25 = 0.4375 -> 0.44
