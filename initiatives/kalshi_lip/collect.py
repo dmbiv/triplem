@@ -43,7 +43,7 @@ MAX_TRADE_PAGES = 400     # 1000 trades a page (whole-exchange pull, fallback)
 MAX_PAGES_PER_TICKER = 30 # per quoted market
 STRATEGIES = ("fair", "wide", "cheap", "cheap_quiet", "cheap10")
 QUIET_MAX_24H = 50  # cheap_quiet: skip markets that traded more than this many contracts in the last 24h
-BUDGETS = [2500, 5000, 10000, 25000, 50000, 100000]
+BUDGETS = [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
 
 
 def log(*a):
