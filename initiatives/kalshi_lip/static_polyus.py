@@ -85,7 +85,8 @@ def market(book: dict, target: float, d: float, ms: float | None, tick: float, q
 
 
 def main() -> int:
-    raw = json.load(gzip.open(RAW, "rt"))
+    with gzip.open(RAW, "rt") as f:
+        raw = json.load(f)
     progs, books, mk = raw.get("programs") or [], raw.get("books") or {}, raw.get("markets") or {}
     rows = []
     for p in progs:

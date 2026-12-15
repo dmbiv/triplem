@@ -12,7 +12,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / "data"
@@ -128,13 +128,13 @@ def facets() -> int:
                 vals[key].append(val)
     census = yaml.safe_load((DATA / "shopify_themes.yaml").read_text()) if (DATA / "shopify_themes.yaml").exists() else {}
     by_slug = {r["theme"]: r for r in census.get("rows", [])}
-    out = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "filters": {}}
+    out = {"generated": datetime.now(UTC).isoformat(timespec="seconds"), "filters": {}}
     for key, values in vals.items():
         for v in values:
             slugs: set[str] = set()
             for page in range(1, 30):
                 st, lst = fetch(f"{BASE}/themes?{key}%5B%5D={v}&page={page}")
-                new = {l.split("/themes/")[1] for l in theme_links(lst)} - slugs
+                new = {u.split("/themes/")[1] for u in theme_links(lst)} - slugs
                 if st != 200 or not new:
                     break
                 slugs |= new
@@ -162,12 +162,12 @@ def main() -> int:
     for sort in ("popular", "newest"):
         for page in range(1, 80):
             st, lst = fetch(f"{BASE}/themes?page={page}&sort_by={sort}")
-            new = {l for l in theme_links(lst)}
+            new = set(theme_links(lst))
             if st != 200 or not (new - links):
                 break
             links |= new
             time.sleep(1.0)
-    themes = sorted({l.split("/styles/")[0].split("/presets/")[0] for l in links})
+    themes = sorted({u.split("/styles/")[0].split("/presets/")[0] for u in links})
     if not themes:  # dump the first listing page so the link pattern can be fixed
         st, lst = fetch(f"{BASE}/themes?page=1&sort_by=popular")
         hrefs = sorted(set(re.findall(r'href="([^"]{1,120})"', lst)))
@@ -184,7 +184,7 @@ def main() -> int:
     paid = [r for r in rows if (r.get("price") or 0) > 0]
     rev = sorted(int(r["reviews"]) for r in rows if isinstance(r.get("reviews"), (int, float)))
     import yaml
-    doc = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "themes": len(rows),
+    doc = {"generated": datetime.now(UTC).isoformat(timespec="seconds"), "themes": len(rows),
            "paid_themes": len(paid), "median_price": sorted(r["price"] for r in paid)[len(paid) // 2] if paid else None,
            "reviews_total": sum(rev), "reviews_median": rev[len(rev) // 2] if rev else None,
            "developers": len({r.get("developer") for r in rows if r.get("developer")}),

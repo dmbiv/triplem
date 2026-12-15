@@ -28,7 +28,8 @@ def ts(s: str) -> datetime:
 
 
 def main() -> int:
-    d = json.load(gzip.open(RAW, "rt"))
+    with gzip.open(RAW, "rt") as f:
+        d = json.load(f)
     pulled = ts(d["pulled_at"])
     rows = []
     for p in d["programs"]:
@@ -75,7 +76,8 @@ def main() -> int:
            "collateral_all": round(sum(r["collateral"] for r in rows), 2),
            "zero_volume_usd_per_day": round(sum(r["usd_day"] for r in rows if r["volume_24h"] == 0), 2),
            "budgets": budgets, "top_series": [[s, round(v, 2)] for s, v in by_series.most_common(15)],
-           "caveat": "upper bound: books assumed to hold still, no fills or settlement losses; the shadow run measures those",
+           "caveat": ("upper bound: books assumed to hold still, no fills or settlement losses; "
+                      "the shadow run measures those"),
            "best": rows[:25]}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(yaml.safe_dump(doc, sort_keys=False, width=140))

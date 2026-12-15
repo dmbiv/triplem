@@ -138,7 +138,7 @@ def plan_cheap(yes: list[tuple[float, float]], no: list[tuple[float, float]], ta
     def pick(best: float | None, other: float | None) -> float | None:
         cap = cheap_max if other is None else min(cheap_max, r2(1 - other - TICK))
         if best is None:
-            return TICK if TICK <= cap + 1e-9 else None
+            return TICK if cap + 1e-9 >= TICK else None
         if r2(best + TICK) <= cap + 1e-9:
             return r2(best + TICK)
         if best <= cap + 1e-9:

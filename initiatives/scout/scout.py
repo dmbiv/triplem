@@ -300,7 +300,8 @@ def notion_body(o: dict[str, Any]) -> str:
              f"**Agents do:** {o['agent_work']}",
              f"**You do once:** {'; '.join(o.get('danny_one_time') or []) or 'nothing'}",
              f"**You do regularly:** {'; '.join(o.get('danny_recurring') or []) or 'nothing'}",
-             f"**Capital:** ${o.get('capital_usd', 0):,.0f}. First dollar in about {o.get('days_to_first_dollar')} days.",
+             f"**Capital:** ${o.get('capital_usd', 0):,.0f}. "
+             f"First dollar in about {o.get('days_to_first_dollar')} days.",
              f"**Risks:** {'; '.join(o.get('risks') or [])}",
              f"**First step:** {o['first_step']}",
              "**Sources:**"] + [f"- {s}" for s in o.get("sources") or []]

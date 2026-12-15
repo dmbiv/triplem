@@ -30,6 +30,8 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 # Markdown templates (PR body, SUBMIT.md) keep one paragraph per line on purpose.
 "initiatives/lean_factory/claim.py" = ["E501"]
 "tests/test_lean_factory.py" = ["E501"]  # Markdown table fixtures
+"initiatives/connect_rescue/send_page.py" = ["E501"]  # inline HTML/CSS page template
+"initiatives/scout/miners/*.py" = ["E501"]  # one-off scrapers: long URL/HTML regexes and report lines
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

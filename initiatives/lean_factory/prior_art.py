@@ -179,7 +179,8 @@ def check(row: dict[str, Any], *, use_cache: bool = True, checkouts=None, refres
     max_age = timedelta(days=float(cfg().get("max_age_days", 7)))
     fresh = hit and _now() - datetime.fromisoformat(hit["checked"].replace("Z", "+00:00")) < max_age
     # A cached clean result is only trusted while fresh; a cached block stands (priority does not come back).
-    if use_cache and hit and (hit.get("blocked") or fresh) and hit.get("erdos") == (row.get("erdos") or {}).get("number"):
+    same_problem = hit and hit.get("erdos") == (row.get("erdos") or {}).get("number")
+    if use_cache and hit and (hit.get("blocked") or fresh) and same_problem:
         return hit
     checkouts = checkouts if checkouts is not None else corpus_checkouts(refresh=refresh_corpus)
     prs = search_prs(jsp) if cfg().get("pr_search", True) else None

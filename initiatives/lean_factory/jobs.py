@@ -149,7 +149,8 @@ def screen(jsp: str) -> dict[str, Any]:
     if pa["blocked"]:
         doc = progress.get(jsp)
         doc["prior_art"] = pa
-        progress.transition(doc, "dropped", ("prior art (LLM-free, no screening call): " + "; ".join(pa["reasons"]))[:300])
+        why = "prior art (LLM-free, no screening call): " + "; ".join(pa["reasons"])
+        progress.transition(doc, "dropped", why[:300])
         progress.save(doc)
         return doc
     fc_dir, db, fc = _upstream_data()

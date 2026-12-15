@@ -3,7 +3,8 @@
 LLM-free. Measured inputs come from the repo (Connect targets and offers, Shopify crawl, Kalshi simulator);
 everything else is an explicit assumption in ASSUME, so each number can be argued with and re-run.
 
-    python -m initiatives.scout.earnings_sim      # writes docs/earnings-sim.md and initiatives/scout/data/earnings_sim.yaml
+    python -m initiatives.scout.earnings_sim
+    # writes docs/earnings-sim.md and initiatives/scout/data/earnings_sim.yaml
 """
 from __future__ import annotations
 
@@ -13,7 +14,7 @@ import math
 import random
 import statistics
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import yaml
@@ -80,7 +81,7 @@ ASSUME = {
         "platform_fee": 0.15,                        # Theme Store revenue share since 2025-01-01
     },
     "wix_apps": {
-        "apps_built_year_one": (3, 6),               # small apps for thin jobs (size charts, product options, tax, chat)
+        "apps_built_year_one": (3, 6),               # small apps for thin jobs (size charts, options, tax, chat)
         "first_launch_month": (2, 4),                # build + Wix review (feedback within 15 business days)
         "months_between_apps": (1, 2),
         "gap_boost": (1.0, 3.0),                     # a thin job vs the average app (census: median app has 1 review)
@@ -247,7 +248,6 @@ def themes_model():
 
 
 def wix_model():
-    import gzip
     a = ASSUME["wix_apps"]
     with gzip.open(ROOT / "initiatives/scout/data/wix_apps.json.gz", "rt") as f:
         rows = json.load(f)["rows"]
@@ -265,7 +265,8 @@ def wix_model():
                 break
             active = 12 - month
             # reviews a typical app collects in its lifetime, scaled to the months it is live in year one
-            installs = min(rng.choice(reviews), 1033) * boost * ipr * min(1.0, active / 36)  # lifetime ~3 years; p99 cap
+            # lifetime ~3 years; 1033 = p99 cap
+            installs = min(rng.choice(reviews), 1033) * boost * ipr * min(1.0, active / 36)
             paying_end = installs * conv
             year += paying_end / 2 * price * active * a["revenue_share_year_one"]  # linear ramp from zero
             run_rate += paying_end * price * 12 * 0.8
@@ -394,8 +395,9 @@ def run():
                                           "p90": round(pct(half, 0.9)), "mean": round(statistics.fmean(half)),
                                           "p_zero": round(sum(1 for x in half if x <= 0) / len(half), 3),
                                           "p_over_100k": round(sum(1 for x in half if x >= 100000) / len(half), 3)}
-    doc = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "worlds": N,
-           "year_one_usd": summ, "connect_inputs": c_meta, "theme_inputs": th_meta, "wix_inputs": wx_meta, "kalshi_cheap_inputs": kc_meta, "assumptions": ASSUME,
+    doc = {"generated": datetime.now(UTC).isoformat(timespec="seconds"), "worlds": N,
+           "year_one_usd": summ, "connect_inputs": c_meta, "theme_inputs": th_meta, "wix_inputs": wx_meta,
+           "kalshi_cheap_inputs": kc_meta, "assumptions": ASSUME,
            "kalshi_simulator": kalshi_measured(),
            "notes": {"tips": "no program pays within a year of a tip; the row shows five-year totals",
                      "kalshi": "live trading needs capital; see kalshi_simulator for measured $/day by budget"}}

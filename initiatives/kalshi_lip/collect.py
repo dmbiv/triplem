@@ -5,7 +5,9 @@ Every run (GitHub Actions, every 30 minutes):
 2. Credit the reward we would have earned over that interval (pool rate x our share x time resting).
 3. Settle positions in markets that have resolved, at the real result.
 4. Read fresh order books for the incentivized markets and post new hypothetical quotes (sim.plan_quote).
-Four strategies run side by side: 'cheap' (long-shot side only, a few cents of collateral per contract), 'cheap_quiet' (the same, only in markets with at most 50 contracts traded in 24h, to cut fills), 'cheap10' (long-shot side up to 10c), 'fair' (never bid through the midpoint; skip empty sides) and 'wide'
+Four strategies run side by side: 'cheap' (long-shot side only, a few cents of collateral per contract),
+'cheap_quiet' (the same, only in markets with at most 50 contracts traded in 24h, to cut fills), 'cheap10'
+(long-shot side up to 10c), 'fair' (never bid through the midpoint; skip empty sides) and 'wide'
 (also fills empty sides at 1c, which Kalshi's formula pays for). Results: data/summary.yaml.
 
     python -m initiatives.kalshi_lip.collect            # one step
@@ -23,7 +25,7 @@ import urllib.parse
 import urllib.request
 from collections import defaultdict
 from dataclasses import asdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from initiatives.kalshi_lip.sim import Position, Quote, apply_fills, plan_quote, settle, side_share
@@ -249,7 +251,7 @@ def step(st):
     st["trade_pages"] += pages
     st["trades_seen"] += sum(len(v) for v in trades.values())
     if truncated:
-        st["notes"].append(f"{datetime.now(timezone.utc).isoformat()} trade pull truncated at {pages} pages")
+        st["notes"].append(f"{datetime.now(UTC).isoformat()} trade pull truncated at {pages} pages")
     held = set()
     basis: dict = {}  # strategy -> ticker -> (quote, pool x resting fraction) credited at the start-of-interval share
     for s in STRATEGIES:
@@ -338,7 +340,7 @@ def step(st):
     st["last_ts"] = now
     st["runs"] += 1
     with RUNS.open("a") as f:
-        f.write(json.dumps({"at": datetime.fromtimestamp(now, timezone.utc).isoformat(timespec="seconds"),
+        f.write(json.dumps({"at": datetime.fromtimestamp(now, UTC).isoformat(timespec="seconds"),
                             "interval_min": round((now - since) / 60, 1), "programs": len(progs),
                             "books": len(want), "skipped_not_open": skipped_closed,
                             "trade_pages": pages, "truncated": truncated,
@@ -358,7 +360,7 @@ def report(st):
     import yaml
     hours = ((st["last_ts"] or 0) - (st["started"] or 0)) / 3600 if st["started"] else 0
     days = max(hours / 24, 1e-9)
-    out = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    out = {"generated": datetime.now(UTC).isoformat(timespec="seconds"),
            "simulated_hours": round(hours, 1), "runs": st["runs"], "trades_seen": st["trades_seen"],
            "method": ("Real Kalshi books every ~30 min, real trade prints for fills, real results for settlement. "
                       "Our quotes sit behind all existing size at the same price. Rewards use Kalshi's LIP formula "
@@ -368,7 +370,7 @@ def report(st):
         bk = st["books"][s]
         unreal = 0.0
         open_cap = 0.0
-        for t, p in bk["positions"].items():
+        for p in bk["positions"].values():
             pos = pos_of(p)
             unreal += pos.value(p.get("mid", 0.5)) - pos.cost()
             open_cap += pos.capital()
@@ -390,7 +392,7 @@ def report(st):
         budgets = {}
         for b in BUDGETS:
             used = got = 0.0
-            for ser, perday, cap in ranked:
+            for _ser, perday, cap in ranked:
                 if cap <= 0 or perday <= 0:
                     continue
                 if used + cap > b:

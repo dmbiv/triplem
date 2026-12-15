@@ -16,7 +16,7 @@ import re
 import statistics
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import yaml
@@ -111,7 +111,7 @@ def main() -> int:
         r["leaders_launched"] = sorted(x for x in launched if x)[:3]
         r["reviews_per_listed_app"] = round(sum(rv) / r["apps_total"], 1) if r.get("apps_total") else None
     rows.sort(key=lambda r: (r.get("apps_total") or 10**9))
-    doc = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "categories": len(rows),
+    doc = {"generated": datetime.now(UTC).isoformat(timespec="seconds"), "categories": len(rows),
            "rows": rows}
     (DATA / "shopify_app_categories.yaml").write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=140))
     for r in rows[:40]:

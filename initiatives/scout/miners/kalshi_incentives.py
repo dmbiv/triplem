@@ -24,7 +24,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / "data"
@@ -98,7 +98,7 @@ def paged(path: str, key: str, params: dict | None = None, limit: int = 1000, ca
 
 
 def pull(probe: bool = False):
-    started = datetime.now(timezone.utc).isoformat()
+    started = datetime.now(UTC).isoformat()
     programs = {}
     for status in ("active", "upcoming", None):
         rows = paged("/incentive_programs", "incentive_programs", {"status": status}, limit=10000)
@@ -140,7 +140,7 @@ def pull(probe: bool = False):
             d = get(f"/markets/{urllib.parse.quote(t)}/orderbook", {"depth": 12})
             if d:
                 resnap[t] = d.get("orderbook_fp") or d.get("orderbook") or d
-    raw = {"pulled_at": started, "resnap": resnap, "resnap_minutes": RESNAP_MIN, "finished_at": datetime.now(timezone.utc).isoformat(), "programs": progs,
+    raw = {"pulled_at": started, "resnap": resnap, "resnap_minutes": RESNAP_MIN, "finished_at": datetime.now(UTC).isoformat(), "programs": progs,
            "dlp_programs": dlp, "markets": markets, "orderbooks": books,
            "series": [{k: s.get(k) for k in ("ticker", "title", "category", "tags", "frequency")} for s in series]}
     with gzip.open(RAW, "wt") as f:
@@ -249,11 +249,12 @@ def analyse_program(p, m, book, cat):
 
 def summarize():
     import yaml
-    raw = json.load(gzip.open(RAW, "rt"))
+    with gzip.open(RAW, "rt") as f:
+        raw = json.load(f)
     progs, markets, books = raw["programs"], raw["markets"], raw["orderbooks"]
     resnap = raw.get("resnap") or {}
     cat_of = {s["ticker"]: (s.get("category") or "?") for s in raw.get("series") or []}
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     rows, kinds = [], Counter()
     for p in progs:
         kinds[(p.get("incentive_type"), p.get("incentive_description"))] += 1

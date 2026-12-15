@@ -17,7 +17,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / "data"
@@ -228,7 +228,7 @@ def main(argv=None) -> int:
             rows = []
 
     def save(complete: bool) -> None:
-        doc = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "apps_listed": len(app_urls),
+        doc = {"generated": datetime.now(UTC).isoformat(timespec="seconds"), "apps_listed": len(app_urls),
                "complete": complete, "rows": rows}
         tmp = out.with_suffix(".tmp")
         with gzip.open(tmp, "wt") as f:

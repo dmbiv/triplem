@@ -110,7 +110,6 @@ def queries_for(r: dict[str, Any]) -> list[str]:
 
 def alternatives(orphans: list[dict[str, Any]], framework_of: dict[str, str]) -> None:
     """For each Connect app, count Forge apps that come up in a Marketplace search for what it does."""
-    import urllib.parse
     for r in orphans:
         found: dict[str, dict] = {}
         for q in queries_for(r):

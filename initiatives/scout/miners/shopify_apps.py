@@ -24,8 +24,6 @@ from html import unescape
 from pathlib import Path
 from typing import Any
 
-import yaml
-
 BASE = "https://apps.shopify.com"
 UA = "triplem-scout/1.0 (research; polite crawler)"
 DATA = Path(__file__).resolve().parents[1] / "data"

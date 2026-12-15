@@ -44,7 +44,8 @@ def short(name: str) -> str:
 def body_for(apps: list[dict[str, Any]], active: bool, terms: dict[str, Any]) -> str:
     names = [short(a["name"]) for a in apps]
     if len(apps) == 1:
-        where = f"{names[0]} is still on Connect, and its last Marketplace release was {nice(apps[0].get('release_date'))}."
+        where = (f"{names[0]} is still on Connect, and its last Marketplace release was "
+                 f"{nice(apps[0].get('release_date'))}.")
     else:
         dates = ", ".join(f"{short(a['name'])} {nice(a.get('release_date'))}" for a in apps)
         where = f"{join_names(names)} are still on Connect (last Marketplace releases: {dates})."
@@ -52,7 +53,8 @@ def body_for(apps: list[dict[str, Any]], active: bool, terms: dict[str, Any]) ->
     its = "its" if len(apps) == 1 else "their"
     h, c = terms["handover"], terms["comigration"]
     handover = (f"Hand {it} over. Atlassian moves a listing between partners on a support ticket. You'd receive "
-                f"{int(h['seller_share_of_net'] * 100)}% of {its} net Marketplace revenue for {h['months']} months, with "
+                f"{int(h['seller_share_of_net'] * 100)}% of {its} net Marketplace revenue for {h['months']} months, "
+                f"with "
                 f"nothing to do after a short handover (code, any data export, answers to a few questions). We move "
                 f"{it} to Forge and look after the customers from then on.")
     comigrate = (f"Keep {it}, and we do the migration. We port {it} to Forge under your listing in exchange for "
@@ -94,12 +96,15 @@ def build(day: str) -> list[dict[str, Any]]:
     offers.sort(key=lambda o: (o["batch"], -o["installs"]))
     out = ROOT / "outputs" / "connect_rescue" / day
     out.mkdir(parents=True, exist_ok=True)
-    (out / "offers.json").write_text(json.dumps({"date": day, "terms": {k: settings[k] for k in ("handover", "comigration")},
-                                                 "offers": offers}, indent=1), encoding="utf-8")
-    md = [f"# Connect rescue offers ({day})\n", "Sent by Danny from his own mail. Batch 1: owners who shipped nothing since "
+    terms = {k: settings[k] for k in ("handover", "comigration")}
+    (out / "offers.json").write_text(json.dumps({"date": day, "terms": terms, "offers": offers}, indent=1),
+                                     encoding="utf-8")
+    md = [f"# Connect rescue offers ({day})\n",
+          "Sent by Danny from his own mail. Batch 1: owners who shipped nothing since "
           "the March 2026 freeze (hand-over first). Batch 2: owners still shipping other apps (co-migration first).\n"]
     for o in offers:
-        md.append(f"## Batch {o['batch']}: {o['vendor']} ({o['installs']} installs)\n\nTo: {o['to']}\nSubject: {o['subject']}\n\n"
+        md.append(f"## Batch {o['batch']}: {o['vendor']} ({o['installs']} installs)\n\n"
+                  f"To: {o['to']}\nSubject: {o['subject']}\n\n"
                   f"```\n{o['body']}```\n")
     (out / "offers.md").write_text("\n".join(md), encoding="utf-8")
     return offers
@@ -111,7 +116,8 @@ def main(argv: list[str] | None = None) -> int:
     a = p.parse_args(argv)
     offers = build(a.date)
     b1 = [o for o in offers if o["batch"] == 1]
-    print(f"{len(offers)} offers ({len(b1)} batch 1, {len(offers) - len(b1)} batch 2) -> outputs/connect_rescue/{a.date}/")
+    print(f"{len(offers)} offers ({len(b1)} batch 1, {len(offers) - len(b1)} batch 2) "
+          f"-> outputs/connect_rescue/{a.date}/")
     return 0
 
 

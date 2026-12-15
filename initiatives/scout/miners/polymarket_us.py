@@ -11,6 +11,7 @@ Read-only, LLM-free, no account, no orders.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import gzip
 import html as htmllib
 import json
@@ -20,7 +21,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / "data"
@@ -64,10 +65,8 @@ def page_json(page: str) -> list:
     """Server-rendered JSON embedded in the public rewards page (Next.js data or JSON scripts)."""
     out = []
     for m in re.finditer(r'<script[^>]*(?:id="__NEXT_DATA__"|type="application/json")[^>]*>(.*?)</script>', page, re.S):
-        try:
+        with contextlib.suppress(ValueError):
             out.append(json.loads(m.group(1)))
-        except ValueError:
-            pass
     # Next.js app router streams JSON fragments inside self.__next_f.push([...]) calls
     for m in re.finditer(r'self\.__next_f\.push\(\[\d+,\s*"(.*?)"\]\)', page, re.S):
         s = m.group(1)
@@ -76,10 +75,8 @@ def page_json(page: str) -> list:
         except ValueError:
             continue
         for j in re.finditer(r'(\{"(?:programs|timePeriods|rewardPool|marketSlug)".*)', s):
-            try:
+            with contextlib.suppress(ValueError):
                 out.append(json.loads(j.group(1)))
-            except ValueError:
-                pass
     return out
 
 
@@ -198,7 +195,7 @@ def main() -> int:
     for s in wanted[: a.max_books]:
         books[s] = book(s)
         time.sleep(0.12)
-    raw = {"pulled_at": datetime.now(timezone.utc).isoformat(), "programs": progs, "table_rows": rows,
+    raw = {"pulled_at": datetime.now(UTC).isoformat(), "programs": progs, "table_rows": rows,
            "markets": by_slug, "books": books}
     with gzip.open(DATA / "polyus_raw.json.gz", "wt") as f:
         json.dump(raw, f, default=str)

@@ -155,7 +155,6 @@ def main(argv: list[str] | None = None) -> int:
             })
             time.sleep(0.3)
     rows = [r for r in rows if "jetbrains" not in str(r.get("vendor") or "").lower()]
-    cutoff = (datetime.now(UTC).date().replace(day=1)).isoformat()
     for r in rows:  # walked away: stranded and no upload in the last 9 months
         d = r.get("latest_date")
         r["months_since_update"] = (None if not d else

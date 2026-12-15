@@ -13,7 +13,7 @@ import json
 import re
 import statistics
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import yaml
@@ -78,19 +78,20 @@ def is_paid(r: dict) -> bool:
         return True
     if (r.get("price") or 0) and float(r.get("price") or 0) > 0:
         return True
-    return (r.get("pricing_type") or "").upper() in ("PAID", "PREMIUM", "FREEMIUM", "FREE_PLAN_AVAILABLE") and not r.get(
-        "free_only")
+    paid_types = ("PAID", "PREMIUM", "FREEMIUM", "FREE_PLAN_AVAILABLE")
+    return (r.get("pricing_type") or "").upper() in paid_types and not r.get("free_only")
 
 
 def main() -> int:
     rows = [r for r in load() if r.get("name")]
     third = [r for r in rows if not r.get("made_by_wix")]
-    out = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "apps": len(rows),
+    out = {"generated": datetime.now(UTC).isoformat(timespec="seconds"), "apps": len(rows),
            "third_party": len(third), "made_by_wix": len(rows) - len(third),
            "with_reviews": sum(1 for r in third if (r.get("reviews") or 0) > 0),
            "reviews_total_third_party": sum(r.get("reviews") or 0 for r in third)}
     rv = sorted(r.get("reviews") or 0 for r in third)
-    out["third_party_reviews_p50_p90_p99"] = [rv[len(rv) // 2], rv[int(len(rv) * .9)], rv[int(len(rv) * .99)]] if rv else None
+    out["third_party_reviews_p50_p90_p99"] = (
+        [rv[len(rv) // 2], rv[int(len(rv) * .9)], rv[int(len(rv) * .99)]] if rv else None)
     cats = defaultdict(list)
     for r in third:
         for c in r.get("categories") or ["(none)"]:

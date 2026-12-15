@@ -118,7 +118,7 @@ async def fetch(session: Any, rank: int, domain: str) -> dict[str, Any]:
                     out.update(parsed)
                     out["shopify"] = True
                 return out
-        except (aiohttp.ClientError, asyncio.TimeoutError, UnicodeError, ValueError, OSError):
+        except (TimeoutError, aiohttp.ClientError, UnicodeError, ValueError, OSError):
             out["error"] = True
             continue
     return out
@@ -281,7 +281,8 @@ def summarize() -> int:
            "top": rows}
     SUMMARY.write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=120), encoding="utf-8")
     print(f"{doc['shopify_stores']} Shopify stores; {doc['stores_with_script_tags']} still load script tags; "
-          f"{doc['script_domains']} script domains; {doc['matched_to_app_listing']} of the top 400 matched to a listing")
+          f"{doc['script_domains']} script domains; "
+          f"{doc['matched_to_app_listing']} of the top 400 matched to a listing")
     for r in rows[:60]:
         app = r["apps"][0] if r["apps"] else {}
         print(f"  {r['stores']:>6}  {r['script_domain'][:34]:34}  {str(app.get('name'))[:36]:36}  {app.get('pricing')}")

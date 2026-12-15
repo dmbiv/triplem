@@ -15,7 +15,7 @@ import json
 import time
 import urllib.error
 import urllib.request
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / "data"
@@ -45,8 +45,8 @@ def main() -> None:
     ap.add_argument("--pair-days", type=int, default=7)
     args = ap.parse_args()
 
-    today = datetime.now(timezone.utc).date()
-    out: dict = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "files": {}}
+    today = datetime.now(UTC).date()
+    out: dict = {"generated": datetime.now(UTC).isoformat(timespec="seconds"), "files": {}}
     status: dict = {}
     for back in range(0, args.days + 1):
         d: date = today - timedelta(days=back)

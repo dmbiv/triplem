@@ -36,7 +36,8 @@ QTY_STEPS = [100, 200, 400, 800, 1600, 3200]
 
 
 def load():
-    d = json.load(gzip.open(RAW, "rt", encoding="utf-8"))
+    with gzip.open(RAW, "rt", encoding="utf-8") as f:
+        d = json.load(f)
     summ, prices = {}, {}
     for k, v in d["files"].items():
         t, ds = k.split(":")
@@ -93,7 +94,7 @@ def bound(pool_day: dict, mk: dict, budget: float) -> tuple[float, float]:
             prev_q, prev_val = q, val
     spent = earned = 0.0
     taken = {}
-    for p, q, ratio, dv, dc in sorted(opts, key=lambda x: -x[2]):
+    for p, q, _ratio, dv, dc in sorted(opts, key=lambda x: -x[2]):
         if taken.get(p, 0) != QTY_STEPS.index(q) or spent + dc > budget:
             continue
         taken[p] = QTY_STEPS.index(q) + 1

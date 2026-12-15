@@ -11,8 +11,19 @@ import pytest
 import yaml
 from conftest import success
 
-from initiatives.lean_factory import (catalog, claim, erdos, jobs, lean, prior_art, progress, project, prover,
-                                     sources, targets)
+from initiatives.lean_factory import (
+    catalog,
+    claim,
+    erdos,
+    jobs,
+    lean,
+    prior_art,
+    progress,
+    project,
+    prover,
+    sources,
+    targets,
+)
 
 INDEX = """
 | No. | Problem | Current status | Lean proof | Eligible to claim | Solver claim status | Lean claim status |

@@ -19,7 +19,7 @@ import time
 import urllib.error
 import urllib.request
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import yaml
@@ -169,7 +169,7 @@ def main() -> int:
         if st == 200 and page:
             rows.append(parse(u, page))
         time.sleep(a.delay)
-    doc = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), **summarize(rows),
+    doc = {"generated": datetime.now(UTC).isoformat(timespec="seconds"), **summarize(rows),
            "rows": sorted(rows, key=lambda r: -(r.get("reviews") or 0))}
     (DATA / "woo_marketplace.yaml").write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=120))
     print({k: v for k, v in doc.items() if k not in ("rows", "categories")})

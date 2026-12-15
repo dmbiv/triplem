@@ -9,13 +9,12 @@ existing active installs keep receiving our updates; a separate premium add-on c
 from __future__ import annotations
 
 import json
-import statistics
 import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import yaml
@@ -74,11 +73,11 @@ def main() -> int:
     adopt = [row(p) for p in collect({"tag": "adopt-me"}, 20)]
     # popular plugins (first 50 pages of the 'popular' browse = top ~12,500 by installs) to find stale ones
     popular = [row(p) for p in collect({"browse": "popular"}, 50)]
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
 
     def age_days(r):
         try:
-            return (now - datetime.strptime(r["last_updated"][:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)).days
+            return (now - datetime.strptime(r["last_updated"][:10], "%Y-%m-%d").replace(tzinfo=UTC)).days
         except (TypeError, ValueError):
             return None
 

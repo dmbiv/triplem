@@ -98,7 +98,8 @@ def main(argv: list[str] | None = None) -> int:
           f"{len(back)} back, {len(extra)} new listings added to the baseline")
     for h in paid_gone[:40]:
         r = base[h]
-        print(f"  {str(r.get('reviews')):>6}  {str(r.get('pricing'))[:28]:28}  {str(r.get('name'))[:45]}  | {r.get('developer')}")
+        print(f"  {str(r.get('reviews')):>6}  {str(r.get('pricing'))[:28]:28}  {str(r.get('name'))[:45]}  "
+              f"| {r.get('developer')}")
     return 0
 
 
