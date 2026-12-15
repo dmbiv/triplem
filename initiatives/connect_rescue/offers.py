@@ -19,7 +19,9 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-SIGNATURE = "Danny Beyerbach\nWaveletic LLC, Cincinnati, Ohio"
+SIGNATURE = "Danny Beyerbach\n" + (
+    "Waveletic LLC, " + (yaml.safe_load((Path(__file__).resolve().parents[2] / "initiatives" / "connect_rescue"
+                                         / "settings.yaml").read_text()).get("mailing_address") or "Cincinnati, Ohio"))
 
 
 def nice(d: str | None) -> str:

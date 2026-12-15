@@ -29,7 +29,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 DATA = HERE / "data"
 CONTACTS = DATA / "offer_contacts.yaml"
-SIGNATURE = "Danny Beyerbach\nWaveletic LLC, Cincinnati, Ohio"
+SIGNATURE = "Danny Beyerbach\n" + (
+    "Waveletic LLC, " + (yaml.safe_load((Path(__file__).resolve().parents[2] / "initiatives" / "connect_rescue"
+                                         / "settings.yaml").read_text()).get("mailing_address") or "Cincinnati, Ohio"))
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 JUNK = re.compile(r"\.(png|jpe?g|gif|svg|webp)$|example\.|sentry|wixpress|domain\.com|email\.com|yourdomain|"
                   r"^(ir|investor|investors|press|media|careers|jobs|hr)@", re.I)
