@@ -11,7 +11,7 @@ on:
         description: "Which miners to run"
         type: choice
         default: all
-        options: [all, atlassian, rescue, shopify-probe, shopify-a, shopify-b, jetbrains-probe, jetbrains, kalshi, wix-probe, wix, shopify-themes, shopify-theme-facets, woo-probe, woo, shopify-cats-probe, shopify-cats, polyus-probe, polyus, wporg, forecastex, atlassian-search, appstore]
+        options: [all, atlassian, rescue, shopify-probe, shopify-a, shopify-b, jetbrains-probe, jetbrains, kalshi, wix-probe, wix, shopify-themes, shopify-theme-facets, woo-probe, woo, shopify-cats-probe, shopify-cats, polyus-probe, polyus, wporg, forecastex, atlassian-search, appstore, cftc-probe, cftc]
 
 permissions:
   contents: write  # commits miner data back to the repo
@@ -117,6 +117,14 @@ jobs:
         if: env.ONLY == 'appstore'
         timeout-minutes: 90
         run: python -m initiatives.scout.miners.appstore_neglected
+      - name: CFTC exchange incentive filings (probe)
+        if: env.ONLY == 'cftc-probe'
+        timeout-minutes: 10
+        run: python -m initiatives.scout.miners.cftc_incentives --probe
+      - name: CFTC exchange incentive filings
+        if: env.ONLY == 'cftc'
+        timeout-minutes: 20
+        run: python -m initiatives.scout.miners.cftc_incentives --pages 12
       - name: Commit miner data
         if: always()  # keep checkpointed partial data when a long crawl times out
         run: |
