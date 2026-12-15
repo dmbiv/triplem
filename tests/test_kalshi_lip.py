@@ -205,3 +205,18 @@ def test_gemini_books_scores_join_best_and_shares_pool_across_contracts():
     assert wide["others"] > 0                                           # the 0.01 bid is within 10c of the new mid
     plan = event_plan(50.0, [{"symbol": "A", **sc}, {"symbol": "B", **wide}])
     assert plan[0]["contract"] == "B" and 0 < plan[0]["share"] < 1
+
+
+def test_out_of_sample_ranks_before_and_scores_after():
+    from initiatives.kalshi_lip import collect as c
+    h = 3600.0
+    st = {"started": 0.0, "last_ts": 24 * h, "split": {"ts": 12 * h, "books": {}}, "books": {}}
+    # series A earned $12 in the first 12h on $100 of capital, then lost $6 in the next 12h; B earned $3 then $3
+    st["split"]["books"]["cheap"] = {"reward_by": {"A": 12.0, "B": 3.0}, "realized_by": {},
+                                     "dh": {"A-1": 100 * 12, "B-1": 100 * 12}}
+    st["books"]["cheap"] = {"reward_by": {"A": 6.0, "B": 6.0}, "realized_by": {},
+                            "dollar_hours_by": {"A-1": 100 * 24, "B-1": 100 * 24}}
+    o = c.out_of_sample(st, "cheap", budgets=[100, 200])
+    assert o["ranked_on_hours"] == 12.0 and o["scored_on_hours"] == 12.0
+    assert o["curve"]["$100"]["usd_per_day"] == -12.0   # A ranked first on the first half, lost $6 in 12h
+    assert o["curve"]["$200"]["usd_per_day"] == -6.0    # plus B's +$3 in 12h

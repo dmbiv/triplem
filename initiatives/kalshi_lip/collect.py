@@ -44,6 +44,7 @@ MAX_PAGES_PER_TICKER = 30 # per quoted market
 STRATEGIES = ("fair", "wide", "cheap", "cheap_quiet", "cheap10")
 QUIET_MAX_24H = 50  # cheap_quiet: skip markets that traded more than this many contracts in the last 24h
 BUDGETS = [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
+SPLIT_HOURS = 12   # out-of-sample check: rank series on the first 12 simulated hours, score them on the rest
 
 
 def log(*a):
@@ -137,6 +138,47 @@ def budget_curve(ranked: list, budgets=None) -> dict:
             got += perday
         out[f"${b:,}"] = {"usd_per_day": round(got, 2), "usd_per_year": round(got * 365)}
     return out
+
+
+def out_of_sample(st: dict, s: str, budgets=None) -> dict | None:
+    """Fund series by their net per dollar before the split, then report what that set earned after it."""
+    sp = (st.get("split") or {}).get("books", {}).get(s)
+    if not sp or st.get("started") is None:
+        return None
+    h_before = (st["split"]["ts"] - st["started"]) / 3600
+    h_after = ((st["last_ts"] or 0) - st["split"]["ts"]) / 3600
+    if h_before <= 0 or h_after < 2:
+        return None
+    bk = st["books"][s]
+    before, after = defaultdict(float), defaultdict(float)
+    for src, dst in ((sp["reward_by"], before), (sp["realized_by"], before), (bk["reward_by"], after),
+                     (bk["realized_by"], after)):
+        for ser, v in src.items():
+            dst[ser] += v
+    for ser, v in before.items():
+        after[ser] -= v
+    cap_b, cap_a = defaultdict(float), defaultdict(float)
+    for t, v in sp["dh"].items():
+        cap_b[t.split("-")[0]] += v
+    for t, v in bk["dollar_hours_by"].items():
+        cap_a[t.split("-")[0]] += v
+    for ser, v in cap_b.items():
+        cap_a[ser] -= v
+    ranked = sorted(((ser, before[ser] / (h_before / 24), cap_b[ser] / h_before) for ser in set(before) | set(cap_b)
+                     if cap_b[ser] > 0 and before[ser] > 0), key=lambda x: -(x[1] / x[2]))
+    out = {}
+    for b in (budgets or BUDGETS):
+        used = got = 0.0
+        for ser, _perday, cap in ranked:
+            alloc = min(cap, b - used)
+            if alloc <= 0:
+                break
+            need_after = cap_a[ser] / h_after
+            scale = min(1.0, alloc / need_after) if need_after > 0 else 0.0
+            got += after[ser] / (h_after / 24) * scale
+            used += alloc
+        out[f"${b:,}"] = {"usd_per_day": round(got, 2), "usd_per_year": round(got * 365)}
+    return {"ranked_on_hours": round(h_before, 1), "scored_on_hours": round(h_after, 1), "curve": out}
 
 
 def rescore(q: Quote, yes, no, target: float) -> float:
@@ -367,6 +409,12 @@ def step(st):
     st["programs_seen"] = {t: v for t, v in progs.items() if t in set(want)}
     st["last_ts"] = now
     st["runs"] += 1
+    if "split" not in st and st.get("started") and (now - st["started"]) / 3600 >= SPLIT_HOURS:
+        # Freeze per-series totals once: later reports rank series on the hours before this point and score the
+        # chosen set on the hours after it (an out-of-sample check on the optimistic ex-post budget curve).
+        st["split"] = {"ts": now, "books": {s: {"reward_by": dict(st["books"][s]["reward_by"]),
+                                                "realized_by": dict(st["books"][s]["realized_by"]),
+                                                "dh": dict(st["books"][s]["dollar_hours_by"])} for s in STRATEGIES}}
     with RUNS.open("a") as f:
         f.write(json.dumps({"at": datetime.fromtimestamp(now, UTC).isoformat(timespec="seconds"),
                             "interval_min": round((now - since) / 60, 1), "programs": len(progs),
@@ -430,6 +478,7 @@ def report(st):
             "net_return_per_day_on_avg_capital": round(net / days / avg_cap, 5) if avg_cap else None,
             "by_capital_budget_ex_post": budgets,
             "by_capital_budget_ex_post_no_sports": budgets_no_sports,
+            "by_capital_budget_out_of_sample": out_of_sample(st, s),
             "top_series_by_net": [{"series": ser, "net_per_day": round(v, 2), "avg_capital": round(c, 2)}
                                   for ser, v, c in sorted(ranked, key=lambda x: -x[1])[:25]],
             "worst_series_by_net": [{"series": ser, "net_per_day": round(v, 2), "avg_capital": round(c, 2)}
