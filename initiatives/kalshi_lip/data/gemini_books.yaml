@@ -1,4 +1,4 @@
-generated: '2026-12-15T08:14:31+00:00'
+generated: '2026-12-15T08:19:42+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -11,25 +11,25 @@ symbols_requested: 459
 books_received: 459
 by_capital:
 - capital_usd: 100
-  usd_per_day: 49.09
+  usd_per_day: 49.18
   capital_used: 95
 - capital_usd: 250
-  usd_per_day: 95.52
+  usd_per_day: 96.85
   capital_used: 190
 - capital_usd: 500
-  usd_per_day: 191.67
+  usd_per_day: 190.29
   capital_used: 475
 - capital_usd: 1000
-  usd_per_day: 270.89
+  usd_per_day: 269.6
   capital_used: 950
 - capital_usd: 2500
-  usd_per_day: 368.06
+  usd_per_day: 375.39
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 401.17
+  usd_per_day: 408.95
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 420.13
+  usd_per_day: 420.03
   capital_used: 9975
 events:
 - event: BRENT2612182200
@@ -39,8 +39,8 @@ events:
   makers: 7
   volume24h: '0'
   contracts_with_books: 1
-  first_contract_usd_day: 49.09
-  first_contract_share: 0.9819
+  first_contract_usd_day: 49.18
+  first_contract_share: 0.9836
   contracts_through_our_quotes_per_day: 0.0
 - event: XAU2612182200
   title: Gold price on December 18?
@@ -49,8 +49,8 @@ events:
   makers: 3
   volume24h: '152'
   contracts_with_books: 2
-  first_contract_usd_day: 46.43
-  first_contract_share: 0.9287
+  first_contract_usd_day: 47.67
+  first_contract_share: 0.9534
   contracts_through_our_quotes_per_day: 0.0
 - event: COPPER2612182200
   title: Copper price on December 18?
@@ -59,8 +59,8 @@ events:
   makers: 2
   volume24h: '0'
   contracts_with_books: 4
-  first_contract_usd_day: 40.02
-  first_contract_share: 0.8004
+  first_contract_usd_day: 41.07
+  first_contract_share: 0.8214
   contracts_through_our_quotes_per_day: 0.0
 - event: XAG2612182200
   title: Silver price on December 18?
@@ -69,8 +69,8 @@ events:
   makers: 4
   volume24h: '0'
   contracts_with_books: 5
-  first_contract_usd_day: 24.6
-  first_contract_share: 0.4919
+  first_contract_usd_day: 24.59
+  first_contract_share: 0.4917
   contracts_through_our_quotes_per_day: 0.0
 - event: FRA2027
   title: French Presidential Election Winner 2027?
@@ -112,6 +112,16 @@ events:
   first_contract_usd_day: 5.99
   first_contract_share: 0.0599
   contracts_through_our_quotes_per_day: 0.0
+- event: BUYGREEN
+  title: Will the US buy at least part of Greenland?
+  category: International
+  daily_pool: 50.0
+  makers: 6
+  volume24h: '0'
+  contracts_with_books: 2
+  first_contract_usd_day: 3.66
+  first_contract_share: 0.0732
+  contracts_through_our_quotes_per_day: 0.0
 - event: SAVEACT
   title: Will the SAVE Act become law?
   category: Congressional
@@ -121,6 +131,16 @@ events:
   contracts_with_books: 1
   first_contract_usd_day: 3.48
   first_contract_share: 0.0696
+  contracts_through_our_quotes_per_day: 0.0
+- event: PRES2028
+  title: Presidential Election Winner 2028?
+  category: Presidential
+  daily_pool: 50.0
+  makers: 1
+  volume24h: '0'
+  contracts_with_books: 10
+  first_contract_usd_day: 3.34
+  first_contract_share: 0.0668
   contracts_through_our_quotes_per_day: 0.0
 - event: ILPM26
   title: Who will be the next Prime Minister of Israel after the next election?
@@ -132,26 +152,6 @@ events:
   first_contract_usd_day: 2.85
   first_contract_share: 0.057
   contracts_through_our_quotes_per_day: 0.0
-- event: BUYGREEN
-  title: Will the US buy at least part of Greenland?
-  category: International
-  daily_pool: 50.0
-  makers: 6
-  volume24h: '0'
-  contracts_with_books: 2
-  first_contract_usd_day: 1.13
-  first_contract_share: 0.0226
-  contracts_through_our_quotes_per_day: 0.0
-- event: FEDCRIME26
-  title: Who will be charged with a federal crime in 2026?
-  category: Courts
-  daily_pool: 50.0
-  makers: 4
-  volume24h: '0'
-  contracts_with_books: 23
-  first_contract_usd_day: 1.0
-  first_contract_share: 0.02
-  contracts_through_our_quotes_per_day: 0.0
 - event: NGAS2612182200
   title: Natural Gas price on December 18?
   category: Natural Gas
@@ -159,8 +159,8 @@ events:
   makers: 1
   volume24h: '0'
   contracts_with_books: 5
-  first_contract_usd_day: 0.77
-  first_contract_share: 0.0153
+  first_contract_usd_day: 1.35
+  first_contract_share: 0.0269
   contracts_through_our_quotes_per_day: 0.0
 - event: UKGEN2029
   title: Which party will win the next UK general election?
@@ -189,28 +189,8 @@ events:
   makers: 3
   volume24h: '0'
   contracts_with_books: 5
-  first_contract_usd_day: 0.38
-  first_contract_share: 0.0379
-  contracts_through_our_quotes_per_day: 0.0
-- event: PRES2028
-  title: Presidential Election Winner 2028?
-  category: Presidential
-  daily_pool: 50.0
-  makers: 1
-  volume24h: '0'
-  contracts_with_books: 10
-  first_contract_usd_day: 0.23
-  first_contract_share: 0.0046
-  contracts_through_our_quotes_per_day: 0.0
-- event: CABINET-26
-  title: Who will leave their current role in the Trump Administration in 2026?
-  category: Presidential
-  daily_pool: 50.0
-  makers: 3
-  volume24h: '0'
-  contracts_with_books: 27
-  first_contract_usd_day: 0.12
-  first_contract_share: 0.0024
+  first_contract_usd_day: 0.25
+  first_contract_share: 0.0248
   contracts_through_our_quotes_per_day: 0.0
 - event: XRP2612182200
   title: XRP price on December 18
@@ -232,13 +212,23 @@ events:
   first_contract_usd_day: 0.1
   first_contract_share: 0.002
   contracts_through_our_quotes_per_day: 0.0
+- event: FEDCRIME26
+  title: Who will be charged with a federal crime in 2026?
+  category: Courts
+  daily_pool: 50.0
+  makers: 4
+  volume24h: '0'
+  contracts_with_books: 23
+  first_contract_usd_day: 0.09
+  first_contract_share: 0.0018
+  contracts_through_our_quotes_per_day: 0.0
 - event: ZEC2612182200
   title: ZEC price on December 18
   category: Zcash
   daily_pool: 10.0
   makers: 3
   volume24h: '295.89'
-  contracts_with_books: 9
+  contracts_with_books: 8
   first_contract_usd_day: 0.09
   first_contract_share: 0.0089
   contracts_through_our_quotes_per_day: 0.0
@@ -250,7 +240,7 @@ events:
   volume24h: '75'
   contracts_with_books: 7
   first_contract_usd_day: 0.05
-  first_contract_share: 0.0048
+  first_contract_share: 0.0049
   contracts_through_our_quotes_per_day: 0.0
 - event: DUNEPART3RT
   title: 'Dune: Part Three: Rotten Tomatoes Score'
@@ -291,6 +281,16 @@ events:
   contracts_with_books: 14
   first_contract_usd_day: 0.01
   first_contract_share: 0.0001
+  contracts_through_our_quotes_per_day: 0.0
+- event: CABINET-26
+  title: Who will leave their current role in the Trump Administration in 2026?
+  category: Presidential
+  daily_pool: 50.0
+  makers: 3
+  volume24h: '0'
+  contracts_with_books: 27
+  first_contract_usd_day: 0.0
+  first_contract_share: 0.0
   contracts_through_our_quotes_per_day: 0.0
 - event: REPNOM2028
   title: 2028 Republican Nominee for President?
@@ -454,13 +454,15 @@ ws_sample:
 - id: '4'
   status: 200
   result:
-    lastUpdateId: 1794983562532023
+    lastUpdateId: 1794983562674513
     bids:
     - - '0.7000'
       - '1.00'
+    - - '0.6500'
+      - '1.00'
     - - '0.6400'
-      - '4.00'
-    - - '0.6000'
+      - '3.00'
+    - - '0.6100'
       - '25.00'
     - - '0.0100'
       - '10.00'
@@ -471,13 +473,56 @@ ws_sample:
       - '4.00'
     - - '0.7400'
       - '1.00'
-    - - '0.7500'
+    - - '0.7600'
       - '25.00'
     - - '0.7900'
       - '1.00'
-trade_sample: []
+trade_sample:
+- E: 1797322622907157659
+  s: gemi-avengersdoomsdayrt-above70
+  t: 1893456014963890
+  p: '0.3800'
+  q: '1.00'
+  m: true
+- E: 1797322622907157659
+  s: gemi-avengersdoomsdayrt-above70
+  t: 1893456014963891
+  p: '0.3800'
+  q: '1.00'
+  m: true
+- E: 1797322654162693857
+  s: gemi-avengersdoomsdayrt-above70
+  t: 1893456014963903
+  p: '0.3700'
+  q: '1.00'
+  m: true
+- E: 1797322654162693857
+  s: gemi-avengersdoomsdayrt-above70
+  t: 1893456014963904
+  p: '0.3700'
+  q: '1.00'
+  m: true
+- E: 1797322654162693857
+  s: gemi-avengersdoomsdayrt-above70
+  t: 1893456014963905
+  p: '0.3700'
+  q: '1.00'
+  m: true
+tape_other_messages:
+- id: t0
+  status: 200
+- id: t50
+  status: 200
+- id: t100
+  status: 200
+- id: t150
+  status: 200
+- id: t200
+  status: 200
+- id: t250
+  status: 200
 tape_seconds: 240.0
-tape_trades: 0
+tape_trades: 5
 tape_trades_crypto_check: 0
 method: 'Replaces the static guess in static_gemini.py ("others quote 300 contracts at our distance") with measured books. Each run pulls the
   reward events (daily pool, qualifying makers), each calm event''s contracts, and a top-20 depth snapshot per contract from the public WebSocket,
