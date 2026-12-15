@@ -136,9 +136,15 @@ def commoncrawl_handles(start: str, end: str) -> tuple[set[str], dict[str, Any]]
     except ValueError:
         crawls = []
     out: set[str] = set()
-    for c in crawls[:4]:  # newest first; the window only needs the last few
+    lo = datetime.strptime(start, "%Y%m%d").isocalendar()
+    hi = datetime.strptime(end, "%Y%m%d").isocalendar()
+    for c in crawls[:6]:  # newest first; keep crawls whose ISO week falls inside the window (CC-MAIN-YYYY-WW)
         cid, api = c.get("id"), c.get("cdx-api")
-        if not cid or not api:
+        m = re.match(r"CC-MAIN-(\d{4})-(\d{2})$", str(cid))
+        if not cid or not api or not m:
+            continue
+        yw = (int(m.group(1)), int(m.group(2)))
+        if not ((lo[0], lo[1]) <= yw <= (hi[0], hi[1] + 1)):
             continue
         q = {"url": "apps.shopify.com/*", "output": "json", "fl": "url,timestamp,status,filename,offset,length"}
         st, n = cc_get(api + "?" + urllib.parse.urlencode({**q, "showNumPages": "true"}))
