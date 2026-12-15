@@ -56,17 +56,18 @@ def parse_category(url: str, page: str) -> dict:
     total = int(m.group(1).replace(",", "")) if m else None
     title = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S)
     cards = []
-    # app cards link to the app handle; rating and review count sit near the link
-    for m in re.finditer(r'href="https://apps\.shopify\.com/([a-z0-9-]+)\?[^"]*surface_type=category[^"]*"', page):
-        handle = m.group(1)
-        if handle in ("categories", "collections", "partners", "stories", "search") or any(c["handle"] == handle for c in cards):
+    pos = [(m.start(), m.group(1)) for m in re.finditer(r'data-app-card-handle-value="([a-z0-9-]+)"', page)]
+    for i, (start, handle) in enumerate(pos):
+        if any(c["handle"] == handle for c in cards):
             continue
-        window = text(page[m.end(): m.end() + 2500])
-        r = re.search(r"([1-5](?:\.\d)?)\s*(?:out of 5 stars)?\s*\(([\d,]+)\)", window)
+        end = pos[i + 1][0] if i + 1 < len(pos) else start + 6000
+        window = text(page[start:end])
+        r = re.search(r"([1-5](?:\.\d)?) out of 5 stars \(([\d,]+)\)", window)
         cards.append({"handle": handle, "rating": float(r.group(1)) if r else None,
-                      "reviews": int(r.group(2).replace(",", "")) if r else 0})
-    return {"url": url, "category": url.split("/categories/")[1], "title": text(title.group(1)) if title else None,
-            "apps_total": total, "cards": cards[:48]}
+                      "reviews": int(r.group(2).replace(",", "")) if r else 0,
+                      "built_for_shopify": "Built for Shopify" in window})
+    return {"url": url, "category": url.split("/categories/")[1].replace("/all", ""),
+            "title": text(title.group(1)) if title else None, "apps_total": total, "cards": cards[:60]}
 
 
 def main() -> int:
@@ -93,7 +94,10 @@ def main() -> int:
                     known[r["handle"]] = r
     rows = []
     for u in cats:
-        st, page = fetch(u)
+        full = u if u.endswith("/all") else u + "/all"
+        st, page = fetch(full)
+        if st != 200 or not page:
+            st, page = fetch(u)
         if st == 200 and page:
             rows.append(parse_category(u, page))
         time.sleep(a.delay)
