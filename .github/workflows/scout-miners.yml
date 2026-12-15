@@ -149,7 +149,7 @@ jobs:
         run: |
           git config user.name "triplem-scout-miners"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add initiatives/scout/data/ initiatives/connect_rescue/data/ initiatives/shopify_rescue/data/at_risk_activity.yaml
+          git add initiatives/scout/data/ initiatives/connect_rescue/data/ initiatives/shopify_rescue/data/
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "scout-miners ($ONLY): $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4; do
