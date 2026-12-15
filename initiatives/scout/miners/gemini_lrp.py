@@ -96,7 +96,10 @@ def main() -> int:
             pool = pick(pool, "amount") or pick(pool, "usd") or pick(pool, "value")
         makers = pick(e, "maker") if not isinstance(pick(e, "maker"), (list, dict)) else len(pick(e, "maker"))
         rows.append({
-            "ticker": pick(e, "ticker") or pick(e, "symbol") or pick(e, "id"),
+            "ticker": e.get("event_ticker") or pick(e, "ticker") or pick(e, "symbol") or pick(e, "id"),
+            "series": e.get("series_ticker"),
+            "recurring_minutes": (e.get("recurring_duration_value") or 0) * {"MINUTES": 1, "HOURS": 60, "DAYS": 1440}.get(
+                str(e.get("recurring_duration_unit") or "").upper(), 0) or None,
             "title": str(pick(e, "title") or pick(e, "name") or "")[:90],
             "category": pick(e, "category"),
             "daily_pool": num(pool),
@@ -104,7 +107,9 @@ def main() -> int:
             "source": pick(e, "source"),
             "ends": pick(e, "end"),
         })
-    sports = [r for r in rows if "sport" in str(r["category"]).lower()]
+    sports_words = ("sport", "football", "basketball", "baseball", "hockey", "soccer", "mls", "nfl", "nba", "ncaa", "tennis",
+                    "golf", "ufc", "mma", "boxing", "racing", "cricket", "premier league", "champions league")
+    sports = [r for r in rows if any(w in str(r["category"]).lower() for w in sports_words)]
     non = [r for r in rows if r not in sports]
 
     def agg(rs: list[dict[str, Any]]) -> dict[str, Any]:
@@ -126,6 +131,7 @@ def main() -> int:
         "all": agg(rows), "non_sports": agg(non), "sports": agg(sports),
         "by_category": dict(sorted(by_cat.items(), key=lambda kv: -kv[1]["daily_pool"])),
         "top_non_sports": sorted(non, key=lambda r: -r["daily_pool"])[:40],
+        "events": rows,
         "note": "Two-sided only: each contract quoted ties up about $0.90-0.99 (bid price plus collateral for the ask). "
                 "Makers = qualifying maker count reported by Gemini for the event.",
     }
