@@ -1,0 +1,151 @@
+"""Shopify rescue offers: resolve each target vendor's published contact, then draft one email per vendor.
+
+Targets: paid apps from data/delisted.yaml that are no longer listed (live page gone or unlisted) and had merchant
+reviews, newest first by reviews. Contacts come only from the vendor's own published privacy policy (the URL the
+listing pointed to); nobody is scraped beyond that page. Drafts are deterministic (no LLM) and never claim why an
+app left the store: Shopify's January rules are stated as rules, with the IP-allowlist uninstall date as a
+condition. Danny sends them himself.
+
+    python -m initiatives.shopify_rescue.offers --resolve        # GitHub Actions: fetch privacy pages -> contacts
+    python -m initiatives.shopify_rescue.offers [--date D]       # drafts -> outputs/shopify_rescue/<D>/
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import time
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+DATA = HERE / "data"
+CONTACTS = DATA / "offer_contacts.yaml"
+SIGNATURE = "Danny Beyerbach\nWaveletic LLC, Cincinnati, Ohio"
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+JUNK = re.compile(r"\.(png|jpe?g|gif|svg|webp)$|example\.|sentry|wixpress|domain\.com|email\.com|yourdomain", re.I)
+MIN_REVIEWS = 3
+
+
+def targets() -> list[dict[str, Any]]:
+    d = yaml.safe_load((DATA / "delisted.yaml").read_text())
+    out = []
+    for r in d.get("paid", []):
+        unlisted = r.get("live_status") == 404 or r.get("live_says_unavailable")
+        if unlisted and (r.get("reviews") or 0) >= MIN_REVIEWS and r.get("developer"):
+            out.append(r)
+    return sorted(out, key=lambda r: -(r.get("reviews") or 0))
+
+
+def cf_decode(hexstr: str) -> str:
+    """Cloudflare email obfuscation (data-cfemail)."""
+    key = int(hexstr[:2], 16)
+    return "".join(chr(int(hexstr[i:i + 2], 16) ^ key) for i in range(2, len(hexstr), 2))
+
+
+def emails_in(html: str, prefer_host: str | None) -> list[str]:
+    found = {e.lower().rstrip(".") for e in EMAIL.findall(html)}
+    found |= {cf_decode(h).lower() for h in re.findall(r'data-cfemail="([0-9a-f]+)"', html)}
+    found = {e for e in found if not JUNK.search(e) and "shopify" not in e}
+    host = (prefer_host or "").lower().removeprefix("www.")
+    base = ".".join(host.split(".")[-2:]) if host else ""
+    def rank(e: str) -> tuple[bool, int, str]:
+        own = bool(base) and (e.endswith("@" + base) or e.endswith("." + base))
+        local = e.split("@")[0]
+        business = ("support", "hello", "contact", "info", "help", "sales", "partner", "business", "team", "apps")
+        last = ("privacy", "dpo", "legal", "gdpr", "abuse", "noreply", "no-reply")
+        kind = 0 if local.startswith(business) else 2 if local.startswith(last) else 1
+        return (not own, kind, e)
+
+    return sorted(found, key=rank)
+
+
+def resolve() -> int:
+    from initiatives.scout.miners import shopify_apps as sa
+
+    out = {}
+    for r in targets():
+        url = r.get("privacy_url")
+        if not url:
+            continue
+        st, html = sa.fetch(url)
+        host = re.sub(r"^https?://([^/]+).*$", r"\1", url)
+        out[r["handle"]] = {"privacy_url": url, "status": st, "emails": emails_in(html or "", host)[:3]}
+        time.sleep(1.0)
+    CONTACTS.write_text(yaml.safe_dump({"contacts": out}, sort_keys=False, width=140))
+    print(f"resolved {sum(1 for v in out.values() if v['emails'])} of {len(out)} vendors with a privacy page")
+    return 0
+
+
+def body_for(apps: list[dict[str, Any]], terms: dict[str, Any]) -> str:
+    names = [a["name"].split(":")[0].split("‑")[0].strip() for a in apps]
+    what = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+    it, its = ("it", "its") if len(apps) == 1 else ("them", "their")
+    is_ = "isn't" if len(apps) == 1 else "aren't"
+    h, c = terms["handover"], terms["comigration"]
+    return (
+        f"Hi,\n\n{what} {is_} listed on the Shopify App Store right now, and Shopify's January rules could cost "
+        f"{its} merchants: public apps without an enforced IP allowlist are uninstalled from every store on January "
+        f"15, and apps that run on the storefront need a network access declaration and expiring offline tokens by "
+        f"January 1. I'd like to make sure {its} merchants keep a working app.\n\n"
+        f"Two options, whichever suits you better:\n\n"
+        f"1. Hand {it} over. Shopify Partner Support moves an app between Partner organizations on request. You'd "
+        f"receive {int(h['seller_share_of_net'] * 100)}% of {its} net revenue for {h['months']} months, with nothing "
+        f"to do after a short handover (code, any data export, answers to a few questions). We make the January "
+        f"changes and look after the merchants from then on.\n\n"
+        f"2. Keep {it}, and we do the work. We make the January and March changes (IP allowlist, network access, "
+        f"expiring tokens, and theme app extensions before script tags stop on March 1) under your Partner account, "
+        f"for {int(c['waveletic_share_of_gross'] * 100)}% of {its} revenue for {c['months']} months.\n\n"
+        f"If either works, a one-line reply is enough and I'll send a one-page term sheet.\n\n{SIGNATURE}\n")
+
+
+def build(day: str) -> list[dict[str, Any]]:
+    terms = yaml.safe_load((ROOT / "initiatives" / "connect_rescue" / "settings.yaml").read_text())
+    contacts = (yaml.safe_load(CONTACTS.read_text()) or {}).get("contacts", {}) if CONTACTS.exists() else {}
+    groups: dict[str, list[dict[str, Any]]] = {}
+    for r in targets():
+        c = contacts.get(r["handle"]) or {}
+        if c.get("emails"):
+            groups.setdefault(c["emails"][0], []).append(r)
+    offers = []
+    for email, apps in groups.items():
+        offers.append({"to": email, "vendor": apps[0].get("developer"), "batch": 1,
+                       "apps": [{"name": a["name"], "reviews": a.get("reviews"), "pricing": a.get("pricing"),
+                                 "latest_review": a.get("latest_review"), "handle": a["handle"]} for a in apps],
+                       "installs": sum(a.get("reviews") or 0 for a in apps),  # reviews stand in for installs
+                       "subject": f"{apps[0]['name'].split(':')[0].strip()} and Shopify's January deadlines",
+                       "body": body_for(apps, terms)})
+    offers.sort(key=lambda o: -o["installs"])
+    out = ROOT / "outputs" / "shopify_rescue" / day
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "offers.json").write_text(json.dumps({"date": day, "terms": {k: terms[k] for k in ("handover",
+                                     "comigration")}, "offers": offers}, indent=1), encoding="utf-8")
+    md = [f"# Shopify rescue offers ({day})\n",
+          "Sent by Danny from his own mail. Paid apps that left the App Store after mid-November and had merchant "
+          "reviews; the IP-allowlist uninstall on 2027-01-15 is the deadline. Ranked by reviews.\n"]
+    for o in offers:
+        md.append(f"## {o['vendor']} ({o['installs']} reviews)\n\nTo: {o['to']}\nSubject: {o['subject']}\n\n"
+                  f"```\n{o['body']}```\n")
+    (out / "offers.md").write_text("\n".join(md), encoding="utf-8")
+    return offers
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser()
+    p.add_argument("--resolve", action="store_true")
+    p.add_argument("--date", default=date.today().isoformat())
+    a = p.parse_args(argv)
+    if a.resolve:
+        return resolve()
+    offers = build(a.date)
+    print(f"{len(offers)} offers -> outputs/shopify_rescue/{a.date}/")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

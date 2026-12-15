@@ -36,3 +36,24 @@ def test_delisted_handle_pattern_keeps_app_pages_only():
     assert HANDLE.match("https://apps.shopify.com/judgeme?locale=en").group(1) == "judgeme"
     assert HANDLE.match("https://apps.shopify.com/judgeme/reviews") is None
     assert "partners" in NOT_APPS
+
+
+def test_offer_contacts_prefer_the_vendor_domain_and_decode_cloudflare():
+    from initiatives.shopify_rescue.offers import cf_decode, emails_in
+    enc = "0a" + "".join(f"{ord(c) ^ 0x0a:02x}" for c in "help@zooomyapps.com")
+    assert cf_decode(enc) == "help@zooomyapps.com"
+    html = (f'mail privacy@zooomyapps.com or dpo@gdpr-agency.eu <a data-cfemail="{enc}"></a> logo@2x.png '
+            'support@shopify.com')
+    got = emails_in(html, "zooomyapps.com")
+    assert got[0] == "help@zooomyapps.com" and "dpo@gdpr-agency.eu" in got
+    assert "logo@2x.png" not in got and "support@shopify.com" not in got
+
+
+def test_offer_body_states_rules_without_claiming_why_the_app_left():
+    from initiatives.shopify_rescue.offers import body_for
+    terms = {"handover": {"seller_share_of_net": 0.25, "months": 24},
+             "comigration": {"waveletic_share_of_gross": 0.25, "months": 36}}
+    body = body_for([{"name": "Redirect ‑ Fix 404 links"}], terms)
+    assert body.startswith("Hi,\n\nRedirect isn't listed on the Shopify App Store right now")
+    assert "January 15" in body and "25% of its net revenue for 24 months" in body
+    assert "because" not in body.lower()
