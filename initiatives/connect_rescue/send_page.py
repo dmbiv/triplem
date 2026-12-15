@@ -1,6 +1,7 @@
-"""Build the one-click send page for a batch of offers (outputs/connect_rescue/<date>/send.html).
+"""Build the one-click send page for a batch of offers (outputs/<initiative>/<date>/send.html).
 
   python -m initiatives.connect_rescue.send_page --date 2026-12-14
+  python -m initiatives.connect_rescue.send_page --date 2026-12-15 --initiative shopify_rescue
 """
 
 from __future__ import annotations
@@ -11,13 +12,19 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+LABELS = {
+    "connect_rescue": ("Connect rescue offers", "Batch 1: owners who walked away", "Batch 2: owners still shipping",
+                       "co-migration"),
+    "shopify_rescue": ("Shopify rescue offers", "Batch 1: apps that left the App Store (uninstalled Jan 15)",
+                       "Batch 2: quiet vendors with live script tags (delisted Jan 1, broken Mar 1)", "hand-over"),
+}
 
 PAGE = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Connect rescue offers</title>
+<title>__TITLE__</title>
 <meta name="claude:search" content="A send list of prepared business emails in two batches. Each card shows the recipient, subject and full text, with a button that opens a pre-filled Gmail draft, a copy button and a sent checkbox that counts progress. White page with emerald and pink blocks; also called an outreach checklist or mail-merge sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
@@ -109,9 +116,9 @@ const card = (o, i) => `
 const offers = DATA.offers;
 const b1 = offers.filter(o => o.batch === 1), b2 = offers.filter(o => o.batch === 2);
 document.getElementById("list").innerHTML =
-  `<div class="batch"><h2>Batch 1: owners who walked away</h2><span>${b1.length} emails, hand-over offer first</span></div>` +
+  `<div class="batch"><h2>__B1__</h2><span>${b1.length} emails, hand-over offer first</span></div>` +
   b1.map(o => card(o, offers.indexOf(o))).join("") +
-  `<div class="batch"><h2>Batch 2: owners still shipping</h2><span>${b2.length} emails, co-migration offer first</span></div>` +
+  `<div class="batch"><h2>__B2__</h2><span>${b2.length} emails, __B2LEAD__ offer first</span></div>` +
   b2.map(o => card(o, offers.indexOf(o))).join("") +
   `<p class="note">Replies come to your inbox. Paste each one to Claude; the answer and a one-page term sheet come back drafted. If a Gmail button opens the wrong account, use Copy text and paste into any mail app.</p>`;
 const total = document.getElementById("total"), count = document.getElementById("sent");
@@ -139,11 +146,14 @@ document.getElementById("list").addEventListener("click", async e => {
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--date", required=True)
+    p.add_argument("--initiative", default="connect_rescue", choices=sorted(LABELS))
     a = p.parse_args(argv)
-    out = ROOT / "outputs" / "connect_rescue" / a.date
+    out = ROOT / "outputs" / a.initiative / a.date
     data = json.loads((out / "offers.json").read_text(encoding="utf-8"))
     blob = json.dumps(data).replace("</", "<\\/")
-    (out / "send.html").write_text(PAGE.replace("__DATA__", blob), encoding="utf-8")
+    title, b1, b2, lead = LABELS[a.initiative]
+    page = PAGE.replace("__TITLE__", title).replace("__B1__", b1).replace("__B2__", b2).replace("__B2LEAD__", lead)
+    (out / "send.html").write_text(page.replace("__DATA__", blob), encoding="utf-8")
     print(out / "send.html")
     return 0
 
