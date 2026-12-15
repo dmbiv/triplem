@@ -1,62 +1,105 @@
 # Kalshi liquidity-reward shadow run: public market data only, read-only, no LLM, no account, no orders.
-# State lives in the Actions cache between runs (one copy committed daily as a backup); the summary is committed hourly.
+#
+# GitHub's scheduler delays or drops frequent crons on this repo, so each run loops by itself: one simulator
+# step every 30 minutes for about 5.5 hours, then it dispatches the next run (allowed with GITHUB_TOKEN for
+# workflow_dispatch). The cron only restarts the chain if it ever breaks; the concurrency group keeps one
+# chain alive at a time. State lives in the Actions cache (one copy committed daily as a backup); the
+# summary is committed every hour.
 name: kalshi-sim
 
 on:
   schedule:
-    - cron: "7,37 * * * *"
+    - cron: "41 */3 * * *"   # restart the chain if it broke; a live chain makes this a no-op
   workflow_dispatch: {}
 
 permissions:
   contents: write
-  actions: write   # save the state cache
+  actions: write   # save the state cache and dispatch the next run
 
 concurrency:
   group: triplem-kalshi-sim
   cancel-in-progress: false
 
 jobs:
-  step:
+  loop:
     runs-on: ubuntu-latest
-    timeout-minutes: 28
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: pip install pyyaml
+      - name: Skip if another chain ran in the last 25 minutes (cron restarts only)
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            recent=$(gh run list --workflow kalshi-sim.yml --limit 5 --json createdAt,databaseId,status \
+              -q "[.[] | select(.databaseId != ${{ github.run_id }}) | select(.status == \"in_progress\" or .status == \"queued\")] | length")
+            if [ "$recent" != "0" ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "a chain is already running"; exit 0; fi
+          fi
+          echo "skip=0" >> "$GITHUB_OUTPUT"
       - name: Restore simulator state
+        if: steps.gate.outputs.skip == '0'
         uses: actions/cache/restore@v4
         with:
           path: initiatives/kalshi_lip/data/state.json.gz
           key: kalshi-state-v2-${{ github.run_id }}
           restore-keys: kalshi-state-v2-
       - name: Seed from the daily backup if the cache was empty
+        if: steps.gate.outputs.skip == '0'
         run: |
           d=initiatives/kalshi_lip/data
           if [ ! -f $d/state.json.gz ] && [ -f $d/state_backup.json.gz ]; then cp $d/state_backup.json.gz $d/state.json.gz; fi
-      - name: Simulate one step
-        run: python -m initiatives.kalshi_lip.collect
+      - name: Simulate every 30 minutes for about 5.5 hours
+        if: steps.gate.outputs.skip == '0'
+        run: |
+          d=initiatives/kalshi_lip/data
+          git config user.name "triplem-kalshi-sim"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          start=$(date +%s)
+          last_commit=0
+          while [ $(( $(date +%s) - start )) -lt 19200 ]; do
+            t0=$(date +%s)
+            python -m initiatives.kalshi_lip.collect || echo "step failed; will retry next interval"
+            now=$(date +%s)
+            if [ $(( now - last_commit )) -ge 3300 ]; then
+              h=$(date -u +%H)
+              if [ "$h" = "05" ] && [ -f $d/state.json.gz ]; then cp $d/state.json.gz $d/state_backup.json.gz; git add $d/state_backup.json.gz; fi
+              git add $d/summary.yaml $d/runs.jsonl
+              if ! git diff --cached --quiet; then
+                git commit -q -m "kalshi-sim: $(date -u +%Y-%m-%dT%H:%MZ)"
+                for i in 1 2 3 4; do
+                  if git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then break; fi
+                  sleep $((i * 5))
+                done
+              fi
+              last_commit=$now
+            fi
+            wait=$(( 1800 - ( $(date +%s) - t0 ) ))
+            if [ $wait -gt 0 ] && [ $(( $(date +%s) + wait - start )) -lt 19200 ]; then sleep $wait; else break; fi
+          done
       - name: Save simulator state
-        if: always()
+        if: always() && steps.gate.outputs.skip == '0'
         uses: actions/cache/save@v4
         with:
           path: initiatives/kalshi_lip/data/state.json.gz
           key: kalshi-state-v2-${{ github.run_id }}
-      - name: Commit summary (hourly) and state backup (daily)
-        if: always()
+      - name: Commit the final summary
+        if: always() && steps.gate.outputs.skip == '0'
         run: |
           d=initiatives/kalshi_lip/data
-          m=$(date -u +%M); h=$(date -u +%H)
-          if [ "$m" -ge 30 ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then echo "half-hour run: no commit"; exit 0; fi
-          git config user.name "triplem-kalshi-sim"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ "$h" = "05" ] && [ -f $d/state.json.gz ]; then cp $d/state.json.gz $d/state_backup.json.gz; git add $d/state_backup.json.gz; fi
           git add $d/summary.yaml $d/runs.jsonl
-          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
-          git commit -m "kalshi-sim: $(date -u +%Y-%m-%dT%H:%MZ)"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "kalshi-sim: $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4; do
-            if git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            if git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
             sleep $((i * 5))
           done
-          exit 1
+      - name: Dispatch the next run of the chain
+        if: success() && steps.gate.outputs.skip == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run kalshi-sim.yml --ref "$GITHUB_REF_NAME"
