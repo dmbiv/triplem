@@ -18,7 +18,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the work. We make the move to a theme app extension, the network access declaration and the January token changes under your Partner account, for 25% of its revenue for 36 months.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -40,7 +40,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the work. We make the move to a theme app extension, the network access declaration and the January token changes under your Partner account, for 25% of its revenue for 36 months.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -62,7 +62,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the work. We make the move to a theme app extension, the network access declaration and the January token changes under your Partner account, for 25% of its revenue for 36 months.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -84,7 +84,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the work. We make the move to a theme app extension, the network access declaration and the January token changes under your Partner account, for 25% of its revenue for 36 months.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -106,7 +106,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the work. We make the move to a theme app extension, the network access declaration and the January token changes under your Partner account, for 25% of its revenue for 36 months.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -128,7 +128,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the work. We make the move to a theme app extension, the network access declaration and the January token changes under your Partner account, for 25% of its revenue for 36 months.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -150,7 +150,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the work. We make the move to a theme app extension, the network access declaration and the January token changes under your Partner account, for 25% of its revenue for 36 months.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -172,7 +172,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the work. We make the move to a theme app extension, the network access declaration and the January token changes under your Partner account, for 25% of its revenue for 36 months.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -194,7 +194,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the work. We make the move to a theme app extension, the network access declaration and the January token changes under your Partner account, for 25% of its revenue for 36 months.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -216,7 +216,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the work. We make the move to a theme app extension, the network access declaration and the January token changes under your Partner account, for 25% of its revenue for 36 months.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -238,7 +238,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the work. We make the move to a theme app extension, the network access declaration and the January token changes under your Partner account, for 25% of its revenue for 36 months.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -260,7 +260,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the work. We make the move to a theme app extension, the network access declaration and the January token changes under your Partner account, for 25% of its revenue for 36 months.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -282,7 +282,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the work. We make the move to a theme app extension, the network access declaration and the January token changes under your Partner account, for 25% of its revenue for 36 months.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -304,7 +304,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the work. We make the move to a theme app extension, the network access declaration and the January token changes under your Partner account, for 25% of its revenue for 36 months.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -326,7 +326,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the work. We make the move to a theme app extension, the network access declaration and the January token changes under your Partner account, for 25% of its revenue for 36 months.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -348,7 +348,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the work. We make the move to a theme app extension, the network access declaration and the January token changes under your Partner account, for 25% of its revenue for 36 months.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio

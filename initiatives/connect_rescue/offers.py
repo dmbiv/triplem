@@ -64,7 +64,8 @@ def body_for(apps: list[dict[str, Any]], active: bool, terms: dict[str, Any]) ->
     return (f"Hi,\n\n{where} Connect support ends on January 31, and I'd like to make sure "
             f"{'its' if len(apps) == 1 else 'their'} customers keep a working app.\n\n"
             f"Two options, whichever suits you better:\n\n1. {first}\n\n2. {second}\n\n"
-            f"If either works, a one-line reply is enough and I'll send a one-page term sheet.\n\n{SIGNATURE}\n")
+            f"If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, "
+            f"say so and I won't write again.\n\n{SIGNATURE}\n")
 
 
 def offered_before(initiative: str, day: str) -> set[str]:

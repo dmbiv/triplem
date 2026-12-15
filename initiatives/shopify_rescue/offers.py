@@ -176,7 +176,8 @@ def body_for(apps: list[dict[str, Any]], terms: dict[str, Any]) -> str:
         f"2. Keep {it}, and we do the work. We make the January and March changes (IP allowlist, network access, "
         f"expiring tokens, and theme app extensions before script tags stop on March 1) under your Partner account, "
         f"for {int(c['waveletic_share_of_gross'] * 100)}% of {its} revenue for {c['months']} months.\n\n"
-        f"If either works, a one-line reply is enough and I'll send a one-page term sheet.\n\n{SIGNATURE}\n")
+        f"If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, "
+            f"say so and I won't write again.\n\n{SIGNATURE}\n")
 
 
 def body_script_tags(app: dict[str, Any], terms: dict[str, Any]) -> str:
@@ -195,7 +196,8 @@ def body_script_tags(app: dict[str, Any], terms: dict[str, Any]) -> str:
         f"2. Keep it, and we do the work. We make the move to a theme app extension, the network access declaration "
         f"and the January token changes under your Partner account, for "
         f"{int(c['waveletic_share_of_gross'] * 100)}% of its revenue for {c['months']} months.\n\n"
-        f"If either works, a one-line reply is enough and I'll send a one-page term sheet.\n\n{SIGNATURE}\n")
+        f"If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, "
+            f"say so and I won't write again.\n\n{SIGNATURE}\n")
 
 
 def body_quiet(app: dict[str, Any], terms: dict[str, Any]) -> str:
@@ -213,7 +215,8 @@ def body_quiet(app: dict[str, Any], terms: dict[str, Any]) -> str:
         f"do after a short handover. We make the changes and look after the merchants from then on.\n\n"
         f"2. Keep it, and we do the work. We make the January and March changes under your Partner account, for "
         f"{int(c['waveletic_share_of_gross'] * 100)}% of its revenue for {c['months']} months.\n\n"
-        f"If either works, a one-line reply is enough and I'll send a one-page term sheet.\n\n{SIGNATURE}\n")
+        f"If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, "
+            f"say so and I won't write again.\n\n{SIGNATURE}\n")
 
 
 def build(day: str) -> list[dict[str, Any]]:

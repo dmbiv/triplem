@@ -18,7 +18,7 @@ Two options, whichever suits you better:
 
 2. Keep them, and we do the migration. We port them to Forge under your listing in exchange for 25% of their revenue for 36 months. Atlassian takes 25% of Connect revenue today and nothing on a partner's first $1M of Forge revenue.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -40,7 +40,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the migration. We port it to Forge under your listing in exchange for 25% of its revenue for 36 months. Atlassian takes 25% of Connect revenue today and nothing on a partner's first $1M of Forge revenue.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -62,7 +62,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the migration. We port it to Forge under your listing in exchange for 25% of its revenue for 36 months. Atlassian takes 25% of Connect revenue today and nothing on a partner's first $1M of Forge revenue.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -84,7 +84,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the migration. We port it to Forge under your listing in exchange for 25% of its revenue for 36 months. Atlassian takes 25% of Connect revenue today and nothing on a partner's first $1M of Forge revenue.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -106,7 +106,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the migration. We port it to Forge under your listing in exchange for 25% of its revenue for 36 months. Atlassian takes 25% of Connect revenue today and nothing on a partner's first $1M of Forge revenue.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -128,7 +128,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the migration. We port it to Forge under your listing in exchange for 25% of its revenue for 36 months. Atlassian takes 25% of Connect revenue today and nothing on a partner's first $1M of Forge revenue.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -150,7 +150,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the migration. We port it to Forge under your listing in exchange for 25% of its revenue for 36 months. Atlassian takes 25% of Connect revenue today and nothing on a partner's first $1M of Forge revenue.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -172,7 +172,7 @@ Two options, whichever suits you better:
 
 2. Keep them, and we do the migration. We port them to Forge under your listing in exchange for 25% of their revenue for 36 months. Atlassian takes 25% of Connect revenue today and nothing on a partner's first $1M of Forge revenue.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -194,7 +194,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the migration. We port it to Forge under your listing in exchange for 25% of its revenue for 36 months. Atlassian takes 25% of Connect revenue today and nothing on a partner's first $1M of Forge revenue.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -216,7 +216,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the migration. We port it to Forge under your listing in exchange for 25% of its revenue for 36 months. Atlassian takes 25% of Connect revenue today and nothing on a partner's first $1M of Forge revenue.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -238,7 +238,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the migration. We port it to Forge under your listing in exchange for 25% of its revenue for 36 months. Atlassian takes 25% of Connect revenue today and nothing on a partner's first $1M of Forge revenue.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -260,7 +260,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the migration. We port it to Forge under your listing in exchange for 25% of its revenue for 36 months. Atlassian takes 25% of Connect revenue today and nothing on a partner's first $1M of Forge revenue.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -282,7 +282,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the migration. We port it to Forge under your listing in exchange for 25% of its revenue for 36 months. Atlassian takes 25% of Connect revenue today and nothing on a partner's first $1M of Forge revenue.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -304,7 +304,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the migration. We port it to Forge under your listing in exchange for 25% of its revenue for 36 months. Atlassian takes 25% of Connect revenue today and nothing on a partner's first $1M of Forge revenue.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -326,7 +326,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the migration. We port it to Forge under your listing in exchange for 25% of its revenue for 36 months. Atlassian takes 25% of Connect revenue today and nothing on a partner's first $1M of Forge revenue.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -348,7 +348,7 @@ Two options, whichever suits you better:
 
 2. Keep it, and we do the migration. We port it to Forge under your listing in exchange for 25% of its revenue for 36 months. Atlassian takes 25% of Connect revenue today and nothing on a partner's first $1M of Forge revenue.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -370,7 +370,7 @@ Two options, whichever suits you better:
 
 2. Hand them over. Atlassian moves a listing between partners on a support ticket. You'd receive 25% of their net Marketplace revenue for 24 months, with nothing to do after a short handover (code, any data export, answers to a few questions). We move them to Forge and look after the customers from then on.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -392,7 +392,7 @@ Two options, whichever suits you better:
 
 2. Hand it over. Atlassian moves a listing between partners on a support ticket. You'd receive 25% of its net Marketplace revenue for 24 months, with nothing to do after a short handover (code, any data export, answers to a few questions). We move it to Forge and look after the customers from then on.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -414,7 +414,7 @@ Two options, whichever suits you better:
 
 2. Hand them over. Atlassian moves a listing between partners on a support ticket. You'd receive 25% of their net Marketplace revenue for 24 months, with nothing to do after a short handover (code, any data export, answers to a few questions). We move them to Forge and look after the customers from then on.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -436,7 +436,7 @@ Two options, whichever suits you better:
 
 2. Hand it over. Atlassian moves a listing between partners on a support ticket. You'd receive 25% of its net Marketplace revenue for 24 months, with nothing to do after a short handover (code, any data export, answers to a few questions). We move it to Forge and look after the customers from then on.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -458,7 +458,7 @@ Two options, whichever suits you better:
 
 2. Hand them over. Atlassian moves a listing between partners on a support ticket. You'd receive 25% of their net Marketplace revenue for 24 months, with nothing to do after a short handover (code, any data export, answers to a few questions). We move them to Forge and look after the customers from then on.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -480,7 +480,7 @@ Two options, whichever suits you better:
 
 2. Hand it over. Atlassian moves a listing between partners on a support ticket. You'd receive 25% of its net Marketplace revenue for 24 months, with nothing to do after a short handover (code, any data export, answers to a few questions). We move it to Forge and look after the customers from then on.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -502,7 +502,7 @@ Two options, whichever suits you better:
 
 2. Hand them over. Atlassian moves a listing between partners on a support ticket. You'd receive 25% of their net Marketplace revenue for 24 months, with nothing to do after a short handover (code, any data export, answers to a few questions). We move them to Forge and look after the customers from then on.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -524,7 +524,7 @@ Two options, whichever suits you better:
 
 2. Hand it over. Atlassian moves a listing between partners on a support ticket. You'd receive 25% of its net Marketplace revenue for 24 months, with nothing to do after a short handover (code, any data export, answers to a few questions). We move it to Forge and look after the customers from then on.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -546,7 +546,7 @@ Two options, whichever suits you better:
 
 2. Hand it over. Atlassian moves a listing between partners on a support ticket. You'd receive 25% of its net Marketplace revenue for 24 months, with nothing to do after a short handover (code, any data export, answers to a few questions). We move it to Forge and look after the customers from then on.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -568,7 +568,7 @@ Two options, whichever suits you better:
 
 2. Hand it over. Atlassian moves a listing between partners on a support ticket. You'd receive 25% of its net Marketplace revenue for 24 months, with nothing to do after a short handover (code, any data export, answers to a few questions). We move it to Forge and look after the customers from then on.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -590,7 +590,7 @@ Two options, whichever suits you better:
 
 2. Hand it over. Atlassian moves a listing between partners on a support ticket. You'd receive 25% of its net Marketplace revenue for 24 months, with nothing to do after a short handover (code, any data export, answers to a few questions). We move it to Forge and look after the customers from then on.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -612,7 +612,7 @@ Two options, whichever suits you better:
 
 2. Hand it over. Atlassian moves a listing between partners on a support ticket. You'd receive 25% of its net Marketplace revenue for 24 months, with nothing to do after a short handover (code, any data export, answers to a few questions). We move it to Forge and look after the customers from then on.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -634,7 +634,7 @@ Two options, whichever suits you better:
 
 2. Hand it over. Atlassian moves a listing between partners on a support ticket. You'd receive 25% of its net Marketplace revenue for 24 months, with nothing to do after a short handover (code, any data export, answers to a few questions). We move it to Forge and look after the customers from then on.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -656,7 +656,7 @@ Two options, whichever suits you better:
 
 2. Hand it over. Atlassian moves a listing between partners on a support ticket. You'd receive 25% of its net Marketplace revenue for 24 months, with nothing to do after a short handover (code, any data export, answers to a few questions). We move it to Forge and look after the customers from then on.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -678,7 +678,7 @@ Two options, whichever suits you better:
 
 2. Hand it over. Atlassian moves a listing between partners on a support ticket. You'd receive 25% of its net Marketplace revenue for 24 months, with nothing to do after a short handover (code, any data export, answers to a few questions). We move it to Forge and look after the customers from then on.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -700,7 +700,7 @@ Two options, whichever suits you better:
 
 2. Hand it over. Atlassian moves a listing between partners on a support ticket. You'd receive 25% of its net Marketplace revenue for 24 months, with nothing to do after a short handover (code, any data export, answers to a few questions). We move it to Forge and look after the customers from then on.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -722,7 +722,7 @@ Two options, whichever suits you better:
 
 2. Hand it over. Atlassian moves a listing between partners on a support ticket. You'd receive 25% of its net Marketplace revenue for 24 months, with nothing to do after a short handover (code, any data export, answers to a few questions). We move it to Forge and look after the customers from then on.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
@@ -744,7 +744,7 @@ Two options, whichever suits you better:
 
 2. Hand it over. Atlassian moves a listing between partners on a support ticket. You'd receive 25% of its net Marketplace revenue for 24 months, with nothing to do after a short handover (code, any data export, answers to a few questions). We move it to Forge and look after the customers from then on.
 
-If either works, a one-line reply is enough and I'll send a one-page term sheet.
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
 
 Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
