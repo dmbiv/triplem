@@ -82,3 +82,11 @@ def test_gadget_hosts_and_matches(monkeypatch):
     monkeypatch.setattr(g, "POINTERS", g.Path("/nonexistent"))
     m = g.listing_matches({"easycanonicalpro": {"envs": {"production"}}})
     assert [r["handle"] for r in m] == ["easy-canonical-pro"] and m[0]["match"] == "name"
+
+
+def test_review_activity_splits_reviews_and_replies():
+    from initiatives.shopify_rescue.contacts import review_activity
+    html = ("<p>Launched March 3, 2021</p><div>Great app</div><span>May 2, 2024</span>"
+            "<div>Acme Apps replied May 9, 2024</div><span>January 5, 2023</span>")
+    assert review_activity(html) == {"latest_review": "2024-05-02", "latest_reply": "2024-05-09"}
+    assert review_activity("<p>No reviews yet</p>") == {"latest_review": None, "latest_reply": None}
