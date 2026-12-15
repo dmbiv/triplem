@@ -1,6 +1,6 @@
 # Shopify rescue offers (2026-12-15)
 
-Sent by Danny from his own mail. Batch 1: paid apps that left the App Store after mid-November and had merchant reviews (the IP-allowlist uninstall on 2027-01-15 is the deadline), ranked by reviews. Batch 2: listed paid apps from quiet vendors whose script tags still load on sampled stores (delisting 2027-01-01 without a network access declaration; script tags stop 2027-03-01), ranked by stores.
+Sent by Danny from his own mail. Batch 1: paid apps that left the App Store after mid-November and had merchant reviews (the IP-allowlist uninstall on 2027-01-15 is the deadline), ranked by reviews. Batch 2: listed paid apps from quiet vendors whose script tags still load on sampled stores (delisting 2027-01-01 without a network access declaration; script tags stop 2027-03-01), ranked by stores. Batch 3: listed paid apps with 20+ reviews whose vendor shows no merchant review and no reply since mid-2025 (the non-expiring token delisting on 2027-01-01 is the clock), ranked by reviews.
 
 ## Batch 2: Rose Perl Technology LLC (79 sampled stores)
 

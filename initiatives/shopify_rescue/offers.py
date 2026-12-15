@@ -12,6 +12,7 @@ condition. Danny sends them himself.
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import re
 import sys
@@ -88,6 +89,33 @@ def quiet_script_tag_targets() -> list[dict[str, Any]]:
     return sorted(out, key=lambda r: -(r.get("sampled_stores") or 0))
 
 
+QUIET_MIN_REVIEWS = 20
+BATCH3_CAP = 30
+
+
+def quiet_vendor_targets() -> list[dict[str, Any]]:
+    """Batch 3: listed paid apps with 20+ reviews whose listing shows no merchant review and no developer reply since
+    QUIET_BEFORE (data/pointers.json.gz after `contacts --activity`), one app per vendor, most reviews first. An
+    app nobody has touched since mid-2025 is the likeliest to miss the January 1 token deadline."""
+    p = DATA / "pointers.json.gz"
+    if not p.exists():
+        return []
+    best: dict[str, dict[str, Any]] = {}
+    for r in json.loads(gzip.decompress(p.read_bytes())).get("rows", []):
+        if r.get("status") != 200 or not r.get("activity_checked") or (r.get("reviews") or 0) < QUIET_MIN_REVIEWS:
+            continue
+        if not r.get("latest_review") or r["latest_review"] >= QUIET_BEFORE \
+                or (r.get("latest_reply") or "") >= QUIET_BEFORE:
+            continue
+        if not r.get("privacy_url") or any(w in (r.get("developer") or "").lower() for w in FUNDED):
+            continue
+        dev = r.get("developer") or r["handle"]
+        if dev not in best or (r.get("reviews") or 0) > (best[dev].get("reviews") or 0):
+            best[dev] = r
+    top = sorted(best.values(), key=lambda r: -(r.get("reviews") or 0))[:BATCH3_CAP]
+    return [{**r, "group": "quiet"} for r in top]
+
+
 def cf_decode(hexstr: str) -> str:
     """Cloudflare email obfuscation (data-cfemail)."""
     key = int(hexstr[:2], 16)
@@ -115,7 +143,7 @@ def resolve() -> int:
     from initiatives.scout.miners import shopify_apps as sa
 
     out = {}
-    for r in targets() + quiet_script_tag_targets():
+    for r in targets() + quiet_script_tag_targets() + quiet_vendor_targets():
         url = r.get("privacy_url")
         if not url:
             continue
@@ -170,6 +198,24 @@ def body_script_tags(app: dict[str, Any], terms: dict[str, Any]) -> str:
         f"If either works, a one-line reply is enough and I'll send a one-page term sheet.\n\n{SIGNATURE}\n")
 
 
+def body_quiet(app: dict[str, Any], terms: dict[str, Any]) -> str:
+    name = app["name"].split(":")[0].split("‑")[0].strip()
+    h, c = terms["handover"], terms["comigration"]
+    return (
+        f"Hi,\n\n{name} has {app.get('reviews')} merchant reviews on the Shopify App Store, and Shopify's next "
+        f"deadlines are close: public apps still on non-expiring offline tokens are delisted on January 1 and lose "
+        f"Admin API access on April 1, storefront apps need a network access declaration by January 1, and script "
+        f"tags stop running on March 1. If {name} still needs any of these changes, I'd like to make sure its "
+        f"merchants keep a working app.\n\n"
+        f"Two options, whichever suits you better:\n\n"
+        f"1. Hand it over. Shopify Partner Support moves an app between Partner organizations on request. You'd "
+        f"receive {int(h['seller_share_of_net'] * 100)}% of its net revenue for {h['months']} months, with nothing to "
+        f"do after a short handover. We make the changes and look after the merchants from then on.\n\n"
+        f"2. Keep it, and we do the work. We make the January and March changes under your Partner account, for "
+        f"{int(c['waveletic_share_of_gross'] * 100)}% of its revenue for {c['months']} months.\n\n"
+        f"If either works, a one-line reply is enough and I'll send a one-page term sheet.\n\n{SIGNATURE}\n")
+
+
 def build(day: str) -> list[dict[str, Any]]:
     terms = yaml.safe_load((ROOT / "initiatives" / "connect_rescue" / "settings.yaml").read_text())
     contacts = (yaml.safe_load(CONTACTS.read_text()) or {}).get("contacts", {}) if CONTACTS.exists() else {}
@@ -182,7 +228,10 @@ def build(day: str) -> list[dict[str, Any]]:
     for email, apps in groups.items():
         offers.append({"to": email, "vendor": apps[0].get("developer"), "batch": 1,
                        "apps": [{"name": a["name"], "reviews": a.get("reviews"), "pricing": a.get("pricing"),
-                                 "latest_review": a.get("latest_review"), "handle": a["handle"]} for a in apps],
+                                 "latest_review": a.get("latest_review"), "handle": a["handle"],
+                                 "note": f"{a.get('reviews') or 0} reviews" + (
+                                     f", on {a['sampled_stores']} sampled stores" if a.get("sampled_stores") else "")}
+                                for a in apps],
                        "installs": sum(a.get("reviews") or 0 for a in apps),  # reviews stand in for installs
                        "subject": f"{apps[0]['name'].split(':')[0].strip()} and Shopify's January deadlines",
                        "body": body_for(apps, terms)})
@@ -194,10 +243,25 @@ def build(day: str) -> list[dict[str, Any]]:
         taken.add(c["emails"][0])
         offers.append({"to": c["emails"][0], "vendor": r.get("developer"), "batch": 2,
                        "apps": [{"name": r["name"], "sampled_stores": r["sampled_stores"],
-                                 "latest_review": r["latest_review"]}],
+                                 "latest_review": r["latest_review"],
+                                 "note": f"script tags on {r['sampled_stores']} sampled stores; newest review "
+                                         f"{r['latest_review']}"}],
                        "installs": r["sampled_stores"],
                        "subject": f"{r['name'].split(':')[0].strip()} and Shopify's script tag cutoff",
                        "body": body_script_tags(r, terms)})
+    for r in quiet_vendor_targets():
+        c = contacts.get(r["handle"]) or {}
+        if not c.get("emails") or c["emails"][0] in taken:
+            continue
+        taken.add(c["emails"][0])
+        offers.append({"to": c["emails"][0], "vendor": r.get("developer"), "batch": 3,
+                       "apps": [{"name": r["name"], "reviews": r.get("reviews"), "pricing": r.get("pricing"),
+                                 "latest_review": r.get("latest_review"), "latest_reply": r.get("latest_reply"),
+                                 "handle": r["handle"],
+                                 "note": f"{r.get('reviews')} reviews; newest review {r.get('latest_review')}"}],
+                       "installs": r.get("reviews") or 0,
+                       "subject": f"{r['name'].split(':')[0].strip()} and Shopify's January token deadline",
+                       "body": body_quiet(r, terms)})
     offers.sort(key=lambda o: (o["batch"], -o["installs"]))
     out = ROOT / "outputs" / "shopify_rescue" / day
     out.mkdir(parents=True, exist_ok=True)
@@ -207,9 +271,11 @@ def build(day: str) -> list[dict[str, Any]]:
           "Sent by Danny from his own mail. Batch 1: paid apps that left the App Store after mid-November and had "
           "merchant reviews (the IP-allowlist uninstall on 2027-01-15 is the deadline), ranked by reviews. Batch 2: "
           "listed paid apps from quiet vendors whose script tags still load on sampled stores (delisting 2027-01-01 "
-          "without a network access declaration; script tags stop 2027-03-01), ranked by stores.\n"]
+          "without a network access declaration; script tags stop 2027-03-01), ranked by stores. Batch 3: listed "
+          "paid apps with 20+ reviews whose vendor shows no merchant review and no reply since mid-2025 (the "
+          "non-expiring token delisting on 2027-01-01 is the clock), ranked by reviews.\n"]
     for o in offers:
-        unit = "reviews" if o["batch"] == 1 else "sampled stores"
+        unit = "sampled stores" if o["batch"] == 2 else "reviews"
         md.append(f"## Batch {o['batch']}: {o['vendor']} ({o['installs']} {unit})\n\nTo: {o['to']}\n"
                   f"Subject: {o['subject']}\n\n"
                   f"```\n{o['body']}```\n")

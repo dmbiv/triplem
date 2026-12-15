@@ -90,3 +90,31 @@ def test_review_activity_splits_reviews_and_replies():
             "<div>Acme Apps replied May 9, 2024</div><span>January 5, 2023</span>")
     assert review_activity(html) == {"latest_review": "2024-05-02", "latest_reply": "2024-05-09"}
     assert review_activity("<p>No reviews yet</p>") == {"latest_review": None, "latest_reply": None}
+
+
+def test_quiet_vendor_targets(tmp_path, monkeypatch):
+    import gzip as gz
+    import json as js
+
+    from initiatives.shopify_rescue import offers as o
+    rows = [
+        {"handle": "a", "status": 200, "reviews": 120, "developer": "Quiet Co", "name": "Alpha: bundles",
+         "privacy_url": "https://quiet.co/privacy", "activity_checked": "2026-12-15", "latest_review": "2024-11-02",
+         "latest_reply": None},
+        {"handle": "a2", "status": 200, "reviews": 40, "developer": "Quiet Co", "name": "Alpha two",
+         "privacy_url": "https://quiet.co/privacy", "activity_checked": "2026-12-15", "latest_review": "2024-01-02"},
+        {"handle": "b", "status": 200, "reviews": 300, "developer": "Busy Co", "name": "Beta",
+         "privacy_url": "https://busy.co/privacy", "activity_checked": "2026-12-15", "latest_review": "2024-03-01",
+         "latest_reply": "2026-11-30"},
+        {"handle": "c", "status": 200, "reviews": 15, "developer": "Small Co", "name": "Gamma",
+         "privacy_url": "https://small.co/privacy", "activity_checked": "2026-12-15", "latest_review": "2023-03-01"},
+        {"handle": "d", "status": 200, "reviews": 90, "developer": "Unread Co", "name": "Delta",
+         "privacy_url": "https://unread.co/privacy", "activity_checked": "2026-12-15", "latest_review": None}]
+    (tmp_path / "pointers.json.gz").write_bytes(gz.compress(js.dumps({"rows": rows}).encode()))
+    monkeypatch.setattr(o, "DATA", tmp_path)
+    t = o.quiet_vendor_targets()
+    assert [r["handle"] for r in t] == ["a"]
+    body = o.body_quiet(t[0], {"handover": {"seller_share_of_net": 0.25, "months": 24},
+                               "comigration": {"waveletic_share_of_gross": 0.25, "months": 36}})
+    assert "Alpha has 120 merchant reviews" in body and "If Alpha still needs" in body
+    assert "broken" not in body.lower()

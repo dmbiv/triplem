@@ -12,11 +12,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-LABELS = {
-    "connect_rescue": ("Connect rescue offers", "Batch 1: owners who walked away", "Batch 2: owners still shipping",
-                       "co-migration"),
-    "shopify_rescue": ("Shopify rescue offers", "Batch 1: apps that left the App Store (uninstalled Jan 15)",
-                       "Batch 2: quiet vendors with live script tags (delisted Jan 1, broken Mar 1)", "hand-over"),
+LABELS = {  # initiative -> (page title, [(batch heading, offer listed first in that batch's emails), ...])
+    "connect_rescue": ("Connect rescue offers", [("Batch 1: owners who walked away", "hand-over"),
+                                                 ("Batch 2: owners still shipping", "co-migration")]),
+    "shopify_rescue": ("Shopify rescue offers", [
+        ("Batch 1: apps that left the App Store (uninstalled Jan 15)", "hand-over"),
+        ("Batch 2: quiet vendors with live script tags (delisted Jan 1, broken Mar 1)", "hand-over"),
+        ("Batch 3: quiet vendors of apps with 20+ reviews (token delisting Jan 1)", "hand-over")]),
 }
 
 PAGE = r"""<!DOCTYPE html>
@@ -25,7 +27,7 @@ PAGE = r"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
-<meta name="claude:search" content="A send list of prepared business emails in two batches. Each card shows the recipient, subject and full text, with a button that opens a pre-filled Gmail draft, a copy button and a sent checkbox that counts progress. White page with emerald and pink blocks; also called an outreach checklist or mail-merge sheet.">
+<meta name="claude:search" content="A send list of prepared business emails in batches. Each card shows the recipient, subject and full text, with a button that opens a pre-filled Gmail draft, a copy button and a sent checkbox that counts progress. White page with emerald and pink blocks; also called an outreach checklist or mail-merge sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -102,7 +104,7 @@ const card = (o, i) => `
   <article class="card${sent[o.to] ? " done" : ""}" id="c${i}">
     <div class="head">
       <div><div class="who">${esc(o.vendor)}</div>
-      <div class="meta">${o.apps.map(a => esc(a.name) + " · " + a.installs + " installs").join("<br>")}</div></div>
+      <div class="meta">${o.apps.map(a => esc(a.name) + " · " + (a.note ? esc(a.note) : a.installs + " installs")).join("<br>")}</div></div>
       <label class="chk"><input type="checkbox" data-to="${esc(o.to)}" ${sent[o.to] ? "checked" : ""}> Sent</label>
     </div>
     <p class="to">To <b>${esc(o.to)}</b><br>Subject: ${esc(o.subject)}</p>
@@ -114,12 +116,12 @@ const card = (o, i) => `
     <details><summary>Read the email</summary><pre>${esc(o.body)}</pre></details>
   </article>`;
 const offers = DATA.offers;
-const b1 = offers.filter(o => o.batch === 1), b2 = offers.filter(o => o.batch === 2);
-document.getElementById("list").innerHTML =
-  `<div class="batch"><h2>__B1__</h2><span>${b1.length} emails, hand-over offer first</span></div>` +
-  b1.map(o => card(o, offers.indexOf(o))).join("") +
-  `<div class="batch"><h2>__B2__</h2><span>${b2.length} emails, __B2LEAD__ offer first</span></div>` +
-  b2.map(o => card(o, offers.indexOf(o))).join("") +
+const BATCHES = __BATCHES__;
+document.getElementById("list").innerHTML = BATCHES.map(b => {
+    const os = offers.filter(o => o.batch === b.n);
+    return os.length ? `<div class="batch"><h2>${esc(b.label)}</h2><span>${os.length} emails, ${esc(b.lead)} offer first</span></div>` +
+      os.map(o => card(o, offers.indexOf(o))).join("") : "";
+  }).join("") +
   `<p class="note">Replies come to your inbox. Paste each one to Claude; the answer and a one-page term sheet come back drafted. If a Gmail button opens the wrong account, use Copy text and paste into any mail app.</p>`;
 const total = document.getElementById("total"), count = document.getElementById("sent");
 const tally = () => { count.textContent = offers.filter(o => sent[o.to]).length; total.textContent = offers.length; };
@@ -151,8 +153,9 @@ def main(argv: list[str] | None = None) -> int:
     out = ROOT / "outputs" / a.initiative / a.date
     data = json.loads((out / "offers.json").read_text(encoding="utf-8"))
     blob = json.dumps(data).replace("</", "<\\/")
-    title, b1, b2, lead = LABELS[a.initiative]
-    page = PAGE.replace("__TITLE__", title).replace("__B1__", b1).replace("__B2__", b2).replace("__B2LEAD__", lead)
+    title, batches = LABELS[a.initiative]
+    spec = json.dumps([{"n": i, "label": lab, "lead": lead} for i, (lab, lead) in enumerate(batches, 1)])
+    page = PAGE.replace("__TITLE__", title).replace("__BATCHES__", spec.replace("</", "<\\/"))
     (out / "send.html").write_text(page.replace("__DATA__", blob), encoding="utf-8")
     print(out / "send.html")
     return 0
