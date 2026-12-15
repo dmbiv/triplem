@@ -89,6 +89,12 @@ ASSUME = {
         "price_per_month": (6, 15),
         "revenue_share_year_one": 1.0,               # Wix pays developers 100% in their first year, then 80%
     },
+    "kalshi_cheap": {
+        "start_capital": 250,                        # an adult's account, funded once; rewards are reinvested
+        "program_survives_jan_1": (0.4, 0.8),        # LIP terms end 2027-01-01; CFTC letter 26-23 pressure
+        "realization_vs_measured": (0.3, 0.8),       # competition, rule tweaks, the sim's held-constant books
+        "days_live_before_jan_1": 10,                # account opened and bot approved around Dec 20
+    },
 }
 
 
@@ -269,6 +275,58 @@ def wix_model():
     return draw, meta
 
 
+def kalshi_cheap_model():
+    """Year one for the cheap-side strategy: earnings per day as a function of deployed capital, read from the
+    shadow run (measured $/day per dollar for the best cheap variant) capped by the static capacity curve, with
+    rewards reinvested from a small start. None until the shadow run has 24 simulated hours."""
+    a = ASSUME["kalshi_cheap"]
+    p = ROOT / "initiatives/kalshi_lip/data/summary.yaml"
+    sp = ROOT / "initiatives/kalshi_lip/data/static_cheap.yaml"
+    if not p.exists() or not sp.exists():
+        return None, None
+    s = yaml.safe_load(p.read_text()) or {}
+    if (s.get("simulated_hours") or 0) < 24:
+        return None, None
+    strat = {k: v for k, v in (s.get("strategies") or {}).items() if k.startswith("cheap")}
+    if not strat:
+        return None, None
+    best = max(strat.items(), key=lambda kv: kv[1].get("net_return_per_day_on_avg_capital") or -1)
+    r_meas = best[1].get("net_return_per_day_on_avg_capital") or 0.0
+    cap_meas = best[1].get("avg_capital_in_use") or 0.0
+    static = yaml.safe_load(sp.read_text()) or {}
+    curve = sorted((float(b), v["usd_per_day_if_books_hold"]) for b, v in (static.get("budgets") or {}).items())
+    meta = {"strategy": best[0], "measured_return_per_day": r_meas, "measured_avg_capital": cap_meas,
+            "measured_net_per_day": best[1].get("net_per_day"), "simulated_hours": s.get("simulated_hours")}
+
+    def per_day(capital: float) -> float:
+        # the static curve gives the shape (best markets first); the measured return caps it
+        if not curve:
+            return capital * r_meas
+        xs = [0.0] + [c for c, _ in curve]
+        ys = [0.0] + [v for _, v in curve]
+        if capital >= xs[-1]:
+            v = ys[-1]
+        else:
+            i = next(i for i in range(1, len(xs)) if xs[i] >= capital)
+            v = ys[i - 1] + (ys[i] - ys[i - 1]) * (capital - xs[i - 1]) / (xs[i] - xs[i - 1])
+        return min(v, capital * r_meas) if r_meas > 0 else 0.0
+
+    def draw(rng):
+        if r_meas <= 0:
+            return 0.0
+        real = u(rng, a["realization_vs_measured"])
+        survives = rng.random() < u(rng, a["program_survives_jan_1"])
+        days = 365 if survives else a["days_live_before_jan_1"]
+        cap, total = float(a["start_capital"]), 0.0
+        for _ in range(days):
+            e = per_day(cap) * real
+            total += e
+            cap += e  # reinvest
+        return total
+
+    return draw, meta
+
+
 def kalshi_measured():
     p = ROOT / "initiatives/kalshi_lip/data/summary.yaml"
     if not p.exists():
@@ -288,6 +346,7 @@ def run():
     t_draw, d_draw, a_draw = tips_model(), drawback_model(), altdata_model()
     th_draw, th_meta = themes_model()
     wx_draw, wx_meta = wix_model()
+    kc_draw, kc_meta = kalshi_cheap_model()
     rows = defaultdict(list)
     wins = defaultdict(list)
     for _ in range(N):
@@ -308,6 +367,8 @@ def run():
         wy, wr = wx_draw(rng)
         rows["wix_apps"].append(wy)
         rows["wix_apps_run_rate_month_12"].append(wr)
+        if kc_draw:
+            rows["kalshi_cheap"].append(kc_draw(rng))
     summ = {}
     for k, xs in rows.items():
         summ[k] = {"p10": round(pct(xs, 0.10)), "p50": round(pct(xs, 0.50)), "p90": round(pct(xs, 0.90)),
@@ -334,7 +395,7 @@ def run():
                                           "p_zero": round(sum(1 for x in half if x <= 0) / len(half), 3),
                                           "p_over_100k": round(sum(1 for x in half if x >= 100000) / len(half), 3)}
     doc = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "worlds": N,
-           "year_one_usd": summ, "connect_inputs": c_meta, "theme_inputs": th_meta, "wix_inputs": wx_meta, "assumptions": ASSUME,
+           "year_one_usd": summ, "connect_inputs": c_meta, "theme_inputs": th_meta, "wix_inputs": wx_meta, "kalshi_cheap_inputs": kc_meta, "assumptions": ASSUME,
            "kalshi_simulator": kalshi_measured(),
            "notes": {"tips": "no program pays within a year of a tip; the row shows five-year totals",
                      "kalshi": "live trading needs capital; see kalshi_simulator for measured $/day by budget"}}
@@ -353,7 +414,8 @@ def run():
              "shopify_themes": "Shopify Theme Store themes (new)",
              "shopify_themes_run_rate_month_12": "Shopify themes, yearly run-rate at month 12",
              "wix_apps": "Wix App Market apps for thin jobs (new)",
-             "wix_apps_run_rate_month_12": "Wix apps, yearly run-rate at month 12"}
+             "wix_apps_run_rate_month_12": "Wix apps, yearly run-rate at month 12",
+             "kalshi_cheap": "Kalshi cheap-side quoting from $250, reinvested (measured)"}
     for k, v in summ.items():
         lines.append(f"| {names[k]} | ${v['p10']:,} | ${v['p50']:,} | ${v['p90']:,} | ${v['mean']:,} | "
                      f"{v['p_zero']:.0%} | {v['p_over_100k']:.0%} |")

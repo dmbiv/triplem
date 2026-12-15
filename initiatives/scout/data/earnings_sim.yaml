@@ -1,4 +1,4 @@
-generated: '2026-12-15T00:15:29+00:00'
+generated: '2026-12-15T01:28:29+00:00'
 worlds: 20000
 year_one_usd:
   connect_rescue:
@@ -93,6 +93,7 @@ wix_inputs:
   third_party_apps: 1920
   reviews_p50: 1
   reviews_p90: 90
+kalshi_cheap_inputs: null
 assumptions:
   connect:
     paid_fraction_of_installs: &id003
@@ -211,8 +212,17 @@ assumptions:
     - 6
     - 15
     revenue_share_year_one: 1.0
+  kalshi_cheap:
+    start_capital: 250
+    program_survives_jan_1:
+    - 0.4
+    - 0.8
+    realization_vs_measured:
+    - 0.3
+    - 0.8
+    days_live_before_jan_1: 10
 kalshi_simulator:
-  note: only 0.0 simulated hours so far; numbers after 24h
+  note: only 1.1 simulated hours so far; numbers after 24h
 notes:
   tips: no program pays within a year of a tip; the row shows five-year totals
   kalshi: live trading needs capital; see kalshi_simulator for measured $/day by budget
