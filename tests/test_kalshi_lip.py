@@ -199,8 +199,9 @@ def test_gemini_books_scores_join_best_and_shares_pool_across_contracts():
     sc = contract_scores({"bids": [["0.40", "300"]], "asks": [["0.44", "300"]]}, cfg)
     assert sc["mid"] == 0.42 and sc["bid"] == 0.40 and sc["ask"] == 0.44
     assert abs(sc["ours"] / sc["others"] - 100 / 300) < 1e-9          # same distance, a third of the size
-    empty = contract_scores({"bids": [], "asks": []}, cfg, last=0.9)
-    assert empty["others"] == 0 and empty["bid"] == 0.89
-    plan = event_plan(50.0, [{"symbol": "A", **sc}, {"symbol": "B", **empty}])
-    assert plan[0]["contract"] == "B"                                   # the empty book is taken first
-    assert abs(plan[0]["share"] - 2e6 / (2e6 + 1.5e6)) < 1e-3           # A's makers still share the event pool
+    assert contract_scores({"bids": [], "asks": [["0.99", "10"]]}, cfg) is None      # nothing to anchor on: skip
+    wide = contract_scores({"bids": [["0.01", "20"]], "asks": [["0.99", "10"]]}, cfg, last=0.06)
+    assert wide["bid"] == 0.04 and wide["ask"] == 0.08 and wide["mid"] == 0.06
+    assert wide["others"] > 0                                           # the 0.01 bid is within 10c of the new mid
+    plan = event_plan(50.0, [{"symbol": "A", **sc}, {"symbol": "B", **wide}])
+    assert plan[0]["contract"] == "B" and 0 < plan[0]["share"] < 1

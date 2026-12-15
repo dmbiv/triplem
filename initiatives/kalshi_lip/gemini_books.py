@@ -85,35 +85,34 @@ def side_levels(levels: list) -> list[tuple[float, float]]:
 
 
 def contract_scores(book: dict, cfg: dict, last: float | None = None) -> dict[str, float] | None:
-    """Others' score and our join-best score for one contract (YES space). `last` = last trade, for empty books."""
+    """Others' score and the score of our hypothetical 100-contract bid and ask (YES space).
+
+    A tight book (spread within the max) is joined at the best bid and ask. A wide or one-sided book is quoted
+    2c either side of the last trade, which then sets the midpoint; with no trade to anchor on, the contract is
+    skipped rather than guessed. Every resting level within the max spread of the resulting midpoint competes.
+    """
     floor = float(cfg.get("min_spread_floor") or 0.001)
     exp = float(cfg.get("spread_penalty_exponent") or 2)
     max_spread = float(cfg.get("max_spread_cents") or 10) / 100
     bids = sorted(side_levels(book.get("bids")), key=lambda x: -x[0])
     asks = sorted(side_levels(book.get("asks")), key=lambda x: x[0])
-    if bids and asks:
-        bb, ba = bids[0][0], asks[0][0]
-    elif bids:
-        bb = bids[0][0]
-        ba = min(0.99, bb + 0.02)          # we would supply the ask
-    elif asks:
-        ba = asks[0][0]
-        bb = max(0.01, ba - 0.02)          # we would supply the bid
-    else:                                  # empty book: we define it around the last trade
-        m = last if last and 0.02 <= last <= 0.98 else 0.5
-        bb, ba = round(m - 0.01, 2), round(m + 0.01, 2)
-    if ba - bb > max_spread:               # our own quote must be within the max spread: tighten around mid
-        mid0 = (bb + ba) / 2
-        bb, ba = round(mid0 - 0.04, 2), round(mid0 + 0.04, 2)
-    mid = (bb + ba) / 2
+    if bids and asks and asks[0][0] - bids[0][0] <= max_spread:
+        ob, oa = bids[0][0], asks[0][0]
+    elif last is not None and 0.03 <= last <= 0.97:
+        ob, oa = round(last - 0.02, 2), round(last + 0.02, 2)
+    else:
+        return None
+    best_bid = max([ob] + [p for p, _ in bids[:1]])
+    best_ask = min([oa] + [p for p, _ in asks[:1]])
+    mid = (best_bid + best_ask) / 2
 
     def score(price: float, qty: float) -> float:
         return qty / max(abs(price - mid), floor) ** exp
 
     others = sum(score(p, q) for p, q in bids if mid - p <= max_spread) + \
         sum(score(p, q) for p, q in asks if p - mid <= max_spread)
-    ours = score(bb, SIZE) + score(ba, SIZE)
-    return {"others": others, "ours": ours, "bid": bb, "ask": ba, "mid": round(mid, 4),
+    ours = score(ob, SIZE) + score(oa, SIZE)
+    return {"others": others, "ours": ours, "bid": ob, "ask": oa, "mid": round(mid, 4),
             "capital": round(SIZE * CAPITAL_PER_CONTRACT, 2)}
 
 
