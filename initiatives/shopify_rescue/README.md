@@ -17,8 +17,10 @@ Why now (Shopify developer changelog, checked 2026-12-15 by the daily changelog 
   every paid app that vanishes on Jan 1 still has working installs and a three-month clock.
 - **Script tags** stop running on storefronts on **2027-03-01**.
 - **Gadget** (hosting for many small Shopify apps) announced its wind-down on 2026-11-09: no new apps, support until
-  the end of 2026, platform off **2027-03-31**, no export path published yet. `scout-miners only=gadget` counts
-  Gadget-hosted listings (`initiatives/scout/data/gadget_census.yaml`); those owners face a full backend rewrite.
+  the end of 2026, platform off **2027-03-31**, no export path published yet. Measured 2026-12-15 (`scout-miners
+  only=gadget`, `initiatives/scout/data/gadget_census.yaml`): 64 Gadget app hosts in the last three Common Crawl
+  crawls, 9 matching listings, none with more than 3 reviews. Too small for its own batch; the Jan 2 diff catches
+  any that vanish.
 - Shopify has flagged "inactive app pauses" as the next change.
 An owner who will not do the work loses the app's merchants. Agents can do these migrations cheaply, so a revenue
 share with nothing upfront beats the owner's alternative of zero. The IP-allowlist wave sets the clock: an app's
