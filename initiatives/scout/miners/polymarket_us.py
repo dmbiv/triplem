@@ -146,6 +146,8 @@ def main() -> int:
         print(json.dumps({"rewards_status": st, "rewards_len": len(page), "json_blobs": len(blobs),
                           "programs_found": len(progs), "table_rows": len(rows), "markets": len(ms)}))
         return 0
+    with gzip.open(DATA / "polyus_rewards.html.gz", "wt") as f:
+        f.write(page)
     ms = markets()
     by_slug = {m.get("slug"): m for m in ms if m.get("slug")}
     wanted = [p.get("marketSlug") or p.get("slug") for p in progs]
