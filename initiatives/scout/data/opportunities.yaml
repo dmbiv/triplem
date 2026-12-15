@@ -345,7 +345,7 @@ opportunities:
     via: chat:2026-12-14T16:40Z
   sim_median_year_one: 31784
 - id: kalshi-and-polymarket-us-liquidity-rewards-quote-long-tail-event-markets
-  name: Get paid to quote prediction markets (Kalshi and Polymarket US liquidity rewards)
+  name: Get paid to quote prediction markets (Kalshi liquidity rewards; ForecastEx for 2027)
   one_liner: US prediction exchanges are paying for liquidity. Kalshi's public API listed 5,526 live liquidity programs on 2026-12-14 worth $102K a day
     (about $37M a year at that rate), each paying a fixed pool to whoever keeps the best 1,000-contract quote on both sides. 515 of them ($10.5K a day)
     had a side nobody filled, and 335 of the 337 rechecked were still unfilled 25 minutes later. Agents write a fair-value model per series from its public
@@ -365,7 +365,11 @@ opportunities:
     which only the shadow run can measure. Low-capital route (2026-12-15): Kalshi scores contracts, not dollars, and pays each side half the pool, so quoting
     only the 1-5c long-shot side earns up to half a pool on $10-50 of collateral per market (worst case: lose that collateral). Static bound from the 2026-12-14
     books, quiet markets only: $100 -> ~$130/day, $500 -> ~$420/day, $1,000 -> ~$660/day (initiatives/kalshi_lip/data/static_cheap.yaml). The shadow run
-    now measures this "cheap" strategy with real fills.'
+    now measures this "cheap" strategy with real fills. Second venue for 2027 (measured 2026-12-15): ForecastEx (Interactive Brokers) opened its own liquidity
+    program on 2026-12-05, running to 2027-12-31. It also scores contracts, not dollars, with no price or spread limits and no per-person cap, and its paid
+    market makers are excluded. But its pools are small: 3-day volume / 3000 per product, about $380 a day across 128 products (21 days of ForecastEx public
+    data). Static bound for the same long-shot strategy: $100 -> ~$17/day, $500 -> ~$44/day, $1,000 -> ~$58/day, $5,000 -> ~$94/day (initiatives/kalshi_lip/data/static_forecastex.yaml).
+    Worth running only if Kalshi''s program lapses, and only if IBKR passes the rewards to its customers.'
   crowding:
     summary: 'Contested where the money is: the top 25 of 381 series hold half the pool, and the biggest (Rotten Tomatoes, $10.5K a day) trade at a median
       1-cent spread. Open at the edges: 515 programs had a short side, 105 YouTube-views programs ($1.5K a day) were all short, and the formula has no spread
@@ -378,6 +382,7 @@ opportunities:
   danny_one_time:
   - 'after the shadow run: an adult''s Kalshi account funded with $100-500 for the cheap strategy (or $5-10K for two-sided quoting), plus an API key'
   - your OK for the bot to place and cancel orders on its own (like the Metaculus exception)
+  - 'only if Kalshi''s program lapses: ask IBKR support whether IBKR customers receive ForecastEx Liquidity Incentive Program rewards'
   danny_recurring: []
   capital_usd: 250
   days_to_first_dollar: 21
@@ -397,6 +402,8 @@ opportunities:
   - 'the window may close: CFTC staff letter 26-23 (Aug 2026) pushed exchanges to stop rewarding non-bona-fide quoting, and Gemini Titan now pays only two-sided
     quotes within a max spread of the same account. Kalshi''s terms (effective 2026-10-28) still have no price or spread limits, but the program expires
     2027-01-01 and could be renewed with such rules; Kalshi can also revoke rewards it sees as abusive.'
+  - ForecastEx pays FCM customers only if the FCM has arranged to pass rewards through; it is not yet confirmed that Interactive Brokers has. CFTC staff
+    stayed an exchange incentive program for the first time on 2026-11-25 (OG.com), citing letter 26-23.
   first_step: 'Two-week shadow run, read-only on public data: hourly book and trade snapshots, fair-value models for Rotten Tomatoes, PortWatch chokepoints,
     CPI and YouTube views, and a simulated quoting P&L.'
   sources:
@@ -408,6 +415,8 @@ opportunities:
   - https://fiftycentdollars.substack.com/p/kalshis-new-liquidity-incentives
   - initiatives/scout/data/kalshi_incentives.yaml
   - https://defirate.com/news/polymarket-launches-public-api-unlocks-permissionless-liquidity/
+  - https://www.cftc.gov/filings/orgrules/rules12092667473.pdf
+  - https://forecastex.com/data
   scores:
     money: 5
     evidence: 3
