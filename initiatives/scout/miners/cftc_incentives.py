@@ -6,7 +6,7 @@ reads the public Designated Contract Market rules listing (newest pages first), 
 description mentions an incentive-type program, and records the document links, so the dispatcher can read
 the new ones and check whether retail members can earn from them. LLM-free, read-only.
 
-    python -m initiatives.scout.miners.cftc_incentives [--pages 8] [--probe]
+    python -m initiatives.scout.miners.cftc_incentives [--pages 8] [--probe] [--docs-days 45]
 Output: initiatives/scout/data/cftc_incentives.yaml (cumulative; new filings flagged with first_seen)
 Source: https://www.cftc.gov/IndustryOversight/IndustryFilings/TradingOrganizationRules?page=N
 """
@@ -72,10 +72,66 @@ def parse(page_html: str) -> list[dict]:
     return rows
 
 
+# Institutional futures exchanges whose programs are for registered market makers and brokers. Every other
+# organization (prediction-market and retail exchanges, including new ones) gets its filing text pulled.
+INSTITUTIONAL = {"CME", "CBOT", "NYMEX", "COMEX", "ICE US", "NODAL", "CFE", "MIAX", "FMX", "MGEX", "KCBT", "NFX",
+                 "ELX", "CCFE", "CDE", "ERIS", "LMEA", "OCX", "TOCOM"}
+DOCS = DATA / "cftc_docs"
+
+
+def fetch_docs(filings: list[dict], days: int) -> int:
+    """For recent filings by event-contract exchanges, download the filing PDFs and keep their text."""
+    import subprocess
+    import tempfile
+    DOCS.mkdir(parents=True, exist_ok=True)
+    cutoff = datetime.now(UTC).timestamp() - days * 86400
+    n = 0
+    for r in filings:
+        try:
+            rec = datetime.strptime(r["received"], "%m/%d/%Y").replace(tzinfo=UTC).timestamp()
+        except ValueError:
+            continue
+        if rec < cutoff or r["org"] in INSTITUTIONAL:
+            continue
+        for link in r.get("links", []):
+            m = re.search(r"/TradingOrganizationRules/(\d+)", link)
+            if not m:
+                continue
+            out = DOCS / f"{r['org']}_{m.group(1)}.txt"
+            if out.exists():
+                continue
+            st, page = fetch(link)
+            if st != 200:
+                continue
+            pdfs = sorted(set(re.findall(r'href="([^"]+\.pdf)"', page)))[:4]
+            texts = []
+            for pdf in pdfs:
+                url = BASE + pdf if pdf.startswith("/") else pdf
+                try:
+                    req = urllib.request.Request(url, headers={"User-Agent": UA})
+                    with urllib.request.urlopen(req, timeout=60) as resp:  # noqa: S310
+                        blob = resp.read(15_000_000)
+                    with tempfile.NamedTemporaryFile(suffix=".pdf") as tf:
+                        tf.write(blob)
+                        tf.flush()
+                        txt = subprocess.run(["pdftotext", "-layout", tf.name, "-"], capture_output=True,
+                                             text=True, timeout=60).stdout
+                    texts.append(f"=== {url}\n{txt}")
+                except Exception as exc:  # noqa: BLE001 - keep going; record the failure
+                    texts.append(f"=== {url}\nFAILED: {exc}")
+                time.sleep(1)
+            header = f"{r['org']} | {r['received']} | {r['status']} | {r['description']}\n{link}\n"
+            out.write_text((header + "\n".join(texts))[:120_000])
+            n += 1
+            time.sleep(1)
+    return n
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--pages", type=int, default=8)
     ap.add_argument("--probe", action="store_true")
+    ap.add_argument("--docs-days", type=int, default=45)
     args = ap.parse_args()
     DATA.mkdir(parents=True, exist_ok=True)
     if args.probe:
@@ -105,7 +161,8 @@ def main() -> None:
     out = {"generated": now, "rows_scanned_this_run": scanned, "matches_this_run": hits,
            "keywords": KEYWORDS.pattern, "filings": filings[:600]}
     OUT.write_text(yaml.safe_dump(out, sort_keys=False, width=140, allow_unicode=True))
-    print(f"cftc_incentives: scanned {scanned} rows, {hits} incentive-type, {len(filings)} kept")
+    docs = fetch_docs(filings, args.docs_days) if args.docs_days > 0 else 0
+    print(f"cftc_incentives: scanned {scanned} rows, {hits} incentive-type, {len(filings)} kept, {docs} new docs")
 
 
 if __name__ == "__main__":
