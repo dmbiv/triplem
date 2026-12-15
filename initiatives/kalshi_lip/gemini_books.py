@@ -177,9 +177,15 @@ def main() -> int:
         detail[e["event_ticker"]] = {"event": e, "contracts": cs, "volume24h": body.get("volume24h")}
         symbols += [c["instrumentSymbol"] for c in cs]
     books = asyncio.run(depth_snapshots(symbols)) if symbols else {}
+    # a few short crypto events ride along on the tape only, as a check that the trade subscription works
+    probe_syms: list[str] = []
+    for e in [x for x in events if x.get("recurring_duration_value")][:4]:
+        s3, body = g.get("/events/" + urllib.parse.quote(str(e.get("event_ticker")), safe=""))
+        if s3 == 200 and isinstance(body, dict):
+            probe_syms += [c["instrumentSymbol"] for c in body.get("contracts") or [] if c.get("instrumentSymbol")]
     sample_s = 240.0
     try:
-        tape = asyncio.run(sample_trades(symbols, sample_s)) if symbols else {}
+        tape = asyncio.run(sample_trades(symbols + probe_syms, sample_s)) if symbols else {}
     except Exception as exc:  # noqa: BLE001 - the tape is a risk proxy; scoring still stands without it
         print(f"trade sample failed: {exc}")
         tape = {}
@@ -221,7 +227,8 @@ def main() -> int:
            "books_received": len(books), "by_capital": curve,
            "events": sorted(rows, key=lambda r: -r["first_contract_usd_day"]),
            "ws_sample": RAW_SAMPLE, "trade_sample": TRADE_SAMPLE,
-           "tape_seconds": sample_s, "tape_trades": sum(len(v) for v in tape.values()),
+           "tape_seconds": sample_s, "tape_trades": sum(len(v) for k, v in tape.items() if k not in probe_syms),
+           "tape_trades_crypto_check": sum(len(v) for k, v in tape.items() if k in probe_syms),
            "method": __doc__.split("\n\n")[1].replace("\n", " ")}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(yaml.safe_dump(out, sort_keys=False, width=140, allow_unicode=True))
