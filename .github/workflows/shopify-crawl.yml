@@ -1,0 +1,94 @@
+# Full Shopify App Store crawl, v2 (LLM-free). The Dec 14 crawl read the sitemap with a 3 MB cap and saw about
+# 17,300 of the ~27,900 app pages; this one reads the sitemap whole and records, for every page, the exact
+# "not currently available" notice that delisted apps carry, plus the privacy-policy URL (the offer contact).
+# Four shards run in parallel (about 0.7 requests a second each); each commits its own file and resumes from it.
+# When all four are complete, the promote job replaces the v1 files so every consumer (diff, contacts, at-risk,
+# offers) reads the full store.
+name: shopify-crawl
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: triplem-shopify-crawl
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        offset: [0, 7000, 14000, 21000]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pyyaml
+      - name: Crawl shard ${{ matrix.offset }} (polite; resumes from its checkpoint)
+        timeout-minutes: 330
+        run: python -m initiatives.scout.miners.shopify_apps --full --prefix shopify_apps_v2 --offset ${{ matrix.offset }} --max 7000 --delay 1.0
+      - name: Commit the shard
+        if: always()
+        run: |
+          git config user.name "triplem-shopify-crawl"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add initiatives/scout/data/shopify_apps_v2_*.json.gz
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "shopify-crawl v2: shard ${{ matrix.offset }} $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5 6; do
+            if git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            sleep $((i * 7))
+          done
+          exit 1
+
+  promote:
+    needs: crawl
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Replace the v1 crawl when every v2 shard is complete
+        run: |
+          python - <<'EOF'
+          import glob, gzip, json, os, subprocess, sys
+          parts = sorted(glob.glob("initiatives/scout/data/shopify_apps_v2_*.json.gz"))
+          info = []
+          for p in parts:
+              d = json.load(gzip.open(p, "rt"))
+              info.append((p, d.get("complete"), len(d.get("rows", [])), d.get("apps_listed")))
+          print(info)
+          if len(parts) != 4 or not all(c for _, c, _, _ in info):
+              print("v2 crawl not complete yet; rerun the workflow to resume the unfinished shards")
+              sys.exit(0)
+          rows = [r for p in parts for r in json.load(gzip.open(p, "rt"))["rows"]]
+          delisted = [r for r in rows if r.get("delisted_notice")]
+          print(f"pages {len(rows)}; with the delisted notice {len(delisted)}")
+          for old in glob.glob("initiatives/scout/data/shopify_apps_[0-9]*.json.gz"):
+              subprocess.run(["git", "rm", "-q", old], check=True)
+          for p in parts:
+              new = p.replace("shopify_apps_v2_", "shopify_apps_")
+              subprocess.run(["git", "mv", p, new], check=True)
+          EOF
+      - name: Commit
+        run: |
+          git config user.name "triplem-shopify-crawl"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --cached --quiet; then echo "nothing to promote"; exit 0; fi
+          git commit -m "shopify-crawl v2 replaces the v1 crawl (full sitemap)"
+          for i in 1 2 3 4; do
+            if git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            sleep $((i * 5))
+          done
+          exit 1

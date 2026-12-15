@@ -285,7 +285,7 @@ def main(argv: list[str] | None = None) -> int:
             caps = cdx_rows(f"apps.shopify.com/{h}", "20260801", "20261119", limit=20)
             if caps:
                 st, html = sa.fetch(f"https://web.archive.org/web/{caps[-1][1]}id_/{live_url}")
-        unavailable = bool(re.search(r"not (currently )?available|no longer available", live_html or "", re.I))
+        unavailable = bool(sa.DELISTED.search(live_html or ""))  # exact notice; the old loose check hit hidden text
         rec: dict[str, Any] = {"handle": h, "live_status": live_status, "live_says_unavailable": unavailable,
                                "found_via": archived[h],
                                "archived_at": (RECORDS.get(h) or {}).get("timestamp")

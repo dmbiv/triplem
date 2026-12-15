@@ -113,6 +113,9 @@ def meta(html: str, prop: str) -> str | None:
     return unescape(m.group(1)) if m else None
 
 
+DELISTED = re.compile(r"This app is (?:not currently|no longer) available on the Shopify App Store", re.I)
+
+
 def parse_app(url: str, html: str) -> dict[str, Any]:
     row: dict[str, Any] = {"url": url, "handle": url.rsplit("/", 1)[-1]}
     for d in jsonld(html):
@@ -135,8 +138,12 @@ def parse_app(url: str, html: str) -> dict[str, Any]:
         row["reviews"] = int(m.group(1).replace(",", "")) if m else 0
     m = re.search(r"Launched\s+([A-Z][a-z]+ \d{1,2}, \d{4})", t)
     row["launched"] = m.group(1) if m else None
-    m = re.search(r'href="https?://([^/"]+)[^"]*"[^>]*>\s*Privacy policy', html)
-    row["privacy_host"] = m.group(1).lower() if m else None
+    m = re.search(r'href="(https?://([^/"]+)[^"]*)"[^>]*>\s*Privacy policy', html)
+    row["privacy_host"] = m.group(2).lower() if m else None
+    row["privacy_url"] = unescape(m.group(1)) if m else None
+    # Delisted apps keep a live page with this notice (probe 2026-12-15: 13 of 60 sampled flagged pages). The
+    # page also embeds strings like "This review is no longer available", so only this exact notice counts.
+    row["delisted_notice"] = bool(DELISTED.search(html))
     hosts = sorted({h.lower() for h in re.findall(r'href="https?://([^/"]+)', html)})
     row["gadget"] = any(h.endswith(".gadget.app") or h == "gadget.app" for h in hosts)
     emails = sorted({e.lower() for e in re.findall(r'mailto:([^"?]+)', html)} - {"support@shopify.com"})
@@ -153,6 +160,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--max", type=int, default=20000)
     p.add_argument("--offset", type=int, default=0)
     p.add_argument("--delay", type=float, default=1.2)
+    p.add_argument("--prefix", default="shopify_apps", help="output file prefix (v2 crawl: shopify_apps_v2)")
     a = p.parse_args(argv)
     DATA.mkdir(parents=True, exist_ok=True)
     rp, maps, robots_txt = robots()
@@ -178,7 +186,7 @@ def main(argv: list[str] | None = None) -> int:
                   f"bfs={r.get('built_for_shopify')} from={r.get('from_usd_month')} {str(r.get('name'))[:40]} | {r.get('developer')}")
         return 0
     chunk = apps[a.offset: a.offset + a.max]
-    part = DATA / f"shopify_apps_{a.offset:05d}.json.gz"
+    part = DATA / f"{a.prefix}_{a.offset:05d}.json.gz"
     rows = []
     if part.exists():  # resume: keep pages already parsed by an earlier (possibly timed-out) run
         try:

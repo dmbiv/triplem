@@ -183,3 +183,13 @@ def test_diff_records_only_pages_that_are_gone(tmp_path, monkeypatch):
     assert df.main(["--add-new", "0"]) == 0
     removed = y.safe_load((tmp_path / "removed.yaml").read_text())["removed"]
     assert [r["handle"] for r in removed] == ["beta"]   # gamma is live, so it is a sitemap miss, not a removal
+
+
+def test_parse_app_delisted_notice_is_exact():
+    from initiatives.scout.miners.shopify_apps import parse_app
+    live = ('<a href="https://acme.io/privacy">Privacy policy</a><script>{"update":"This reply is no longer '
+            'available."}</script><button>Install</button>')
+    gone = live + "<p>This app is not currently available on the Shopify App Store. If you have it installed</p>"
+    a = parse_app("https://apps.shopify.com/acme", live)
+    assert a["delisted_notice"] is False and a["privacy_url"] == "https://acme.io/privacy"
+    assert parse_app("https://apps.shopify.com/acme", gone)["delisted_notice"] is True
