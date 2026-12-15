@@ -82,6 +82,30 @@ def sitemap_handles(start: str, end: str) -> tuple[set[str], dict[str, Any]]:
     return handles, info
 
 
+RECORDS: dict[str, dict[str, Any]] = {}  # handle -> newest Common Crawl record pointer inside the window
+
+
+def warc_html(rec: dict[str, Any]) -> str:
+    """The archived HTML of one Common Crawl record (HTTP range request on the public data bucket)."""
+    import gzip
+    import urllib.error
+    import urllib.request
+
+    try:
+        start, length = int(rec["offset"]), int(rec["length"])
+    except (KeyError, TypeError, ValueError):
+        return ""
+    req = urllib.request.Request("https://data.commoncrawl.org/" + str(rec["filename"]),
+                                 headers={"User-Agent": sa.UA, "Range": f"bytes={start}-{start + length - 1}"})
+    try:
+        with urllib.request.urlopen(req, timeout=40) as r:  # noqa: S310 (public dataset)
+            raw = gzip.decompress(r.read())
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+        return ""
+    parts = raw.split(b"\r\n\r\n", 2)  # WARC headers, HTTP headers, body
+    return parts[2].decode("utf-8", "replace") if len(parts) == 3 else ""
+
+
 def commoncrawl_handles(start: str, end: str) -> tuple[set[str], dict[str, Any]]:
     """Handles of app pages in Common Crawl crawls that ran inside the window (documented index API)."""
     info: dict[str, Any] = {"crawls": []}
@@ -95,7 +119,7 @@ def commoncrawl_handles(start: str, end: str) -> tuple[set[str], dict[str, Any]]
         cid, api = c.get("id"), c.get("cdx-api")
         if not cid or not api:
             continue
-        q = {"url": "apps.shopify.com/*", "output": "json", "fl": "url,timestamp,status"}
+        q = {"url": "apps.shopify.com/*", "output": "json", "fl": "url,timestamp,status,filename,offset,length"}
         st, n = sa.fetch(api + "?" + urllib.parse.urlencode({**q, "showNumPages": "true"}))
         try:
             pages = int(json.loads(n).get("pages", 1)) if st == 200 else 0
@@ -113,7 +137,10 @@ def commoncrawl_handles(start: str, end: str) -> tuple[set[str], dict[str, Any]]
                     continue
                 m = HANDLE.match(str(r.get("url", "")).split("?")[0].rstrip("/"))
                 if m and m.group(1) not in NOT_APPS:
-                    out.add(m.group(1))
+                    h = m.group(1)
+                    out.add(h)
+                    if str(r.get("timestamp", "")) >= RECORDS.get(h, {}).get("timestamp", ""):
+                        RECORDS[h] = {k: r.get(k) for k in ("timestamp", "filename", "offset", "length")}
                     got += 1
             time.sleep(1.0)
         info["crawls"].append({"id": cid, "pages": pages, "app_rows_in_window": got})
@@ -166,13 +193,18 @@ def main(argv: list[str] | None = None) -> int:
     for h in missing[: a.max]:
         live_url = f"{sa.BASE}/{h}"
         live_status, live_html = sa.fetch(live_url) if rp.can_fetch(sa.UA, live_url) else (None, "")
-        caps = cdx_rows(f"apps.shopify.com/{h}", "20260801", "20261119", limit=20)
-        st, html = (0, "")
-        if caps:
-            st, html = sa.fetch(f"https://web.archive.org/web/{caps[-1][1]}id_/{live_url}")
+        caps: list[list[str]] = []
+        html = warc_html(RECORDS[h]) if h in RECORDS else ""
+        st = 200 if html else 0
+        if not html:
+            caps = cdx_rows(f"apps.shopify.com/{h}", "20260801", "20261119", limit=20)
+            if caps:
+                st, html = sa.fetch(f"https://web.archive.org/web/{caps[-1][1]}id_/{live_url}")
         unavailable = bool(re.search(r"not (currently )?available|no longer available", live_html or "", re.I))
         rec: dict[str, Any] = {"handle": h, "live_status": live_status, "live_says_unavailable": unavailable,
-                               "found_via": archived[h], "archived_at": caps[-1][1] if caps else None,
+                               "found_via": archived[h],
+                               "archived_at": (RECORDS.get(h) or {}).get("timestamp")
+                               or (caps[-1][1] if caps else None),
                                "archived_status": st}
         if html:
             rec.update({k: v for k, v in sa.parse_app(live_url, html).items() if k not in ("url",)})
