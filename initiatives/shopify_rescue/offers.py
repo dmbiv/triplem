@@ -137,8 +137,9 @@ def body_for(apps: list[dict[str, Any]], terms: dict[str, Any]) -> str:
     return (
         f"Hi,\n\n{what} {is_} listed on the Shopify App Store right now, and Shopify's January rules could cost "
         f"{its} merchants: public apps without an enforced IP allowlist are uninstalled from every store on January "
-        f"15, and apps that run on the storefront need a network access declaration and expiring offline tokens by "
-        f"January 1. I'd like to make sure {its} merchants keep a working app.\n\n"
+        f"15, apps still on non-expiring offline tokens are delisted on January 1 and lose API access on April 1, "
+        f"and storefront apps need a network access declaration by January 1. I'd like to make sure {its} merchants "
+        f"keep a working app.\n\n"
         f"Two options, whichever suits you better:\n\n"
         f"1. Hand {it} over. Shopify Partner Support moves an app between Partner organizations on request. You'd "
         f"receive {int(h['seller_share_of_net'] * 100)}% of {its} net revenue for {h['months']} months, with nothing "
