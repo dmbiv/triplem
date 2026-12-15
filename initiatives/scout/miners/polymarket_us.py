@@ -83,6 +83,42 @@ def page_json(page: str) -> list:
     return out
 
 
+def stream_programs(page: str) -> list[dict]:
+    """The public rewards page streams its schedule as JSON ({"programs":[...]}) inside self.__next_f.push calls."""
+    parts = []
+    for m in re.finditer(r'self\.__next_f\.push\(\[\d+,\s*"((?:[^"\\]|\\.)*)"\]\)', page, re.S):
+        try:
+            parts.append(json.loads('"' + m.group(1) + '"'))
+        except ValueError:
+            continue
+    s = "".join(parts)
+    i = s.find('{"programs":[')
+    if i < 0:
+        return []
+    depth, instr, esc = 0, False, False
+    for k in range(i, len(s)):
+        c = s[k]
+        if instr:
+            if esc:
+                esc = False
+            elif c == "\\":
+                esc = True
+            elif c == '"':
+                instr = False
+        elif c == '"':
+            instr = True
+        elif c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+            if depth == 0:
+                try:
+                    return json.loads(s[i:k + 1]).get("programs") or []
+                except ValueError:
+                    return []
+    return []
+
+
 def table_rows(page: str) -> list[list[str]]:
     rows = []
     for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S):
@@ -127,7 +163,7 @@ def book(slug: str) -> dict | None:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--probe", action="store_true")
-    ap.add_argument("--max-books", type=int, default=3000)
+    ap.add_argument("--max-books", type=int, default=20000)
     a = ap.parse_args()
     DATA.mkdir(parents=True, exist_ok=True)
     st, page = rewards_page()
@@ -148,14 +184,20 @@ def main() -> int:
         return 0
     with gzip.open(DATA / "polyus_rewards.html.gz", "wt") as f:
         f.write(page)
+    progs = stream_programs(page) or progs
     ms = markets()
     by_slug = {m.get("slug"): m for m in ms if m.get("slug")}
-    wanted = [p.get("marketSlug") or p.get("slug") for p in progs]
-    wanted = [s for s in wanted if s] or list(by_slug)[: a.max_books]
+    # books for every market in the non-sports programs (sports 'live'/'day_of' programs are skipped)
+    wanted = []
+    for p in progs:
+        if p.get("category") == "SPR" or p.get("period") in ("live", "day_of"):
+            continue
+        wanted += [x.get("slug") for x in p.get("symbols") or [] if x.get("slug")]
+    wanted = list(dict.fromkeys(wanted)) or list(by_slug)[: a.max_books]
     books = {}
     for s in wanted[: a.max_books]:
         books[s] = book(s)
-        time.sleep(0.15)
+        time.sleep(0.12)
     raw = {"pulled_at": datetime.now(timezone.utc).isoformat(), "programs": progs, "table_rows": rows,
            "markets": by_slug, "books": books}
     with gzip.open(DATA / "polyus_raw.json.gz", "wt") as f:
