@@ -149,9 +149,21 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--date", required=True)
     p.add_argument("--initiative", default="connect_rescue", choices=sorted(LABELS))
+    p.add_argument("--all", action="store_true", help="one page with every dated batch of this initiative")
     a = p.parse_args(argv)
     out = ROOT / "outputs" / a.initiative / a.date
     data = json.loads((out / "offers.json").read_text(encoding="utf-8"))
+    if a.all:  # earlier batches first; keep the first date so the page's saved Sent ticks still apply
+        files = sorted((ROOT / "outputs" / a.initiative).glob("20*/offers.json"))
+        seen: set[str] = set()
+        merged = []
+        for f in files:
+            for o in json.loads(f.read_text(encoding="utf-8")).get("offers", []):
+                if o.get("to", "").lower() not in seen:
+                    seen.add(o.get("to", "").lower())
+                    merged.append(o)
+        merged.sort(key=lambda o: o.get("batch", 9))
+        data = {**data, "date": files[0].parent.name, "offers": merged}
     blob = json.dumps(data).replace("</", "<\\/")
     title, batches = LABELS[a.initiative]
     spec = json.dumps([{"n": i, "label": lab, "lead": lead} for i, (lab, lead) in enumerate(batches, 1)])
