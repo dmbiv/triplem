@@ -120,24 +120,47 @@ def cc_get(url: str, tries: int = 6) -> tuple[int, str]:
     return st, body
 
 
-def commoncrawl_handles(start: str, end: str) -> tuple[set[str], dict[str, Any]]:
+PAGE_CACHE = Path(__file__).resolve().parent / "data" / "cc_index_pages.json.gz"
+
+
+def _load_pages() -> dict[str, Any]:
+    import gzip
+
+    if not PAGE_CACHE.exists():
+        return {}
+    try:
+        return json.loads(gzip.decompress(PAGE_CACHE.read_bytes()))
+    except (OSError, ValueError):
+        return {}
+
+
+def _save_pages(pages: dict[str, Any]) -> None:
+    import gzip
+
+    PAGE_CACHE.write_bytes(gzip.compress(json.dumps(pages).encode()))
+
+
+def commoncrawl_handles(start: str, end: str, budget_min: float = 45.0) -> tuple[set[str], dict[str, Any]]:
     """Handles of app pages in Common Crawl crawls that ran inside the window (documented index API).
-    Results are cached in data/cc_app_records.json.gz so reruns do not hit the index again."""
+    Every index page is cached as it arrives (data/cc_index_pages.json.gz), so a run that hits the time budget or
+    Common Crawl's throttling picks up where it stopped; a complete pull is folded into data/cc_app_records.json.gz."""
     import gzip
 
     if CC_CACHE.exists():
         cached = json.loads(gzip.decompress(CC_CACHE.read_bytes()))
         RECORDS.update(cached["records"])
         return set(cached["records"]), {"cached": True, **cached.get("info", {})}
-    info: dict[str, Any] = {"crawls": []}
+    t0 = time.monotonic()
+    pages_cache = _load_pages()
+    info: dict[str, Any] = {"crawls": [], "complete": True}
     st, body = cc_get("https://index.commoncrawl.org/collinfo.json")
     try:
         crawls = json.loads(body) if st == 200 else []
     except ValueError:
         crawls = []
-    out: set[str] = set()
     lo = datetime.strptime(start, "%Y%m%d").isocalendar()
     hi = datetime.strptime(end, "%Y%m%d").isocalendar()
+    q = {"url": "apps.shopify.com/*", "output": "json", "fl": "url,timestamp,status,filename,offset,length"}
     for c in crawls[:6]:  # newest first; keep crawls whose ISO week falls inside the window (CC-MAIN-YYYY-WW)
         cid, api = c.get("id"), c.get("cdx-api")
         m = re.match(r"CC-MAIN-(\d{4})-(\d{2})$", str(cid))
@@ -146,35 +169,54 @@ def commoncrawl_handles(start: str, end: str) -> tuple[set[str], dict[str, Any]]
         yw = (int(m.group(1)), int(m.group(2)))
         if not ((lo[0], lo[1]) <= yw <= (hi[0], hi[1] + 1)):
             continue
-        q = {"url": "apps.shopify.com/*", "output": "json", "fl": "url,timestamp,status,filename,offset,length"}
-        st, n = cc_get(api + "?" + urllib.parse.urlencode({**q, "showNumPages": "true"}))
-        try:
-            pages = int(json.loads(n).get("pages", 1)) if st == 200 else 0
-        except (ValueError, AttributeError):
-            pages = 0
+        npages = pages_cache.get(f"{cid}:pages")
+        if npages is None:
+            st, n = cc_get(api + "?" + urllib.parse.urlencode({**q, "showNumPages": "true"}))
+            try:
+                npages = int(json.loads(n).get("pages", 1)) if st == 200 else None
+            except (ValueError, AttributeError):
+                npages = None
+            if npages is None:
+                info["complete"] = False
+                continue
+            pages_cache[f"{cid}:pages"] = npages
         got = 0
-        for page in range(min(pages, 60)):
-            st, txt = cc_get(api + "?" + urllib.parse.urlencode({**q, "page": page}))
-            for line in txt.splitlines() if st == 200 else []:
-                try:
-                    r = json.loads(line)
-                except ValueError:
+        for page in range(min(npages, 60)):
+            key = f"{cid}:{page}"
+            if key not in pages_cache:
+                if time.monotonic() - t0 > budget_min * 60:
+                    info["complete"] = False
+                    break
+                st, txt = cc_get(api + "?" + urllib.parse.urlencode({**q, "page": page}))
+                if st != 200:
+                    info["complete"] = False
                     continue
-                if str(r.get("status")) != "200" or not (start <= str(r.get("timestamp", ""))[:8] <= end):
-                    continue
-                m = HANDLE.match(str(r.get("url", "")).split("?")[0].rstrip("/"))
-                if m and m.group(1) not in NOT_APPS:
-                    h = m.group(1)
-                    out.add(h)
-                    if str(r.get("timestamp", "")) >= RECORDS.get(h, {}).get("timestamp", ""):
-                        RECORDS[h] = {k: r.get(k) for k in ("timestamp", "filename", "offset", "length")}
-                    got += 1
-            time.sleep(3.0)
-        info["crawls"].append({"id": cid, "pages": pages, "app_rows_in_window": got})
-        time.sleep(5.0)
-    if RECORDS:
+                rows = []
+                for line in txt.splitlines():
+                    try:
+                        r = json.loads(line)
+                    except ValueError:
+                        continue
+                    if str(r.get("status")) != "200" or not (start <= str(r.get("timestamp", ""))[:8] <= end):
+                        continue
+                    mm = HANDLE.match(str(r.get("url", "")).split("?")[0].rstrip("/"))
+                    if mm and mm.group(1) not in NOT_APPS:
+                        rows.append([mm.group(1), str(r.get("timestamp", "")), r.get("filename"), r.get("offset"),
+                                     r.get("length")])
+                pages_cache[key] = rows
+                _save_pages(pages_cache)
+                time.sleep(3.0)
+            for h, ts, fn, off, ln in pages_cache[key]:
+                got += 1
+                if ts >= RECORDS.get(h, {}).get("timestamp", ""):
+                    RECORDS[h] = {"timestamp": ts, "filename": fn, "offset": off, "length": ln}
+        info["crawls"].append({"id": cid, "pages": npages, "app_rows_in_window": got})
+        print(f"  {cid}: {npages} index pages, {got} app rows in the window "
+              f"({(time.monotonic() - t0) / 60:.0f} min)", flush=True)
+    _save_pages(pages_cache)
+    if RECORDS and info["complete"]:
         CC_CACHE.write_bytes(gzip.compress(json.dumps({"records": RECORDS, "info": info}).encode()))
-    return out, info
+    return set(RECORDS), info
 
 
 def archived_handles(start: str = "20261001", end: str = "20261119") -> tuple[dict[str, str], dict[str, Any]]:
@@ -214,6 +256,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--minutes", type=float, default=0, help="stop checking after this long and save (0 = no limit)")
     a = p.parse_args(argv)
     started = time.monotonic()
+    print("pulling archived app pages (sitemaps, Common Crawl index)", flush=True)
     archived, sources = archived_handles()
     print(json.dumps(sources), flush=True)
     if not archived:

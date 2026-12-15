@@ -127,3 +127,33 @@ def test_term_sheet_renders_both_options():
     assert "25% of the app's net revenue" in hand and "24 months" in hand and "Acme Bundles" in hand
     co = render("connect_rescue", offer, "comigration", "Acme Apps Ltd", "2026-12-20")
     assert "36 months" in co and "Forge" in co and "not binding" in co
+
+
+def test_commoncrawl_pages_are_cached_and_resumed(tmp_path, monkeypatch):
+    import json as js
+
+    from initiatives.shopify_rescue import delisted as d
+    monkeypatch.setattr(d, "CC_CACHE", tmp_path / "cc.json.gz")
+    monkeypatch.setattr(d, "PAGE_CACHE", tmp_path / "pages.json.gz")
+    monkeypatch.setattr(d.time, "sleep", lambda s: None)
+    d.RECORDS.clear()
+    calls = []
+
+    def fake_get(url, tries=6):
+        calls.append(url)
+        if url.endswith("collinfo.json"):
+            return 200, js.dumps([{"id": "CC-MAIN-2026-44", "cdx-api": "https://idx/CC-MAIN-2026-44-index"}])
+        if "showNumPages" in url:
+            return 200, js.dumps({"pages": 2})
+        if "page=0" in url:
+            return 200, js.dumps({"url": "https://apps.shopify.com/alpha", "timestamp": "20261020120000",
+                                  "status": "200", "filename": "f", "offset": "1", "length": "2"})
+        return 503, ""  # page 1 throttled: the pull is incomplete, page 0 stays cached
+
+    monkeypatch.setattr(d, "cc_get", fake_get)
+    got, info = d.commoncrawl_handles("20261001", "20261119")
+    assert got == {"alpha"} and info["complete"] is False and not d.CC_CACHE.exists()
+    calls.clear()
+    d.RECORDS.clear()
+    got, info = d.commoncrawl_handles("20261001", "20261119")
+    assert got == {"alpha"} and not any("page=0" in u for u in calls)   # page 0 came from the cache
