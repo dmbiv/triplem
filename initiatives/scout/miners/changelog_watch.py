@@ -36,7 +36,7 @@ KEYWORDS = re.compile(
     r"must (migrate|upgrade|update)|required (by|before)|migrat|delist|unpublish|revenue share|rev share|"
     r"listing fee|commission|incentive|rewards? program|payout|monetiz|paid apps?|liquidity (rewards?|incentives?|"
     r"programs?)|rebates?|market.?maker program|designat(ed|ion) .{0,40}contract market|winding down|wind[- ]down|"
-    r"closing (down|its doors)|acqui(red|res|sition)|acqui-?hire|joins? (openai|anthropic|google|microsoft)", re.I)
+    r"closing (down|its doors)|acqui(red|res|sition)|acqui-?hire|join(s|ed)? (openai|anthropic|google|microsoft)", re.I)
 
 
 def fetch(url: str, timeout: int = 30) -> tuple[int, str]:

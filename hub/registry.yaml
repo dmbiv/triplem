@@ -33,6 +33,9 @@ initiatives:
     schedule: shopify-rescue workflow (Jan 2, then Mondays); dispatcher drafts offers when removed.yaml grows
     notes: Danny said Go in chat 2026-12-14. Opportunity initiatives/scout/data/opportunities.yaml#rescue-shopify-apps-that-miss-the-q1-2027-deadlines-take-ove. Baseline crawl of all 17,328 listings ran Dec 14. Pipeline in initiatives/shopify_rescue/README.md. 2026-12-15 timeline change (Shopify changelog) - apps delisted on Nov 20 for missing IP allowlists are uninstalled from every merchant store on 2027-01-15, so the first offer batch (delisted paid apps, data/delisted.yaml -> offers.py) goes out in December and Danny's Shopify Partner account is needed before any transfer, not by Jan 4. Batch the account and the send into one Your Move.
     model_roles: [researcher, builder]
+    deadlines:
+      - { date: 2027-01-02, what: "Confirm the shopify-rescue diff ran (cron is unreliable on this repo; dispatch job=diff if not) - it catches every paid app delisted on Jan 1 for non-expiring tokens; their installs keep working until Apr 1, then get HTTP 403" }
+      - { date: 2027-01-05, what: "Gadget batch: rerun scout-miners only=gadget and draft offers to paid Gadget-hosted apps (platform off 2027-03-31)" }
     kill_date: 2027-04-15   # keep if at least one app is transferred or three owners are negotiating
 
   - id: kalshi_lip
