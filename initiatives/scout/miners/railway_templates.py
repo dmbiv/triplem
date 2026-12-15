@@ -85,13 +85,22 @@ def main() -> None:
     args = ap.parse_args()
     slugs = sitemap_slugs()
     rows = []
-    for s in slugs[: args.cap]:
+    t0 = time.time()
+    for i, s in enumerate(slugs[: args.cap], 1):
         st, md = fetch(f"https://railway.com/deploy/{s}.md")
         if st == 200 and md:
             r = parse_md(md)
             r["slug"] = s
             rows.append(r)
-        time.sleep(0.4)
+        if i % 250 == 0:
+            write(rows, slugs, partial=True)
+        if time.time() - t0 > 80 * 60:     # stay inside the job timeout; partial results are still written
+            break
+        time.sleep(0.3)
+    write(rows, slugs, partial=False)
+
+
+def write(rows: list[dict], slugs: list[str], partial: bool) -> None:
     dep = sorted((r["deploys"] or 0) for r in rows)
     n = len(dep)
 
@@ -102,7 +111,7 @@ def main() -> None:
     for r in rows:
         by_creator_deploys[r["creator"]] += r["deploys"] or 0
     out = {
-        "generated": datetime.now(UTC).isoformat(timespec="seconds"),
+        "generated": datetime.now(UTC).isoformat(timespec="seconds"), "partial": partial,
         "sitemap_slugs": len(slugs), "templates_parsed": n,
         "deploys": {"total": sum(dep), "p50": pct(0.5), "p75": pct(0.75), "p90": pct(0.9), "p99": pct(0.99),
                     "max": dep[-1] if dep else 0, "zero_or_unknown": sum(1 for d in dep if d == 0)},

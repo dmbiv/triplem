@@ -130,7 +130,7 @@ jobs:
         run: python -m initiatives.scout.miners.cftc_incentives --pages 40
       - name: Railway template marketplace census
         if: env.ONLY == 'railway'
-        timeout-minutes: 60
+        timeout-minutes: 90
         run: python -m initiatives.scout.miners.railway_templates
       - name: Commit miner data
         if: always()  # keep checkpointed partial data when a long crawl times out
