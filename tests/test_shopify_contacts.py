@@ -28,3 +28,11 @@ def test_latest_review_ignores_launch_date_and_takes_newest():
             "<div>June 2, 2025</div><div>November 30, 2024</div><div>March 3, 2021</div>")
     assert latest_review(html) == "2025-06-02"
     assert latest_review("<p>no reviews here</p>") is None
+
+
+def test_delisted_handle_pattern_keeps_app_pages_only():
+    from initiatives.shopify_rescue.delisted import HANDLE, NOT_APPS
+    assert HANDLE.match("https://apps.shopify.com/rp-local-delivery").group(1) == "rp-local-delivery"
+    assert HANDLE.match("https://apps.shopify.com/judgeme?locale=en").group(1) == "judgeme"
+    assert HANDLE.match("https://apps.shopify.com/judgeme/reviews") is None
+    assert "partners" in NOT_APPS
