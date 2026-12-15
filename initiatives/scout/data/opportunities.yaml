@@ -330,7 +330,9 @@ opportunities:
     allowlist were delisted on 2026-11-20 and will be uninstalled from every merchant store with API access revoked
     on 2027-01-15; apps that run code on the storefront without a network_access declaration are delisted 2027-01-01.
     Apps delisted on Nov 20 are missing from the Dec 14 baseline crawl, so they are found by diffing archived October
-    listings against it.'
+    listings against it. Confirmed on shopify.dev 2026-12-15: non-expiring-token apps are delisted Jan 1, merchants
+    see warnings from Jan 15, and Admin API calls return 403 from Apr 1. Gadget census: 9 Gadget-hosted listings,
+    none with more than 3 reviews, so Gadget adds little.'
   crowding:
     summary: Shopify app M&A is active (PE roll-ups, saas.group, Acquire.com), but buyers target healthy apps at
       multiples. Owners of apps facing a forced rewrite they will not do are a thinner niche, and a revenue share
@@ -356,12 +358,12 @@ opportunities:
   - delisted apps lose merchants fast
   - Shopify Partner Support decides transfers case by case
   - a buyer already past $1M lifetime pays 15% from day one
-  - 'Gadget is a small slice: only 3 listed apps and 1 storefront script host point at gadget.app.'
-  - The crawl captured no support emails (0 of 17,328), so each developer's public contact still has to be found
-    before any offer batch.
-  first_step: Find apps delisted since Nov 20 from archived October listings (diff against the Dec 14 crawl), rank
-    paid ones by reviews and live storefront footprint, and put one December offer batch in front of Danny; the
-    Shopify Partner account moves up from Jan 4 to before any transfer.
+  - 'Gadget is a small slice: 9 listings, none with more than 3 reviews (census 2026-12-15).'
+  first_step: 'Offers go out in December (send page published; Danny''s Your Move due Dec 17): batch 1 = paid apps
+    delisted since Nov 20 (uninstalled from every store Jan 15), batch 2 = quiet vendors whose script tags still
+    load on sampled stores, batch 3 = quiet vendors of apps with 20+ reviews (no review or reply since mid-2025),
+    who face the Jan 1 token delisting. Then the Jan 2 diff catches the token wave itself; those apps keep working
+    installs until Apr 1.'
   sources:
   - https://community.shopify.dev/t/two-shopify-deadlines-land-9-weeks-apart-in-q1-2027-i-think-a-lot-of-apps-won-t-make-it-past-them/38711
   - https://witscode.com/blogs/shopify-script-tags-deadlines-2027
