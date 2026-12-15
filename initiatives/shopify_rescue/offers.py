@@ -30,6 +30,7 @@ SIGNATURE = "Danny Beyerbach\nWaveletic LLC, Cincinnati, Ohio"
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 JUNK = re.compile(r"\.(png|jpe?g|gif|svg|webp)$|example\.|sentry|wixpress|domain\.com|email\.com|yourdomain", re.I)
 MIN_REVIEWS = 3
+QUIET_BEFORE = "2025-07-01"  # no merchant review in roughly the last 18 months
 
 
 def targets() -> list[dict[str, Any]]:
@@ -40,6 +41,22 @@ def targets() -> list[dict[str, Any]]:
         if unlisted and (r.get("reviews") or 0) >= MIN_REVIEWS and r.get("developer"):
             out.append(r)
     return sorted(out, key=lambda r: -(r.get("reviews") or 0))
+
+
+def quiet_script_tag_targets() -> list[dict[str, Any]]:
+    """Listed paid apps whose script tags still load on sampled stores; newest review older than QUIET_BEFORE."""
+    p = DATA / "at_risk_activity.yaml"
+    if not p.exists():
+        return []
+    out = []
+    for r in yaml.safe_load(p.read_text()).get("apps", []):
+        if r.get("latest_review") and r["latest_review"] < QUIET_BEFORE and r.get("privacy_url") \
+                and r.get("match") == "domain":
+            out.append({"handle": (r.get("partner_url") or r["app"]).rsplit("/", 1)[-1], "name": r["app"],
+                        "developer": r.get("developer"), "privacy_url": r["privacy_url"],
+                        "latest_review": r["latest_review"], "sampled_stores": r.get("sampled_stores"),
+                        "group": "script_tags"})
+    return sorted(out, key=lambda r: -(r.get("sampled_stores") or 0))
 
 
 def cf_decode(hexstr: str) -> str:
@@ -69,7 +86,7 @@ def resolve() -> int:
     from initiatives.scout.miners import shopify_apps as sa
 
     out = {}
-    for r in targets():
+    for r in targets() + quiet_script_tag_targets():
         url = r.get("privacy_url")
         if not url:
             continue
@@ -104,6 +121,25 @@ def body_for(apps: list[dict[str, Any]], terms: dict[str, Any]) -> str:
         f"If either works, a one-line reply is enough and I'll send a one-page term sheet.\n\n{SIGNATURE}\n")
 
 
+def body_script_tags(app: dict[str, Any], terms: dict[str, Any]) -> str:
+    name = app["name"].split(":")[0].split("‑")[0].strip()
+    h, c = terms["handover"], terms["comigration"]
+    return (
+        f"Hi,\n\n{name} still loads through script tags on {app['sampled_stores']} of the larger Shopify stores we "
+        f"checked. Shopify stops running script tags on storefronts on March 1, and from January 1 it delists "
+        f"storefront apps that haven't declared their network access. I'd like to make sure those merchants keep a "
+        f"working app.\n\n"
+        f"Two options, whichever suits you better:\n\n"
+        f"1. Hand it over. Shopify Partner Support moves an app between Partner organizations on request. You'd "
+        f"receive {int(h['seller_share_of_net'] * 100)}% of its net revenue for {h['months']} months, with nothing to "
+        f"do after a short handover. We move it to a theme app extension and look after the merchants from then on."
+        f"\n\n"
+        f"2. Keep it, and we do the work. We make the move to a theme app extension, the network access declaration "
+        f"and the January token changes under your Partner account, for "
+        f"{int(c['waveletic_share_of_gross'] * 100)}% of its revenue for {c['months']} months.\n\n"
+        f"If either works, a one-line reply is enough and I'll send a one-page term sheet.\n\n{SIGNATURE}\n")
+
+
 def build(day: str) -> list[dict[str, Any]]:
     terms = yaml.safe_load((ROOT / "initiatives" / "connect_rescue" / "settings.yaml").read_text())
     contacts = (yaml.safe_load(CONTACTS.read_text()) or {}).get("contacts", {}) if CONTACTS.exists() else {}
@@ -120,16 +156,32 @@ def build(day: str) -> list[dict[str, Any]]:
                        "installs": sum(a.get("reviews") or 0 for a in apps),  # reviews stand in for installs
                        "subject": f"{apps[0]['name'].split(':')[0].strip()} and Shopify's January deadlines",
                        "body": body_for(apps, terms)})
-    offers.sort(key=lambda o: -o["installs"])
+    taken = {o["to"] for o in offers}
+    for r in quiet_script_tag_targets():
+        c = contacts.get(r["handle"]) or {}
+        if not c.get("emails") or c["emails"][0] in taken:
+            continue
+        taken.add(c["emails"][0])
+        offers.append({"to": c["emails"][0], "vendor": r.get("developer"), "batch": 2,
+                       "apps": [{"name": r["name"], "sampled_stores": r["sampled_stores"],
+                                 "latest_review": r["latest_review"]}],
+                       "installs": r["sampled_stores"],
+                       "subject": f"{r['name'].split(':')[0].strip()} and Shopify's script tag cutoff",
+                       "body": body_script_tags(r, terms)})
+    offers.sort(key=lambda o: (o["batch"], -o["installs"]))
     out = ROOT / "outputs" / "shopify_rescue" / day
     out.mkdir(parents=True, exist_ok=True)
     (out / "offers.json").write_text(json.dumps({"date": day, "terms": {k: terms[k] for k in ("handover",
                                      "comigration")}, "offers": offers}, indent=1), encoding="utf-8")
     md = [f"# Shopify rescue offers ({day})\n",
-          "Sent by Danny from his own mail. Paid apps that left the App Store after mid-November and had merchant "
-          "reviews; the IP-allowlist uninstall on 2027-01-15 is the deadline. Ranked by reviews.\n"]
+          "Sent by Danny from his own mail. Batch 1: paid apps that left the App Store after mid-November and had "
+          "merchant reviews (the IP-allowlist uninstall on 2027-01-15 is the deadline), ranked by reviews. Batch 2: "
+          "listed paid apps from quiet vendors whose script tags still load on sampled stores (delisting 2027-01-01 "
+          "without a network access declaration; script tags stop 2027-03-01), ranked by stores.\n"]
     for o in offers:
-        md.append(f"## {o['vendor']} ({o['installs']} reviews)\n\nTo: {o['to']}\nSubject: {o['subject']}\n\n"
+        unit = "reviews" if o["batch"] == 1 else "sampled stores"
+        md.append(f"## Batch {o['batch']}: {o['vendor']} ({o['installs']} {unit})\n\nTo: {o['to']}\n"
+                  f"Subject: {o['subject']}\n\n"
                   f"```\n{o['body']}```\n")
     (out / "offers.md").write_text("\n".join(md), encoding="utf-8")
     return offers
