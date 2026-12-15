@@ -11,7 +11,7 @@ on:
         description: "Which miners to run"
         type: choice
         default: all
-        options: [all, atlassian, rescue, shopify-probe, shopify-a, shopify-b, jetbrains-probe, jetbrains, kalshi, wix-probe, wix, shopify-themes, shopify-theme-facets, woo-probe, woo, shopify-cats-probe, shopify-cats, polyus-probe, polyus, wporg, forecastex, atlassian-search, appstore, cftc-probe, cftc, railway, gemini, gemini-probe, shopify-atrisk, shopify-delisted, shopify-delisted-probe, shopify-offer-contacts]
+        options: [all, atlassian, rescue, shopify-probe, shopify-a, shopify-b, jetbrains-probe, jetbrains, kalshi, wix-probe, wix, shopify-themes, shopify-theme-facets, woo-probe, woo, shopify-cats-probe, shopify-cats, polyus-probe, polyus, wporg, forecastex, atlassian-search, appstore, cftc-probe, cftc, railway, gemini, gemini-probe, shopify-atrisk, shopify-delisted, shopify-delisted-probe, shopify-offer-contacts, gadget]
       max:
         description: "Item cap for miners that take one (shopify-delisted: pages to check; 0 = counts only)"
         type: string
@@ -85,6 +85,10 @@ jobs:
         if: env.ONLY == 'shopify-delisted-probe'
         timeout-minutes: 10
         run: python -m initiatives.shopify_rescue.delisted --probe
+      - name: Gadget-hosted apps (Gadget shuts down 2027-03-31)
+        if: env.ONLY == 'gadget'
+        timeout-minutes: 60
+        run: python -m initiatives.scout.miners.gadget_census
       - name: Shopify rescue - published contacts from target vendors' privacy pages
         if: env.ONLY == 'shopify-offer-contacts'
         timeout-minutes: 30

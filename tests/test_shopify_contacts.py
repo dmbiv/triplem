@@ -68,3 +68,17 @@ def test_delisted_partial_save_resumes(tmp_path, monkeypatch):
     assert {r["handle"] for r in d.previous_rows()} == {"a", "b"}
     d.save(rows, {"a": 1, "b": 1}, {}, ["a", "b"], partial=False)
     assert d.previous_rows() == []
+
+
+def test_gadget_hosts_and_matches(monkeypatch):
+    from initiatives.scout.miners import gadget_census as g
+    assert g.HOST.match("https://customer-cards.gadget.app/privacy.html").group(1) == "customer-cards"
+    assert g.slug_env("myapp--development") == ("myapp", "development")
+    assert g.slug_env("myapp") == ("myapp", "production")
+    monkeypatch.setattr(g, "load_apps", lambda: [
+        {"handle": "customercards-membership-co", "name": "CC", "pricing": "$9/month", "reviews": 2},
+        {"handle": "easy-canonical-pro", "name": "ECP", "pricing": "$5/month", "reviews": 7},
+        {"handle": "unrelated", "name": "U", "pricing": "Free", "reviews": 1}])
+    monkeypatch.setattr(g, "POINTERS", g.Path("/nonexistent"))
+    m = g.listing_matches({"easycanonicalpro": {"envs": {"production"}}})
+    assert [r["handle"] for r in m] == ["easy-canonical-pro"] and m[0]["match"] == "name"
