@@ -26,7 +26,7 @@ jobs:
   diff:
     if: github.event_name == 'schedule' || inputs.job == 'diff'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 120   # live-checks every app missing from the sitemap (the Jan 2 wave can be large)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

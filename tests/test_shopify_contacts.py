@@ -157,3 +157,29 @@ def test_commoncrawl_pages_are_cached_and_resumed(tmp_path, monkeypatch):
     d.RECORDS.clear()
     got, info = d.commoncrawl_handles("20261001", "20261119")
     assert got == {"alpha"} and not any("page=0" in u for u in calls)   # page 0 came from the cache
+
+
+def test_diff_records_only_pages_that_are_gone(tmp_path, monkeypatch):
+    import yaml as y
+
+    from initiatives.shopify_rescue import diff as df
+
+    class RP:
+        def can_fetch(self, ua, url):
+            return True
+
+    base = {h: {"handle": h, "name": h.upper(), "pricing": "$9/month", "reviews": n}
+            for h, n in (("alpha", 10), ("beta", 50), ("gamma", 30))}
+    monkeypatch.setattr(df, "load_baseline", lambda: base)
+    monkeypatch.setattr(df, "OUT", tmp_path / "removed.yaml")
+    monkeypatch.setattr(df, "EXTRA", tmp_path / "extra.json.gz")
+    monkeypatch.setattr(df.sa, "robots", lambda: (RP(), [], ""))
+    monkeypatch.setattr(df.sa, "SITEMAP_PROBLEMS", [])
+    monkeypatch.setattr(df.sa, "fetch", lambda url, **k: (404, "") if url.endswith("/beta") else (200, "<html>"))
+    monkeypatch.setattr(df.time, "sleep", lambda s: None)
+    # alpha is listed; two filler handles keep the sitemap from looking truncated (80% guard)
+    monkeypatch.setattr(df.sa, "sitemap_urls",
+                        lambda maps, rp: [f"{df.sa.BASE}/alpha", f"{df.sa.BASE}/x1", f"{df.sa.BASE}/x2"])
+    assert df.main(["--add-new", "0"]) == 0
+    removed = y.safe_load((tmp_path / "removed.yaml").read_text())["removed"]
+    assert [r["handle"] for r in removed] == ["beta"]   # gamma is live, so it is a sitemap miss, not a removal

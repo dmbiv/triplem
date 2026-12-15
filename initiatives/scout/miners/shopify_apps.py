@@ -31,12 +31,12 @@ OUT = DATA / "shopify_apps.yaml"
 RAW = DATA / "shopify_probe.json"
 
 
-def fetch(url: str, *, retries: int = 3) -> tuple[int, str]:
+def fetch(url: str, *, retries: int = 3, max_bytes: int = 3_000_000) -> tuple[int, str]:
     for attempt in range(retries + 1):
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/xml,*/*"})
         try:
-            with urllib.request.urlopen(req, timeout=30) as resp:  # noqa: S310 (public pages)
-                raw = resp.read(3_000_000)
+            with urllib.request.urlopen(req, timeout=60 if max_bytes > 3_000_000 else 30) as resp:  # noqa: S310
+                raw = resp.read(max_bytes)
                 if url.endswith(".gz"):
                     raw = gzip.decompress(raw)
                 return resp.status, raw.decode("utf-8", "replace")
@@ -61,14 +61,27 @@ def robots() -> tuple[urllib.robotparser.RobotFileParser, list[str], str]:
     return rp, maps, txt
 
 
+SITEMAP_PROBLEMS: list[str] = []  # sitemap files that stayed unreadable or cut off after retries (last walk)
+
+
 def sitemap_urls(maps: list[str], rp: urllib.robotparser.RobotFileParser, cap: int = 60000) -> list[str]:
+    """Every app page in the sitemap. Files are read whole (a 3 MB cap once cut files off and dropped listed apps)
+    and retried; files still unreadable land in SITEMAP_PROBLEMS so callers can refuse to diff."""
+    SITEMAP_PROBLEMS.clear()
     seen, queue, out = set(), list(maps) or [BASE + "/sitemap.xml"], []
     while queue and len(out) < cap:
         sm = queue.pop(0)
         if sm in seen:
             continue
         seen.add(sm)
-        status, xml = fetch(sm)
+        for attempt in range(4):
+            status, xml = fetch(sm, max_bytes=150_000_000)
+            whole = status == 200 and ("<sitemapindex" in xml or xml.rstrip().endswith("</urlset>"))
+            if whole:
+                break
+            time.sleep(10 * (attempt + 1))
+        if not whole:
+            SITEMAP_PROBLEMS.append(f"{sm} (status {status}, {len(xml)} chars)")
         locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", xml)
         if "<sitemapindex" in xml:
             queue += locs

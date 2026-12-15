@@ -50,6 +50,7 @@ def paid(r: dict[str, Any]) -> bool:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--add-new", type=int, default=200)
+    ap.add_argument("--verify-max", type=int, default=3000, help="live-check at most this many missing handles")
     a = ap.parse_args(argv)
     base = load_baseline()
     if not base:
@@ -57,13 +58,28 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     rp, maps, _ = sa.robots()
     current = {u.rsplit("/", 1)[-1] for u in sa.sitemap_urls(maps, rp)}
+    if sa.SITEMAP_PROBLEMS:
+        print("sitemap files unreadable or cut off; not diffing: " + "; ".join(sa.SITEMAP_PROBLEMS))
+        return 1
     if len(current) < 0.8 * len(base):
         print(f"sitemap looks incomplete ({len(current)} vs baseline {len(base)}); not diffing")
         return 1
     today = datetime.now(UTC).date().isoformat()
     doc = yaml.safe_load(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"removed": []}
     known = {r["handle"] for r in doc["removed"]}
-    gone = [h for h in base if h not in current and h not in known]
+    missing = [h for h in base if h not in current and h not in known]
+    # A handle missing from the sitemap is only a candidate: its page decides. Gone (404/410) is a removal; a live
+    # page is a sitemap miss and is not recorded (the 2026-12-15 delisted run showed live apps missing from a crawl).
+    gone, live = [], 0
+    for h in sorted(missing, key=lambda x: -(base[x].get("reviews") or 0))[: a.verify_max]:
+        st, _ = sa.fetch(f"{sa.BASE}/{h}") if rp.can_fetch(sa.UA, f"{sa.BASE}/{h}") else (None, "")
+        if st in (404, 410):
+            gone.append(h)
+        elif st == 200:
+            live += 1
+        time.sleep(0.5)
+    print(f"missing from the sitemap: {len(missing)}; checked {min(len(missing), a.verify_max)}; "
+          f"page gone: {len(gone)}; still live: {live}", flush=True)
     back = [r for r in doc["removed"] if r["handle"] in current and not r.get("returned")]
     for r in back:
         r["returned"] = today
