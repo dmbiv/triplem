@@ -3,10 +3,20 @@
 Same play as initiatives/connect_rescue, in the Shopify App Store. Danny said Go on 2026-12-14 ("really good
 find, keep it rolling").
 
-Why now: public apps still on non-expiring offline tokens are delisted on 2027-01-01 and their Admin API calls
-fail with 403 from 2027-04-01; script tags stop running on storefronts on 2027-03-01; Gadget.dev, which hosts many
-small apps, goes offline on 2027-03-31. An owner who will not do the rewrite loses the app's merchants. Agents can
-do these migrations cheaply, so a revenue share with nothing upfront beats the owner's alternative of zero.
+Why now (Shopify developer changelog, checked 2026-12-15 by the daily changelog watch):
+- **IP allowlist (most urgent):** public apps that call the Admin API without an enforced IP allowlist were delisted
+  and blocked from new installs on 2026-11-20. On **2027-01-15** Shopify revokes their API access, uninstalls them
+  from every merchant store and removes them permanently. Merchants have been warned since Dec 15. Turning the
+  allowlist on relists an app automatically, and it takes minutes, so apps still delisted now are mostly abandoned.
+- **Network access declarations:** apps that run code on the online store (app embeds, theme blocks, script tags,
+  write_themes, web pixels) must declare `network_access`; deploys rejected since 2026-12-08, delisted and
+  blocked from new installs on **2027-01-01** (existing installs keep working).
+- **Expiring offline tokens:** required for all public apps by **2027-01-01**; Admin API calls fail from 2027-04-01.
+- **Script tags** stop running on storefronts on **2027-03-01**; **Gadget.dev** goes offline 2027-03-31.
+- Shopify has flagged "inactive app pauses" as the next change.
+An owner who will not do the work loses the app's merchants. Agents can do these migrations cheaply, so a revenue
+share with nothing upfront beats the owner's alternative of zero. The IP-allowlist wave sets the clock: an app's
+merchants are gone on Jan 15, so its offer has to land before then.
 
 ## Pipeline
 

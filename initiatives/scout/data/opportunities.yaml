@@ -297,7 +297,10 @@ opportunities:
     are firm domain matches covering 2,143 sampled stores (initiatives/shopify_rescue/data/at_risk.yaml). Real installs are higher than the top-1M sample.
     Activity check 2026-12-15 (data/at_risk_activity.yaml): 43 of the 113 at-risk paid apps show no merchant review since before 2026 (newest 2015-2025)
     while their scripts still load on 10-79 sampled stores each; these quiet vendors are the first offer batch for the 2027-03-01 script-tag cutoff. Every
-    one of the 113 has a privacy-policy URL on the vendor''s own site for the published contact.'
+    one of the 113 has a privacy-policy URL on the vendor''s own site for the published contact. Timeline update 2026-12-15 (Shopify changelog, found by
+    the new changelog watch): public apps without an enforced IP allowlist were delisted on 2026-11-20 and will be uninstalled from every merchant store
+    with API access revoked on 2027-01-15; apps that run code on the storefront without a network_access declaration are delisted 2027-01-01. Apps delisted
+    on Nov 20 are missing from the Dec 14 baseline crawl, so they are found by diffing archived October listings against it.'
   crowding:
     summary: Shopify app M&A is active (PE roll-ups, saas.group, Acquire.com), but buyers target healthy apps at multiples. Owners of apps facing a forced
       rewrite they will not do are a thinner niche, and a revenue share with nothing upfront competes with selling for zero.
@@ -317,13 +320,15 @@ opportunities:
   adult_account_needed: true
   account_note: Partner account and payouts under the LLC.
   risks:
+  - The IP-allowlist uninstall on 2027-01-15 means offers to those owners must land in December; after Jan 15 the merchants are gone and there is nothing
+    to take over.
   - delisted apps lose merchants fast
   - Shopify Partner Support decides transfers case by case
   - a buyer already past $1M lifetime pays 15% from day one
   - 'Gadget is a small slice: only 3 listed apps and 1 storefront script host point at gadget.app.'
   - The crawl captured no support emails (0 of 17,328), so each developer's public contact still has to be found before any offer batch.
-  first_step: 'Done: full crawl and at-risk list. Next: find public contacts for the 113 at-risk vendors, diff the store on Jan 2 and weekly after to catch
-    delistings, and queue offers for Danny''s approval.'
+  first_step: Find apps delisted since Nov 20 from archived October listings (diff against the Dec 14 crawl), rank paid ones by reviews and live storefront
+    footprint, and put one December offer batch in front of Danny; the Shopify Partner account moves up from Jan 4 to before any transfer.
   sources:
   - https://community.shopify.dev/t/two-shopify-deadlines-land-9-weeks-apart-in-q1-2027-i-think-a-lot-of-apps-won-t-make-it-past-them/38711
   - https://witscode.com/blogs/shopify-script-tags-deadlines-2027
@@ -352,6 +357,7 @@ opportunities:
     to: building
     via: chat:2026-12-14T16:40Z
   sim_median_year_one: 31784
+  summary_update_2026_12_15: true
 - id: kalshi-and-polymarket-us-liquidity-rewards-quote-long-tail-event-markets
   name: Get paid to quote prediction markets (Kalshi liquidity rewards; Gemini and ForecastEx for 2027)
   one_liner: US prediction exchanges are paying for liquidity. Kalshi's public API listed 5,526 live liquidity programs on 2026-12-14 worth $102K a day
