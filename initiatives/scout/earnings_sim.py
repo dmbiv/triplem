@@ -72,10 +72,13 @@ ASSUME = {
     },
     "shopify_themes": {
         "themes_submitted_year_one": (1, 3),
-        "approval_chance_per_theme": (0.30, 0.60),   # strict review; Skeleton or original code only; 90-day ban risk
+        "approval_chance_per_theme": (0.25, 0.50),   # strict review; Skeleton or original code only; 90-day ban after
+                                                     # repeated rejections (forum 2026: second rejections are common)
         "first_listing_month": (4, 8),               # ~2 months to build, 2-4 months in review
         "months_between_themes": (2, 4),
         "sales_per_review": (20, 50),                # Impulse: ~63k live+historical stores (BuiltWith) / 1,307 reviews
+        "discovery_factor": (0.4, 0.8),              # since 2026-08-27 new merchants' admin shows the free Dwell
+                                                     # theme where "Explore more themes" was; AI store design grows
         "cohort_age_months": 12,                     # census ids 4000-5000 (2025 to early 2026 launches)
         "price": 300,                                # census median paid price $320
         "platform_fee": 0.15,                        # developers keep 85% of theme sales; the $1M exemption is
@@ -237,7 +240,7 @@ def themes_model():
     def draw(rng):
         year, run_rate = 0.0, 0.0
         month = u(rng, a["first_listing_month"])
-        spr = u(rng, a["sales_per_review"])
+        spr = u(rng, a["sales_per_review"]) * u(rng, a["discovery_factor"])
         p = u(rng, a["approval_chance_per_theme"])
         for _ in range(int(round(u(rng, a["themes_submitted_year_one"])))):
             if month >= 12:

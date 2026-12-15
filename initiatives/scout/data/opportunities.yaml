@@ -538,13 +538,13 @@ opportunities:
     reviews and about 63,000 live plus historical stores on BuiltWith, so roughly 20-50 sales per review. Themes
     launched in 2025 have a median 3 reviews after about a year.'
   est_annual_usd_low: 0
-  est_annual_usd_high: 33726
-  est_reasoning: 'Simulated from the census (20,000 worlds, docs/earnings-sim.md): year one median $3.9K, P90 $34K,
-    because the first listing lands around month 4-8. Yearly run-rate at month 12: median $14K, P90 $88K. 35% chance
-    no theme is approved in year one. Each extra approved theme adds to it. New since 2026-10-28 (Shopify changelog):
-    theme developers can bundle ''theme app add-ons'' (storefront apps built with theme app extensions) with their
-    Theme Store listings and charge for them through Shopify App Pricing, so a theme can earn a recurring fee on
-    top of the one-time sale.'
+  est_annual_usd_high: 17416
+  est_reasoning: 'Simulated from the census (20,000 worlds, docs/earnings-sim.md), revised 2026-12-15 for two 2026
+    changes: since Aug 27 the admin''s ''Explore more themes'' card for new merchants shows Shopify''s free Dwell
+    theme instead (only a smaller ''Visit Theme Store'' button is left), and second rejections with a 90-day suspension
+    warning are common. Year one median $1.0K, P90 $17K (was $3.9K / $34K); 44% chance no theme is approved in year
+    one. Yearly run-rate at month 12: median $3.2K, P90 $45K. Theme app add-ons (since 2026-10-28, billed through
+    Shopify App Pricing) could add a recurring fee per store but are not in the model.'
   crowding:
     competitor_count: 304
     oldest_competitor: 2010 (store launch)
@@ -568,6 +568,9 @@ opportunities:
   - strict review; repeated rejections bring a 90-day submission ban
   - 'new themes sell slowly (2025 entrants: median 3 reviews after about a year)'
   - support and Shopify platform changes need ongoing updates
+  - Shopify is steering new merchants to free themes and AI store design (Dwell replaced the 'Explore more themes'
+    card on 2026-08-27; Sidekick Canvas launched 2026-10-28); developers on the forum ask whether the Theme Store
+    is dying.
   first_step: 'Build the first theme for the thinnest well-paying shelf in the census (data/shopify_theme_facets.yaml):
     hardware has 15 themes (96 reviews each, 2 new since 2025) and office 22 (74 each, 2 new), and the B2B features
     buyers in those trades want are scarce (quick order list in 64 themes, quantity pricing in 84). So: an original

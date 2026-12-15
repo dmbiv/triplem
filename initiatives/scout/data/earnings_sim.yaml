@@ -1,83 +1,83 @@
-generated: '2026-12-15T12:55:34+00:00'
+generated: '2026-12-15T15:31:05+00:00'
 worlds: 20000
 year_one_usd:
   connect_rescue:
-    p10: 21801
-    p50: 110877
-    p90: 348873
-    mean: 155766
-    p_zero: 0.006
-    p_over_100k: 0.539
+    p10: 21156
+    p50: 110597
+    p90: 345845
+    mean: 154905
+    p_zero: 0.005
+    p_over_100k: 0.537
     apps_won_p50: 7
   shopify_rescue:
-    p10: 8580
-    p50: 31485
-    p90: 87947
-    mean: 42861
+    p10: 8599
+    p50: 31027
+    p90: 87858
+    mean: 42836
     p_zero: 0.0
-    p_over_100k: 0.074
+    p_over_100k: 0.073
     apps_won_p50: 18
   total_zero_capital:
-    p10: 53080
-    p50: 155594
-    p90: 397943
-    mean: 198627
+    p10: 51972
+    p50: 153792
+    p90: 398038
+    mean: 197741
     p_zero: 0.0
-    p_over_100k: 0.71
+    p_over_100k: 0.704
   tips_five_year_cumulative:
     p10: 0
     p50: 0
-    p90: 1499770
-    mean: 1163224
-    p_zero: 0.828
-    p_over_100k: 0.172
+    p90: 1555636
+    mean: 1142020
+    p_zero: 0.83
+    p_over_100k: 0.17
   drawback_leads:
     p10: 0
     p50: 0
-    p90: 7953
-    mean: 2150
-    p_zero: 0.704
+    p90: 7642
+    mean: 2091
+    p_zero: 0.706
     p_over_100k: 0.0
   alt_data:
     p10: 0
     p50: 0
-    p90: 13971
-    mean: 3205
-    p_zero: 0.796
+    p90: 13907
+    mean: 3175
+    p_zero: 0.8
     p_over_100k: 0.0
   shopify_themes:
     p10: 0
-    p50: 3508
-    p90: 33291
-    mean: 15995
-    p_zero: 0.357
-    p_over_100k: 0.027
+    p50: 1045
+    p90: 17416
+    mean: 8171
+    p_zero: 0.436
+    p_over_100k: 0.014
   shopify_themes_run_rate_month_12:
     p10: 0
-    p50: 13339
-    p90: 86057
-    mean: 43400
-    p_zero: 0.357
-    p_over_100k: 0.079
+    p50: 3168
+    p90: 45183
+    mean: 21890
+    p_zero: 0.436
+    p_over_100k: 0.036
   wix_apps:
-    p10: 147
-    p50: 2774
-    p90: 33043
-    mean: 12080
+    p10: 148
+    p50: 2794
+    p90: 32406
+    mean: 12009
     p_zero: 0.033
     p_over_100k: 0.02
   wix_apps_run_rate_month_12:
-    p10: 468
-    p50: 8329
-    p90: 92745
-    mean: 32855
+    p10: 474
+    p50: 8473
+    p90: 92397
+    mean: 32696
     p_zero: 0.033
-    p_over_100k: 0.091
+    p_over_100k: 0.09
   gemini_twosided:
-    p10: 32051
-    p50: 54624
-    p90: 76849
-    mean: 54537
+    p10: 31498
+    p50: 53469
+    p90: 75833
+    mean: 53583
     p_zero: 0.0
     p_over_100k: 0.0
   total_if_acceptance_halved:
@@ -106,20 +106,20 @@ gemini_inputs:
   - - 0.0
     - 0.0
   - - 100.0
-    - 49.12
+    - 48.72
   - - 250.0
-    - 96.82
+    - 96.14
   - - 500.0
-    - 208.54
+    - 205.38
   - - 1000.0
-    - 294.53
+    - 288.62
   - - 2500.0
-    - 386.6
+    - 380.79
   - - 5000.0
-    - 428.82
+    - 423.56
   - - 10000.0
-    - 446.96
-  source: book-based, mean of 6 runs
+    - 440.82
+  source: book-based, mean of 7 runs
   program_daily_pool: 4900.0
   calm:
     events: 52
@@ -127,7 +127,7 @@ gemini_inputs:
     median_makers: 3
 assumptions:
   connect:
-    paid_fraction_of_installs: &id003
+    paid_fraction_of_installs:
     - 0.3
     - 0.6
     median_users_per_paying_site: 25
@@ -198,7 +198,7 @@ assumptions:
     months_paid_in_year_one: *id001
   alt_data:
     signal_sells_in_year_one: *id002
-    licenses_if_it_sells: &id005
+    licenses_if_it_sells: &id004
     - 1
     - 2
     price_per_license_year:
@@ -211,16 +211,21 @@ assumptions:
     themes_submitted_year_one:
     - 1
     - 3
-    approval_chance_per_theme: *id003
+    approval_chance_per_theme:
+    - 0.25
+    - 0.5
     first_listing_month:
     - 4
     - 8
-    months_between_themes: &id004
+    months_between_themes: &id003
     - 2
     - 4
     sales_per_review:
     - 20
     - 50
+    discovery_factor: &id005
+    - 0.4
+    - 0.8
     cohort_age_months: 12
     price: 300
     platform_fee: 0.15
@@ -228,8 +233,8 @@ assumptions:
     apps_built_year_one:
     - 3
     - 6
-    first_launch_month: *id004
-    months_between_apps: *id005
+    first_launch_month: *id003
+    months_between_apps: *id004
     gap_boost:
     - 1.0
     - 3.0
@@ -251,15 +256,13 @@ assumptions:
     days_in_year_one: 315
   kalshi_cheap:
     start_capital: 250
-    program_survives_jan_1:
-    - 0.4
-    - 0.8
+    program_survives_jan_1: *id005
     realization_vs_measured:
     - 0.3
     - 0.8
     days_live_before_jan_1: 10
 kalshi_simulator:
-  note: only 8.8 simulated hours so far; numbers after 24h
+  note: only 14.4 simulated hours so far; numbers after 24h
 notes:
   tips: no program pays within a year of a tip; the row shows five-year totals
   kalshi: live trading needs capital; see kalshi_simulator for measured $/day by budget
