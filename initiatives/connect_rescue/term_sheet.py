@@ -117,7 +117,7 @@ def render(initiative: str, offer: dict[str, Any], option: str, owner: str, day:
         "- Ohio law governs the agreement.",
         "- If either side changes its mind before the agreement is signed, nobody owes anything.",
         "",
-        f"For Waveletic LLC: Danny Beyerbach  \nFor {owner}: ______________________",
+        f"For Waveletic LLC: ______________________ (authorized signatory)  \nFor {owner}: ______________________",
         "",
     ]
     return "\n".join(lines)
