@@ -36,14 +36,38 @@ MIN_REVIEWS = 3
 QUIET_BEFORE = "2025-07-01"  # no merchant review in roughly the last 18 months
 
 
+def registrable(host: str) -> str:
+    parts = host.lower().removeprefix("www.").split(".")
+    return ".".join(parts[-3:]) if len(parts) > 2 and parts[-2] in ("co", "com", "org", "net") else ".".join(parts[-2:])
+
+
+def storefront_footprint() -> dict[str, int]:
+    """Registrable script domain -> sampled top-1M stores still loading it (data/scripttags_summary.yaml)."""
+    p = DATA / "scripttags_summary.yaml"
+    if not p.exists():
+        return {}
+    out: dict[str, int] = {}
+    for r in yaml.safe_load(p.read_text()).get("top", []):
+        k = registrable(r["script_domain"])
+        out[k] = out.get(k, 0) + int(r.get("stores") or 0)
+    return out
+
+
 def targets() -> list[dict[str, Any]]:
-    d = yaml.safe_load((DATA / "delisted.yaml").read_text())
+    """Batch 1: paid apps no longer listed that had merchant reviews; live storefront footprint where we can see it."""
+    p = DATA / "delisted.yaml"
+    if not p.exists():
+        return []
+    d = yaml.safe_load(p.read_text()) or {}
+    foot = storefront_footprint()
     out = []
     for r in d.get("paid", []):
         unlisted = r.get("live_status") == 404 or r.get("live_says_unavailable")
-        if unlisted and (r.get("reviews") or 0) >= MIN_REVIEWS and r.get("developer"):
-            out.append(r)
-    return sorted(out, key=lambda r: -(r.get("reviews") or 0))
+        if unlisted and (r.get("reviews") or 0) >= MIN_REVIEWS and r.get("developer") \
+                and not any(w in (r.get("developer") or "").lower() for w in FUNDED):
+            host = re.sub(r"^https?://([^/]+).*$", r"\1", r.get("privacy_url") or "")
+            out.append({**r, "sampled_stores": foot.get(registrable(host), 0) if host else 0})
+    return sorted(out, key=lambda r: (-(r.get("sampled_stores") or 0), -(r.get("reviews") or 0)))
 
 
 def quiet_script_tag_targets() -> list[dict[str, Any]]:
