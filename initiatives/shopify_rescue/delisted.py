@@ -254,7 +254,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--max", type=int, default=4000)
     p.add_argument("--delay", type=float, default=1.2)
     p.add_argument("--minutes", type=float, default=0, help="stop checking after this long and save (0 = no limit)")
+    p.add_argument("--notice", action="store_true", help="enrich apps whose live page has the delisted notice")
     a = p.parse_args(argv)
+    if a.notice:
+        return notice_pass(a.delay)
     started = time.monotonic()
     print("pulling archived app pages (sitemaps, Common Crawl index)", flush=True)
     archived, sources = archived_handles()
@@ -300,6 +303,58 @@ def main(argv: list[str] | None = None) -> int:
         time.sleep(a.delay)
     out = save(rows, archived, sources, missing, partial=len(rows) < len(missing))
     print(f"checked {len(rows)}; paid {len(out['paid'])}; paid with reviews {out['paid_with_reviews']}", flush=True)
+    return 0
+
+
+NOTICE_OUT = Path(__file__).resolve().parent / "data" / "delisted_notice.yaml"
+
+
+def notice_pass(delay: float = 1.0) -> int:
+    """Apps whose live page carries the exact delisted notice (full crawl). Those pages show no name, developer,
+    pricing or reviews, so read them from the newest archived copy before the Nov 20 delisting (the Common Crawl
+    record when we have one, else the Wayback Machine) and save them to data/delisted_notice.yaml."""
+    import gzip
+
+    from initiatives.shopify_rescue.scripttags import load_apps
+
+    if CC_CACHE.exists():
+        RECORDS.update(json.loads(gzip.decompress(CC_CACHE.read_bytes())).get("records", {}))
+    for key, page in _load_pages().items():  # cached index pages, no network
+        if key.endswith(":pages") or not isinstance(page, list):
+            continue
+        for h, ts, fn, off, ln in page:
+            if ts >= RECORDS.get(h, {}).get("timestamp", ""):
+                RECORDS[h] = {"timestamp": ts, "filename": fn, "offset": off, "length": ln}
+    rows = []
+    for a in [x for x in load_apps() if x.get("delisted_notice")]:
+        h = a["handle"]
+        url = f"{sa.BASE}/{h}"
+        html, src, when = "", None, None
+        if h in RECORDS:
+            html, src, when = warc_html(RECORDS[h]), "commoncrawl", RECORDS[h].get("timestamp")
+        if not html:
+            caps = cdx_rows(f"apps.shopify.com/{h}", "20260101", "20261119", limit=50)
+            for cap in reversed(caps):
+                st, page = sa.fetch(f"https://web.archive.org/web/{cap[1]}id_/{url}")
+                if st == 200 and page and not sa.DELISTED.search(page):
+                    html, src, when = page, "wayback", cap[1]
+                    break
+                time.sleep(delay)
+        rec: dict[str, Any] = {"handle": h, "privacy_url": a.get("privacy_url"), "archived_from": src,
+                               "archived_at": when}
+        if html:
+            parsed = sa.parse_app(url, html)
+            rec.update({k: parsed.get(k) for k in ("name", "developer", "pricing", "reviews", "rating", "launched")})
+            rec["archived_privacy_url"] = parse_pointers(html).get("privacy_url")
+        rows.append(rec)
+        print(f"  {h}: {src or 'no archive'} {rec.get('reviews')} reviews {rec.get('pricing')}", flush=True)
+        time.sleep(delay)
+    rows.sort(key=lambda r: -(r.get("reviews") or 0))
+    NOTICE_OUT.write_text(yaml.safe_dump({"generated": datetime.now(UTC).isoformat(timespec="seconds"),
+                                          "note": "Pages with Shopify's 'not currently available' notice, enriched "
+                                                  "from archived copies taken before the delisting.",
+                                          "apps": rows}, sort_keys=False, width=140, allow_unicode=True))
+    print(f"delisted-notice apps: {len(rows)}; with archived details: {sum(1 for r in rows if r.get('name'))}")
     return 0
 
 

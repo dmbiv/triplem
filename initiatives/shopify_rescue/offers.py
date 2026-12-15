@@ -63,7 +63,11 @@ def targets() -> list[dict[str, Any]]:
     from initiatives.shopify_rescue.scripttags import load_apps
 
     foot = storefront_footprint()
-    rows = [r for r in load_apps() if r.get("delisted_notice")]
+    notice = DATA / "delisted_notice.yaml"
+    details = {r["handle"]: r for r in ((yaml.safe_load(notice.read_text()) or {}).get("apps") or [])} \
+        if notice.exists() else {}
+    rows = [{**r, **{k: v for k, v in details.get(r.get("handle"), {}).items() if v not in (None, "")}}
+            for r in load_apps() if r.get("delisted_notice")]
     seen = {r.get("handle") for r in rows}
     p = DATA / "delisted.yaml"
     d = (yaml.safe_load(p.read_text()) or {}) if p.exists() else {}
