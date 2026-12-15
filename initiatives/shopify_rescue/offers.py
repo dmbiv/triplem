@@ -65,7 +65,9 @@ def targets() -> list[dict[str, Any]]:
     foot = storefront_footprint()
     out = []
     for r in d.get("paid", []):
-        unlisted = r.get("live_status") == 404 or r.get("live_says_unavailable")
+        # Only a page that is gone counts. The 'not available' text check also matched hidden text on live, listed
+        # pages (Kaching Bundles, 7,122 reviews, had an Install button on 2026-12-15), so it is not used here.
+        unlisted = r.get("live_status") in (404, 410)
         if unlisted and (r.get("reviews") or 0) >= MIN_REVIEWS and r.get("developer") \
                 and not any(w in (r.get("developer") or "").lower() for w in FUNDED):
             host = re.sub(r"^https?://([^/]+).*$", r"\1", r.get("privacy_url") or "")
