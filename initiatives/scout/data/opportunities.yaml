@@ -290,8 +290,11 @@ opportunities:
     and transferable; a Spocket guide puts cumulative Shopify app developer revenue above $1.5B.
   est_annual_usd_low: 8695
   est_annual_usd_high: 90497
-  est_reasoning: 17,145 app pages are listed; app removals already run near 6% of the store per quarter. If a few dozen removed paid apps with merchants
-    come over at $500-5,000 a month each, the range is reachable.
+  est_reasoning: '17,145 app pages are listed; app removals already run near 6% of the store per quarter. If a few dozen removed paid apps with merchants
+    come over at $500-5,000 a month each, the range is reachable. Measured 2026-12-15 (full crawl + storefront scan): 17,328 listed apps, 14,230 with a
+    paid plan, 9,195 with zero reviews. Of 12,726 Shopify stores among the Tranco top-1M sites, 9,167 (72%) still load script tags from 1,336 script domains.
+    113 paid apps from smaller vendors (under ~2,000 total reviews, not obviously funded) still load scripts on 15-131 of those sampled stores each; 88
+    are firm domain matches covering 2,143 sampled stores (initiatives/shopify_rescue/data/at_risk.yaml). Real installs are higher than the top-1M sample.'
   crowding:
     summary: Shopify app M&A is active (PE roll-ups, saas.group, Acquire.com), but buyers target healthy apps at multiples. Owners of apps facing a forced
       rewrite they will not do are a thinner niche, and a revenue share with nothing upfront competes with selling for zero.
@@ -314,8 +317,10 @@ opportunities:
   - delisted apps lose merchants fast
   - Shopify Partner Support decides transfers case by case
   - a buyer already past $1M lifetime pays 15% from day one
-  first_step: Finish the full crawl (running on GitHub Actions now), store every paid app's developer contact, then diff the store on Jan 2 and weekly after
-    to catch delisted apps and send offers within days.
+  - 'Gadget is a small slice: only 3 listed apps and 1 storefront script host point at gadget.app.'
+  - The crawl captured no support emails (0 of 17,328), so each developer's public contact still has to be found before any offer batch.
+  first_step: 'Done: full crawl and at-risk list. Next: find public contacts for the 113 at-risk vendors, diff the store on Jan 2 and weekly after to catch
+    delistings, and queue offers for Danny''s approval.'
   sources:
   - https://community.shopify.dev/t/two-shopify-deadlines-land-9-weeks-apart-in-q1-2027-i-think-a-lot-of-apps-won-t-make-it-past-them/38711
   - https://witscode.com/blogs/shopify-script-tags-deadlines-2027
