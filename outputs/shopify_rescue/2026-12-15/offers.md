@@ -2,6 +2,50 @@
 
 Sent by Danny from his own mail. Batch 1: paid apps that left the App Store after mid-November and had merchant reviews (the IP-allowlist uninstall on 2027-01-15 is the deadline), ranked by reviews. Batch 2: listed paid apps from quiet vendors whose script tags still load on sampled stores (delisting 2027-01-01 without a network access declaration; script tags stop 2027-03-01), ranked by stores. Batch 3: listed paid apps with 20+ reviews whose vendor shows no merchant review and no reply since mid-2025 (the non-expiring token delisting on 2027-01-01 is the clock), ranked by reviews.
 
+## Batch 1: Charanpahariapp (10 reviews)
+
+To: hello@charanpahariapp.com
+Subject: Combo Wise | Bundle & discount and Shopify's January deadlines
+
+```
+Hi,
+
+Combo Wise | Bundle & discount isn't listed on the Shopify App Store right now, and Shopify's January rules could cost its merchants: public apps without an enforced IP allowlist are uninstalled from every store on January 15, apps still on non-expiring offline tokens are delisted on January 1 and lose API access on April 1, and storefront apps need a network access declaration by January 1. I'd like to make sure its merchants keep a working app.
+
+Two options, whichever suits you better:
+
+1. Hand it over. Shopify Partner Support moves an app between Partner organizations on request. You'd receive 25% of its net revenue for 24 months, with nothing to do after a short handover (code, any data export, answers to a few questions). We make the January changes and look after the merchants from then on.
+
+2. Keep it, and we do the work. We make the January and March changes (IP allowlist, network access, expiring tokens, and theme app extensions before script tags stop on March 1) under your Partner account, for 25% of its revenue for 36 months.
+
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
+
+Danny Beyerbach
+Waveletic LLC, Cincinnati, Ohio
+```
+
+## Batch 1: Upzelo Limited (5 reviews)
+
+To: support@upzelo.com
+Subject: Upzelo Loyalty & Wallet Passes and Shopify's January deadlines
+
+```
+Hi,
+
+Upzelo Loyalty & Wallet Passes isn't listed on the Shopify App Store right now, and Shopify's January rules could cost its merchants: public apps without an enforced IP allowlist are uninstalled from every store on January 15, apps still on non-expiring offline tokens are delisted on January 1 and lose API access on April 1, and storefront apps need a network access declaration by January 1. I'd like to make sure its merchants keep a working app.
+
+Two options, whichever suits you better:
+
+1. Hand it over. Shopify Partner Support moves an app between Partner organizations on request. You'd receive 25% of its net revenue for 24 months, with nothing to do after a short handover (code, any data export, answers to a few questions). We make the January changes and look after the merchants from then on.
+
+2. Keep it, and we do the work. We make the January and March changes (IP allowlist, network access, expiring tokens, and theme app extensions before script tags stop on March 1) under your Partner account, for 25% of its revenue for 36 months.
+
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
+
+Danny Beyerbach
+Waveletic LLC, Cincinnati, Ohio
+```
+
 ## Batch 2: Rose Perl Technology LLC (79 sampled stores)
 
 To: info@roseperl.com
