@@ -74,7 +74,8 @@ def main() -> int:
                             "median_makers": sorted(e["makers"] for e in calm)[len(calm) // 2] if calm else None},
         "scenarios": [estimate(calm, s, o) for s, o in ((100, 100), (100, 300), (500, 300), (1000, 300))],
         "by_capital_others_300": budget_curve(calm, (100, 250, 500, 1000, 2500, 5000)),
-        "note": "Gross rewards before fills. Shares assume others quote the same distance from the mid; quoting tighter "
+        "note": "Gross rewards before fills. Shares assume others quote the same distance from the mid; "
+                "quoting tighter "
                 "than others raises the share and the fill risk.",
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)

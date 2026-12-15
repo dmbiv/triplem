@@ -51,7 +51,7 @@ ENTITIES = ["software", "macSoftware"]
 def search(term: str, entity: str) -> tuple[int, list[dict]]:
     q = urllib.parse.urlencode({"term": term, "entity": entity, "country": "us", "limit": 200})
     url = f"https://itunes.apple.com/search?{q}"
-    for i in range(3):
+    for _attempt in range(3):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=30) as r:  # noqa: S310 - fixed https host

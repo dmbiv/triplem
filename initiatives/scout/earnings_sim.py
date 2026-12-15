@@ -92,7 +92,7 @@ ASSUME = {
     },
     "gemini_twosided": {
         "start_capital": 250,                        # a second adult account, funded once; rewards are reinvested
-        "realization_vs_static": (0.2, 0.6),         # static estimate: fills not netted, makers may join or quote tighter
+        "realization_vs_static": (0.2, 0.6),         # static: fills not netted; makers may join or quote tighter
         "days_in_year_one": 315,                     # program terms run to 2027-10-31
     },
     "kalshi_cheap": {
@@ -307,7 +307,8 @@ def kalshi_cheap_model():
     cap_meas = best[1].get("avg_capital_in_use") or 0.0
     static = yaml.safe_load(sp.read_text()) or {}
     curve = sorted((float(b), v["usd_per_day_if_books_hold"]) for b, v in (static.get("budgets") or {}).items())
-    meta = {"strategy": best[0], "measured_return_per_day": r_meas, "ohio_no_sports_factor": round(sports_haircut, 3), "measured_avg_capital": cap_meas,
+    meta = {"strategy": best[0], "measured_return_per_day": r_meas, "ohio_no_sports_factor": round(sports_haircut, 3),
+            "measured_avg_capital": cap_meas,
             "measured_net_per_day": best[1].get("net_per_day"), "simulated_hours": s.get("simulated_hours")}
 
     def per_day(capital: float) -> float:
@@ -341,13 +342,15 @@ def kalshi_cheap_model():
 
 def gemini_model():
     """Year one for two-sided quoting on Gemini Predictions, from the static estimate (pools and maker counts measured,
-    shares assumed); rewards reinvested from a small start. None until initiatives/kalshi_lip/data/static_gemini.yaml exists."""
+    shares assumed); rewards reinvested from a small start. None until
+    initiatives/kalshi_lip/data/static_gemini.yaml exists."""
     a = ASSUME["gemini_twosided"]
     sp = ROOT / "initiatives/kalshi_lip/data/static_gemini.yaml"
     if not sp.exists():
         return None, None
     st = yaml.safe_load(sp.read_text()) or {}
-    pts = [(0.0, 0.0)] + [(float(b["capital_usd"]), float(b["gross_usd_per_day"])) for b in st.get("by_capital_others_300") or []]
+    pts = [(0.0, 0.0)] + [(float(b["capital_usd"]), float(b["gross_usd_per_day"]))
+                          for b in st.get("by_capital_others_300") or []]
     pts += [(float(x["capital_usd"]), float(x["gross_usd_per_day"])) for x in st.get("scenarios") or []
             if x.get("others_per_side") == 300 and x.get("size_per_side", 0) > 100]
     source = "static (others assumed at 300 contracts)"
@@ -361,7 +364,7 @@ def gemini_model():
             "calm": st.get("calm_non_sports")}
 
     def per_day(capital: float) -> float:
-        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:], strict=False):
             if capital <= x1:
                 return y0 + (y1 - y0) * (capital - x0) / (x1 - x0) if x1 > x0 else y1
         return pts[-1][1]

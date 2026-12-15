@@ -107,7 +107,7 @@ def save(rows: dict[str, dict[str, Any]], total: int, final: bool) -> None:
 
 
 def at_risk_pass(delay: float) -> int:
-    """Re-read only the at-risk apps (data/at_risk.yaml) for pointers and newest review date -> at_risk_activity.yaml."""
+    """Re-read only the at-risk apps (data/at_risk.yaml): pointers and newest review -> at_risk_activity.yaml."""
     import yaml
 
     base = Path(__file__).resolve().parent / "data"

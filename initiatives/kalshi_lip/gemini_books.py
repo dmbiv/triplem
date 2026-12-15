@@ -159,7 +159,8 @@ def event_plan(pool: float, scored: list[dict]) -> list[dict]:
     for s in sorted(scored, key=lambda s: -s["ours"] / (s["others"] + 1e-9)):
         ours_total += s["ours"]
         share = ours_total / (ours_total + others_total) if ours_total + others_total > 0 else 0.0
-        steps.append({"contract": s["symbol"], "share": round(share, 4), "marginal_usd_day": round(pool * share - prev, 2),
+        steps.append({"contract": s["symbol"], "share": round(share, 4),
+                      "marginal_usd_day": round(pool * share - prev, 2),
                       "capital": s["capital"]})
         prev = pool * share
     return steps

@@ -2,7 +2,7 @@ from initiatives.shopify_rescue.contacts import parse_pointers
 
 HTML = """
 <h2 class="tw-text-heading-xl tw-mb-xl">     Support   </h2>   <div class="tw-flex">
-<p class="tw-text-body-sm tw-text-fg-secondary">       App support provided by Bytequest Softwares - 011BQ.     </p></div>
+<p class="tw-text-body-sm">       App support provided by Bytequest Softwares - 011BQ.     </p></div>
 <a class="x" href="https://apps.shopify.com/partners/bytequest-softwares">Bytequest</a>
 <a class="tw-group/link-component " href="https://www.011bq.com/privacy-policy/">             Privacy policy </a>
 <a class="footer" href="https://www.shopify.com/legal/privacy">     Privacy policy </a>
