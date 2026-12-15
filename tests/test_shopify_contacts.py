@@ -57,3 +57,14 @@ def test_offer_body_states_rules_without_claiming_why_the_app_left():
     assert body.startswith("Hi,\n\nRedirect isn't listed on the Shopify App Store right now")
     assert "January 15" in body and "25% of its net revenue for 24 months" in body
     assert "because" not in body.lower()
+
+
+def test_delisted_partial_save_resumes(tmp_path, monkeypatch):
+    from initiatives.shopify_rescue import delisted as d
+    monkeypatch.setattr(d, "OUT", tmp_path / "delisted.yaml")
+    rows = [{"handle": "a", "pricing": "$9/month", "reviews": 4}, {"handle": "b", "pricing": "Free"}]
+    out = d.save(rows, {"a": 1, "b": 1, "c": 1}, {}, ["a", "b", "c"], partial=True)
+    assert out["partial"] and out["paid_with_reviews"] == 1
+    assert {r["handle"] for r in d.previous_rows()} == {"a", "b"}
+    d.save(rows, {"a": 1, "b": 1}, {}, ["a", "b"], partial=False)
+    assert d.previous_rows() == []

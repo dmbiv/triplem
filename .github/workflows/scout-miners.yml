@@ -75,7 +75,7 @@ jobs:
         if: env.ONLY == 'shopify-delisted'
         timeout-minutes: 150
         run: |
-          python -m initiatives.shopify_rescue.delisted --max ${{ github.event.inputs.max || 0 }} --delay 1.0
+          python -m initiatives.shopify_rescue.delisted --max ${{ github.event.inputs.max || 0 }} --delay 1.0 --minutes 120
           if [ "${{ github.event.inputs.max || 0 }}" != "0" ]; then
             python -m initiatives.shopify_rescue.offers --resolve
             python -m initiatives.shopify_rescue.offers --date "$(date -u +%F)"

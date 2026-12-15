@@ -211,7 +211,9 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--max", type=int, default=4000)
     p.add_argument("--delay", type=float, default=1.2)
+    p.add_argument("--minutes", type=float, default=0, help="stop checking after this long and save (0 = no limit)")
     a = p.parse_args(argv)
+    started = time.monotonic()
     archived, sources = archived_handles()
     print(json.dumps(sources), flush=True)
     if not archived:
@@ -222,8 +224,15 @@ def main(argv: list[str] | None = None) -> int:
     print(f"archived app pages Oct 1-Nov 19: {len(archived)}; in Dec 14 crawl: {len(baseline)}; "
           f"missing now: {len(missing)}", flush=True)
     rp, _, _ = sa.robots()
-    rows = []
-    for h in missing[: a.max]:
+    rows = previous_rows()
+    done = {r["handle"] for r in rows}
+    if done:
+        print(f"resuming: {len(done)} handles already checked", flush=True)
+    todo = [h for h in missing if h not in done][: a.max]
+    for i, h in enumerate(todo, 1):
+        if a.minutes and time.monotonic() - started > a.minutes * 60:
+            print(f"time budget reached after {i - 1} new pages; saving a partial result", flush=True)
+            break
         live_url = f"{sa.BASE}/{h}"
         live_status, live_html = sa.fetch(live_url) if rp.can_fetch(sa.UA, live_url) else (None, "")
         caps: list[list[str]] = []
@@ -243,19 +252,41 @@ def main(argv: list[str] | None = None) -> int:
             rec.update({k: v for k, v in sa.parse_app(live_url, html).items() if k not in ("url",)})
             rec.update(parse_pointers(html))
         rows.append(rec)
+        if i % 100 == 0:
+            save(rows, archived, sources, missing, partial=True)
         time.sleep(a.delay)
+    out = save(rows, archived, sources, missing, partial=len(rows) < len(missing))
+    print(f"checked {len(rows)}; paid {len(out['paid'])}; paid with reviews {out['paid_with_reviews']}", flush=True)
+    return 0
+
+
+def previous_rows() -> list[dict[str, Any]]:
+    """Rows from an earlier partial run, so a rerun after a timeout picks up where it stopped."""
+    if not OUT.exists():
+        return []
+    try:
+        d = yaml.safe_load(OUT.read_text()) or {}
+    except yaml.YAMLError:
+        return []
+    if not d.get("partial"):
+        return []
+    return [r for r in (d.get("paid") or []) + (d.get("free_or_unknown") or []) if r.get("handle")]
+
+
+def save(rows: list[dict[str, Any]], archived: dict[str, Any], sources: Any, missing: list[str],
+         partial: bool) -> dict[str, Any]:
     paid = [r for r in rows if (r.get("pricing") or "").strip().lower() not in ("", "free")]
     paid.sort(key=lambda r: -(r.get("reviews") or 0))
     out = {"generated": datetime.now(UTC).isoformat(timespec="seconds"),
            "window": "archived 2026-10-01..2026-11-19, missing from the 2026-12-14 crawl",
            "archived_handles": len(archived), "sources": sources, "missing": len(missing), "checked": len(rows),
+           "partial": partial,
            "paid_with_reviews": sum(1 for r in paid if (r.get("reviews") or 0) > 0),
            "note": "Missing also includes ordinary churn (apps removed for other reasons); "
                    "live_status 404 = page gone.",
            "paid": paid, "free_or_unknown": [r for r in rows if r not in paid]}
     OUT.write_text(yaml.safe_dump(out, sort_keys=False, width=140, allow_unicode=True))
-    print(f"checked {len(rows)}; paid {len(paid)}; paid with reviews {out['paid_with_reviews']}", flush=True)
-    return 0
+    return out
 
 
 if __name__ == "__main__":
