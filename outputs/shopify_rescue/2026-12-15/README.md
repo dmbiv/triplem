@@ -4,11 +4,10 @@ How to send: open the send page, https://claude.ai/artifact/9sAJAesgTTLdvBPzMv2k
 47ca06d1-034b-4f63-881d-3da0b1b694eb; republish `send.html` there when batch 1 lands), or open `send.html`. Each card has the recipient, subject and full text, an "Open in Gmail" button with the
 draft filled in, a copy button, and a sent checkbox. Send from your own mail; nothing is sent automatically.
 
-- Batch 1 (paid apps delisted since Nov 20; uninstalled from every store on 2027-01-15): pending. The first finder
-  run flagged 742 apps, but its "not available" check matched hidden text on live pages, and the Dec 14 crawl had
-  read only ~17,300 of ~27,900 app pages (sitemap files over 3 MB were cut off). Delisted pages carry an exact
-  notice ("This app is not currently available on the Shopify App Store"); a full v2 crawl that records it is
-  running (`shopify-crawl` workflow) and batch 1 is built from it.
+- Batch 1 (2): paid apps delisted since Nov 20 (uninstalled from every store on 2027-01-15). The full v2 crawl
+  (27,893 app pages) found the exact notice "This app is not currently available on the Shopify App Store" on only
+  81 pages; archived copies give details for 21 of them, and only Combo Wise (10 reviews) and Upzelo (5 reviews,
+  from $199/month) are paid with 3+ reviews. The IP-allowlist delisting barely touched apps with merchants.
 - Batch 2 (17): listed paid apps from quiet vendors (no merchant review in about 18 months) whose script tags still
   load on stores we sampled. Shopify delists storefront apps without a network access declaration on 2027-01-01 and
   stops running script tags on 2027-03-01.
