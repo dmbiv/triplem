@@ -154,3 +154,11 @@ def test_maker_fee_rounds_up_and_lands_in_cost():
     pos = sim.Position()
     sim.apply_fills(q, [{"count": 100, "yes_price": 0.49, "no_price": 0.51, "taker": "no", "t": 1}], pos, 0.0175)
     assert pos.yes == 100 and abs(pos.yes_cost - (50.0 + 0.44)) < 1e-9  # 0.0175 x 100 x 0.25 = 0.4375 -> 0.44
+
+
+def test_plan_quote_cheap10_reaches_further():
+    from initiatives.kalshi_lip.sim import plan_quote
+    yes, no = [(0.07, 300.0)], [(0.90, 5000.0)]
+    assert plan_quote(yes, no, 1000, "cheap") is None          # 8c is above the 5c cap
+    q = plan_quote(yes, no, 1000, "cheap10")
+    assert q is not None and q.yes_price == 0.08 and q.no_price is None

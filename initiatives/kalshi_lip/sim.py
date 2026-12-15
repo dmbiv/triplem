@@ -91,6 +91,8 @@ def plan_quote(yes: list[tuple[float, float]], no: list[tuple[float, float]], ta
     """
     if mode == "cheap":
         return plan_cheap(yes, no, target)
+    if mode == "cheap10":
+        return plan_cheap(yes, no, target, 0.10)
     by = yes[0][0] if yes else None
     bn = no[0][0] if no else None
 
@@ -128,12 +130,13 @@ def plan_quote(yes: list[tuple[float, float]], no: list[tuple[float, float]], ta
 CHEAP_MAX = 0.05
 
 
-def plan_cheap(yes: list[tuple[float, float]], no: list[tuple[float, float]], target: float) -> Quote | None:
+def plan_cheap(yes: list[tuple[float, float]], no: list[tuple[float, float]], target: float,
+               cheap_max: float = CHEAP_MAX) -> Quote | None:
     by = yes[0][0] if yes else None
     bn = no[0][0] if no else None
 
     def pick(best: float | None, other: float | None) -> float | None:
-        cap = CHEAP_MAX if other is None else min(CHEAP_MAX, r2(1 - other - TICK))
+        cap = cheap_max if other is None else min(cheap_max, r2(1 - other - TICK))
         if best is None:
             return TICK if TICK <= cap + 1e-9 else None
         if r2(best + TICK) <= cap + 1e-9:
