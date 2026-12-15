@@ -57,17 +57,24 @@ def storefront_footprint() -> dict[str, int]:
 
 
 def targets() -> list[dict[str, Any]]:
-    """Batch 1: paid apps no longer listed that had merchant reviews; live storefront footprint where we can see it."""
-    p = DATA / "delisted.yaml"
-    if not p.exists():
-        return []
-    d = yaml.safe_load(p.read_text()) or {}
+    """Batch 1: paid apps no longer listed that had merchant reviews, from two sources: crawled pages that carry the
+    exact delisted notice (v2 crawl) and archived apps whose page is gone (data/delisted.yaml). Live storefront
+    footprint first where we can see it, then reviews."""
+    from initiatives.shopify_rescue.scripttags import load_apps
+
     foot = storefront_footprint()
+    rows = [r for r in load_apps() if r.get("delisted_notice")]
+    seen = {r.get("handle") for r in rows}
+    p = DATA / "delisted.yaml"
+    d = (yaml.safe_load(p.read_text()) or {}) if p.exists() else {}
+    rows += [r for r in d.get("paid", []) if r.get("handle") not in seen]
     out = []
-    for r in d.get("paid", []):
-        # Only a page that is gone counts. The 'not available' text check also matched hidden text on live, listed
-        # pages (Kaching Bundles, 7,122 reviews, had an Install button on 2026-12-15), so it is not used here.
-        unlisted = r.get("live_status") in (404, 410)
+    for r in rows:
+        if (r.get("pricing") or "").strip().lower() in ("", "free", "free to install"):
+            continue
+        # A page that is gone, or one carrying the exact notice, counts. The old loose 'not available' check matched
+        # hidden text on live listings (Kaching Bundles, 7,122 reviews, on 2026-12-15), so it is not used.
+        unlisted = r.get("delisted_notice") or r.get("live_status") in (404, 410)
         if unlisted and (r.get("reviews") or 0) >= MIN_REVIEWS and r.get("developer") \
                 and not any(w in (r.get("developer") or "").lower() for w in FUNDED):
             host = re.sub(r"^https?://([^/]+).*$", r"\1", r.get("privacy_url") or "")

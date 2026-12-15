@@ -177,12 +177,20 @@ def scan(offset: int, count: int, concurrency: int) -> int:
 
 
 def load_apps() -> list[dict[str, Any]]:
-    apps: list[dict[str, Any]] = []
+    """Every crawled listing, one row per handle. While the v2 crawl (shopify_apps_v2_*) runs beside the v1 files,
+    a v2 row (it has 'delisted_notice') wins over the v1 row for the same handle."""
+    by_handle: dict[str, dict[str, Any]] = {}
+    extra: list[dict[str, Any]] = []
     for p in sorted(APPS_DIR.glob("shopify_apps_*.json.gz")):
         with gzip.open(p, "rt", encoding="utf-8") as f:
             d = json.load(f)
-        apps += (d.get("rows") or d.get("apps") or []) if isinstance(d, dict) else d
-    return apps
+        for r in (d.get("rows") or d.get("apps") or []) if isinstance(d, dict) else d:
+            h = r.get("handle")
+            if not h:
+                extra.append(r)
+            elif h not in by_handle or ("delisted_notice" in r and "delisted_notice" not in by_handle[h]):
+                by_handle[h] = r
+    return list(by_handle.values()) + extra
 
 
 def summarize() -> int:

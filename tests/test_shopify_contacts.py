@@ -193,3 +193,15 @@ def test_parse_app_delisted_notice_is_exact():
     a = parse_app("https://apps.shopify.com/acme", live)
     assert a["delisted_notice"] is False and a["privacy_url"] == "https://acme.io/privacy"
     assert parse_app("https://apps.shopify.com/acme", gone)["delisted_notice"] is True
+
+
+def test_batch1_uses_the_exact_notice(tmp_path, monkeypatch):
+    from initiatives.shopify_rescue import offers as o
+    from initiatives.shopify_rescue import scripttags as st
+    rows = [{"handle": "gone-app", "name": "Gone App", "developer": "Small Co", "pricing": "$9/month", "reviews": 40,
+             "privacy_url": "https://small.co/privacy", "delisted_notice": True},
+            {"handle": "live-app", "name": "Live App", "developer": "Busy Co", "pricing": "$9/month", "reviews": 900,
+             "privacy_url": "https://busy.co/privacy", "delisted_notice": False}]
+    monkeypatch.setattr(st, "load_apps", lambda: rows)
+    monkeypatch.setattr(o, "DATA", tmp_path)   # no delisted.yaml, no script-tag summary
+    assert [r["handle"] for r in o.targets()] == ["gone-app"]
