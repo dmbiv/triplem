@@ -382,7 +382,10 @@ opportunities:
     are latency traps and are skipped. The other 52 non-sports events (political, international, commodity closes, movie scores) carry $2,180/day with a
     median of 3-4 makers. Gemini pays only two-sided quotes (100+ contracts per side, own bid-ask within $0.10), so each market ties up about $95. If other
     makers quote 300 contracts at the same distance from the mid: $100 -> ~$50/day, $500 -> ~$100/day, $1,000 -> ~$160/day, $2,500 -> ~$260/day, $5,000
-    -> ~$300/day, gross before fills. A second venue that outlives Kalshi''s 2027-01-01 terms.'
+    -> ~$300/day, gross before fills. A second venue that outlives Kalshi''s 2027-01-01 terms. First book-based check of the same events (initiatives/kalshi_lip/gemini_books.py,
+    2026-12-15 07:50Z, overnight): scoring a 100-contract bid and ask against the real top-20 books gives $100 -> ~$49/day, $500 -> ~$220/day, $1,000 ->
+    ~$309/day, $5,000 -> ~$426/day gross. Most of it comes from commodity price-range contracts (Brent, copper, gold, natural gas) where nobody quotes near
+    the last trade, so quoting them safely needs a fair-value model from futures prices. A workflow reruns this every 3 hours to average across the day.'
   crowding:
     summary: 'Contested where the money is: the top 25 of 381 series hold half the pool, and the biggest (Rotten Tomatoes, $10.5K a day) trade at a median
       1-cent spread. Open at the edges: 515 programs had a short side, 105 YouTube-views programs ($1.5K a day) were all short, and the formula has no spread
