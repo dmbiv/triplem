@@ -22,6 +22,8 @@ from typing import Any
 
 import yaml
 
+from initiatives.shopify_rescue.at_risk import FUNDED
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 DATA = HERE / "data"
@@ -50,6 +52,8 @@ def quiet_script_tag_targets() -> list[dict[str, Any]]:
         return []
     out = []
     for r in yaml.safe_load(p.read_text()).get("apps", []):
+        if any(w in (r.get("developer") or "").lower() for w in FUNDED):
+            continue
         if r.get("latest_review") and r["latest_review"] < QUIET_BEFORE and r.get("privacy_url") \
                 and r.get("match") == "domain":
             out.append({"handle": (r.get("partner_url") or r["app"]).rsplit("/", 1)[-1], "name": r["app"],
