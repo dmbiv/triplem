@@ -30,7 +30,8 @@ DATA = HERE / "data"
 CONTACTS = DATA / "offer_contacts.yaml"
 SIGNATURE = "Danny Beyerbach\nWaveletic LLC, Cincinnati, Ohio"
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
-JUNK = re.compile(r"\.(png|jpe?g|gif|svg|webp)$|example\.|sentry|wixpress|domain\.com|email\.com|yourdomain", re.I)
+JUNK = re.compile(r"\.(png|jpe?g|gif|svg|webp)$|example\.|sentry|wixpress|domain\.com|email\.com|yourdomain|"
+                  r"^(ir|investor|investors|press|media|careers|jobs|hr)@", re.I)
 MIN_REVIEWS = 3
 QUIET_BEFORE = "2025-07-01"  # no merchant review in roughly the last 18 months
 
