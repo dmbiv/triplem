@@ -1,0 +1,1884 @@
+FEX | 11/20/2026 | Certified | Liquidity Incentive Program
+https://www.cftc.gov/IndustryOversight/IndustryFilings/TradingOrganizationRules/68361
+=== https://www.cftc.gov/filings/orgrules/rules11202657120.pdf
+                                                                             FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+
+
+                         Liquidity Incentive Program
+1. Program Purpose
+ForecastEx LLC ("ForecastEx" or the "Exchange") is establishing a Liquidity Incentive Program (the "Program") that pays
+cash rewards to eligible market participants for maintaining bona fide resting limit orders in designated markets. The
+Program is intended to improve displayed depth, price continuity, and execution quality by rewarding orders that are both
+competitively priced and available to trade.
+The Program is open on impartial and transparent terms to all eligible participants with access to the relevant market,
+subject to the Exchange Rules, account eligibility requirements, and the anti-abuse provisions in this document. Rewards do
+not depend on trade direction, realized profit or loss, customer identity, or whether an order ultimately executes. Market
+orders, immediately executable portions of orders, hidden quantities, non-displayed orders, and orders determined to be
+non-bona fide are not eligible.
+
+2. Defined Terms
+Term                            Definition
+                                The highest-priced eligible displayed resting Yes order in the relevant market at the
+Best Yes
+                                Snapshot Time.
+                                The highest-priced eligible displayed resting No order in the relevant market at the
+Best No
+                                Snapshot Time.
+                                A bona fide, displayed limit order that has rested on the order book and satisfies all
+Eligible Order
+                                Program eligibility conditions at the Snapshot Time.
+                                A discrete liquidity incentive arrangement identified by a Program ID and defined by
+Program                         eligible markets, Program Period, Reward Pool, Target Size, and any additional published
+                                parameters.
+                                The start and end time during which Eligible Orders may accrue scores for a specified
+Program Period
+                                Program.
+                                The price levels, beginning at the best price and moving outward, included in scoring
+Qualifying Range
+                                until the applicable Target Size is reached.
+                                The maximum aggregate amount available for distribution for a Program Period across
+Reward Pool                     the markets assigned to that Program. The Reward Pool is not multiplied by the number
+                                of markets.
+                                The Exchange's observation of the displayed order book at a randomly selected instant
+Snapshot
+                                within a one-second interval.
+                                The minimum aggregate raw displayed quantity that must be present within the
+Target Size (T)                 Qualifying Range on a side of the order book before that side can generate normalized
+                                reward credit for a Snapshot.
+Time Period Reward              The Reward Pool assigned to a specified Program Period.
+
+
+
+
+                                                                                                                         Page 1
+                                                                               FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+
+3. Program Scope
+The Liquidity Incentive Program applies to the Forecast Markets noted in the Appendix A – Incentive Schedule.
+
+4. Eligibility
+4.1 Eligible participants
+A Market Participant is eligible to earn rewards if the participant:
+ Has an active trading account in good standing and is permitted to trade the designated market;
+ Is not suspended, restricted, or otherwise ineligible under Exchange Rules;
+ If the Market Participant is a Customer of an FCM, the Customer’s FCM has arranged with ForecastEx to pass liquidity
+  incentives to all its Customers as part of the Liquidity Incentive Program.
+ Affiliated Customers are not eligible to earn Incentive Rewards.
+
+4.2 Eligible orders
+Only displayed limit orders that rest on the central limit order book are eligible. An order must be executable against an
+incoming contra-side order at its displayed price and must remain active at the Snapshot Time.
+
+4.3 Ineligible orders and activity
+ Market orders and any other order type that does not rest on the order book.
+ The immediately executable portion of a limit order, until any unexecuted remainder rests on the book.
+ Orders outside the Qualifying Range.
+ Orders associated with wash trading, self-trading, prearranged trading, spoofing, layering, messaging abuse,
+  manipulation, fraud, or any other prohibited or disruptive practice.
+ Orders that the Exchange reasonably determines were not entered with a bona fide intent to trade.
+ Orders submitted through accounts under common ownership or control for the purpose of duplicating scores, evading
+  controls, or increasing rewards artificially.
+ Orders or scores affected by a material system error, erroneous market data, or other event that prevents reliable
+  calculation.
+
+5. Program Parameters
+The Incentive Schedule will include details on the products that are part of the program and their target size. In addition to
+the Incentive Schedule, ForecastEx will publish a daily Incentive Report to its website, which will provide the following
+information for each Product in the Incentive Program:
+  A unique Program ID;
+  The aggregate daily reward pool, as determined by the rewards formula;
+  Target Size;
+  Minimum payout, if different than the default; and
+  Payment timing, if different than the default
+The Reward Pool is the total daily amount available for allocation across all Contracts within a given Product and will not
+be interpreted as a separate pool for each Contract. Earned rewards are aggregated for monthly payment under Section 13.
+
+6. Snapshot Methodology
+6.1 Snapshot timing
+The Exchange will take no more than one scoring Snapshot for each elapsed one-second interval during time periods when
+the Forecast Market that is the subject of a Program is open. The precise Snapshot Time within each interval will be
+selected by an Exchange-controlled process designed to reduce predictability.
+
+
+
+
+                                                                                                                         Page 2
+                                                                                  FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+6.2 Independent scoring by side
+The Yes side and No side are evaluated separately. The spread between a participant's bids does not enter the formula, and
+a participant is not required to quote both sides to earn rewards. A side produces normalized reward credit only when the
+Target Size condition is satisfied for both sides.
+
+7. Target Size and Qualifying Range
+For each side of the book, the Exchange looks at the best price, aggregating raw displayed quantity across all participants,
+whether or not they are eligible for the Program. If the cumulative displayed quantity exceeds the Target Size on both the
+Yes and No Sides, then all orders at the best Bid on both the Yes and No prices are scored. Orders at prices other than the
+best receive no score for that Snapshot.
+Target Size is a market-wide threshold, not a participant cap. Once Target Size is reached, the full quantity of every Eligible
+Order at the best Yes and No are scored. The Exchange does not partially allocate the final price level.
+
+8. Scoring Formula
+For Eligible Order “I” in market “m”, on side “s”, at Snapshot “t”:
+                                                 RawScore(i,m,s,t) = Q(i,m,s,t)
+where Q is the eligible displayed order quantity at the Snapshot Time.
+The participant's raw score is the sum of RawScore for all of its Eligible Orders within the Program on that market and side
+at that Snapshot.
+
+9. Snapshot Normalization
+To ensure that each eligible second receives equal weight regardless of total displayed liquidity, each side of a qualifying
+snapshot is normalized independently.
+                       NormalizedShare(p,m,s,t) = ParticipantRawScore(p,m,s,t) / TotalRawScore(m,s,t)
+A qualifying Yes side contributes a total normalized score of 1.0 for the Snapshot, and a qualifying No side contributes a
+total normalized score of 1.0. If target size is not met, both sides score 0. Each valid Snapshot interval is weighted equally.
+Accordingly, a participant's credit depends on its share of eligible score, not on absolute market-wide displayed quantity.
+Resting orders from noneligible Market Participants are included in TotalRawScore.
+
+10. Aggregation Across Markets and Program Periods
+Normalized scores will be accumulated across all eligible markets and sides assigned to the Program. A participant's earned
+reward for a Program Period will be calculated as follows:
+             Reward(p) = Reward Pool x AccumulatedScore(p) / Sum of AccumulatedScore(all eligible participants)
+If no eligible score is generated during a Program Period, no reward will be paid and the undistributed amount will remain
+with ForecastEx unless the Program Notice provides for a prospective rollover. ForecastEx will not distribute unearned
+amounts based on trading volume or another substitute metric.
+
+11. Determination of Rewards Pool
+The Exchange will set the reward pool to be 10 basis points of the estimated notional trading volume. This is accomplished
+via the following formula:
+                                Rewards Pool = (Trading Volume over last three (3) Days)/3000
+Where trading volume is equal to round turn volume (i.e. a trade with a quantity of 1, counts as 1 towards trading volume).
+
+
+
+
+                                                                                                                          Page 3
+                                                                             FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+On the final day of trading, ForecastEx will stop counting volume towards this formula a half-hour before the end of the
+trading day, in order to provide the Exchange with sufficient time to calculate rewards pools before publishing the Daily
+Incentive Report which will list the aggregate daily rewards pool for the day to which the daily report applies.
+ForecastEx will round the incentive up to the nearest whole dollar amount.
+
+11.1 Worked Examples
+If the trading volume over the past 3 days has averaged 10,000
+  Rewards Pool = 30,000/3,000 = $10
+If the trading volume over the past 3 days has averaged 50,000
+  Rewards Pool = 150,000/3,000 = $50
+If the trading volume over the past 3 days has averaged 25,000
+  Rewards Pool = 75,000/3,000 = $25
+
+12. Monitoring and Termination of Status
+ForecastEx shall monitor trading activity and the performance of Market Participants and shall retain the right to revoke a
+Market Participant’s eligibility for the program if the ForecastEx Chief Regulatory Officer concludes from review that a
+Market Participant’s participation in the program is abusive or in any way inconsistent with the purpose of the Liquidity
+Incentive Program
+
+13. Payments, Adjustments, and Statements
+ Rewards will be calculated daily and aggregated by Market Participant for each calendar month, including any partial
+  month within the Program Term. ForecastEx will ordinarily finalize each monthly reward calculation within five
+  business days after month-end and credit the applicable Member or FCM within two business days after calculation is
+  complete (default “Payment Timing”). Rewards are distributed monthly, not deferred until the end of the Program
+  Term.
+ Unless a Program Notice establishes a different threshold, the minimum payout is $1.00 per Market Participant for each
+  calendar month. The threshold applies to the aggregate monthly calculated reward, not to individual daily rewards.
+  Monthly rewards below $1.00 will not be paid (default “Minimum Payout”).
+ Rewards may be reduced by required tax withholding, legal process, account deficits, or other amounts permitted by
+  law and Exchange Rules.
+ ForecastEx will provide a participant-level statement showing the Program ID, covered period, accumulated score or
+  score share by account, gross reward, adjustments, and final payment to a Member who earned a reward, or had a
+  Customer who earned a reward.
+ ForecastEx may correct computational or data errors. Material corrections will be documented, approved under the
+  Program governance process, and communicated to affected participants.
+ A participant must submit a calculation inquiry within 10 calendar days after the reward statement is made available,
+  absent good cause shown.
+
+14. Program Term
+The ForecastEx Liquidity Incentive Program runs from December 5, 2026 through December 31, 2027.
+
+15. Frequently Asked Questions
+Are only resting limit orders eligible?
+Yes. Market orders and other order types that do not rest on the book do not qualify. A participant must place a bona fide
+displayed limit order that rests on the central limit order book at the Snapshot Time.
+How does scoring work?
+Every second, a Snapshot is taken at a randomly selected instant. The score for each Eligible Order equals percentage of the
+total displayed liquidity at the best bid that the Eligible Order represents. Each side is scored independently, and rewards
+are allocated in proportion to accumulated normalized score.
+
+
+
+
+                                                                                                                       Page 4
+                                                                               FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+How are Snapshots weighted?
+Each qualifying Yes side and each qualifying No side is independently normalized to 1.0 per Snapshot. Every valid one-
+second interval receives equal weight, regardless of total displayed quantity, provided Target Size is met on that side.
+How does Target Size work?
+Target Size is the minimum aggregate raw displayed quantity, across all participants, required on a side at the Best Yes or
+No. All Eligible Orders at the Best Yes or No score; orders beyond it do not. Target Size is not a per-person cap.
+Can Program parameters change?
+No. Target Size, Reward Pool formula, eligible markets, and other parameters will not change during the duration of a
+Program absent an emergency action by the Exchange under Rule 409 or pursuant to a Part 40 filing with the Commodity
+Futures Trading Commission. If ForecastEx renews an expiring Program, the parameters may be adjusted as liquidity
+conditions change. The current schedule will reflect the active parameters.
+Is there a cap on how much one participant can earn?
+Payout is proportional to accumulated score. A participant that is the only eligible liquidity provider and satisfies Target
+Size could earn the entire Reward Pool.
+When are rewards paid?
+Rewards accrue and are calculated daily, then aggregated and paid monthly. ForecastEx ordinarily finalizes the monthly
+calculation within five business days after each calendar month ends and credits the applicable Member or FCM within two
+business days after calculation is complete. The Daily Incentive Report may specify a different payment schedule.
+Is there a minimum payout?
+The default minimum payout is $1.00 per Market Participant, applied to the total calculated reward for each calendar
+month. Monthly rewards below $1.00 are not paid unless a different minimum is specified on the Daily Incentive Report.
+Do both sides have to be quoted in order to earn a score?
+No. Yes and No sides are scored independently. A participant can earn score on one side only, provided that side meets
+Target Size and the participant has Eligible Orders within the Qualifying Range. However, note that the snapshot period
+will only be scored for both sides if other Market Participants are meeting the Target Size on the opposite side of the
+Market.
+Does an order have to execute to earn a reward?
+No. The Program rewards bona fide displayed resting liquidity, not executions. However, orders must be genuinely
+available to trade, and non-bona fide or manipulative orders are ineligible.
+Does canceling an order cause prior scores to be lost?
+No. A valid order will retain credit for Snapshots at which it was eligible. ForecastEx may exclude or reverse score if the
+overall activity indicates that the order was not bona fide or was part of prohibited conduct.
+What if the order book or calculation system has an error?
+ForecastEx may omit invalid intervals, reconstruct the book from authoritative records, correct calculations, suspend the
+affected Program, and adjust payments. Material corrections will be documented and communicated to affected
+participants.
+
+
+
+
+                                                                                                                         Page 5
+                                                                       FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+
+Appendix A – Incentive Schedule
+ID    Forecast Contract                                                        Product Code    Target Size
+001   Boston Daily High Temperature                                            UHBOS                         1,000
+002   20-Year Treasury Yield Forecast Contract                                 20YRY                          200
+003   30-Year Treasury Yield Forecast Contract                                 30YRY                          200
+004   5-Year Treasury Yield Forecast Contract                                  5YRY                           200
+005   Atmospheric Carbon Dioxide                                               ACD                            200
+006   Company Added to S&P 500                                                 ADDSP                          200
+007   Average Electricity Price for All Sectors                                AEUSA                          200
+008   AI Agent Autonomy                                                        AGENT                          200
+009   Domestic US Air Travel Passengers                                        AIRTD                          200
+010   International US Air Travel Passengers                                   AIRTI                          200
+011   Total US Air Travel Passengers                                           AIRTT                          200
+012   Average Air Fares in the US                                              AIRUS                          200
+013   AMOC Weakening                                                           AMOCW                          200
+014   Farmers Fertilizer Price Change                                          APMFE                          200
+015   Year over Year Change in Prices Paid by Farmers for Fertilizer           APYFE                          200
+016   Farmers Egg Price Change                                                 ARMEG                          200
+017   Year over Year Change in Prices Received by Farmers for Eggs             ARYEG                          200
+018   Reserve Bank of Australia Decision                                       AUDEC                          200
+019   Ballot Measures in California                                            BAMCA                          200
+020   US Building Permits Initial                                              BPMI                           200
+021   Best AI Base Model                                                       BSTAI                          200
+022   Bitcoin vs. Gold                                                         BTGLY                          200
+023   Canada Consumer Price Index                                              CACPI                          200
+024   Bank of Canada Decision                                                  CADEC                          200
+025   Canada Real GDP                                                          CAGDP                          200
+026   Canada New Housing Price Index                                           CANHI                          200
+027   Canada Overnight Rate                                                    CAOR                           200
+028   Canada Recession                                                         CAREC                          200
+029   Canada Unemployment Rate                                                 CAUNR                          200
+030   Bitcoin Price                                                            CFBTC                         2000
+031   Dogecoin Price                                                           CFDOG                         2000
+032   Ethereum Price                                                           CFETH                         2000
+033   CFS First Plasma                                                         CFSFP                         2000
+034   Solana Price                                                             CFSOL                         2000
+035   XRP Price                                                                CFXRP                         2000
+
+
+
+
+                                                                                                             Page 6
+                                                                           FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+ID    Forecast Contract                                                            Product Code    Target Size
+036   People's Bank of China One Year Loan Prime Rate                              CHDE1                          200
+037   People's Bank of China Five Year Loan Prime Rate                             CHDE5                          200
+038   China Containerized Freight Index Value                                      CHICC                          200
+039   Total Consumption of Coal in California                                      CMCAC                          200
+040   Total Consumption of Natural Gas in California                               CMCAN                          200
+041   Total Consumption of Coal in the US                                          CMUSC                          200
+042   Total Consumption of Natural Gas in the US                                   CMUSN                         2000
+043   WTI Crude Oil Price                                                          COMCO                         2000
+044   Copper Price                                                                 COMCP                         2000
+045   Henry Hub Natural Gas Price                                                  COMHH                         2000
+046   US Corporate Profits                                                         CP                             200
+047   US Core PCE Price Index                                                      CPCEY                          200
+048   US Core CPI                                                                  CPIC                           200
+049   Consumer Price Index of Germany                                              CPIGE                          200
+050   Consumer Price Index of India                                                CPIIN                          200
+051   Consumer Price Index of Japan                                                CPIJP                          200
+052   Consumer Price Index of Spain                                                CPISP                          200
+053   US Consumer Price Index Yearly                                               CPIY                           200
+054   NIO Restriction Lift                                                         CRENU                          200
+055   XPENG Restriction Lift                                                       CREXU                          200
+056   US Consumer Sentiment                                                        CS                             200
+057   DoorDash Orders                                                              DASHO                          200
+058   Total Household Debt                                                         DEBTT                          200
+059   Any FOMC Members Dissent                                                     DISSA                          200
+060   Number of Dissenting FOMC Members                                            DISSN                          200
+061   US Coal Electricity Generation as a Percentage of Total Generation           ELGPC                          200
+      US Conventional Hydroelectric Electricity Generation as a Percentage of
+062                                                                                ELGPH                          200
+      Total Generation
+063   US Natural Gas Electricity Generation as a Percentage of Total Generation    ELGPN                          200
+064   US Petroleum Electricity Generation as a Percentage of Total Generation      ELGPP                          200
+      US Nuclear Energy Electricity Generation as a Percentage of Total
+065                                                                                ELGPR                          200
+      Generation
+066   US Solar Energy Electricity Generation as a Percentage of Total Generation   ELGPS                          200
+067   US Wind Electricity Generation as a Percentage of Total Generation           ELGPW                          200
+068   California Coal Electricity Generation                                       EMCAC                          200
+
+
+
+
+                                                                                                                 Page 7
+                                                           FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+ID    Forecast Contract                                            Product Code    Target Size
+069   California Nuclear Energy Electricity Generation             EMCAR                          200
+070   California Renewable Energy Electricity Generation           EMCAX                          200
+071   US Total Electricity Generation                              EMUSA                          200
+072   US Coal Electricity Generation                               EMUSC                          200
+073   US Nuclear Energy Electricity Generation                     EMUSR                          200
+074   US Renewable Energy Electricity Generation                   EMUSX                          200
+075   Elected Official Resignation                                 EOR                            200
+076   EU AI Act Enforcement                                        EUAIA                          200
+077   EU Central Bank Rate                                         EUCB                           500
+078   ECB Decision                                                 EUDEC                          500
+079   South Carolina Republican Special Senate Primary             EXXSC                          200
+080   Eurozone Real GDP                                            EZGDP                          200
+081   Eurozone Harmonized Index of Consumer Prices                 EZICP                          200
+082   Eurozone Recession                                           EZR                            200
+083   Eurozone Unemployment Rate                                   EZUNR                          200
+084   Federal Legalization Decision                                FEDLG                          200
+085   Number of Fed Rate Cuts                                      FEDRC                          200
+086   Federal Race Outcomes                                        FEDRO                          200
+087   S&P 500 Futures Price                                        FES                           5000
+088   US Fed Funds Target Rate                                     FF                             200
+089   Fed Decision                                                 FFDEC                          500
+090   Next Fed Cut                                                 FMOVC                          500
+091   Next Fed Hike                                                FMOVH                          500
+092   Nasdaq 100 Futures Price                                     FNQ                           5000
+093   Total Freight Traffic from Carloads                          FRERC                          200
+094   Total Freight Traffic from Intermodal Traffic                FRERI                          200
+095   US Small Cap 2000                                            FRTY                           200
+096   CFS Infuse Awards                                            FUSCF                          200
+097   General Fusion Infuse Awards                                 FUSGF                          200
+098   Helion Energy Infuse Awards                                  FUSHE                          200
+099   US Industrial 30 Forecast Contract                           FYM                            200
+100   Global Carbon Dioxide Emissions                              GCE                            200
+101   Global Crop Yield of Corn                                    GCYCO                          200
+102   Global Crop Yield Rice                                       GCYRM                          200
+103   Global Crop Yield of Wheat                                   GCYWH                          200
+104   Australia GDP                                                GDPAU                          200
+105   Germany GDP                                                  GDPGE                          200
+
+
+
+                                                                                                 Page 8
+                                             FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+ID    Forecast Contract                              Product Code    Target Size
+106   Japan GDP                                      GDPJP                          200
+107   California GDP                                 GDQCA                          200
+108   Florida GDP                                    GDQFL                          200
+109   Georgia GDP                                    GDQGA                          200
+110   Illinois GDP                                   GDQIL                          200
+111   New Jersey GDP                                 GDQNJ                          200
+112   New York GDP                                   GDQNY                          200
+113   Ohio GDP                                       GDQOH                          200
+114   Pennsylvania GDP                               GDQPA                          200
+115   Texas GDP                                      GDQTX                          200
+116   Washington GDP                                 GDQWA                          200
+117   Gas Prices in California                       GSCAL                          200
+118   Global Sea Level                               GSL                            200
+119   Gas Prices in New York                         GSNYK                          200
+120   Gas Prices in Texas                            GSTXS                          200
+121   Global Temperature                             GT                             200
+122   Monthly Average Global Temperature             GTM                            200
+123   Annual Global Temperature Threshold            GTTA                           200
+124   Monthly Global Temperature Threshold           GTTM                           200
+125   Hurricane Count Atlantic Basin                 HCAB                           200
+126   Category 4 Hurricane in the US                 HCAT4                          200
+127   Helion Energy Plant Operation                  HELPP                          200
+128   Hong Kong Consumer Price Index                 HKCPI                          200
+129   Hong Kong Real GDP                             HKGDP                          200
+130   Hurricane Landfall                             HLF                            200
+131   Directional Change in US Home Prices           HOMED                          200
+132   Percentage Change in US Home Prices            HOMEP                          200
+133   US House of Representatives Control            HORC                           200
+134   US Homeownership Rate                          HORUS                          200
+135   US Housing Starts                              HS                             200
+136   Brent Crude Oil Price                          ICEBR                         2000
+137   US Initial Jobless Claims                      IJC                           2000
+138   Baltic Dry Index Value                         INBDI                          200
+139   IBEX 35 Index Price                            INBEX                          200
+140   Ibovespa Index Price                           INBVA                          200
+141   CAC 40 Index Price                             INCAC                          200
+142   DAX 40 Index Price                             INDAX                          200
+
+
+
+                                                                                   Page 9
+                                                FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+ID    Forecast Contract                                 Product Code    Target Size
+143   EURO STOXX 50 Index Price                         INEUR                          200
+144   Inflation Compared to Last Month                  INFLM                          200
+145   Hang Seng Index Price                             INHSI                          200
+146   FTSE MIB Price                                    INMIB                          200
+147   Nikkei Index Price                                INNKI                          200
+148   Straits Times Index Price                         INSTI                          200
+149   Weekly Economic Index                             INWEI                          200
+150   Company IPO                                       IPOCO                          200
+151   NVIDIA Inference vs. Training Revenue             ITNVD                          200
+152   JOLTS                                             JOLT                           200
+153   Bank of Japan Decision                            JPDEC                          200
+154   US Dollar to Japanese Yen Exchange Rate           JPUSD                          200
+155   California Legalization Decision                  LEGCA                          200
+156   US Total Layoffs                                  LOFUS                          200
+157   Monthly Atmospheric Carbon Dioxide                MACD                           200
+158   Palladium Price                                   METLD                          200
+159   Gold Price                                        METLG                          200
+160   Platinum Price                                    METLP                          200
+161   Silver Price                                      METLS                          200
+162   Atlantic Major Hurricanes                         MHCMA                          200
+163   Median New Home Sales Price                       MHSP                           200
+164   Monthly CPI Change                                MMCPI                          200
+165   US 30 Year Mortgage Rate                          MORT1                          200
+166   US 15 Year Mortgage Rate                          MORT2                          200
+167   Monthly Record Temperature                        MRT                            200
+168   Tesla SpaceX Merger                               MTSSX                          200
+169   Bank of Mexico Decision                           MXDEC                          200
+170   US National Debt                                  ND                             200
+171   US Natural Gas Production                         NGP                            200
+172   New Home Sales                                    NHS                            200
+173   Rigetti CTO Appointment                           NPTRG                          200
+174   Los Angeles Average Monthly Temperature           OALAX                         2000
+175   Chicago Average Monthly Temperature               OAMDW                         2000
+176   NYC Average Monthly Temperature                   OANYC                          200
+177   US Oil Production                                 OP                             200
+178   US Options Volume                                 OPVOL                          200
+179   US Presidential Candidate Democrat                PCD                            200
+
+
+
+                                                                                  Page 10
+                                                                   FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+ID    Forecast Contract                                                    Product Code    Target Size
+180   Personal Consumption Expenditures Price Index                        PCEY                          200
+181   US Presidential Candidate Republican                                 PCR                           200
+182   US Producer Price Index                                              PPIY                          200
+183   Presidential Declaration                                             PRDEC                         200
+184   US Payroll Employment                                                PREMP                         200
+185   Prediction Markets Volume                                            PRMTV                         200
+186   US Presidential Party                                                PRPA                          200
+187   Coffee Prices                                                        PUSCF                         200
+188   Egg Prices                                                           PUSEG                         200
+189   NYC Two-Bedroom Rent                                                 R2NYC                         200
+190   Atlanta CPI                                                          RCATL                         200
+191   Boston CPI                                                           RCBOS                         200
+192   Chicago CPI                                                          RCCHI                         200
+193   Dallas CPI                                                           RCDAL                         200
+194   Detroit CPI                                                          RCDET                         200
+195   Los Angeles CPI                                                      RCLAX                         200
+196   Midwestern US CPI                                                    RCMWE                         200
+197   Northeastern US CPI                                                  RCNET                         200
+198   New York CPI                                                         RCNYC                         200
+199   Philadelphia CPI                                                     RCPHL                         200
+200   Seattle CPI                                                          RCSEA                         200
+201   Southern US CPI                                                      RCSTH                         200
+202   Washington DC CPI                                                    RCWDC                         200
+203   Western US CPI                                                       RCWST                         200
+204   California Commercial Electricity Generation Sales Revenue           RECAC                         200
+205   All New York Electricity Generation Sales Revenue                    RENYA                         200
+206   New York Commercial Electricity Generation Sales Revenue             RENYC                         200
+207   Texas Commercial Electricity Generation Sales Revenue                RETXC                         200
+208   All US Electricity Generation Sales Revenue                          REUSA                         200
+209   US Commercial Electricity Generation Sales Revenue                   REUSC                         200
+210   US Real GDP                                                          RGDP                          200
+211   New York City Rent Price Change                                      RPNYC                         200
+212   US Retail Sales Monthly                                              RSM                           200
+213   Record Temperature                                                   RT                            200
+214   Samuel Alito Retirement Announcement                                 SCRSA                         200
+215   Company Secondary Offering                                           SECOF                         200
+216   US Senate Majority                                                   SENM                          200
+
+
+
+                                                                                                     Page 11
+                                          FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+ID    Forecast Contract                           Product Code    Target Size
+217   Singapore Consumer Price Index              SGCPI                          200
+218   Singapore Real GDP                          SGGDP                          200
+219   Singapore Overnight Rate Average            SGORA                         1000
+220   Frankfurt Daily Temperature High            SHDDF                          200
+221   Paris Daily Temperature High                SHFPO                          200
+222   Tokyo Daily Temperature High                SHJTT                          200
+223   Hormuz Return to Normal                     SHNOR                          200
+224   Singapore Daily Temperature High            SHSSS                          200
+225   Sydney Daily Temperature High               SHSSY                          200
+226   Vancouver Daily Temperature High            SHYHC                          200
+227   Montreal Daily Temperature High             SHYUL                          200
+228   Toronto Daily Temperature High              SHYYZ                          200
+229   Bank of Korea Decision                      SKDEC                          200
+230   California Personal Income                  SPICA                          200
+231   Florida Personal Income                     SPIFL                          200
+232   Georgia Personal Income                     SPIGA                          200
+233   Illinois Personal Income                    SPIIL                          200
+234   New Jersey Personal Income                  SPINJ                          200
+235   New York Personal Income                    SPINY                          200
+236   Ohio Personal Income                        SPIOH                          200
+237   Pennsylvania Personal Income                SPIPA                          200
+238   Texas Personal Income                       SPITX                          200
+239   Washington Personal Income                  SPIWA                          200
+240   S&P 500 Materials Revenue                   SPMAR                          200
+241   Social Security Retirement Age              SSRA                           200
+242   Democrat Seats in the House                 STCDH                          200
+243   Democrat Seats in the Senate                STCDS                          200
+244   Republican Seats in the House               STCRH                          200
+245   Republican Seats in the Senate              STCRS                          200
+246   Sovereignty Transfer of Alberta             STFAL                          200
+247   Sovereignty Transfer of Canada              STFCA                          200
+248   Sovereignty Transfer of Greenland           STFGL                          200
+249   Sovereignty Transfer of Panama              STFPA                          200
+250   US Monthly Tornados                         SWTUS                          200
+251   Top AI Model                                TOPAI                          200
+252   California Sales Tax Revenue                TRCAS                          200
+253   Florida Sales Tax Revenue                   TRFLS                          200
+
+
+
+                                                                            Page 12
+                                                                        FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+ID    Forecast Contract                                                          Product Code   Target Size
+254   Houston Monthly Rain                                                       TRHOU                        200
+255   Illinois Sales Tax Revenue                                                 TRILS                        200
+256   Chicago Monthly Rain                                                       TRMDW                        200
+257   Miami Monthly Rain                                                         TRMIA                        200
+258   NYC Monthly Rain                                                           TRNYC                        200
+259   New York Sales Tax Revenue                                                 TRNYS                        200
+260   Atlantic Tropical Storms                                                   TROPA                        200
+261   Seattle Monthly Rain                                                       TRSEA                        200
+262   Freight Transportation Services Index                                      TRSIF                        200
+263   Texas Sales Tax Revenue                                                    TRTXS                        200
+264   Taiwan APEC Representation                                                 TWNRP                        200
+265   Uber Trips                                                                 UBERT                        200
+266   San Francisco Daily Temperature Low                                        ULSFO                        200
+267   US Unemployment Rate                                                       UNR                          200
+268   US Retail Sales of Motor Vehicle and Parts Dealers                         UR441                        200
+269   US Retail Sales of Furniture and Home Furnishings Stores                   UR442                        200
+270   US Retail Sales of Electronics and Appliance Stores                        UR443                        200
+271   US Retail Sales of Building Material and Garden Eq. and Supplies Dealers   UR444                        200
+272   US Retail Sales of Food and Beverage Stores                                UR445                        200
+273   US Retail Sales of Health and Personal Care Stores                         UR446                        200
+274   US Retail Sales of Gasoline Stations                                       UR447                        200
+275   US Retail Sales of Clothing and Clothing Accessories Stores                UR448                        200
+276   US Retail Sales of Sporting Goods                                          UR451                        200
+277   US Retail Sales of General Merchandise Stores                              UR452                        200
+277   US Retail Sales of Miscellaneous Store Retailers                           UR453                        200
+278   US Retail Sales of Nonstore Retailers                                      UR454                        200
+279   US Retail Sales of Food Services and Drinking Places                       UR722                        200
+280   Australian Dollar to US Dollar Exchange Rate                               USAUD                        200
+281   Canadian Dollar to US Dollar Exchange Rate                                 USCAD                        200
+282   US Consumer Confidence Index                                               USCCI                        200
+283   United States Carbon Dioxide Emissions                                     USCE                         200
+284   US Corporate Tax                                                           USCT                         200
+285   US Debt Ceiling                                                            USDC                         200
+286   United States Drought                                                      USDR                         200
+287   Euro to US Dollar Exchange Rate                                            USEUR                        200
+288   Pound Sterling to US Dollar Exchange Rate                                  USGBP                        200
+
+
+
+
+                                                                                                          Page 13
+                                                    FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+ID    Forecast Contract                                     Product Code    Target Size
+289   US Gasoline Prices                                    USGP                           200
+290   US Dollar to Hong Kong Dollar Exchange Rate           USHKD                          200
+291   US Industrial Production                              USIP                           200
+292   US Top Marginal Income Tax                            USIT                           200
+293   US Legislative Action                                 USLA                           200
+294   US Personal Savings Rate                              USPSR                          200
+295   US Recession                                          USR                            200
+296   US Temperature                                        UST                            200
+297   Monthly Average United States Temperature             USTM                           200
+298   US Tariffs Enacted via Executive Order                USTRF                          200
+299   UC Berkeley Out-of-State Tuition                      UTCBO                          200
+300   Harvard Tuition                                       UTHVT                          200
+301   UCLA Out-of-State Tuition                             UTLAO                          200
+302   UT Austin In-State Tuition                            UTTAI                          200
+303   Michigan Out-of-State Tuition                         UTUMO                          200
+304   Top Overall College                                   UVR1O                          200
+305   Top Public University                                 UVR1P                          200
+306   US Total Vehicle Sales                                VCHTV                          200
+307   Bitcoin Highest Price                                 YXHBT                         2000
+308   Dogecoin Highest Price                                YXHDG                         2000
+309   Ethereum Highest Price                                YXHET                         2000
+310   Solana Highest Price                                  YXHSO                         2000
+311   XRP Highest Price                                     YXHXR                         2000
+312   Bitcoin Lowest Price                                  YXLBT                         2000
+313   Dogecoin Lowest Price                                 YXLDG                         2000
+314   Ethereum Lowest Price                                 YXLET                         2000
+315   Solana Lowest Price                                   YXLSO                         2000
+316   XRP Lowest Price                                      YXLXR                         2000
+
+
+
+
+                                                                                      Page 14
+
+=== https://www.cftc.gov/filings/orgrules/rules11202657121.pdf
+November 20, 2026
+
+Submitted via CFTC Portal
+
+Division of Market Oversight
+U.S. Commodity Futures Trading Commission
+Three Lafayette Centre
+1155 21st Street, NW
+Washington, D.C. 20581
+
+
+Re: Liquidity Retainer Program
+Pursuant to Commodity Exchange Act (“CEA”) Section 5c and Commodity Futures Trading Commission
+(“CFTC”) Regulation 40.6(a) ForecastEx LLC (“ForecastEx”, the “Exchange”, or the “Clearinghouse”) is
+submitting this rule amendment which creates the ForecastEx Liquidity Incentive Program (the “Program”),
+to go into effect on December 7, 2026.
+The Program that pays cash rewards to eligible market participants for maintaining bona fide resting limit
+orders in designated markets. The Program is intended to improve displayed depth, price continuity, and
+execution quality by rewarding orders that are both competitively priced and available to trade.
+At random times during each one-second interval, the Exchange will capture an order-book snapshot.
+Eligible resting orders will be scored according to order size and distance, measured in minimum price
+increments, from the best price on the same side of the market. Bid-side and offer-side scores will be
+calculated and normalized independently. Each Program reward pool will then be allocated pro rata based on
+each participant's accumulated normalized score during the applicable Program Period.
+Market Participants do not have to sign a Market Maker Agreement with the Exchange to be eligible for
+rewards. The Program is open on impartial and transparent terms to all eligible participants with access to the
+relevant market, subject to the Exchange Rules, account eligibility requirements, and the anti-abuse
+provisions in the Program. Rewards do not depend on trade direction, realized profit or loss, customer
+identity, or whether an order ultimately executes. Market orders and immediately executable portions of
+orders are not eligible.
+ForecastEx certifies that the proposed amendments comply with the Commodity Exchange Act (“CEA”) and
+CFTC regulations. ForecastEx further certifies that a copy of the 40.6 filing has been posted to the
+ForecastEx Website.
+ForecastEx has reviewed the Core Principles for Designated Contract Markets (“DCMs”) and has determined
+that the amendments may relate to the following Core Principles.
+CFT Regulation 38.150 – Compliance With Rules: This core principle requires that the contract market
+establish, monitor, and enforce compliance with the rules of the contract market. The Program is designed to
+operate within the Exchange's existing prohibition on abusive trading practices and its automated and real-
+time surveillance framework. ForecastEx will retain complete order-level data and calculation records so that
+compliance staff can detect and investigate potential wash trading, spoofing, manipulation, artificial
+liquidity, and attempts to game Snapshot calculations.
+
+                                                      1
+CFTC Regulation 38.250 – Prevention of Market Disruption: This core principle requires that the contract
+market prevent market disruptions. The liquidity incentive program will help support continuous two sided
+markets which reduce risks of gaps, volatility spikes, and illiquidity, all of which has the net effect of making
+disruptions less likely.
+CFTC Regulation 38.400 – Availability of General Information: This core principle requires that the contract
+market make public accurate information concerning the rules and regulations of the contract market, and
+rules describing the operation of the contract markets trade execution facility. ForecastEx is publishing the
+Program on its website.
+CFTC Regulation 38.500 – Execution of Transactions: This core principle requires that the contract market
+provide a competitive, open, and efficient market mechanism for executing transactions. ForecastEx is
+creating a liquidity incentive program which supports the objective of improving liquidity, which supports
+efficient markets.
+No substantive opposing views were offered in response to this submission.
+If there are any questions regarding the submission please contact me at gdeese@forecastex.com.
+
+
+Respectfully Submitted,
+
+
+
+
+Graham Deese
+Chief Regulatory Officer
+
+
+
+Attachments:
+Exhibit A – Liquidity Incentive Program
+Exhibit B – Explanation of Program (Confidential)
+
+
+
+
+                                                        2
+
+=== https://www.cftc.gov/filings/orgrules/rules11202657122.pdf
+                                                                                  FORECASTEX LLC
+                                                                              209 South LaSalle Street,
+                                                                                           10th Floor,
+                                                                                    Chicago, IL 60604
+
+FOIA CONFIDENTIAL TREATMENT REQUESTED by ForecastEx LLC – Pursuant to 17 C.F.R. §§ 145.5
+                                 and 145.9
+
+November 20, 2026
+
+BY ELECTRONIC MAIL (FOIAsubmissions@cftc.gov)
+
+Assistant Secretary of the Commission
+for FOI, Privacy and Sunshine Acts Compliance
+U.S. Commodity Futures Trading Commission
+Three Lafayette Centre
+1155 21st Street, NW
+Washington, D.C. 20581
+
+Re:    FOIA Confidential Treatment Request
+
+Dear Sir or Madam:
+
+ForecastEx LLC (“ForecastEx”) has on this date provided the documents described in Appendix A
+to this letter (the “Confidential Submission”) to the Commodity Futures Trading Commission via
+the CFTC Portal.
+
+In accordance with the provisions of Commission Regulations 145.5 and 145.9, we hereby request
+confidential treatment of the Confidential Submission. Confidential treatment is requested, inter
+alia, on the grounds that the Confidential Submission contains data and information which would
+separately disclose business transactions and trade secrets that may not be disclosed to third parties,
+as provided in Section 8(a) of the Commodity Exchange Act and Commission Regulation
+145.5(c)(1). Confidential treatment additionally is requested on the grounds that the Confidential
+Submission is exempt from disclosure under paragraph (b)(4) of the Freedom of Information Act
+(“FOIA”) and Commission Regulations 145.5(d) and 145.9(d)(1)(ii) because it contains
+commercial and financial information that is confidential and would be of material assistance to
+competitors of ForecastEx.
+
+In accordance with the provisions of paragraph (d)(5) of Regulation 145.9, we request that the
+Confidential Submission be afforded confidential treatment for the maximum amount of time
+allowed under federal law.
+
+We understand that if the Commission receives a FOIA request for the Confidential Submission,
+we will be notified of such request in accordance with the Commission’s regulations and be asked
+to submit, within ten business days, a detailed written justification for confidential treatment of the
+Confidential Submission. See Commission Regulation 149.5(e)(1); see also Executive Order
+12600, 52 Fed. Reg. 23781 (June 23, 1987) (detailing pre-disclosure notification procedures under
+FOIA). In such event, we request that Commission staff telephone or email the undersigned rather
+than rely upon United States mail for such notice.
+                                                                               FORECASTEX LLC
+
+
+If the Commission or its staff transmits any of the Confidential Submission to another federal
+agency, we request that you forward a copy of this letter to any such agency with the Confidential
+Submission and further request that you advise any such agency that ForecastEx has requested that
+this material be accorded confidential treatment.
+
+The requests set forth in the preceding paragraphs also apply to any memoranda, notes, transcripts
+or other writings of any sort whatsoever that are made by, or at the request of, any employee of the
+Commission (or any other federal agency) and which (1) incorporate, include or relate to any
+aspect of the Confidential Submission; or (2) refer to any conference, meeting, or telephone
+conversation between ForecastEx, its current or former employees, representatives, agents,
+auditors or counsel on the one hand and employees of the Commission (or any other government
+agency) on the other, relating to the Confidential Submission.
+
+                                              ****
+
+Any questions regarding this request for Confidential Treatment, as well as any notices pursuant
+to Commission Regulation 145.9(e), should be directed to the attention of the undersigned
+gdeese@4castex.com and 630-743-9013.
+
+Respectfully submitted,
+
+
+
+
+Graham Deese
+ForecastEx Chief Regulatory Officer
+
+
+Encl. (Appendix A)
+
+
+
+
+                                                 2
+                                                                               FORECASTEX LLC
+                                                                           209 South LaSalle Street,
+                                                                                        10th Floor,
+                                                                                 Chicago, IL 60604
+
+                                    APPENDIX A
+                  To November 20, 2026 Confidential Treatment Request
+                                from ForecastEx LLC
+The Confidential Submission referenced in the letter to which this Appendix A is attached
+consists of this Appendix A and the following documents:
+
+   1. Exhibit B – Explanation of Program – Confidential
+
+   This includes all attachments to the exhibits unless otherwise noted.
+
+=== https://www.cftc.gov/filings/orgrules/rules11302660260.pdf
+                                                                                   FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+
+
+                         Liquidity Incentive Program
+1. Program Purpose
+ForecastEx LLC ("ForecastEx" or the "Exchange") is establishing a Liquidity Incentive Program (the "Program") that pays
+cash rewards to eligible market participants for maintaining bona fide resting limit orders in designated markets. The
+Program is intended to improve displayed depth, price continuity, and execution quality by rewarding orders that are both
+competitively priced and available to trade.
+The Program is open on impartial and transparent terms to all eligible participants with access to the relevant market,
+subject to the Exchange Rules, account eligibility requirements, and the anti-abuse provisions in this document. Rewards do
+not depend on trade direction, realized profit or loss, customer identity, or whether an order ultimately executes. Market
+orders, immediately executable portions of orders, hidden quantities, non-displayed orders, and orders determined to be
+non-bona fide are not eligible.
+
+2. Defined Terms
+Term                            Definition
+                                The highest-priced eligible displayed resting Yes order in the relevant market at the
+Best Yes
+                                Snapshot Time.
+                                The highest-priced eligible displayed resting No order in the relevant market at the
+Best No
+                                Snapshot Time.
+                                A bona fide, displayed limit order that has rested on the order book and satisfies all
+Eligible Order
+                                Program eligibility conditions at the Snapshot Time.
+                                A discrete liquidity incentive arrangement identified by a Program ID and defined by
+Program                         eligible markets, Program Period, Reward Pool, Target Size, and any additional published
+                                parameters.
+                                The start and end time during which Eligible Orders may accrue scores for a specified
+Program Period
+                                Program.
+                                The price levels, beginning at the best price and moving outward, included in scoring
+Qualifying Range
+                                until the applicable Target Size is reached.
+                                The maximum aggregate amount available for distribution for a Program Period across
+Reward Pool                     the markets assigned to that Program. The Reward Pool is not multiplied by the number
+                                of markets.
+                                The Exchange's observation of the displayed order book at a randomly selected instant
+Snapshot
+                                within a one-second interval.
+                                The minimum aggregate raw displayed quantity that must be present within the
+Target Size (T)                 Qualifying Range on a side of the order book before that side can generate normalized
+                                reward credit for a Snapshot.
+Time Period Reward              The Reward Pool assigned to a specified Program Period.
+
+
+
+
+                                                                                                                         Page 1
+                                                                                     FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+
+3. Program Scope
+The Liquidity Incentive Program applies to the Forecast Markets noted in the Appendix A – Incentive Schedule.
+
+4. Eligibility
+4.1 Eligible participants
+A Market Participant is eligible to earn rewards if the participant:
+• Has an active trading account in good standing and is permitted to trade the designated market;
+• Is not suspended, restricted, or otherwise ineligible under Exchange Rules;
+• If the Market Participant is a Customer of an FCM, the Customer’s FCM has arranged with ForecastEx to pass liquidity
+  incentives to all its Customers as part of the Liquidity Incentive Program.
+• Affiliated Customers are not eligible to earn Incentive Rewards.
+
+4.2 Eligible orders
+Only displayed limit orders that rest on the central limit order book are eligible. An order must be executable against an
+incoming contra-side order at its displayed price and must remain active at the Snapshot Time.
+
+4.3 Ineligible orders and activity
+• Market orders and any other order type that does not rest on the order book.
+• The immediately executable portion of a limit order, until any unexecuted remainder rests on the book.
+• Orders outside the Qualifying Range.
+• Orders associated with wash trading, self-trading, prearranged trading, spoofing, layering, messaging abuse,
+  manipulation, fraud, or any other prohibited or disruptive practice.
+• Orders that the Exchange reasonably determines were not entered with a bona fide intent to trade.
+• Orders submitted through accounts under common ownership or control for the purpose of duplicating scores, evading
+  controls, or increasing rewards artificially.
+• Orders or scores affected by a material system error, erroneous market data, or other event that prevents reliable
+  calculation.
+
+5. Program Parameters
+The Incentive Schedule will include details on the products that are part of the program and their target size. In addition to
+the Incentive Schedule, ForecastEx will publish a daily Incentive Report to its website, which will provide the following
+information for each Product in the Incentive Program:
+ • A unique Program ID;
+ • The aggregate daily reward pool, as determined by the rewards formula;
+ • Target Size;
+ • Minimum payout, if different than the default; and
+ • Payment timing, if different than the default
+The Reward Pool is the total daily amount available for allocation across all Contracts within a given Product and will not
+be interpreted as a separate pool for each Contract. Earned rewards are aggregated for monthly payment under Section 13.
+
+6. Snapshot Methodology
+6.1 Snapshot timing
+The Exchange will take no more than one scoring Snapshot for each elapsed one-second interval during time periods when
+the Forecast Market that is the subject of a Program is open. The precise Snapshot Time within each interval will be
+selected by an Exchange-controlled process designed to reduce predictability.
+
+
+
+
+                                                                                                                         Page 2
+                                                                                     FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+6.2 Independent scoring by side
+The Yes side and No side are evaluated separately. The spread between a participant's bids does not enter the formula, and
+a participant is not required to quote both sides to earn rewards. A side produces normalized reward credit only when the
+Target Size condition is satisfied for both sides.
+
+7. Target Size and Qualifying Range
+For each side of the book, the Exchange looks at the best price, aggregating raw displayed quantity across all participants,
+whether or not they are eligible for the Program. If the cumulative displayed quantity exceeds the Target Size on both the
+Yes and No Sides, then all orders at the best Bid on both the Yes and No prices are scored. Orders at prices other than the
+best receive no score for that Snapshot.
+Target Size is a market-wide threshold, not a participant cap. Once Target Size is reached, the full quantity of every Eligible
+Order at the best Yes and No are scored. The Exchange does not partially allocate the final price level.
+
+8. Scoring Formula
+For Eligible Order “I” in market “m”, on side “s”, at Snapshot “t”:
+                                                 RawScore(i,m,s,t) = Q(i,m,s,t)
+where Q is the eligible displayed order quantity at the Snapshot Time.
+The participant's raw score is the sum of RawScore for all of its Eligible Orders within the Program on that market and side
+at that Snapshot.
+
+9. Snapshot Normalization
+To ensure that each eligible second receives equal weight regardless of total displayed liquidity, each side of a qualifying
+snapshot is normalized independently.
+                       NormalizedShare(p,m,s,t) = ParticipantRawScore(p,m,s,t) / TotalRawScore(m,s,t)
+A qualifying Yes side contributes a total normalized score of 1.0 for the Snapshot, and a qualifying No side contributes a
+total normalized score of 1.0. If target size is not met, both sides score 0. Each valid Snapshot interval is weighted equally.
+Accordingly, a participant's credit depends on its share of eligible score, not on absolute market-wide displayed quantity.
+Resting orders from noneligible Market Participants are included in TotalRawScore.
+
+10. Aggregation Across Markets and Program Periods
+Normalized scores will be accumulated across all eligible markets and sides assigned to the Program. A participant's earned
+reward for a Program Period will be calculated as follows:
+             Reward(p) = Reward Pool x AccumulatedScore(p) / Sum of AccumulatedScore(all eligible participants)
+If no eligible score is generated during a Program Period, no reward will be paid and the undistributed amount will remain
+with ForecastEx unless the Program Notice provides for a prospective rollover. ForecastEx will not distribute unearned
+amounts based on trading volume or another substitute metric.
+
+11. Determination of Rewards Pool
+The Exchange will set the reward pool to be 10 basis points of the estimated notional trading volume. This is accomplished
+via the following formula:
+                                Rewards Pool = (Trading Volume over last three (3) Days)/3000
+Where trading volume is equal to round turn volume (i.e. a trade with a quantity of 1, counts as 1 towards trading volume)
+and trading volume over the last three (3) days refers to the three days prior to the day in which the reward applies and does
+not include the volume on the day in which the reward applies. For the purposes of calculating the trading volume over the
+last three days, volume in all contracts in included in this calculation, regardless of whether or not the target size was met
+on those dates.
+
+
+
+
+                                                                                                                          Page 3
+                                                                                   FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+On the final day of trading, ForecastEx will stop counting volume towards this formula a half-hour before the end of the
+trading day, in order to provide the Exchange with sufficient time to calculate rewards pools before publishing the Daily
+Incentive Report which will list the aggregate daily rewards pool for the day to which the daily report applies.
+ForecastEx will round the incentive up to the nearest whole dollar amount.
+
+11.1 Worked Examples
+If the trading volume over the past 3 days has averaged 10,000
+ • Rewards Pool = 30,000/3,000 = $10
+If the trading volume over the past 3 days has averaged 50,000
+ • Rewards Pool = 150,000/3,000 = $50
+If the trading volume over the past 3 days has averaged 25,000
+ • Rewards Pool = 75,000/3,000 = $25
+
+12. Monitoring and Termination of Status
+ForecastEx shall monitor trading activity and the performance of Market Participants and shall retain the right to revoke a
+Market Participant’s eligibility for the program if the ForecastEx Chief Regulatory Officer concludes from review that a
+Market Participant’s participation in the program is abusive or in any way inconsistent with the purpose of the Liquidity
+Incentive Program
+
+13. Payments, Adjustments, and Statements
+• Rewards will be calculated daily and aggregated by Market Participant for each calendar month, including any partial
+  month within the Program Term. ForecastEx will ordinarily finalize each monthly reward calculation within five
+  business days after month-end and credit the applicable Member or FCM within two business days after calculation is
+  complete (default “Payment Timing”). Rewards are distributed monthly, not deferred until the end of the Program
+  Term. Rewards are paid in cash.
+• Unless a Program Notice establishes a different threshold, the minimum payout is $1.00 per Market Participant for each
+  calendar month. The threshold applies to the aggregate monthly calculated reward, not to individual daily rewards.
+  Monthly rewards below $1.00 will not be paid (default “Minimum Payout”).
+• Rewards may be reduced by required tax withholding, legal process, account deficits, or other amounts permitted by
+  law and Exchange Rules.
+• ForecastEx will provide a participant-level statement showing the Program ID, covered period, accumulated score or
+  score share by account, gross reward, adjustments, and final payment to a Member who earned a reward, or had a
+  Customer who earned a reward.
+• ForecastEx may correct computational or data errors. Material corrections will be documented, approved under the
+  Program governance process, and communicated to affected participants.
+• A participant must submit a calculation inquiry within 10 calendar days after the reward statement is made available,
+  absent good cause shown.
+
+14. Program Term
+The ForecastEx Liquidity Incentive Program runs from December 5, 2026 through December 31, 2027.
+
+15. Frequently Asked Questions
+Are only resting limit orders eligible?
+Yes. Market orders and other order types that do not rest on the book do not qualify. A participant must place a bona fide
+displayed limit order that rests on the central limit order book at the Snapshot Time.
+How does scoring work?
+Every second, a Snapshot is taken at a randomly selected instant. The score for each Eligible Order equals percentage of the
+total displayed liquidity at the best bid that the Eligible Order represents. Each side is scored independently, and rewards
+are allocated in proportion to accumulated normalized score.
+
+
+
+
+                                                                                                                       Page 4
+                                                                                     FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+How are Snapshots weighted?
+Each qualifying Yes side and each qualifying No side is independently normalized to 1.0 per Snapshot. Every valid one-
+second interval receives equal weight, regardless of total displayed quantity, provided Target Size is met on that side.
+How does Target Size work?
+Target Size is the minimum aggregate raw displayed quantity, across all participants, required on a side at the Best Yes or
+No. All Eligible Orders at the Best Yes or No score; orders beyond it do not. Target Size is not a per-person cap.
+Can Program parameters change?
+No. Target Size, Reward Pool formula, eligible markets, and other parameters will not change during the duration of a
+Program absent an emergency action by the Exchange under Rule 409 or pursuant to a Part 40 filing with the Commodity
+Futures Trading Commission. If ForecastEx renews an expiring Program, the parameters may be adjusted as liquidity
+conditions change. The current schedule will reflect the active parameters.
+Is there a cap on how much one participant can earn?
+Payout is proportional to accumulated score. A participant that is the only eligible liquidity provider and satisfies Target
+Size could earn the entire Reward Pool.
+When are rewards paid?
+Rewards accrue and are calculated daily, then aggregated and paid monthly. ForecastEx ordinarily finalizes the monthly
+calculation within five business days after each calendar month ends and credits the applicable Member or FCM within two
+business days after calculation is complete. The Daily Incentive Report may specify a different payment schedule.
+Is there a minimum payout?
+The default minimum payout is $1.00 per Market Participant, applied to the total calculated reward for each calendar
+month. Monthly rewards below $1.00 are not paid unless a different minimum is specified on the Daily Incentive Report.
+Do both sides have to be quoted in order to earn a score?
+No. Yes and No sides are scored independently. A participant can earn score on one side only, provided that side meets
+Target Size and the participant has Eligible Orders within the Qualifying Range. However, note that the snapshot period
+will only be scored for both sides if other Market Participants are meeting the Target Size on the opposite side of the
+Market.
+Does an order have to execute to earn a reward?
+No. The Program rewards bona fide displayed resting liquidity, not executions. However, orders must be genuinely
+available to trade, and non-bona fide or manipulative orders are ineligible.
+Does canceling an order cause prior scores to be lost?
+No. A valid order will retain credit for Snapshots at which it was eligible. ForecastEx may exclude or reverse score if the
+overall activity indicates that the order was not bona fide or was part of prohibited conduct.
+What if the order book or calculation system has an error?
+ForecastEx may omit invalid intervals, reconstruct the book from authoritative records, correct calculations, suspend the
+affected Program, and adjust payments. Material corrections will be documented and communicated to affected
+participants.
+
+
+
+
+                                                                                                                          Page 5
+                                                                       FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+
+Appendix A – Incentive Schedule
+ID    Forecast Contract                                                   Product Code       Target Size
+
+001   Boston Daily High Temperature                                       UHBOS                            1,000
+
+002   20-Year Treasury Yield Forecast Contract                            20YRY                             200
+
+003   30-Year Treasury Yield Forecast Contract                            30YRY                             200
+
+004   5-Year Treasury Yield Forecast Contract                             5YRY                              200
+
+005   Atmospheric Carbon Dioxide                                          ACD                               200
+
+006   Company Added to S&P 500                                            ADDSP                             200
+
+007   Average Electricity Price for All Sectors                           AEUSA                             200
+
+008   AI Agent Autonomy                                                   AGENT                             200
+
+009   Domestic US Air Travel Passengers                                   AIRTD                             200
+
+010   International US Air Travel Passengers                              AIRTI                             200
+
+011   Total US Air Travel Passengers                                      AIRTT                             200
+
+012   Average Air Fares in the US                                         AIRUS                             200
+
+013   AMOC Weakening                                                      AMOCW                             200
+
+014   Farmers Fertilizer Price Change                                     APMFE                             200
+
+015   Year over Year Change in Prices Paid by Farmers for Fertilizer      APYFE                             200
+
+016   Farmers Egg Price Change                                            ARMEG                             200
+
+017   Year over Year Change in Prices Received by Farmers for Eggs        ARYEG                             200
+
+018   Reserve Bank of Australia Decision                                  AUDEC                             200
+
+019   Ballot Measures in California                                       BAMCA                             200
+
+020   US Building Permits Initial                                         BPMI                              200
+
+021   Best AI Base Model                                                  BSTAI                             200
+
+022   Bitcoin vs. Gold                                                    BTGLY                             200
+
+023   Canada Consumer Price Index                                         CACPI                             200
+
+024   Bank of Canada Decision                                             CADEC                             200
+
+025   Canada Real GDP                                                     CAGDP                             200
+
+026   Canada New Housing Price Index                                      CANHI                             200
+
+027   Canada Overnight Rate                                               CAOR                              200
+
+
+                                                                                                           Page 6
+                                 FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+ID    Forecast Contract             Product Code       Target Size
+
+028   Canada Recession              CAREC                             200
+
+029   Canada Unemployment Rate      CAUNR                             200
+
+030   Bitcoin Price                 CFBTC                            2000
+
+031   Dogecoin Price                CFDOG                            2000
+
+032   Ethereum Price                CFETH                            2000
+
+033   CFS First Plasma              CFSFP                            2000
+
+034   Solana Price                  CFSOL                            2000
+
+035   XRP Price                     CFXRP                            2000
+
+
+
+
+                                                                     Page 7
+                                                                                  FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+ID    Forecast Contract                                                              Product Code       Target Size
+
+036   People's Bank of China One Year Loan Prime Rate                                CHDE1                             200
+
+037   People's Bank of China Five Year Loan Prime Rate                               CHDE5                             200
+
+038   China Containerized Freight Index Value                                        CHICC                             200
+
+039   Total Consumption of Coal in California                                        CMCAC                             200
+
+040   Total Consumption of Natural Gas in California                                 CMCAN                             200
+
+041   Total Consumption of Coal in the US                                            CMUSC                             200
+
+042   Total Consumption of Natural Gas in the US                                     CMUSN                            2000
+
+043   WTI Crude Oil Price                                                            COMCO                            2000
+
+044   Copper Price                                                                   COMCP                            2000
+
+045   Henry Hub Natural Gas Price                                                    COMHH                            2000
+
+046   US Corporate Profits                                                           CP                                200
+
+047   US Core PCE Price Index                                                        CPCEY                             200
+
+048   US Core CPI                                                                    CPIC                              200
+
+049   Consumer Price Index of Germany                                                CPIGE                             200
+
+050   Consumer Price Index of India                                                  CPIIN                             200
+
+051   Consumer Price Index of Japan                                                  CPIJP                             200
+
+052   Consumer Price Index of Spain                                                  CPISP                             200
+
+053   US Consumer Price Index Yearly                                                 CPIY                              200
+
+054   NIO Restriction Lift                                                           CRENU                             200
+
+055   XPENG Restriction Lift                                                         CREXU                             200
+
+056   US Consumer Sentiment                                                          CS                                200
+
+057   DoorDash Orders                                                                DASHO                             200
+
+058   Total Household Debt                                                           DEBTT                             200
+
+059   Any FOMC Members Dissent                                                       DISSA                             200
+
+060   Number of Dissenting FOMC Members                                              DISSN                             200
+
+061   US Coal Electricity Generation as a Percentage of Total Generation             ELGPC                             200
+
+      US Conventional Hydroelectric Electricity Generation as a Percentage of
+062                                                                                  ELGPH                             200
+      Total Generation
+
+063   US Natural Gas Electricity Generation as a Percentage of Total Generation      ELGPN                             200
+
+                                                                                                                      Page 8
+                                                                                FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+ID    Forecast Contract                                                            Product Code       Target Size
+
+064   US Petroleum Electricity Generation as a Percentage of Total Generation      ELGPP                             200
+
+      US Nuclear Energy Electricity Generation as a Percentage of Total
+065                                                                                ELGPR                             200
+      Generation
+
+066   US Solar Energy Electricity Generation as a Percentage of Total Generation   ELGPS                             200
+
+067   US Wind Electricity Generation as a Percentage of Total Generation           ELGPW                             200
+
+068   California Coal Electricity Generation                                       EMCAC                             200
+
+
+
+
+                                                                                                                    Page 9
+                                                           FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+ID    Forecast Contract                                       Product Code       Target Size
+
+069   California Nuclear Energy Electricity Generation        EMCAR                              200
+
+070   California Renewable Energy Electricity Generation      EMCAX                              200
+
+071   US Total Electricity Generation                         EMUSA                              200
+
+072   US Coal Electricity Generation                          EMUSC                              200
+
+073   US Nuclear Energy Electricity Generation                EMUSR                              200
+
+074   US Renewable Energy Electricity Generation              EMUSX                              200
+
+075   Elected Official Resignation                            EOR                                200
+
+076   EU AI Act Enforcement                                   EUAIA                              200
+
+077   EU Central Bank Rate                                    EUCB                               500
+
+078   ECB Decision                                            EUDEC                              500
+
+079   South Carolina Republican Special Senate Primary        EXXSC                              200
+
+080   Eurozone Real GDP                                       EZGDP                              200
+
+081   Eurozone Harmonized Index of Consumer Prices            EZICP                              200
+
+082   Eurozone Recession                                      EZR                                200
+
+083   Eurozone Unemployment Rate                              EZUNR                              200
+
+084   Federal Legalization Decision                           FEDLG                              200
+
+085   Number of Fed Rate Cuts                                 FEDRC                              200
+
+086   Federal Race Outcomes                                   FEDRO                              200
+
+087   S&P 500 Futures Price                                   FES                               5000
+
+088   US Fed Funds Target Rate                                FF                                 200
+
+089   Fed Decision                                            FFDEC                              500
+
+090   Next Fed Cut                                            FMOVC                              500
+
+091   Next Fed Hike                                           FMOVH                              500
+
+092   Nasdaq 100 Futures Price                                FNQ                               5000
+
+093   Total Freight Traffic from Carloads                     FRERC                              200
+
+094   Total Freight Traffic from Intermodal Traffic           FRERI                              200
+
+095   US Small Cap 2000                                       FRTY                               200
+
+096   CFS Infuse Awards                                       FUSCF                              200
+
+
+                                                                                               Page 10
+                                           FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+ID    Forecast Contract                       Product Code       Target Size
+
+097   General Fusion Infuse Awards            FUSGF                              200
+
+098   Helion Energy Infuse Awards             FUSHE                              200
+
+099   US Industrial 30 Forecast Contract      FYM                                200
+
+100   Global Carbon Dioxide Emissions         GCE                                200
+
+101   Global Crop Yield of Corn               GCYCO                              200
+
+102   Global Crop Yield Rice                  GCYRM                              200
+
+103   Global Crop Yield of Wheat              GCYWH                              200
+
+104   Australia GDP                           GDPAU                              200
+
+105   Germany GDP                             GDPGE                              200
+
+
+
+
+                                                                               Page 11
+                                             FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+ID    Forecast Contract                         Product Code       Target Size
+
+106   Japan GDP                                 GDPJP                              200
+
+107   California GDP                            GDQCA                              200
+
+108   Florida GDP                               GDQFL                              200
+
+109   Georgia GDP                               GDQGA                              200
+
+110   Illinois GDP                              GDQIL                              200
+
+111   New Jersey GDP                            GDQNJ                              200
+
+112   New York GDP                              GDQNY                              200
+
+113   Ohio GDP                                  GDQOH                              200
+
+114   Pennsylvania GDP                          GDQPA                              200
+
+115   Texas GDP                                 GDQTX                              200
+
+116   Washington GDP                            GDQWA                              200
+
+117   Gas Prices in California                  GSCAL                              200
+
+118   Global Sea Level                          GSL                                200
+
+119   Gas Prices in New York                    GSNYK                              200
+
+120   Gas Prices in Texas                       GSTXS                              200
+
+121   Global Temperature                        GT                                 200
+
+122   Monthly Average Global Temperature        GTM                                200
+
+123   Annual Global Temperature Threshold       GTTA                               200
+
+124   Monthly Global Temperature Threshold      GTTM                               200
+
+125   Hurricane Count Atlantic Basin            HCAB                               200
+
+126   Category 4 Hurricane in the US            HCAT4                              200
+
+127   Helion Energy Plant Operation             HELPP                              200
+
+128   Hong Kong Consumer Price Index            HKCPI                              200
+
+129   Hong Kong Real GDP                        HKGDP                              200
+
+130   Hurricane Landfall                        HLF                                200
+
+131   Directional Change in US Home Prices      HOMED                              200
+
+132   Percentage Change in US Home Prices       HOMEP                              200
+
+133   US House of Representatives Control       HORC                               200
+
+
+                                                                                 Page 12
+                                  FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+ID    Forecast Contract              Product Code       Target Size
+
+134   US Homeownership Rate          HORUS                              200
+
+135   US Housing Starts              HS                                 200
+
+136   Brent Crude Oil Price          ICEBR                             2000
+
+137   US Initial Jobless Claims      IJC                               2000
+
+138   Baltic Dry Index Value         INBDI                              200
+
+139   IBEX 35 Index Price            INBEX                              200
+
+140   Ibovespa Index Price           INBVA                              200
+
+141   CAC 40 Index Price             INCAC                              200
+
+142   DAX 40 Index Price             INDAX                              200
+
+
+
+
+                                                                      Page 13
+                                                FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+ID    Forecast Contract                            Product Code       Target Size
+
+143   EURO STOXX 50 Index Price                    INEUR                              200
+
+144   Inflation Compared to Last Month             INFLM                              200
+
+145   Hang Seng Index Price                        INHSI                              200
+
+146   FTSE MIB Price                               INMIB                              200
+
+147   Nikkei Index Price                           INNKI                              200
+
+148   Straits Times Index Price                    INSTI                              200
+
+149   Weekly Economic Index                        INWEI                              200
+
+150   Company IPO                                  IPOCO                              200
+
+151   NVIDIA Inference vs. Training Revenue        ITNVD                              200
+
+152   JOLTS                                        JOLT                               200
+
+153   Bank of Japan Decision                       JPDEC                              200
+
+154   US Dollar to Japanese Yen Exchange Rate      JPUSD                              200
+
+155   California Legalization Decision             LEGCA                              200
+
+156   US Total Layoffs                             LOFUS                              200
+
+157   Monthly Atmospheric Carbon Dioxide           MACD                               200
+
+158   Palladium Price                              METLD                              200
+
+159   Gold Price                                   METLG                              200
+
+160   Platinum Price                               METLP                              200
+
+161   Silver Price                                 METLS                              200
+
+162   Atlantic Major Hurricanes                    MHCMA                              200
+
+163   Median New Home Sales Price                  MHSP                               200
+
+164   Monthly CPI Change                           MMCPI                              200
+
+165   US 30 Year Mortgage Rate                     MORT1                              200
+
+166   US 15 Year Mortgage Rate                     MORT2                              200
+
+167   Monthly Record Temperature                   MRT                                200
+
+168   Tesla SpaceX Merger                          MTSSX                              200
+
+169   Bank of Mexico Decision                      MXDEC                              200
+
+170   US National Debt                             ND                                 200
+
+
+                                                                                    Page 14
+                                                FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+ID    Forecast Contract                            Product Code       Target Size
+
+171   US Natural Gas Production                    NGP                                200
+
+172   New Home Sales                               NHS                                200
+
+173   Rigetti CTO Appointment                      NPTRG                              200
+
+174   Los Angeles Average Monthly Temperature      OALAX                             2000
+
+175   Chicago Average Monthly Temperature          OAMDW                             2000
+
+176   NYC Average Monthly Temperature              OANYC                              200
+
+177   US Oil Production                            OP                                 200
+
+178   US Options Volume                            OPVOL                              200
+
+179   US Presidential Candidate Democrat           PCD                                200
+
+
+
+
+                                                                                    Page 15
+                                                                   FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+ID    Forecast Contract                                               Product Code       Target Size
+
+180   Personal Consumption Expenditures Price Index                   PCEY                               200
+
+181   US Presidential Candidate Republican                            PCR                                200
+
+182   US Producer Price Index                                         PPIY                               200
+
+183   Presidential Declaration                                        PRDEC                              200
+
+184   US Payroll Employment                                           PREMP                              200
+
+185   Prediction Markets Volume                                       PRMTV                              200
+
+186   US Presidential Party                                           PRPA                               200
+
+187   Coffee Prices                                                   PUSCF                              200
+
+188   Egg Prices                                                      PUSEG                              200
+
+189   NYC Two-Bedroom Rent                                            R2NYC                              200
+
+190   Atlanta CPI                                                     RCATL                              200
+
+191   Boston CPI                                                      RCBOS                              200
+
+192   Chicago CPI                                                     RCCHI                              200
+
+193   Dallas CPI                                                      RCDAL                              200
+
+194   Detroit CPI                                                     RCDET                              200
+
+195   Los Angeles CPI                                                 RCLAX                              200
+
+196   Midwestern US CPI                                               RCMWE                              200
+
+197   Northeastern US CPI                                             RCNET                              200
+
+198   New York CPI                                                    RCNYC                              200
+
+199   Philadelphia CPI                                                RCPHL                              200
+
+200   Seattle CPI                                                     RCSEA                              200
+
+201   Southern US CPI                                                 RCSTH                              200
+
+202   Washington DC CPI                                               RCWDC                              200
+
+203   Western US CPI                                                  RCWST                              200
+
+204   California Commercial Electricity Generation Sales Revenue      RECAC                              200
+
+205   All New York Electricity Generation Sales Revenue               RENYA                              200
+
+206   New York Commercial Electricity Generation Sales Revenue        RENYC                              200
+
+207   Texas Commercial Electricity Generation Sales Revenue           RETXC                              200
+
+
+                                                                                                       Page 16
+                                                           FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+ID    Forecast Contract                                       Product Code       Target Size
+
+208   All US Electricity Generation Sales Revenue             REUSA                              200
+
+209   US Commercial Electricity Generation Sales Revenue      REUSC                              200
+
+210   US Real GDP                                             RGDP                               200
+
+211   New York City Rent Price Change                         RPNYC                              200
+
+212   US Retail Sales Monthly                                 RSM                                200
+
+213   Record Temperature                                      RT                                 200
+
+214   Samuel Alito Retirement Announcement                    SCRSA                              200
+
+215   Company Secondary Offering                              SECOF                              200
+
+216   US Senate Majority                                      SENM                               200
+
+
+
+
+                                                                                               Page 17
+                                         FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+ID    Forecast Contract                     Product Code       Target Size
+
+217   Singapore Consumer Price Index        SGCPI                              200
+
+218   Singapore Real GDP                    SGGDP                              200
+
+219   Singapore Overnight Rate Average      SGORA                             1000
+
+220   Frankfurt Daily Temperature High      SHDDF                              200
+
+221   Paris Daily Temperature High          SHFPO                              200
+
+222   Tokyo Daily Temperature High          SHJTT                              200
+
+223   Hormuz Return to Normal               SHNOR                              200
+
+224   Singapore Daily Temperature High      SHSSS                              200
+
+225   Sydney Daily Temperature High         SHSSY                              200
+
+226   Vancouver Daily Temperature High      SHYHC                              200
+
+227   Montreal Daily Temperature High       SHYUL                              200
+
+228   Toronto Daily Temperature High        SHYYZ                              200
+
+229   Bank of Korea Decision                SKDEC                              200
+
+230   California Personal Income            SPICA                              200
+
+231   Florida Personal Income               SPIFL                              200
+
+232   Georgia Personal Income               SPIGA                              200
+
+233   Illinois Personal Income              SPIIL                              200
+
+234   New Jersey Personal Income            SPINJ                              200
+
+235   New York Personal Income              SPINY                              200
+
+236   Ohio Personal Income                  SPIOH                              200
+
+237   Pennsylvania Personal Income          SPIPA                              200
+
+238   Texas Personal Income                 SPITX                              200
+
+239   Washington Personal Income            SPIWA                              200
+
+240   S&P 500 Materials Revenue             SPMAR                              200
+
+241   Social Security Retirement Age        SSRA                               200
+
+242   Democrat Seats in the House           STCDH                              200
+
+243   Democrat Seats in the Senate          STCDS                              200
+
+244   Republican Seats in the House         STCRH                              200
+
+
+                                                                             Page 18
+                                          FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+ID    Forecast Contract                      Product Code       Target Size
+
+245   Republican Seats in the Senate         STCRS                              200
+
+246   Sovereignty Transfer of Alberta        STFAL                              200
+
+247   Sovereignty Transfer of Canada         STFCA                              200
+
+248   Sovereignty Transfer of Greenland      STFGL                              200
+
+249   Sovereignty Transfer of Panama         STFPA                              200
+
+250   US Monthly Tornados                    SWTUS                              200
+
+251   Top AI Model                           TOPAI                              200
+
+252   California Sales Tax Revenue           TRCAS                              200
+
+253   Florida Sales Tax Revenue              TRFLS                              200
+
+
+
+
+                                                                              Page 19
+                                                                                 FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+ID    Forecast Contract                                                             Product Code       Target Size
+
+254   Houston Monthly Rain                                                          TRHOU                              200
+
+255   Illinois Sales Tax Revenue                                                    TRILS                              200
+
+256   Chicago Monthly Rain                                                          TRMDW                              200
+
+257   Miami Monthly Rain                                                            TRMIA                              200
+
+258   NYC Monthly Rain                                                              TRNYC                              200
+
+259   New York Sales Tax Revenue                                                    TRNYS                              200
+
+260   Atlantic Tropical Storms                                                      TROPA                              200
+
+261   Seattle Monthly Rain                                                          TRSEA                              200
+
+262   Freight Transportation Services Index                                         TRSIF                              200
+
+263   Texas Sales Tax Revenue                                                       TRTXS                              200
+
+264   Taiwan APEC Representation                                                    TWNRP                              200
+
+265   Uber Trips                                                                    UBERT                              200
+
+266   San Francisco Daily Temperature Low                                           ULSFO                              200
+
+267   US Unemployment Rate                                                          UNR                                200
+
+268   US Retail Sales of Motor Vehicle and Parts Dealers                            UR441                              200
+
+269   US Retail Sales of Furniture and Home Furnishings Stores                      UR442                              200
+
+270   US Retail Sales of Electronics and Appliance Stores                           UR443                              200
+
+271   US Retail Sales of Building Material and Garden Eq. and Supplies Dealers      UR444                              200
+
+272   US Retail Sales of Food and Beverage Stores                                   UR445                              200
+
+273   US Retail Sales of Health and Personal Care Stores                            UR446                              200
+
+274   US Retail Sales of Gasoline Stations                                          UR447                              200
+
+275   US Retail Sales of Clothing and Clothing Accessories Stores                   UR448                              200
+
+276   US Retail Sales of Sporting Goods                                             UR451                              200
+
+277   US Retail Sales of General Merchandise Stores                                 UR452                              200
+
+277   US Retail Sales of Miscellaneous Store Retailers                              UR453                              200
+
+278   US Retail Sales of Nonstore Retailers                                         UR454                              200
+
+279   US Retail Sales of Food Services and Drinking Places                          UR722                              200
+
+280   Australian Dollar to US Dollar Exchange Rate                                  USAUD                              200
+
+
+                                                                                                                     Page 20
+                                                   FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+ID    Forecast Contract                               Product Code       Target Size
+
+281   Canadian Dollar to US Dollar Exchange Rate      USCAD                              200
+
+282   US Consumer Confidence Index                    USCCI                              200
+
+283   United States Carbon Dioxide Emissions          USCE                               200
+
+284   US Corporate Tax                                USCT                               200
+
+285   US Debt Ceiling                                 USDC                               200
+
+286   United States Drought                           USDR                               200
+
+287   Euro to US Dollar Exchange Rate                 USEUR                              200
+
+288   Pound Sterling to US Dollar Exchange Rate       USGBP                              200
+
+
+
+
+                                                                                       Page 21
+                                                    FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+ID    Forecast Contract                                Product Code       Target Size
+
+289   US Gasoline Prices                               USGP                               200
+
+290   US Dollar to Hong Kong Dollar Exchange Rate      USHKD                              200
+
+291   US Industrial Production                         USIP                               200
+
+292   US Top Marginal Income Tax                       USIT                               200
+
+293   US Legislative Action                            USLA                               200
+
+294   US Personal Savings Rate                         USPSR                              200
+
+295   US Recession                                     USR                                200
+
+296   US Temperature                                   UST                                200
+
+297   Monthly Average United States Temperature        USTM                               200
+
+298   US Tariffs Enacted via Executive Order           USTRF                              200
+
+299   UC Berkeley Out-of-State Tuition                 UTCBO                              200
+
+300   Harvard Tuition                                  UTHVT                              200
+
+301   UCLA Out-of-State Tuition                        UTLAO                              200
+
+302   UT Austin In-State Tuition                       UTTAI                              200
+
+303   Michigan Out-of-State Tuition                    UTUMO                              200
+
+304   Top Overall College                              UVR1O                              200
+
+305   Top Public University                            UVR1P                              200
+
+306   US Total Vehicle Sales                           VCHTV                              200
+
+307   Bitcoin Highest Price                            YXHBT                             2000
+
+308   Dogecoin Highest Price                           YXHDG                             2000
+
+309   Ethereum Highest Price                           YXHET                             2000
+
+310   Solana Highest Price                             YXHSO                             2000
+
+311   XRP Highest Price                                YXHXR                             2000
+
+312   Bitcoin Lowest Price                             YXLBT                             2000
+
+313   Dogecoin Lowest Price                            YXLDG                             2000
+
+314   Ethereum Lowest Price                            YXLET                             2000
+
+315   Solana Lowest Price                              YXLSO                             2000
+
+316   XRP Lowest Price                                 YXLXR                             2000
+
+
+                                                                                        Page 22
+FORECASTEX | LIQUIDITY INCENTIVE PROGRAM
+
+
+
+
+                                 Page 23
+
