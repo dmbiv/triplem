@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pytest
+import yaml
 from conftest import success
 
 from core import notify
@@ -82,3 +83,21 @@ def test_no_evidence_caps_score_and_decisions_flow():
     assert scout.decide(oid, "go", via="notion:page-1")["status"] == "go"
     with pytest.raises(ValueError):
         scout.decide(oid, "maybe", via="x")
+
+
+def test_changelog_block_inlines_new_non_live_items(tmp_path, monkeypatch):
+    from initiatives.scout import scout as sc
+    f = tmp_path / "changelog_watch.yaml"
+    f.write_text(yaml.safe_dump({"items": [
+        {"platform": "Shopify developers", "category": "rescue", "title": "S", "link": "l", "first_seen": "2026-12-15"},
+        {"platform": "HubSpot developers", "category": "rescue", "title": "H new", "link": "h",
+         "first_seen": "2026-12-15", "summary": "sunset"},
+        {"platform": "HubSpot developers", "category": "rescue", "title": "H old", "link": "o",
+         "first_seen": "2026-12-01"},
+    ]}))
+    monkeypatch.setattr(sc, "CHANGELOG", f)
+    angle = "Rescue pools (start from initiatives/scout/data/changelog_watch.yaml)"
+    doc = {"angles_last_used": {sc.angle_key(angle): "2026-12-10T00:00:00Z"}}
+    block = sc.changelog_block(angle, doc)
+    assert "H new" in block and "H old" not in block and "| S |" not in block
+    assert sc.changelog_block("Other angle", doc) == ""

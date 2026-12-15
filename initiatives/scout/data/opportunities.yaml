@@ -1,35 +1,42 @@
+# Scout opportunities (initiatives/scout). Written by `python -m initiatives.scout.run`.
+# status: new | go | no | building | live | killed. Danny decides go/no in Notion (Opportunities).
 opportunities:
 - id: atlassian-forge-apps-built-from-top-voted-jira-atlassian-com
   name: Atlassian Forge apps built from top-voted jira.atlassian.com suggestions
-  one_liner: Agents find paid Atlassian apps that customers must replace when Data Center reaches end of life (no new DC sales since 2026-03-30, read-only
-    on 2029-03-28), plus top-voted unmet suggestions, and build Forge apps sold through the Atlassian Marketplace, which brings enterprise buyers.
+  one_liner: Agents find paid Atlassian apps that customers must replace when Data Center reaches end of life (no
+    new DC sales since 2026-03-30, read-only on 2029-03-28), plus top-voted unmet suggestions, and build Forge apps
+    sold through the Atlassian Marketplace, which brings enterprise buyers.
   structure: marketplace
   payer: Atlassian Marketplace customers (Paid via Atlassian, per-user subscriptions)
-  payment_terms: 0% revenue share on eligible Forge app revenue up to $1M lifetime per partner from Jan 1, 2026 (https://www.atlassian.com/blog/development/updates-to-marketplace-revenue-share-2026)
+  payment_terms: 0% revenue share on eligible Forge app revenue up to $1M lifetime per partner from Jan 1, 2026
+    (https://www.atlassian.com/blog/development/updates-to-marketplace-revenue-share-2026)
   payment_evidence: Atlassian reports $7B in lifetime Marketplace app sales across 6,000+ cloud apps (https://www.atlassian.com/blog/teamwork/atlassian-marketplace-7-billion).
     No per-app revenue data for new solo vendors found yet.
   est_annual_usd_low: 0
   est_annual_usd_high: 50000
-  est_reasoning: Power law. The first app is likely $0-5k in year one; a portfolio of apps aimed at proven, unserved votes is the bet. The first job measures
-    demand before building.
+  est_reasoning: Power law. The first app is likely $0-5k in year one; a portfolio of apps aimed at proven, unserved
+    votes is the bet. The first job measures demand before building.
   crowding:
-    summary: 'Measured 2026-12-14 with LLM-free miners (initiatives/scout/data/atlassian_gaps.yaml, atlassian_connect.yaml). Data Center: 353 of the 400
-      most-installed DC apps already have a Cloud version; the 45 without are Atlassian''s own tools, admin utilities that cannot exist in Cloud, or apps
-      rebuilt under new listings. Connect sunset (2027-01-31): of the 1,500 most-installed cloud apps, 214 are still Connect and 164 have not shipped since
-      the March 2026 freeze, but only 45 of those are paid (13,433 installs), and a Marketplace search finds a median of 10 Forge alternatives each, led
-      by established vendors; only one has at most one alternative (a free 197-install vendor integration). 8,134 cloud apps in total.'
+    summary: 'Measured 2026-12-14 with LLM-free miners (initiatives/scout/data/atlassian_gaps.yaml, atlassian_connect.yaml).
+      Data Center: 353 of the 400 most-installed DC apps already have a Cloud version; the 45 without are Atlassian''s
+      own tools, admin utilities that cannot exist in Cloud, or apps rebuilt under new listings. Connect sunset
+      (2027-01-31): of the 1,500 most-installed cloud apps, 214 are still Connect and 164 have not shipped since
+      the March 2026 freeze, but only 45 of those are paid (13,433 installs), and a Marketplace search finds a median
+      of 10 Forge alternatives each, led by established vendors; only one has at most one alternative (a free 197-install
+      vendor integration). 8,134 cloud apps in total.'
     competitor_count: 8134
     oldest_competitor: null
     verdict: crowded
   danny_one_time:
-  - Atlassian developer account and Marketplace partner profile under Waveletic LLC (Atlassian staff say paid apps need a registered business)
+  - Atlassian developer account and Marketplace partner profile under Waveletic LLC (Atlassian staff say paid apps
+    need a registered business)
   - payout bank details
   - a Forge CLI token stored as a secret
   danny_recurring: []
   capital_usd: 0
   days_to_first_dollar: 75
-  agent_work: Rank suggestions by votes and recency, check Marketplace coverage, build and test the app, deploy with the Forge CLI, list it, answer support
-    email, ship fixes.
+  agent_work: Rank suggestions by votes and recency, check Marketplace coverage, build and test the app, deploy
+    with the Forge CLI, list it, answer support email, ship fixes.
   llm_in_product: none
   adult_account_needed: true
   account_note: Marketplace partner agreement and payouts go to the LLC.
@@ -37,8 +44,8 @@ opportunities:
   - Atlassian app review adds weeks
   - installs depend on Marketplace search rank
   - support load if an app catches on
-  first_step: Run the scout-miners workflow (DC apps with no Cloud version, ranked by installs), then check the top 30 against existing Cloud alternatives
-    (installs, rating, last update) and pick 2-3 to build.
+  first_step: Run the scout-miners workflow (DC apps with no Cloud version, ranked by installs), then check the
+    top 30 against existing Cloud alternatives (installs, rating, last update) and pick 2-3 to build.
   sources:
   - https://www.atlassian.com/blog/development/updates-to-marketplace-revenue-share-2026
   - https://www.atlassian.com/blog/teamwork/atlassian-marketplace-7-billion
@@ -66,21 +73,24 @@ opportunities:
     note: Measured crowded (Data Center and Connect miners). Danny can reverse with decide <id> go.
 - id: fincen-and-doj-sanctions-and-aml-tips-from-open-source-analy
   name: FinCEN and DOJ sanctions and AML tips from open-source analysis
-  one_liner: Agents analyze public trade, shipping and corporate-registry data for sanctions evasion and money laundering, and the verification swarm checks
-    every fact before Danny signs a tip. The government pays 10-30% of sanctions over $1M.
+  one_liner: Agents analyze public trade, shipping and corporate-registry data for sanctions evasion and money laundering,
+    and the verification swarm checks every fact before Danny signs a tip. The government pays 10-30% of sanctions
+    over $1M.
   structure: government_finder
   payer: FinCEN whistleblower program (AML and sanctions) and DOJ Corporate Whistleblower Awards Pilot
-  payment_terms: 'FinCEN NPRM of Mar 30, 2026: awards 10-30% of collected sanctions over $1M, mandatory once eligible, from a $300M revolving fund; non-employees
-    and non-US residents eligible; tips portal open since Feb 13, 2026 (https://www.fincen.gov/whistleblower-program). DOJ pilot: up to 30% of the first
-    $100M forfeited; sanctions offenses added in 2025.'
-  payment_evidence: 'FinCEN has not paid yet (rule not final). Comparable programs pay: IRS whistleblower awards were $123.5M in FY2024; SEC orders in 2026
-    include awards such as about $400,000.'
+  payment_terms: 'FinCEN NPRM of Mar 30, 2026: awards 10-30% of collected sanctions over $1M, mandatory once eligible,
+    from a $300M revolving fund; non-employees and non-US residents eligible; tips portal open since Feb 13, 2026
+    (https://www.fincen.gov/whistleblower-program). DOJ pilot: up to 30% of the first $100M forfeited; sanctions
+    offenses added in 2025.'
+  payment_evidence: 'FinCEN has not paid yet (rule not final). Comparable programs pay: IRS whistleblower awards
+    were $123.5M in FY2024; SEC orders in 2026 include awards such as about $400,000.'
   est_annual_usd_low: 0
   est_annual_usd_high: 1000000
-  est_reasoning: 'Lottery-shaped and slow: awards come years after a tip, if enforcement collects over $1M. One award would dwarf everything else here.'
+  est_reasoning: 'Lottery-shaped and slow: awards come years after a tip, if enforcement collects over $1M. One
+    award would dwarf everything else here.'
   crowding:
-    summary: 'New program: portal opened Feb 2026, NPRM Mar 2026, no awards yet. No public count of tips. Professional OSINT sanctions analysts exist but
-      are not tip filers.'
+    summary: 'New program: portal opened Feb 2026, NPRM Mar 2026, no awards yet. No public count of tips. Professional
+      OSINT sanctions analysts exist but are not tip filers.'
     competitor_count: null
     oldest_competitor: '2026-02-13'
     verdict: open
@@ -90,7 +100,8 @@ opportunities:
   - read and sign each verified tip under penalty of perjury (at most monthly)
   capital_usd: 0
   days_to_first_dollar: 1000
-  agent_work: Continuous screening of public trade/vessel/corporate data, dossier building, verification swarm, tip draft.
+  agent_work: Continuous screening of public trade/vessel/corporate data, dossier building, verification swarm,
+    tip draft.
   llm_in_product: own_use_only
   adult_account_needed: false
   account_note: ''
@@ -98,8 +109,8 @@ opportunities:
   - 'tips must be accurate: sworn statements'
   - payout timing is years
   - rule not final
-  first_step: 'Fold into the planned tip_pipeline initiative: define the first screen (for example vessels with sanctioned-port calls and US-linked owners)
-    and the verification steps.'
+  first_step: 'Fold into the planned tip_pipeline initiative: define the first screen (for example vessels with
+    sanctioned-port calls and US-linked owners) and the verification steps.'
   sources:
   - https://www.fincen.gov/whistleblower-program
   - https://www.lw.com/en/insights/fincen-proposes-regulations-to-implement-whistleblower-program-4-key-takeaways
@@ -118,20 +129,22 @@ opportunities:
   notion_page: 4360394d-f800-812c-98e2-ff4cc72a196e
 - id: duty-drawback-leads-for-drawback-firms-importers-that-also-e
   name: Duty drawback leads for drawback firms (importers that also export)
-  one_liner: Agents match US importers with their own export shipments in public manifest data, estimate unclaimed drawback, and pass leads to a drawback
-    firm's partner program, which does the outreach and filing.
+  one_liner: Agents match US importers with their own export shipments in public manifest data, estimate unclaimed
+    drawback, and pass leads to a drawback firm's partner program, which does the outreach and filing.
   structure: finder_referral
   payer: Drawback service firms with partner programs (e.g. Freight Right)
-  payment_terms: Freight Right partner programs cover duty drawback with customizable commissions (https://freightright.com/); exact rate not published.
-  payment_evidence: 'Industry and CBP-cited estimates: about 70-80% of eligible drawback (about $15B a year) goes unclaimed, and 2026''s Section 122 surcharge
-    and forced-labor duties are drawback-eligible. No published referral payout found.'
+  payment_terms: Freight Right partner programs cover duty drawback with customizable commissions (https://freightright.com/);
+    exact rate not published.
+  payment_evidence: 'Industry and CBP-cited estimates: about 70-80% of eligible drawback (about $15B a year) goes
+    unclaimed, and 2026''s Section 122 surcharge and forced-labor duties are drawback-eligible. No published referral
+    payout found.'
   est_annual_usd_low: 0
   est_annual_usd_high: 20000
-  est_reasoning: Referral fees are a share of the firm's fee on refunds that average thousands per entry; the open question is whether a firm pays for cold,
-    data-derived leads.
+  est_reasoning: Referral fees are a share of the firm's fee on refunds that average thousands per entry; the open
+    question is whether a firm pays for cold, data-derived leads.
   crowding:
-    summary: Many drawback providers advertise (ranked '5 best drawback services 2026' lists); partner programs target advisors who already have client
-      relationships.
+    summary: Many drawback providers advertise (ranked '5 best drawback services 2026' lists); partner programs
+      target advisors who already have client relationships.
     competitor_count: null
     oldest_competitor: null
     verdict: contested
@@ -147,7 +160,8 @@ opportunities:
   risks:
   - partners may not pay for cold leads
   - export manifest coverage is partial
-  first_step: Ask two drawback firms (through Danny, one email each) whether they pay for data-derived leads and at what rate before building.
+  first_step: Ask two drawback firms (through Danny, one email each) whether they pay for data-derived leads and
+    at what rate before building.
   sources:
   - https://www.flexport.com/solutions/claim-tariff-refunds/index.md
   - https://lightsource.ai/blog/duty-drawback-practical-guide-recovering-import-duties-2026
@@ -166,18 +180,22 @@ opportunities:
   notion_page: 4360394d-f800-817b-8a8b-ca7527613eb5
 - id: alternative-datasets-from-public-documents-licensed-to-inves
   name: Alternative datasets from public documents, licensed to investment funds
-  one_liner: Agents turn unstructured public documents (local planning and zoning agendas, utility commission filings, agency dockets) into structured,
-    point-in-time signals that funds license through Neudata, Eagle Alpha and data marketplaces.
+  one_liner: Agents turn unstructured public documents (local planning and zoning agendas, utility commission filings,
+    agency dockets) into structured, point-in-time signals that funds license through Neudata, Eagle Alpha and data
+    marketplaces.
   structure: marketplace
   payer: Hedge funds and asset managers licensing data (discovered via Neudata/Eagle Alpha scouting and data marketplaces)
   payment_terms: Annual data licenses; Neudata finds most useful datasets priced $25k-$150k a year (https://www.thewealthadvisor.com/article/how-much-are-managers-paying-data).
-  payment_evidence: 'Investment managers spent about $2.8B on alternative data in 2025, up 17% (Neudata, Feb 2026: https://www.neudata.co/intelligence/the-state-of-the-alternative-data-market-in-2026).'
+  payment_evidence: 'Investment managers spent about $2.8B on alternative data in 2025, up 17% (Neudata, Feb 2026:
+    https://www.neudata.co/intelligence/the-state-of-the-alternative-data-market-in-2026).'
   est_annual_usd_low: 0
   est_annual_usd_high: 150000
-  est_reasoning: One fund license can be $25k-$150k a year; the hard parts are a signal nobody sells, 3-5 years of point-in-time history, and slow trials.
+  est_reasoning: One fund license can be $25k-$150k a year; the hard parts are a signal nobody sells, 3-5 years
+    of point-in-time history, and slow trials.
   crowding:
-    summary: Neudata tracks 2,805 datasets and several hundred launched in 2025; the report also finds less crowding per dataset on average. Generic signals
-      (jobs, app data, imports, web traffic) are taken; AI-extracted signals from local government and regulatory documents are thinner.
+    summary: Neudata tracks 2,805 datasets and several hundred launched in 2025; the report also finds less crowding
+      per dataset on average. Generic signals (jobs, app data, imports, web traffic) are taken; AI-extracted signals
+      from local government and regulatory documents are thinner.
     competitor_count: 2805
     oldest_competitor: null
     verdict: contested
@@ -188,7 +206,8 @@ opportunities:
   - occasional fund trial questions by email (agents draft)
   capital_usd: 0
   days_to_first_dollar: 180
-  agent_work: Crawl and parse documents, build the history, keep the feed updated, write the methodology and sample files.
+  agent_work: Crawl and parse documents, build the history, keep the feed updated, write the methodology and sample
+    files.
   llm_in_product: own_use_only
   adult_account_needed: true
   account_note: License agreements signed by the LLC.
@@ -196,8 +215,8 @@ opportunities:
   - long fund trial cycles
   - funds require clean provenance (no scraping behind logins or against site terms)
   - signal may not backtest
-  first_step: Pick one signal (for example data-center and large-load approvals in local planning agendas mapped to companies), build 3 years of history,
-    and test whether it leads public news.
+  first_step: Pick one signal (for example data-center and large-load approvals in local planning agendas mapped
+    to companies), build 3 years of history, and test whether it leads public news.
   sources:
   - https://www.neudata.co/intelligence/the-state-of-the-alternative-data-market-in-2026
   - https://www.thewealthadvisor.com/article/how-much-are-managers-paying-data
@@ -215,21 +234,24 @@ opportunities:
   notion_page: 4360394d-f800-8168-a0c6-e0dbac8f6821
 - id: rescue-abandoned-paid-atlassian-connect-apps-take-over-move-
   name: Rescue abandoned paid Atlassian Connect apps (take over, move to Forge)
-  one_liner: 'Take over paid Marketplace apps whose owners stopped shipping before Connect support ends (2027-01-31): offer each owner a revenue share with
-    $0 upfront, transfer the listing through Atlassian, and have agents move the app to Forge under the same listing, which keeps its customers and reviews
-    and cuts Atlassian''s share from 25% to 0%.'
+  one_liner: 'Take over paid Marketplace apps whose owners stopped shipping before Connect support ends (2027-01-31):
+    offer each owner a revenue share with $0 upfront, transfer the listing through Atlassian, and have agents move
+    the app to Forge under the same listing, which keeps its customers and reviews and cuts Atlassian''s share from
+    25% to 0%.'
   structure: marketplace
   payer: Existing paying customers of the rescued apps, billed by Atlassian (Paid via Atlassian)
-  payment_terms: Atlassian pays partners monthly. Forge apps keep 100% up to $1M lifetime partner revenue; Connect apps pay 25% since Oct 1, 2026 (https://developer.atlassian.com/market/faqs/pricing-payment-billing).
-  payment_evidence: 'Live Marketplace prices: Pivot Report $450/yr and GanttChart Project $1,650/yr at 25 users. 45 paid Connect apps with no release since
-    the freeze hold 13,433 installs; 19 come from vendors that shipped nothing at all since then (5,900 installs). Data: initiatives/scout/data/connect_rescue_targets.yaml.'
+  payment_terms: Atlassian pays partners monthly. Forge apps keep 100% up to $1M lifetime partner revenue; Connect
+    apps pay 25% since Oct 1, 2026 (https://developer.atlassian.com/market/faqs/pricing-payment-billing).
+  payment_evidence: 'Live Marketplace prices: Pivot Report $450/yr and GanttChart Project $1,650/yr at 25 users.
+    45 paid Connect apps with no release since the freeze hold 13,433 installs; 19 come from vendors that shipped
+    nothing at all since then (5,900 installs). Data: initiatives/scout/data/connect_rescue_targets.yaml.'
   est_annual_usd_low: 20459
   est_annual_usd_high: 366824
-  est_reasoning: List prices times installs put the 19 walked-away apps at $0.5-1.1M a year, but owners do not walk away from that, so real revenue is lower.
-    A portfolio of 5-10 rescued apps at $5-30k each is the working range.
+  est_reasoning: List prices times installs put the 19 walked-away apps at $0.5-1.1M a year, but owners do not walk
+    away from that, so real revenue is lower. A portfolio of 5-10 rescued apps at $5-30k each is the working range.
   crowding:
-    summary: No one found buying abandoned Connect apps; large acquirers buy proven apps. Each app's own niche is contested (median 10 Forge alternatives),
-      so customers drift away every month after Jan 31, 2027.
+    summary: No one found buying abandoned Connect apps; large acquirers buy proven apps. Each app's own niche is
+      contested (median 10 Forge alternatives), so customers drift away every month after Jan 31, 2027.
     competitor_count: 0
     oldest_competitor: null
     verdict: open
@@ -240,7 +262,8 @@ opportunities:
   - sign each transfer agreement and confirm Atlassian's transfer ticket (minutes per deal)
   capital_usd: 0
   days_to_first_dollar: 45
-  agent_work: Rank targets, draft offers, prepare transfer paperwork, migrate each app to Forge under the same listing, run support, ship fixes.
+  agent_work: Rank targets, draft offers, prepare transfer paperwork, migrate each app to Forge under the same listing,
+    run support, ship fixes.
   llm_in_product: none
   adult_account_needed: true
   account_note: Partner agreement, payouts and transfer agreements sit with the LLC.
@@ -249,8 +272,8 @@ opportunities:
   - customers churn to alternatives after Jan 31, 2027
   - some Connect features have no Forge equivalent
   - apps that keep customer data on the vendor's servers need a data handover
-  first_step: Pull the 19 walked-away apps' recent reviews, pricing and public vendor contact, then draft one revenue-share offer per vendor for Danny to
-    approve as a batch.
+  first_step: Pull the 19 walked-away apps' recent reviews, pricing and public vendor contact, then draft one revenue-share
+    offer per vendor for Danny to approve as a batch.
   sources:
   - https://developer.atlassian.com/platform/marketplace/knowledge-base/transfering-apps-between-vendors
   - https://developer.atlassian.com/platform/marketplace/listing-forge-successor-to-connect-apps
@@ -280,30 +303,38 @@ opportunities:
   sim_median_year_one: 112489
 - id: rescue-shopify-apps-that-miss-the-q1-2027-deadlines-take-ove
   name: Rescue Shopify apps that miss the Q1 2027 deadlines (take over or co-migrate)
-  one_liner: 'Same play as the Atlassian rescue, in a store about ten times bigger: public Shopify apps still on non-expiring offline tokens are delisted
-    on 2027-01-01 and their API calls fail with 403 from 2027-04-01, script tags stop running on 2027-03-01, and Gadget.dev goes offline on 2027-03-31.
-    Owners who will not migrate get a revenue share for handing the app over or for letting agents do the migration.'
+  one_liner: 'Same play as the Atlassian rescue, in a store about ten times bigger: public Shopify apps still on
+    non-expiring offline tokens are delisted on 2027-01-01 and their API calls fail with 403 from 2027-04-01, script
+    tags stop running on 2027-03-01, and Gadget.dev goes offline on 2027-03-31. Owners who will not migrate get
+    a revenue share for handing the app over or for letting agents do the migration.'
   structure: marketplace
   payer: Existing paying merchants of the rescued apps, billed through Shopify
-  payment_terms: Shopify pays partners for app charges; 0% revenue share on a partner's first $1M lifetime, then 15%.
-  payment_evidence: FE International puts simple utility Shopify apps at 1.8x-3.5x earnings in 2026 and established apps at 4x-7x, so app revenue is real
-    and transferable; a Spocket guide puts cumulative Shopify app developer revenue above $1.5B.
+  payment_terms: Shopify pays partners for app charges; 0% revenue share on a partner's first $1M lifetime, then
+    15%.
+  payment_evidence: FE International puts simple utility Shopify apps at 1.8x-3.5x earnings in 2026 and established
+    apps at 4x-7x, so app revenue is real and transferable; a Spocket guide puts cumulative Shopify app developer
+    revenue above $1.5B.
   est_annual_usd_low: 8695
   est_annual_usd_high: 90497
-  est_reasoning: '17,145 app pages are listed; app removals already run near 6% of the store per quarter. If a few dozen removed paid apps with merchants
-    come over at $500-5,000 a month each, the range is reachable. Measured 2026-12-15 (full crawl + storefront scan): 17,328 listed apps, 14,230 with a
-    paid plan, 9,195 with zero reviews. Of 12,726 Shopify stores among the Tranco top-1M sites, 9,167 (72%) still load script tags from 1,336 script domains.
-    113 paid apps from smaller vendors (under ~2,000 total reviews, not obviously funded) still load scripts on 15-131 of those sampled stores each; 88
-    are firm domain matches covering 2,143 sampled stores (initiatives/shopify_rescue/data/at_risk.yaml). Real installs are higher than the top-1M sample.
-    Activity check 2026-12-15 (data/at_risk_activity.yaml): 43 of the 113 at-risk paid apps show no merchant review since before 2026 (newest 2015-2025)
-    while their scripts still load on 10-79 sampled stores each; these quiet vendors are the first offer batch for the 2027-03-01 script-tag cutoff. Every
-    one of the 113 has a privacy-policy URL on the vendor''s own site for the published contact. Timeline update 2026-12-15 (Shopify changelog, found by
-    the new changelog watch): public apps without an enforced IP allowlist were delisted on 2026-11-20 and will be uninstalled from every merchant store
-    with API access revoked on 2027-01-15; apps that run code on the storefront without a network_access declaration are delisted 2027-01-01. Apps delisted
-    on Nov 20 are missing from the Dec 14 baseline crawl, so they are found by diffing archived October listings against it.'
+  est_reasoning: '17,145 app pages are listed; app removals already run near 6% of the store per quarter. If a few
+    dozen removed paid apps with merchants come over at $500-5,000 a month each, the range is reachable. Measured
+    2026-12-15 (full crawl + storefront scan): 17,328 listed apps, 14,230 with a paid plan, 9,195 with zero reviews.
+    Of 12,726 Shopify stores among the Tranco top-1M sites, 9,167 (72%) still load script tags from 1,336 script
+    domains. 113 paid apps from smaller vendors (under ~2,000 total reviews, not obviously funded) still load scripts
+    on 15-131 of those sampled stores each; 88 are firm domain matches covering 2,143 sampled stores (initiatives/shopify_rescue/data/at_risk.yaml).
+    Real installs are higher than the top-1M sample. Activity check 2026-12-15 (data/at_risk_activity.yaml): 43
+    of the 113 at-risk paid apps show no merchant review since before 2026 (newest 2015-2025) while their scripts
+    still load on 10-79 sampled stores each; these quiet vendors are the first offer batch for the 2027-03-01 script-tag
+    cutoff. Every one of the 113 has a privacy-policy URL on the vendor''s own site for the published contact. Timeline
+    update 2026-12-15 (Shopify changelog, found by the new changelog watch): public apps without an enforced IP
+    allowlist were delisted on 2026-11-20 and will be uninstalled from every merchant store with API access revoked
+    on 2027-01-15; apps that run code on the storefront without a network_access declaration are delisted 2027-01-01.
+    Apps delisted on Nov 20 are missing from the Dec 14 baseline crawl, so they are found by diffing archived October
+    listings against it.'
   crowding:
-    summary: Shopify app M&A is active (PE roll-ups, saas.group, Acquire.com), but buyers target healthy apps at multiples. Owners of apps facing a forced
-      rewrite they will not do are a thinner niche, and a revenue share with nothing upfront competes with selling for zero.
+    summary: Shopify app M&A is active (PE roll-ups, saas.group, Acquire.com), but buyers target healthy apps at
+      multiples. Owners of apps facing a forced rewrite they will not do are a thinner niche, and a revenue share
+      with nothing upfront competes with selling for zero.
     competitor_count: null
     oldest_competitor: null
     verdict: contested
@@ -314,21 +345,23 @@ opportunities:
   - sign each transfer agreement; Shopify Partner Support moves public apps on request
   capital_usd: 0
   days_to_first_dollar: 60
-  agent_work: Crawl the store weekly, diff it to catch delisted paid apps from Jan 1, find each developer's public support contact, draft offers, migrate
-    tokens, theme app extensions and Gadget backends, run support.
+  agent_work: Crawl the store weekly, diff it to catch delisted paid apps from Jan 1, find each developer's public
+    support contact, draft offers, migrate tokens, theme app extensions and Gadget backends, run support.
   llm_in_product: none
   adult_account_needed: true
   account_note: Partner account and payouts under the LLC.
   risks:
-  - The IP-allowlist uninstall on 2027-01-15 means offers to those owners must land in December; after Jan 15 the merchants are gone and there is nothing
-    to take over.
+  - The IP-allowlist uninstall on 2027-01-15 means offers to those owners must land in December; after Jan 15 the
+    merchants are gone and there is nothing to take over.
   - delisted apps lose merchants fast
   - Shopify Partner Support decides transfers case by case
   - a buyer already past $1M lifetime pays 15% from day one
   - 'Gadget is a small slice: only 3 listed apps and 1 storefront script host point at gadget.app.'
-  - The crawl captured no support emails (0 of 17,328), so each developer's public contact still has to be found before any offer batch.
-  first_step: Find apps delisted since Nov 20 from archived October listings (diff against the Dec 14 crawl), rank paid ones by reviews and live storefront
-    footprint, and put one December offer batch in front of Danny; the Shopify Partner account moves up from Jan 4 to before any transfer.
+  - The crawl captured no support emails (0 of 17,328), so each developer's public contact still has to be found
+    before any offer batch.
+  first_step: Find apps delisted since Nov 20 from archived October listings (diff against the Dec 14 crawl), rank
+    paid ones by reviews and live storefront footprint, and put one December offer batch in front of Danny; the
+    Shopify Partner account moves up from Jan 4 to before any transfer.
   sources:
   - https://community.shopify.dev/t/two-shopify-deadlines-land-9-weeks-apart-in-q1-2027-i-think-a-lot-of-apps-won-t-make-it-past-them/38711
   - https://witscode.com/blogs/shopify-script-tags-deadlines-2027
@@ -359,80 +392,103 @@ opportunities:
   sim_median_year_one: 31784
 - id: kalshi-and-polymarket-us-liquidity-rewards-quote-long-tail-event-markets
   name: Get paid to quote prediction markets (Kalshi liquidity rewards; Gemini and ForecastEx for 2027)
-  one_liner: US prediction exchanges are paying for liquidity. Kalshi's public API listed 5,526 live liquidity programs on 2026-12-14 worth $102K a day
-    (about $37M a year at that rate), each paying a fixed pool to whoever keeps the best 1,000-contract quote on both sides. 515 of them ($10.5K a day)
-    had a side nobody filled, and 335 of the 337 rechecked were still unfilled 25 minutes later. Agents write a fair-value model per series from its public
-    resolution source (Rotten Tomatoes, IMF PortWatch, BLS, NWS, YouTube, AAA), and a plain-code quoting engine collects the pools.
+  one_liner: US prediction exchanges are paying for liquidity. Kalshi's public API listed 5,526 live liquidity programs
+    on 2026-12-14 worth $102K a day (about $37M a year at that rate), each paying a fixed pool to whoever keeps
+    the best 1,000-contract quote on both sides. 515 of them ($10.5K a day) had a side nobody filled, and 335 of
+    the 337 rechecked were still unfilled 25 minutes later. Agents write a fair-value model per series from its
+    public resolution source (Rotten Tomatoes, IMF PortWatch, BLS, NWS, YouTube, AAA), and a plain-code quoting
+    engine collects the pools.
   structure: exchange incentive program (market making)
-  payer: Kalshi (daily reward credits from per-market pools) plus the bid-ask spread on fills; Polymarket US runs a similar program
-  payment_terms: Per market and period, a fixed pool ($1-1,000 a day; up to $10,000 a business day for the most volatile markets) split by snapshot score.
-    Once a second, each side scores the first Target Size contracts from the best bid (0.5x per tick below the reference price). Snapshots where either
-    side is short of Target Size pay nobody. Payouts of $1 or more are credited daily, and an SSN must be on file above IRS reporting thresholds.
-  payment_evidence: Kalshi's help article and CFTC filings (program amended effective 2026-10-28) describe the payouts. Polymarket's own Daily Rewards paid
-    $306,055 a day across 18,171 markets on 2026-10-11, so maker programs do pay at scale. Polymarket US opened public APIs and permissionless, user-sponsored
-    liquidity rewards in 2026 (DeFi Rate).
+  payer: Kalshi (daily reward credits from per-market pools) plus the bid-ask spread on fills; Polymarket US runs
+    a similar program
+  payment_terms: Per market and period, a fixed pool ($1-1,000 a day; up to $10,000 a business day for the most
+    volatile markets) split by snapshot score. Once a second, each side scores the first Target Size contracts from
+    the best bid (0.5x per tick below the reference price). Snapshots where either side is short of Target Size
+    pay nobody. Payouts of $1 or more are credited daily, and an SSN must be on file above IRS reporting thresholds.
+  payment_evidence: Kalshi's help article and CFTC filings (program amended effective 2026-10-28) describe the payouts.
+    Polymarket's own Daily Rewards paid $306,055 a day across 18,171 markets on 2026-10-11, so maker programs do
+    pay at scale. Polymarket US opened public APIs and permissionless, user-sponsored liquidity rewards in 2026
+    (DeFi Rate).
   est_annual_usd_low: 10000
   est_annual_usd_high: 400000
-  est_reasoning: 'The measured pool is about $37M a year. A static upper bound for one entrant is $45K a day, but it ignores everyone else''s response and
-    would need $5.3M of resting capital. A realistic small operation with $10-50K quoting data-driven series keeps rewards minus losses to informed traders,
-    which only the shadow run can measure. Low-capital route (2026-12-15): Kalshi scores contracts, not dollars, and pays each side half the pool, so quoting
-    only the 1-5c long-shot side earns up to half a pool on $10-50 of collateral per market (worst case: lose that collateral). Static bound from the 2026-12-14
-    books, quiet markets only: $100 -> ~$130/day, $500 -> ~$420/day, $1,000 -> ~$660/day (initiatives/kalshi_lip/data/static_cheap.yaml). The shadow run
-    now measures this "cheap" strategy with real fills. Second venue for 2027 (measured 2026-12-15): ForecastEx (Interactive Brokers) opened its own liquidity
-    program on 2026-12-05, running to 2027-12-31. It also scores contracts, not dollars, with no price or spread limits and no per-person cap, and its paid
-    market makers are excluded. But its pools are small: 3-day volume / 3000 per product, about $380 a day across 128 products (21 days of ForecastEx public
-    data). Static bound for the same long-shot strategy: $100 -> ~$17/day, $500 -> ~$44/day, $1,000 -> ~$58/day, $5,000 -> ~$94/day (initiatives/kalshi_lip/data/static_forecastex.yaml).
-    Worth running only if Kalshi''s program lapses, and only if IBKR passes the rewards to its customers. Capital bootstrap (measured from CFTC filings
-    2026-12-15): regulated venues run one-per-person welcome campaigns for natural persons, e.g. OG.com Markets ''Trade $25, Get $50'' and Polymarket US
-    deposit/trade campaigns (capped at $25,000 per person per campaign, terms posted 24h before each campaign). Only the actual account holder can take
-    them. Gemini Predictions, measured 2026-12-15 (initiatives/kalshi_lip/data/static_gemini.yaml): 91 events carry $4,900/day of pools through 2027-10-31,
-    and Gemini publishes each event''s qualifying-maker count. Half the money ($2,385/day) sits on 5-60 minute crypto price markets with zero makers, which
-    are latency traps and are skipped. The other 52 non-sports events (political, international, commodity closes, movie scores) carry $2,180/day with a
-    median of 3-4 makers. Gemini pays only two-sided quotes (100+ contracts per side, own bid-ask within $0.10), so each market ties up about $95. If other
-    makers quote 300 contracts at the same distance from the mid: $100 -> ~$50/day, $500 -> ~$100/day, $1,000 -> ~$160/day, $2,500 -> ~$260/day, $5,000
-    -> ~$300/day, gross before fills. A second venue that outlives Kalshi''s 2027-01-01 terms. First book-based check of the same events (initiatives/kalshi_lip/gemini_books.py,
-    2026-12-15 07:50Z, overnight): scoring a 100-contract bid and ask against the real top-20 books gives $100 -> ~$49/day, $500 -> ~$220/day, $1,000 ->
-    ~$309/day, $5,000 -> ~$426/day gross. Most of it comes from commodity price-range contracts (Brent, copper, gold, natural gas) where nobody quotes near
-    the last trade, so quoting them safely needs a fair-value model from futures prices. A workflow reruns this every 3 hours to average across the day.'
+  est_reasoning: 'The measured pool is about $37M a year. A static upper bound for one entrant is $45K a day, but
+    it ignores everyone else''s response and would need $5.3M of resting capital. A realistic small operation with
+    $10-50K quoting data-driven series keeps rewards minus losses to informed traders, which only the shadow run
+    can measure. Low-capital route (2026-12-15): Kalshi scores contracts, not dollars, and pays each side half the
+    pool, so quoting only the 1-5c long-shot side earns up to half a pool on $10-50 of collateral per market (worst
+    case: lose that collateral). Static bound from the 2026-12-14 books, quiet markets only: $100 -> ~$130/day,
+    $500 -> ~$420/day, $1,000 -> ~$660/day (initiatives/kalshi_lip/data/static_cheap.yaml). The shadow run now measures
+    this "cheap" strategy with real fills. Second venue for 2027 (measured 2026-12-15): ForecastEx (Interactive
+    Brokers) opened its own liquidity program on 2026-12-05, running to 2027-12-31. It also scores contracts, not
+    dollars, with no price or spread limits and no per-person cap, and its paid market makers are excluded. But
+    its pools are small: 3-day volume / 3000 per product, about $380 a day across 128 products (21 days of ForecastEx
+    public data). Static bound for the same long-shot strategy: $100 -> ~$17/day, $500 -> ~$44/day, $1,000 -> ~$58/day,
+    $5,000 -> ~$94/day (initiatives/kalshi_lip/data/static_forecastex.yaml). Worth running only if Kalshi''s program
+    lapses, and only if IBKR passes the rewards to its customers. Capital bootstrap (measured from CFTC filings
+    2026-12-15): regulated venues run one-per-person welcome campaigns for natural persons, e.g. OG.com Markets
+    ''Trade $25, Get $50'' and Polymarket US deposit/trade campaigns (capped at $25,000 per person per campaign,
+    terms posted 24h before each campaign). Only the actual account holder can take them. Gemini Predictions, measured
+    2026-12-15 (initiatives/kalshi_lip/data/static_gemini.yaml): 91 events carry $4,900/day of pools through 2027-10-31,
+    and Gemini publishes each event''s qualifying-maker count. Half the money ($2,385/day) sits on 5-60 minute crypto
+    price markets with zero makers, which are latency traps and are skipped. The other 52 non-sports events (political,
+    international, commodity closes, movie scores) carry $2,180/day with a median of 3-4 makers. Gemini pays only
+    two-sided quotes (100+ contracts per side, own bid-ask within $0.10), so each market ties up about $95. If other
+    makers quote 300 contracts at the same distance from the mid: $100 -> ~$50/day, $500 -> ~$100/day, $1,000 ->
+    ~$160/day, $2,500 -> ~$260/day, $5,000 -> ~$300/day, gross before fills. A second venue that outlives Kalshi''s
+    2027-01-01 terms. First book-based check of the same events (initiatives/kalshi_lip/gemini_books.py, 2026-12-15
+    07:50Z, overnight): scoring a 100-contract bid and ask against the real top-20 books gives $100 -> ~$49/day,
+    $500 -> ~$220/day, $1,000 -> ~$309/day, $5,000 -> ~$426/day gross. Most of it comes from commodity price-range
+    contracts (Brent, copper, gold, natural gas) where nobody quotes near the last trade, so quoting them safely
+    needs a fair-value model from futures prices. A workflow reruns this every 3 hours to average across the day.'
   crowding:
-    summary: 'Contested where the money is: the top 25 of 381 series hold half the pool, and the biggest (Rotten Tomatoes, $10.5K a day) trade at a median
-      1-cent spread. Open at the edges: 515 programs had a short side, 105 YouTube-views programs ($1.5K a day) were all short, and the formula has no spread
-      limit on Kalshi. Kalshi''s own designated market makers are barred from these rewards. Most of the pool sits in quiet markets: 3,697 programs (67%),
-      carrying $54K a day, had zero contracts traded in the prior 24 hours. In those, resting quotes rarely fill, so the cost is capital lock-up and queue
-      position rather than adverse selection.'
+    summary: 'Contested where the money is: the top 25 of 381 series hold half the pool, and the biggest (Rotten
+      Tomatoes, $10.5K a day) trade at a median 1-cent spread. Open at the edges: 515 programs had a short side,
+      105 YouTube-views programs ($1.5K a day) were all short, and the formula has no spread limit on Kalshi. Kalshi''s
+      own designated market makers are barred from these rewards. Most of the pool sits in quiet markets: 3,697
+      programs (67%), carrying $54K a day, had zero contracts traded in the prior 24 hours. In those, resting quotes
+      rarely fill, so the cost is capital lock-up and queue position rather than adverse selection.'
     competitor_count: null
     oldest_competitor: null
     verdict: contested
   danny_one_time:
-  - 'after the shadow run: an adult''s Kalshi account funded with $100-500 for the cheap strategy (or $5-10K for two-sided quoting), plus an API key'
+  - 'after the shadow run: an adult''s Kalshi account funded with $100-500 for the cheap strategy (or $5-10K for
+    two-sided quoting), plus an API key'
   - your OK for the bot to place and cancel orders on its own (like the Metaculus exception)
-  - 'only if Kalshi''s program lapses: ask IBKR support whether IBKR customers receive ForecastEx Liquidity Incentive Program rewards'
+  - 'only if Kalshi''s program lapses: ask IBKR support whether IBKR customers receive ForecastEx Liquidity Incentive
+    Program rewards'
   danny_recurring: []
   capital_usd: 250
   days_to_first_dollar: 21
-  agent_work: Snapshot every incentivized book and trade print (public API, read-only). Write one fair-value model per high-pool series from its resolution
-    source. Run a shadow quoting engine for two weeks that scores the rewards it would have earned and the fills it would have taken. Then, only with Danny's
-    OK and account, quote live under hard loss limits.
+  agent_work: Snapshot every incentivized book and trade print (public API, read-only). Write one fair-value model
+    per high-pool series from its resolution source. Run a shadow quoting engine for two weeks that scores the rewards
+    it would have earned and the fills it would have taken. Then, only with Danny's OK and account, quote live under
+    hard loss limits.
   llm_in_product: none (Claude researches and writes the models; the quoting engine is plain code)
   adult_account_needed: true
-  account_note: Kalshi members must be 18+ US persons; an adult holds the account. Ohio sports contracts may be restricted (only 7% of the pool is sports).
+  account_note: Kalshi members must be 18+ US persons; an adult holds the account. Ohio sports contracts may be
+    restricted (only 7% of the pool is sports).
   risks:
   - fills against better-informed traders can cost more than the rewards
   - Kalshi's current program terms run to 2027-01-01 (extended before; Polymarket US's runs to 2027-11-18)
   - real capital at risk; never trade on non-public information (CFTC fined a mention-market insider in 2026)
-  - the cheap side fills when someone buys the near-certain side; each fill can cost the whole collateral on that market
-  - 'Polymarket US does not carry over: 154 of its 213 programs are sports, and the non-sports ones mostly have a 4.5-5.5c max spread with 10-15k targets,
-    which excludes long-shot markets (static check 2026-12-15: about $2 a period). Kalshi only for now.'
-  - ForecastEx pays FCM customers only if the FCM has arranged to pass rewards through; it is not yet confirmed that Interactive Brokers has. CFTC staff
-    stayed an exchange incentive program for the first time on 2026-11-25 (OG.com), citing letter 26-23.
-  - 'Ohio: the 6th Circuit (2026-09-25) let Ohio enforce its gambling law against Kalshi''s sports contracts, so an Ohio account should skip sports markets
-    (about 7% of the pool). That also rules out Kalshi''s new sports-prop combo-legs program, which pays leg makers 10.25x the combo fees.'
-  - 'the window may close: CFTC staff letter 26-23 (Aug 2026) pushed exchanges to stop rewarding non-bona-fide quoting. Kalshi''s terms (effective 2026-10-28)
-    still have no price or spread limits but expire 2027-01-01 and could be renewed with such rules; Kalshi can also revoke rewards it sees as abusive.'
-  - 'Gemini''s two-sided rule means real fill risk: a 100-contract quote can lose up to about $90 if a taker with news lifts it, so only calm markets are
-    quoted and the shares above assume others do not quote tighter.'
-  first_step: 'Two-week shadow run, read-only on public data: hourly book and trade snapshots, fair-value models for Rotten Tomatoes, PortWatch chokepoints,
-    CPI and YouTube views, and a simulated quoting P&L.'
+  - the cheap side fills when someone buys the near-certain side; each fill can cost the whole collateral on that
+    market
+  - 'Polymarket US does not carry over: 154 of its 213 programs are sports, and the non-sports ones mostly have
+    a 4.5-5.5c max spread with 10-15k targets, which excludes long-shot markets (static check 2026-12-15: about
+    $2 a period). Kalshi only for now.'
+  - ForecastEx pays FCM customers only if the FCM has arranged to pass rewards through; it is not yet confirmed
+    that Interactive Brokers has. CFTC staff stayed an exchange incentive program for the first time on 2026-11-25
+    (OG.com), citing letter 26-23.
+  - 'Ohio: the 6th Circuit (2026-09-25) let Ohio enforce its gambling law against Kalshi''s sports contracts, so
+    an Ohio account should skip sports markets (about 7% of the pool). That also rules out Kalshi''s new sports-prop
+    combo-legs program, which pays leg makers 10.25x the combo fees.'
+  - 'the window may close: CFTC staff letter 26-23 (Aug 2026) pushed exchanges to stop rewarding non-bona-fide quoting.
+    Kalshi''s terms (effective 2026-10-28) still have no price or spread limits but expire 2027-01-01 and could
+    be renewed with such rules; Kalshi can also revoke rewards it sees as abusive.'
+  - 'Gemini''s two-sided rule means real fill risk: a 100-contract quote can lose up to about $90 if a taker with
+    news lifts it, so only calm markets are quoted and the shares above assume others do not quote tighter.'
+  first_step: 'Two-week shadow run, read-only on public data: hourly book and trade snapshots, fair-value models
+    for Rotten Tomatoes, PortWatch chokepoints, CPI and YouTube views, and a simulated quoting P&L.'
   sources:
   - https://help.kalshi.com/incentive-programs/liquidity-incentive-program
   - https://www.cftc.gov/filings/orgrules/rules10142633813.pdf
@@ -469,34 +525,40 @@ opportunities:
     via: chat:2026-12-14T22:34Z (simulate only; live after capital)
 - id: shopify-theme-store-original-themes-on-skeleton
   name: Sell original themes on the Shopify Theme Store
-  one_liner: The Shopify Theme Store lists only 304 themes from 110 developers, and Shopify says hundreds of thousands of merchants visit it every month.
-    Paid themes sell once per store at a median $320. Agents build original themes on Shopify's Skeleton codebase for niches the 304 miss, get them through
-    review, and keep them updated.
+  one_liner: The Shopify Theme Store lists only 304 themes from 110 developers, and Shopify says hundreds of thousands
+    of merchants visit it every month. Paid themes sell once per store at a median $320. Agents build original themes
+    on Shopify's Skeleton codebase for niches the 304 miss, get them through review, and keep them updated.
   structure: marketplace product (one-time license per store)
   payer: Shopify merchants through the Theme Store; Shopify pays developers monthly
-  payment_terms: One-time price per store, $150-500 (census median $320). Shopify keeps 15% of theme sales (since 2025-01-01). No submission fee.
-  payment_evidence: 'Census 2026-12-14 (304 themes): the oldest themes have a median 225 reviews. Impulse has 1,307 reviews and about 63,000 live plus historical
-    stores on BuiltWith, so roughly 20-50 sales per review. Themes launched in 2025 have a median 3 reviews after about a year.'
+  payment_terms: One-time price per store, $150-500 (census median $320). Shopify keeps 15% of theme sales (since
+    2025-01-01). No submission fee.
+  payment_evidence: 'Census 2026-12-14 (304 themes): the oldest themes have a median 225 reviews. Impulse has 1,307
+    reviews and about 63,000 live plus historical stores on BuiltWith, so roughly 20-50 sales per review. Themes
+    launched in 2025 have a median 3 reviews after about a year.'
   est_annual_usd_low: 0
   est_annual_usd_high: 33726
-  est_reasoning: 'Simulated from the census (20,000 worlds, docs/earnings-sim.md): year one median $3.9K, P90 $34K, because the first listing lands around
-    month 4-8. Yearly run-rate at month 12: median $14K, P90 $88K. 35% chance no theme is approved in year one. Each extra approved theme adds to it. New
-    since 2026-10-28 (Shopify changelog): theme developers can bundle ''theme app add-ons'' (storefront apps built with theme app extensions) with their
-    Theme Store listings and charge for them through Shopify App Pricing, so a theme can earn a recurring fee on top of the one-time sale.'
+  est_reasoning: 'Simulated from the census (20,000 worlds, docs/earnings-sim.md): year one median $3.9K, P90 $34K,
+    because the first listing lands around month 4-8. Yearly run-rate at month 12: median $14K, P90 $88K. 35% chance
+    no theme is approved in year one. Each extra approved theme adds to it. New since 2026-10-28 (Shopify changelog):
+    theme developers can bundle ''theme app add-ons'' (storefront apps built with theme app extensions) with their
+    Theme Store listings and charge for them through Shopify App Pricing, so a theme can earn a recurring fee on
+    top of the one-time sale.'
   crowding:
     competitor_count: 304
     oldest_competitor: 2010 (store launch)
     verdict: open
-    summary: 'Small supply: 304 themes (294 paid) from 110 developers, the biggest with 10 themes. 42 themes from 28 developers launched since 2025, 10
-      of them new developers, so the store is admitting newcomers. New themes start slowly: 2025 entrants have a median 3 reviews, late-2026 entrants 0-2.
-      By shelf: hardware 15 themes, office 22, services 15, entertainment 19, auto 21, against clothing 224 and beauty 152.'
+    summary: 'Small supply: 304 themes (294 paid) from 110 developers, the biggest with 10 themes. 42 themes from
+      28 developers launched since 2025, 10 of them new developers, so the store is admitting newcomers. New themes
+      start slowly: 2025 entrants have a median 3 reviews, late-2026 entrants 0-2. By shelf: hardware 15 themes,
+      office 22, services 15, entertainment 19, auto 21, against clothing 224 and beauty 152.'
   danny_one_time:
   - the Shopify Partner account (already in your Jan 4 task)
   danny_recurring: []
   capital_usd: 0
   days_to_first_dollar: 150
-  agent_work: Find industries the 304 themes under-serve, build an original Online Store 2.0 theme on Skeleton (Dawn and Horizon derivatives are rejected),
-    pass Theme Check, Lighthouse and accessibility tests, build the demo store and listing, submit, then ship updates and draft support answers.
+  agent_work: Find industries the 304 themes under-serve, build an original Online Store 2.0 theme on Skeleton (Dawn
+    and Horizon derivatives are rejected), pass Theme Check, Lighthouse and accessibility tests, build the demo
+    store and listing, submit, then ship updates and draft support answers.
   llm_in_product: none
   adult_account_needed: true
   account_note: 'Partner payouts need a bank account and tax details: Waveletic LLC or an adult.'
@@ -504,9 +566,10 @@ opportunities:
   - strict review; repeated rejections bring a 90-day submission ban
   - 'new themes sell slowly (2025 entrants: median 3 reviews after about a year)'
   - support and Shopify platform changes need ongoing updates
-  first_step: 'Build the first theme for the thinnest well-paying shelf in the census (data/shopify_theme_facets.yaml): hardware has 15 themes (96 reviews
-    each, 2 new since 2025) and office 22 (74 each, 2 new), and the B2B features buyers in those trades want are scarce (quick order list in 64 themes,
-    quantity pricing in 84). So: an original Skeleton-based theme for hardware, tools, industrial and office supply stores with quick order, quantity pricing,
+  first_step: 'Build the first theme for the thinnest well-paying shelf in the census (data/shopify_theme_facets.yaml):
+    hardware has 15 themes (96 reviews each, 2 new since 2025) and office 22 (74 each, 2 new), and the B2B features
+    buyers in those trades want are scarce (quick order list in 64 themes, quantity pricing in 84). So: an original
+    Skeleton-based theme for hardware, tools, industrial and office supply stores with quick order, quantity pricing,
     large-catalog filtering and a mega menu.'
   sources:
   - https://shopify.dev/docs/storefronts/themes/store/requirements
@@ -531,33 +594,39 @@ opportunities:
   sim_median_year_one: 3904
 - id: wix-app-market-apps-for-thin-jobs
   name: Small paid apps for the thin spots in the Wix App Market
-  one_liner: 'Wix bills merchants for apps and pays developers 100% of revenue in their first year (80% after). Its App Market has only 1,920 third-party
-    apps, and apps there collect about 3x the reviews of Shopify apps at the same percentile. Jobs that are crowded on Shopify are nearly empty or badly
-    served on Wix (size charts: 6 apps; order tracking: 3; tax/VAT: 10 apps rated 1.1 stars). Agents build a portfolio of small apps for those jobs.'
+  one_liner: 'Wix bills merchants for apps and pays developers 100% of revenue in their first year (80% after).
+    Its App Market has only 1,920 third-party apps, and apps there collect about 3x the reviews of Shopify apps
+    at the same percentile. Jobs that are crowded on Shopify are nearly empty or badly served on Wix (size charts:
+    6 apps; order tracking: 3; tax/VAT: 10 apps rated 1.1 stars). Agents build a portfolio of small apps for those
+    jobs.'
   structure: marketplace product (monthly subscriptions billed by Wix)
   payer: Wix site owners through Wix billing; Wix pays developers monthly
-  payment_terms: Recurring, usage-based or one-time pricing set by us. 100% revenue share in the first year, then 80%. Paid monthly once $200 accrues. App
-    review feedback within 15 business days.
-  payment_evidence: 'Census 2026-12-14 of all 1,989 apps: median third-party app has 1 review, p75 15, p90 90, p99 1,033 (Shopify App Store first half:
-    p75 5, p90 32). Wix reported over 2.5 million app installs in 2022. 80% of apps are freemium or trial.'
+  payment_terms: Recurring, usage-based or one-time pricing set by us. 100% revenue share in the first year, then
+    80%. Paid monthly once $200 accrues. App review feedback within 15 business days.
+  payment_evidence: 'Census 2026-12-14 of all 1,989 apps: median third-party app has 1 review, p75 15, p90 90, p99
+    1,033 (Shopify App Store first half: p75 5, p90 32). Wix reported over 2.5 million app installs in 2022. 80%
+    of apps are freemium or trial.'
   est_annual_usd_low: 145
   est_annual_usd_high: 33036
-  est_reasoning: 'Simulated from the census (docs/earnings-sim.md): 3-6 apps launched from month 2-4. Year one median $2.8K, P90 $33K. Yearly run-rate at
-    month 12 median $8.3K, P90 $94K. Assumes 40-100 installs per review, 3-10% paid conversion at $6-15 a month.'
+  est_reasoning: 'Simulated from the census (docs/earnings-sim.md): 3-6 apps launched from month 2-4. Year one median
+    $2.8K, P90 $33K. Yearly run-rate at month 12 median $8.3K, P90 $94K. Assumes 40-100 installs per review, 3-10%
+    paid conversion at $6-15 a month.'
   crowding:
     competitor_count: 1920
     oldest_competitor: null
     verdict: open
-    summary: '1,920 third-party apps for 6M+ premium sites; per-app demand is about 3x Shopify''s at p75 and p90. Thin jobs: size charts 6 apps (42 reviews
-      in total), order tracking 3 (44), product options 6 (93), digital downloads 3 (top app 3.8 stars), tax/VAT 10 (median 1.1 stars), live chat 18 (median
-      3.9 stars). Wishlist, pre-orders and back-in-stock look empty but Wix covers them natively, so they are not gaps.'
+    summary: '1,920 third-party apps for 6M+ premium sites; per-app demand is about 3x Shopify''s at p75 and p90.
+      Thin jobs: size charts 6 apps (42 reviews in total), order tracking 3 (44), product options 6 (93), digital
+      downloads 3 (top app 3.8 stars), tax/VAT 10 (median 1.1 stars), live chat 18 (median 3.9 stars). Wishlist,
+      pre-orders and back-in-stock look empty but Wix covers them natively, so they are not gaps.'
   danny_one_time:
   - create the Wix developer account and payout/tax details (Waveletic LLC or an adult)
   danny_recurring: []
   capital_usd: 0
   days_to_first_dollar: 75
-  agent_work: Build each app with the Wix CLI (self-hosted backend, no LLM in the product), set freemium plans in Wix billing, write listings and docs,
-    submit for review, then watch reviews and ship fixes. Support answers are drafted from docs.
+  agent_work: Build each app with the Wix CLI (self-hosted backend, no LLM in the product), set freemium plans in
+    Wix billing, write listings and docs, submit for review, then watch reviews and ship fixes. Support answers
+    are drafted from docs.
   llm_in_product: none
   adult_account_needed: true
   account_note: 'Payouts need a bank account and tax details: Waveletic LLC or an adult.'
@@ -565,7 +634,8 @@ opportunities:
   - Wix can ship a native feature that replaces an app (it already did for wishlist, pre-orders, back-in-stock)
   - small merchants convert to paid slowly; most apps never pass a handful of reviews
   - support load grows with installs
-  first_step: Size charts and product personalization first (largest gap against Shopify demand), then tax/VAT invoices, where the incumbents rate 1.1 stars.
+  first_step: Size charts and product personalization first (largest gap against Shopify demand), then tax/VAT invoices,
+    where the incumbents rate 1.1 stars.
   sources:
   - https://dev.wix.com/docs/build-apps/launch-your-app/pricing-and-billing/about-monetizing-your-app
   - https://dev.wix.com/docs/build-apps/launch-your-app/pricing-and-billing/payments-and-billing-faqs
@@ -586,17 +656,18 @@ opportunities:
   sim_median_year_one: 2767
 rejected:
 - name: Justin Sun Prize Lean formalization
-  reason: 'Killed 2026-12-14: every target taken. plby/lean-proofs holds 600+ Erdős proofs; 130 of 131 remaining targets have competing Lean PRs, mostly
-    since Sep 2026.'
+  reason: 'Killed 2026-12-14: every target taken. plby/lean-proofs holds 600+ Erdős proofs; 130 of 131 remaining
+    targets have competing Lean PRs, mostly since Sep 2026.'
   run_id: seed-chat-2026-12-14
   at: '2026-12-14T04:39:34Z'
 - name: Shopify App Store apps
-  reason: 'Crowded: 22,546 apps, median under $1k/month, top 1% take about 72% of revenue (RevenueHunt, Jun 2026); app count grows about 28% a year.'
+  reason: 'Crowded: 22,546 apps, median under $1k/month, top 1% take about 72% of revenue (RevenueHunt, Jun 2026);
+    app count grows about 28% a year.'
   run_id: seed-chat-2026-12-14
   at: '2026-12-14T04:39:34Z'
 - name: IEEPA tariff refund referrals
-  reason: 'Crowded: Flexport, FedEx, DHL, Freight Right and Tariff Refund Agency all run refund programs; partner programs want advisors with clients; about
-    41% already paid out.'
+  reason: 'Crowded: Flexport, FedEx, DHL, Freight Right and Tariff Refund Agency all run refund programs; partner
+    programs want advisors with clients; about 41% already paid out.'
   run_id: seed-chat-2026-12-14
   at: '2026-12-14T04:39:34Z'
 - name: Unclaimed business property research referrals (DMAX)
@@ -620,9 +691,10 @@ rejected:
   run_id: seed-chat-2026-12-14
   at: '2026-12-14T04:39:34Z'
 - name: Railway template kickbacks
-  reason: 'Tested by GPT: median $0 in year one for new listings. Census 2026-12-15 (initiatives/scout/data/railway_templates.yaml): 3,991 templates, 237,040
-    deploys in total, median 2 deploys per template (p90 54, p99 1,104). Three template farms (A3A, SuperSlowSloth, onepush) have published 650+ templates
-    between them, so trending projects get a template within days. Confirms the rejection.'
+  reason: 'Tested by GPT: median $0 in year one for new listings. Census 2026-12-15 (initiatives/scout/data/railway_templates.yaml):
+    3,991 templates, 237,040 deploys in total, median 2 deploys per template (p90 54, p99 1,104). Three template
+    farms (A3A, SuperSlowSloth, onepush) have published 650+ templates between them, so trending projects get a
+    template within days. Confirms the rejection.'
   run_id: seed-chat-2026-12-14
   at: '2026-12-14T04:39:34Z'
 - name: TryBounty agent jobs
@@ -634,13 +706,13 @@ rejected:
   run_id: seed-chat-2026-12-14
   at: '2026-12-14T04:39:34Z'
 - name: DLA DIBBS automated bidding
-  reason: About 72% of parts on open DIBBS solicitations are restricted to approved sources (Sep 2026); bid software (FedOpp, Cleat) already sells; fulfillment
-    and CMMC/NIST paperwork.
+  reason: About 72% of parts on open DIBBS solicitations are restricted to approved sources (Sep 2026); bid software
+    (FedOpp, Cleat) already sells; fulfillment and CMMC/NIST paperwork.
   run_id: chat-2026-12-14-am
   at: '2026-12-14T11:14:39Z'
 - name: Business unclaimed-property recovery (finder)
-  reason: Crowded by KPMG, Crowe, apexanalytix, DMA and many finders; per-state registration (IL license with background check); Ohio bars finders from
-    contacting owners until funds sit 2 years; needs cold outreach.
+  reason: Crowded by KPMG, Crowe, apexanalytix, DMA and many finders; per-state registration (IL license with background
+    check); Ohio bars finders from contacting owners until funds sit 2 years; needs cold outreach.
   run_id: chat-2026-12-14-am
   at: '2026-12-14T11:14:39Z'
 - name: Bankruptcy court unclaimed funds finder
@@ -664,48 +736,53 @@ rejected:
   run_id: chat-2026-12-14-am
   at: '2026-12-14T11:14:39Z'
 - name: DOJ Antitrust Division whistleblower rewards (USPS-linked bid-rigging/price-fixing tips)
-  reason: 'Real money: launched July 2025, first award $1M (30% of a $3.28M EBLOCK fine) on 2026-01-29. But a tip cannot be derived solely from public sources
-    and must be independent knowledge not already known to DOJ/USPIS. Public bid-data screens don''t qualify, so this is for insiders only. https://www.justi'
+  reason: 'Real money: launched July 2025, first award $1M (30% of a $3.28M EBLOCK fine) on 2026-01-29. But a tip
+    cannot be derived solely from public sources and must be independent knowledge not already known to DOJ/USPIS.
+    Public bid-data screens don''t qualify, so this is for insiders only. https://www.justi'
   run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
 - name: Customs/tariff-evasion False Claims Act qui tam built from import data
-  reason: 'Relator shares are large: about $9.75M on Ceratizit''s $54.4M (Dec 2025), and 17.5% of $549.5M Perfectus, about $96M (May 2026). But it is crowded
-    and slow. Qui tam filings hit a record 1,297 in FY2025 (980 in FY2024), with the jump driven by the ''other'' category that includes customs. A data-mining '
+  reason: 'Relator shares are large: about $9.75M on Ceratizit''s $54.4M (Dec 2025), and 17.5% of $549.5M Perfectus,
+    about $96M (May 2026). But it is crowded and slow. Qui tam filings hit a record 1,297 in FY2025 (980 in FY2024),
+    with the jump driven by the ''other'' category that includes customs. A data-mining '
   run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
 - name: DOJ Fraud Whistleblower Incentive Program (WHIP)
-  reason: 'Launched 2026-10-20: $10k-30k fixed per tip that leads to criminal charges, $25M pool, individuals only (no LLCs). The only payout so far ($10k)
-    went to a reporter who did on-the-ground video reporting, not data analysis. The obvious data source, the HHS Medicaid provider spending file released
-    2026'
+  reason: 'Launched 2026-10-20: $10k-30k fixed per tip that leads to criminal charges, $25M pool, individuals only
+    (no LLCs). The only payout so far ($10k) went to a reporter who did on-the-ground video reporting, not data
+    analysis. The obvious data source, the HHS Medicaid provider spending file released 2026'
   run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
 - name: Kwong v. US COVID-era IRS penalty/interest refunds
-  reason: Window closed 2026-07-10, and the IRS appealed on 2026-05-15. Every CPA firm pushed protective Form 843 claims before the deadline.
+  reason: Window closed 2026-07-10, and the IRS appealed on 2026-05-15. Every CPA firm pushed protective Form 843
+    claims before the deadline.
   run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
 - name: CBP informant compensation (19 U.S.C. 1619)
-  reason: Up to 25% of net recovery, filed on DHS Form 4623. I found no documented award for 2025-26. Same independent-tip model as the DOJ/FinCEN tips
-    already in the portfolio.
+  reason: Up to 25% of net recovery, filed on DHS Form 4623. I found no documented award for 2025-26. Same independent-tip
+    model as the DOJ/FinCEN tips already in the portfolio.
   run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
 - name: Zoom App Marketplace paid apps
-  reason: 'Monetization went live for US developers in Dec 2024 (15% commission, free tier required), so it is not a new window. The marketplace has about
-    4,000 apps, there is no public payout data, and demand signals are weak: the busiest developer-forum feature request has 23 replies.'
+  reason: 'Monetization went live for US developers in Dec 2024 (15% commission, free tier required), so it is not
+    a new window. The marketplace has about 4,000 apps, there is no public payout data, and demand signals are weak:
+    the busiest developer-forum feature request has 23 replies.'
   run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
 - name: monday.com marketplace apps
-  reason: 900+ apps (Feb 2026). No revenue share until $200k lifetime, then 85/15. Monetization has existed since 2022, so not a new window. The only payout
-    evidence is one vendor-reposted case ($30k MRR across a portfolio). Top feature requests have just 94-99 votes and are mostly core-product changes an
-    app
+  reason: 900+ apps (Feb 2026). No revenue share until $200k lifetime, then 85/15. Monetization has existed since
+    2022, so not a new window. The only payout evidence is one vendor-reposted case ($30k MRR across a portfolio).
+    Top feature requests have just 94-99 votes and are mostly core-product changes an app
   run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
 - name: Canva Premium Apps program
-  reason: New applications paused 2026-08-25. Payment is pay-per-use at rates negotiated case by case, and the App Adoption Awards were sunset.
+  reason: New applications paused 2026-08-25. Payment is pay-per-use at rates negotiated case by case, and the App
+    Adoption Awards were sunset.
   run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
 - name: HubSpot Solutions Partner agent-activation bonus
-  reason: $1,000 per activated agent for the first 1,000 agents, ending 2026-12-31. Only the managing Solutions Partner on a customer account qualifies,
-    which means client sales.
+  reason: $1,000 per activated agent for the first 1,000 agents, ending 2026-12-31. Only the managing Solutions
+    Partner on a customer account qualifies, which means client sales.
   run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
 - name: Google Play 2026 fee and billing changes
@@ -713,106 +790,125 @@ rejected:
   run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
 - name: Atlassian Data Center to Cloud replacement apps
-  reason: 'Measured: 353 of the top 400 DC apps already ship Cloud versions; the rest are native features, admin-only tools or relisted apps.'
+  reason: 'Measured: 353 of the top 400 DC apps already ship Cloud versions; the rest are native features, admin-only
+    tools or relisted apps.'
 - name: Atlassian Connect orphan replacements
-  reason: 'Measured: 45 paid stale Connect apps (13,433 installs) with a median of 10 Forge alternatives each; Atlassian says over 95% of paid app seats
-    already moved to Forge.'
+  reason: 'Measured: 45 paid stale Connect apps (13,433 installs) with a median of 10 Forge alternatives each; Atlassian
+    says over 95% of paid app seats already moved to Forge.'
 - name: AI PDF accessibility remediation for public entities (ADA Title II, 2027/2028)
-  reason: Real demand ($4-25/page, many city and county RFPs), but AWS publishes a remediation solution that brings the cost to cents per page, and AI vendors
-    already sell through Carahsoft and AWS Marketplace; sold through RFP bids with per-bid submissions.
+  reason: Real demand ($4-25/page, many city and county RFPs), but AWS publishes a remediation solution that brings
+    the cost to cents per page, and AI vendors already sell through Carahsoft and AWS Marketplace; sold through
+    RFP bids with per-bid submissions.
 - name: Shopify apps orphaned by the Q1 2027 deadlines (expiring tokens 2027-01-01, script tags 2027-03-01)
-  reason: App removals rose to about 6% of the store per quarter, but the Shopify App Store has many alternatives in every category.
+  reason: App removals rose to about 6% of the store per quarter, but the Shopify App Store has many alternatives
+    in every category.
 - name: JetBrains paid plugins stranded on old IDE builds
-  reason: 'Measured 2026-12-14: 1,204 paid/freemium plugins, 126 without a 2026.3 build, 37 of those with no upload in 9+ months; only 5 passed 10K downloads
-    (JetForcer 342K, Mybatis Smart Code Help Pro 74K, OpenAPI Editor 48K, QmlEditor 31K, Redis-Cli 14K). Transfers work (marketplace@jetbrains.com) but
-    the pool is too small to run on its own.'
+  reason: 'Measured 2026-12-14: 1,204 paid/freemium plugins, 126 without a 2026.3 build, 37 of those with no upload
+    in 9+ months; only 5 passed 10K downloads (JetForcer 342K, Mybatis Smart Code Help Pro 74K, OpenAPI Editor 48K,
+    QmlEditor 31K, Redis-Cli 14K). Transfers work (marketplace@jetbrains.com) but the pool is too small to run on
+    its own.'
 - name: monday.com marketplace apps on retired API versions
-  reason: monday bills for apps, but a live marketplace app cannot be transferred to another developer account (open feature request).
+  reason: monday bills for apps, but a live marketplace app cannot be transferred to another developer account (open
+    feature request).
 - name: Wix App Market removed or retired apps
-  reason: Wix's removed-apps page lists 6 apps (newest 2024) and no dated forced migration was found; no documented paid-app transfer.
+  reason: Wix's removed-apps page lists 6 apps (newest 2024) and no dated forced migration was found; no documented
+    paid-app transfer.
 - name: Zendesk Marketplace apps and the 2027 token changes
-  reason: Marketplace developers had to adopt refresh tokens by 2026-01-31 (global clients enforced 2026-02-02), so that break already happened; the 2027-04-30
-    API-token shutdown hits customers' own scripts and integrations, which is services work with no transferable app revenue.
+  reason: Marketplace developers had to adopt refresh tokens by 2026-01-31 (global clients enforced 2026-02-02),
+    so that break already happened; the 2027-04-30 API-token shutdown hits customers' own scripts and integrations,
+    which is services work with no transferable app revenue.
 - name: Freshworks Marketplace platform v2.3 and Node 18 deprecations
-  reason: Freshworks bills paid apps (80/20), but existing v2.3 and Node 18 apps keep running after the deprecations, so nothing breaks.
+  reason: Freshworks bills paid apps (80/20), but existing v2.3 and Node 18 apps keep running after the deprecations,
+    so nothing breaks.
 - name: Xero App Store apps facing the 2027-09-13 granular-scope deadline
-  reason: Real deadline, but Xero retired App Store billing (XASS) by 2026-06-30, so app revenue sits in each developer's own billing and does not move
-    with the app.
+  reason: Real deadline, but Xero retired App Store billing (XASS) by 2026-06-30, so app revenue sits in each developer's
+    own billing and does not move with the app.
 - name: Unity Asset Store assets left on the Built-in Render Pipeline
-  reason: BiRP is deprecated in Unity 6.5 but supported through the Unity 6.7 LTS lifecycle (end of 2028); no near deadline, and asset sales are one-time.
+  reason: BiRP is deprecated in Unity 6.5 but supported through the Unity 6.7 LTS lifecycle (end of 2028); no near
+    deadline, and asset sales are one-time.
 - name: Craft CMS plugins facing Craft 6 on Laravel (GA March 2027)
-  reason: Craft 6 ships a Yii 2 adapter so Craft 5 plugins keep working, and Craft 5 gets long-term support for five years; no forced break.
+  reason: Craft 6 ships a Yii 2 adapter so Craft 5 plugins keep working, and Craft 5 gets long-term support for
+    five years; no forced break.
 - name: Fab (Unreal) code plugins that lag new engine versions
-  reason: Version churn is real (only the three latest engine versions accepted), but Fab sales are one-time and no paid-listing transfer is documented.
+  reason: Version churn is real (only the three latest engine versions accepted), but Fab sales are one-time and
+    no paid-listing transfer is documented.
 - name: Adobe Commerce Marketplace extensions delisted for no updates
-  reason: Adobe bills (85/15) and delists listings after 12 months without an update or 60 days after a minor release without a compatible version, but
-    2.4.9 shipped 2026-05-12 so the next wave is mid-2027, the platform is shrinking, and no listing transfer is documented. Park.
+  reason: Adobe bills (85/15) and delists listings after 12 months without an update or 60 days after a minor release
+    without a compatible version, but 2.4.9 shipped 2026-05-12 so the next wave is mid-2027, the platform is shrinking,
+    and no listing transfer is documented. Park.
 - name: Shopware Store extensions broken by 6.7 (6.8 due 2027)
-  reason: Agencies already sell takeovers of extensions whose vendor stopped delivering (Sharpness Solutions), and the 6.8 date is not set. Park.
+  reason: Agencies already sell takeovers of extensions whose vendor stopped delivering (Sharpness Solutions), and
+    the 6.8 date is not set. Park.
 - name: HubSpot Marketplace legacy apps (certification loss after September 2027)
-  reason: HubSpot apps bill customers directly, so there is no platform-billed revenue to transfer; co-migration only.
+  reason: HubSpot apps bill customers directly, so there is no platform-billed revenue to transfer; co-migration
+    only.
 - name: Clover App Market apps and token or device deadlines
-  reason: Clover bills for apps, but its expiring-token deadlines already passed (EU and Latin America 2025-12-31) and Gen 1 end-of-update only stops new
-    installs.
+  reason: Clover bills for apps, but its expiring-token deadlines already passed (EU and Latin America 2025-12-31)
+    and Gen 1 end-of-update only stops new installs.
 - name: Shutdown takeovers of paid SaaS announcing closure
-  reason: Shutdowns announced in the last 60 days are acquisitions (Lemon Squeezy, Rilo, Instant), lost platform access (GummySearch) or AI app builders
-    (Rocket.new, Anything); none could be kept alive by a revenue-share takeover, and products with real revenue sell on Acquire.com instead.
+  reason: Shutdowns announced in the last 60 days are acquisitions (Lemon Squeezy, Rilo, Instant), lost platform
+    access (GummySearch) or AI app builders (Rocket.new, Anything); none could be kept alive by a revenue-share
+    takeover, and products with real revenue sell on Acquire.com instead.
 - name: WooCommerce.com Marketplace extensions left incompatible with HPOS or block checkout
-  reason: Woo sells extensions as annual subscriptions, but lapsed or incompatible extensions keep running, HPOS stays technically optional, and no vendor-to-vendor
-    product transfer is documented.
+  reason: Woo sells extensions as annual subscriptions, but lapsed or incompatible extensions keep running, HPOS
+    stays technically optional, and no vendor-to-vendor product transfer is documented.
 - name: AWS Marketplace AMI products restricted for known vulnerabilities
-  reason: AWS restricts affected versions from new subscribers while current ones keep running, but moving a product to an unrelated seller is not documented
-    (only subsidiary authorization inside one company), and packaged open-source AMIs are already a crowded seller niche.
+  reason: AWS restricts affected versions from new subscribers while current ones keep running, but moving a product
+    to an unrelated seller is not documented (only subsidiary authorization inside one company), and packaged open-source
+    AMIs are already a crowded seller niche.
 - name: Salesforce AppExchange apps hit by the SOAP login() retirement (Summer '27)
-  reason: 'The date is real: Salesforce docs say login() retires in Summer ''27 (about June 2027), and integrations that still use it will fail to authenticate.
-    But the vendors are active and already fixing it: at least 7 of them (Boomi, Sage, Higher Logic, Workday Adaptive, KingswaySoft, AutoRABIT, Safe) publi'
+  reason: 'The date is real: Salesforce docs say login() retires in Summer ''27 (about June 2027), and integrations
+    that still use it will fail to authenticate. But the vendors are active and already fixing it: at least 7 of
+    them (Boomi, Sage, Higher Logic, Workday Adaptive, KingswaySoft, AutoRABIT, Safe) publi'
   run_id: r-20261214T174407-5198fc
   at: '2026-12-14T17:50:42Z'
 - name: Mac App Store Intel-only apps that stop launching on macOS 28 (about Sept 2027)
-  reason: Apple confirms macOS 27 is the last release with full Rosetta. Apple bills customers and has an App Transfer feature. But this is a consumer app
-    store, which was already rejected for Google Play. No public field shows an app's CPU architecture, so no script can list the pool. The only counts
-    availab
+  reason: Apple confirms macOS 27 is the last release with full Rosetta. Apple bills customers and has an App Transfer
+    feature. But this is a consumer app store, which was already rejected for Google Play. No public field shows
+    an app's CPU architecture, so no script can list the pool. The only counts availab
   run_id: r-20261214T174407-5198fc
   at: '2026-12-14T17:50:42Z'
 - name: Adobe Creative Cloud Marketplace CEP panels (move to UXP)
-  reason: 'CEP panels are disabled by default in December 2028, outside the 15-month window. The only step inside the window (December 2027) is that the
-    Marketplace stops accepting new CEP panels, and existing paid panels keep working. The pool is also small: a FastSpring error on 2025-08-01 underpaid
-    publishe'
+  reason: 'CEP panels are disabled by default in December 2028, outside the 15-month window. The only step inside
+    the window (December 2027) is that the Marketplace stops accepting new CEP panels, and existing paid panels
+    keep working. The pool is also small: a FastSpring error on 2025-08-01 underpaid publishe'
   run_id: r-20261214T174407-5198fc
   at: '2026-12-14T17:50:42Z'
 - name: Zoho Marketplace extensions on Marketplace Functions
-  reason: 'Zoho bills for paid extensions, but the forced change already happened: Marketplace Functions stopped working after 2026-11-30. A separate Zoho
-    V2 API end-of-life was extended to 2026-06-30, also past, and the product it covers isn''t clear. Nothing dated falls in the 2027 window.'
+  reason: 'Zoho bills for paid extensions, but the forced change already happened: Marketplace Functions stopped
+    working after 2026-11-30. A separate Zoho V2 API end-of-life was extended to 2026-06-30, also past, and the
+    product it covers isn''t clear. Nothing dated falls in the 2027 window.'
   run_id: r-20261214T174407-5198fc
   at: '2026-12-14T17:50:42Z'
 - name: BigCommerce storefront-token server-to-server cutoff (2027-03-31)
-  reason: Dated and real, but it hits merchants' own headless and Catalyst storefronts (they rotate to private tokens), not paid marketplace apps. No sign
-    that BigCommerce bills for apps or transfers listings.
+  reason: Dated and real, but it hits merchants' own headless and Catalyst storefronts (they rotate to private tokens),
+    not paid marketplace apps. No sign that BigCommerce bills for apps or transfers listings.
   run_id: r-20261214T174407-5198fc
   at: '2026-12-14T17:50:42Z'
 - name: Dynamics 365 Business Central AppSource apps (2027 release wave 1)
-  reason: 'Removals happen on a rolling basis: an incompatible app is delisted 30 days after each major release, and existing installs keep running. The
-    dated 2027 wave 1 removals (API v1.0, OData on Microsoft pages) cover Microsoft''s own items, not partner apps. No platform billing or listing transfer
-    was fou'
+  reason: 'Removals happen on a rolling basis: an incompatible app is delisted 30 days after each major release,
+    and existing installs keep running. The dated 2027 wave 1 removals (API v1.0, OData on Microsoft pages) cover
+    Microsoft''s own items, not partner apps. No platform billing or listing transfer was fou'
   run_id: r-20261214T174407-5198fc
   at: '2026-12-14T17:50:42Z'
 - name: QuickBooks App Store apps and the 5-year refresh-token expiry (from Feb 2027)
-  reason: Customers only have to reconnect; apps don't need a rewrite. Apps on accounting scopes aren't affected until October 2028. No QuickBooks App Store
-    billing was found that would carry revenue to a new owner.
+  reason: Customers only have to reconnect; apps don't need a rewrite. Apps on accounting scopes aren't affected
+    until October 2028. No QuickBooks App Store billing was found that would carry revenue to a new owner.
   run_id: r-20261214T174407-5198fc
   at: '2026-12-14T17:50:42Z'
 - name: Microsoft Teams Office 365 Connectors and Dataverse for Teams
-  reason: Connectors were switched off on 2026-05-18 to 05-22, which is past. Dataverse for Teams deletion (from 2027-09-15) hits apps that tenants built
-    for themselves, not a paid marketplace.
+  reason: Connectors were switched off on 2026-05-18 to 05-22, which is past. Dataverse for Teams deletion (from
+    2027-09-15) hits apps that tenants built for themselves, not a paid marketplace.
   run_id: r-20261214T174407-5198fc
   at: '2026-12-14T17:50:42Z'
 - name: Envato CodeCanyon after the July 2026 fee change
-  reason: Envato's cut rose from 20% to 50% on 2026-07-01 and exclusivity ended, so authors are leaving. That is a fee change, not a forced rewrite, and
-    no dated technical cutoff was found.
+  reason: Envato's cut rose from 20% to 50% on 2026-07-01 and exclusivity ended, so authors are leaving. That is
+    a fee change, not a forced rewrite, and no dated technical cutoff was found.
   run_id: r-20261214T174407-5198fc
   at: '2026-12-14T17:50:42Z'
 - name: Figma Community paid plugins
-  reason: No plugin cutoff was found. The only dated item (REST app re-publish, 2025-11-17) is past, and the hosted-code migration is optional.
+  reason: No plugin cutoff was found. The only dated item (REST app re-publish, 2025-11-17) is past, and the hosted-code
+    migration is optional.
   run_id: r-20261214T174407-5198fc
   at: '2026-12-14T17:50:42Z'
 - name: Bubble plugin marketplace
@@ -824,283 +920,404 @@ rejected:
   run_id: r-20261214T174407-5198fc
   at: '2026-12-14T17:50:42Z'
 - name: Azure DevOps Marketplace paid extensions
-  reason: Microsoft stopped selling third-party paid extensions through the Azure bill on 2019-07-01, so no platform-billed revenue is left to transfer.
+  reason: Microsoft stopped selling third-party paid extensions through the Azure bill on 2019-07-01, so no platform-billed
+    revenue is left to transfer.
   run_id: r-20261214T174407-5198fc
   at: '2026-12-14T17:50:42Z'
 - name: PrestaShop Addons modules and PrestaShop 9
-  reason: PrestaShop's partner help center says updates are recommended, not mandatory. No delisting or breakage date was found.
+  reason: PrestaShop's partner help center says updates are recommended, not mandatory. No delisting or breakage
+    date was found.
   run_id: r-20261214T174407-5198fc
   at: '2026-12-14T17:50:42Z'
 - name: Autodesk App Store, Plesk Extensions, Ecwid App Market, Weebly App Center
-  reason: No dated forced change in the window. Autodesk publishers are paid directly through PayPal or BlueSnap. Plesk's APS Catalog removal (April 2026)
-    is past. Ecwid's changelog shows no 2027 deprecation. Weebly has accepted no new submissions since 2020-02-28 and has no shutdown date.
+  reason: No dated forced change in the window. Autodesk publishers are paid directly through PayPal or BlueSnap.
+    Plesk's APS Catalog removal (April 2026) is past. Ecwid's changelog shows no 2027 deprecation. Weebly has accepted
+    no new submissions since 2020-02-28 and has no shutdown date.
   run_id: r-20261214T174407-5198fc
   at: '2026-12-14T17:50:42Z'
 - name: Keeper and liquidation bounties on DeFi protocols (harvest callers, liquidators)
-  reason: Harvest callers earn 0.05-0.5% of harvested yield on Beefy, and Gelato bots already harvest its 100+ vaults on schedule. Liquidations are a sub-second
-    bot race, and Steakhouse credits 'strong liquidator competition' for near-zero bad debt on Morpho BTC markets. Low ceiling and crowded.
+  reason: Harvest callers earn 0.05-0.5% of harvested yield on Beefy, and Gelato bots already harvest its 100+ vaults
+    on schedule. Liquidations are a sub-second bot race, and Steakhouse credits 'strong liquidator competition'
+    for near-zero bad debt on Morpho BTC markets. Low ceiling and crowded.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-14T21:32:06Z'
 - name: IPv4 dormant-block discovery and brokerage
-  reason: H1 2026 saw 596 transfers worth $58.5M in total, averaging about $20 per address and down 36% year on year. Large blocks traded near $14 per address
-    in October 2026. Established brokers (IPv4.Global/Hilco and others) have mined this for a decade, and every deal needs outreach to the holder, which
-    is human-only.
+  reason: H1 2026 saw 596 transfers worth $58.5M in total, averaging about $20 per address and down 36% year on
+    year. Large blocks traded near $14 per address in October 2026. Established brokers (IPv4.Global/Hilco and others)
+    have mined this for a decade, and every deal needs outreach to the holder, which is human-only.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-14T21:32:06Z'
 - name: Software listed on HMRC's Making Tax Digital for Income Tax finder
-  reason: Mandation started April 2026 with a million more taxpayers from April 2027, but HMRC's list already showed 152 products by September 2026. Crowded,
-    UK-only, and close to a consumer audience.
+  reason: Mandation started April 2026 with a million more taxpayers from April 2027, but HMRC's list already showed
+    152 products by September 2026. Crowded, UK-only, and close to a consumer audience.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-14T21:32:06Z'
 - name: Squarespace Extensions
-  reason: The marketplace is curated at about 31 extensions. The developer site lists APIs and a marketplace but no platform billing or open paid listing.
-    Not a store an outsider can grow in.
+  reason: The marketplace is curated at about 31 extensions. The developer site lists APIs and a marketplace but
+    no platform billing or open paid listing. Not a store an outsider can grow in.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-14T21:32:06Z'
 - name: Regional e-commerce app stores (Salla, Cafe24, Zid, Nuvemshop)
-  reason: Not under-served. Salla lists 900+ integrations for about 60K merchants, more apps per merchant than Shopify. Cafe24 counts 22,000+ developers
-    and KRW 67.9B (about $47M) of 2025 app sales. Each also needs local-language support.
+  reason: Not under-served. Salla lists 900+ integrations for about 60K merchants, more apps per merchant than Shopify.
+    Cafe24 counts 22,000+ developers and KRW 67.9B (about $47M) of 2025 app sales. Each also needs local-language
+    support.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-14T21:32:06Z'
 - name: Shopify client-transfer referrals from dying store builders (Weebly, Ecwid)
-  reason: Shopify pays 20% of the subscription for 4 years plus 0.1% of GMV (terms from Aug 10, 2026). But every migration needs merchant contact, which
-    is human-only, and Fiverr is saturated with free-migration gigs. Weebly Commerce is down to 32K active stores, and its 67-country cutoff already passed
-    in September 2026.
+  reason: Shopify pays 20% of the subscription for 4 years plus 0.1% of GMV (terms from Aug 10, 2026). But every
+    migration needs merchant contact, which is human-only, and Fiverr is saturated with free-migration gigs. Weebly
+    Commerce is down to 32K active stores, and its 67-country cutoff already passed in September 2026.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-14T21:32:06Z'
 - name: Paid continuity feeds for discontinued federal datasets
-  reason: The FAS tracker counts only 28 terminated federal data products (July 2026). NASS restored its county estimates in March 2025, and nonprofits
-    rebuilt the commercially used datasets for free (Climate Central took over NOAA's billion-dollar disaster database). No paid gap found.
+  reason: The FAS tracker counts only 28 terminated federal data products (July 2026). NASS restored its county
+    estimates in March 2025, and nonprofits rebuilt the commercially used datasets for free (Climate Central took
+    over NOAA's billion-dollar disaster database). No paid gap found.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-14T21:32:06Z'
 - name: Buying micro-SaaS on Acquire.com/Flippa and running it with agents
-  reason: Realized multiples are about 1.8-2.5x profit (Flippa H1 2026), but Acquire.com alone lists 500K+ registered buyers with $2B+ verified funds, and
-    every deal needs cash up front. The rescue initiatives already get similar assets for a revenue share. Parked until there is capital.
+  reason: Realized multiples are about 1.8-2.5x profit (Flippa H1 2026), but Acquire.com alone lists 500K+ registered
+    buyers with $2B+ verified funds, and every deal needs cash up front. The rescue initiatives already get similar
+    assets for a revenue share. Parked until there is capital.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-14T21:32:06Z'
 - name: PJM/ERCOT virtual bidding (power-market trading)
-  reason: 'Forecasting edge exists, but PJM''s revised minimum capitalization applies from 2026-12-31: more than $2M tangible net worth for non-FTR participants,
-    or equivalent restricted collateral. Out of reach.'
+  reason: 'Forecasting edge exists, but PJM''s revised minimum capitalization applies from 2026-12-31: more than
+    $2M tangible net worth for non-FTR participants, or equivalent restricted collateral. Out of reach.'
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-14T22:21:12Z'
 - name: UMA optimistic-oracle proposing and disputing for Polymarket
-  reason: Since UMIP-189 (Aug 2025), proposals on most new markets are limited to a UMA whitelist. A proposer posts a $750 bond for a $2-5 reward, Polymarket's
-    own bots propose within minutes of close, and one wrong proposal costs about 150 right ones.
+  reason: Since UMIP-189 (Aug 2025), proposals on most new markets are limited to a UMA whitelist. A proposer posts
+    a $750 bond for a $2-5 reward, Polymarket's own bots propose within minutes of close, and one wrong proposal
+    costs about 150 right ones.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-14T22:21:12Z'
 - name: Shopify apps for CPSC eFiling certificates (mandatory 2026-07-08)
-  reason: Shopify added native CPSC eFiling product disclosures, carriers and brokers file the data, and the Product Registry is a free CPSC tool. No app
-    gap.
+  reason: Shopify added native CPSC eFiling product disclosures, carriers and brokers file the data, and the Product
+    Registry is a free CPSC tool. No app gap.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-14T22:21:12Z'
 - name: OSC (Ontario) whistleblower awards from SEDAR+ analysis
-  reason: Viable but small. Policy 15-601 counts critical analysis of public data, and awards are 5-15% of sanctions over C$1M (up to C$5M), but the program
-    paid C$9.33M to 11 whistleblowers in its first seven years, and only after cases close. Fold into the tip pipeline when it starts; not a standalone
-    initiative.
+  reason: Viable but small. Policy 15-601 counts critical analysis of public data, and awards are 5-15% of sanctions
+    over C$1M (up to C$5M), but the program paid C$9.33M to 11 whistleblowers in its first seven years, and only
+    after cases close. Fold into the tip pipeline when it starts; not a standalone initiative.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-14T22:21:12Z'
 - name: Framer Marketplace templates
-  reason: 'Crowded: more than 14,000 templates on 2026-11-04 (57 of the top 100 trending were free), 76 launched in a single day after Framer 3.0 relaxed
-    review, and creators report sales drops from a flood of AI-made templates. Framer keeps 0%, but demand is split across too many listings.'
+  reason: 'Crowded: more than 14,000 templates on 2026-11-04 (57 of the top 100 trending were free), 76 launched
+    in a single day after Framer 3.0 relaxed review, and creators report sales drops from a flood of AI-made templates.
+    Framer keeps 0%, but demand is split across too many listings.'
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-14T23:22:58Z'
 - name: Webflow Marketplace templates
-  reason: 'Crowded: about 7,000-10,000 templates across 105 listing pages, against 304 themes on the Shopify Theme Store. The 95% commission does not offset
-    that much supply.'
+  reason: 'Crowded: about 7,000-10,000 templates across 105 listing pages, against 304 themes on the Shopify Theme
+    Store. The 95% commission does not offset that much supply.'
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-14T23:22:58Z'
 - name: Repackaged open-source AMIs on AWS Marketplace (hourly software fees)
-  reason: 'Already run at agent scale: cloudimg, ProvenCloud, Software Sushi and others list paid AMIs even for niche tools (HortusFox, ByteStash, GnuCash,
-    Etherpad) at $0.02-0.04 an hour. No uncovered demand left to package. Update 2026-12-15: Bitnami left AWS Marketplace, Lightsail blueprints and ECR
-    on 2026-06-10; the gap already shows 15+ WordPress repackagers, many first listed in 2026.'
+  reason: 'Already run at agent scale: cloudimg, ProvenCloud, Software Sushi and others list paid AMIs even for
+    niche tools (HortusFox, ByteStash, GnuCash, Etherpad) at $0.02-0.04 an hour. No uncovered demand left to package.
+    Update 2026-12-15: Bitnami left AWS Marketplace, Lightsail blueprints and ECR on 2026-06-10; the gap already
+    shows 15+ WordPress repackagers, many first listed in 2026.'
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-14T23:22:58Z'
 - name: HubSpot Template Marketplace paid themes
-  reason: 'Parked: 634-734 themes, and every one of the 24 most-installed is free (Focus 42,000+ installs, Sprocket Rocket 39,400+), used as lead-gen by
-    agencies. Listings are rendered client-side, so paid-theme sales could not be measured from public pages. Revisit only if the Shopify theme work succeeds,
-    since the skills carry over.'
+  reason: 'Parked: 634-734 themes, and every one of the 24 most-installed is free (Focus 42,000+ installs, Sprocket
+    Rocket 39,400+), used as lead-gen by agencies. Listings are rendered client-side, so paid-theme sales could
+    not be measured from public pages. Revisit only if the Shopify theme work succeeds, since the skills carry over.'
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-14T23:24:59Z'
 - name: Google Workspace Marketplace add-ons
-  reason: 'Contested with weak monetization: about 4,900 add-ons from 3,700 developers (median 13,200 installs), only 3% pure paid and about 60% free or
-    freemium, and no built-in billing, so every sale goes through our own checkout. Public postmortems show 3,000-user add-ons with $0 revenue; the AI-in-Sheets
-    niche alone has dozens of GPT add-ons with millions of installs.'
+  reason: 'Contested with weak monetization: about 4,900 add-ons from 3,700 developers (median 13,200 installs),
+    only 3% pure paid and about 60% free or freemium, and no built-in billing, so every sale goes through our own
+    checkout. Public postmortems show 3,000-user add-ons with $0 revenue; the AI-in-Sheets niche alone has dozens
+    of GPT add-ons with millions of installs.'
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-14T23:26:18Z'
 - name: Paid GitHub issue bounties (Algora and similar) solved by agents
-  reason: Every bounty needs a pull request under Danny's own GitHub name, which is outreach to maintainers and a Your Move per bounty. Maintainers are
-    actively banning AI-written PRs, so the downside lands on Danny's public profile during college admissions.
+  reason: Every bounty needs a pull request under Danny's own GitHub name, which is outreach to maintainers and
+    a Your Move per bounty. Maintainers are actively banning AI-written PRs, so the downside lands on Danny's public
+    profile during college admissions.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-14T23:26:18Z'
 - name: Framer Marketplace paid plugins
-  reason: 840 plugins, published instantly with no review, and Framer does not bill for plugins (buyers pay creators directly), so there is no built-in
-    checkout. Creators in Framer's own community report $0 from marketplace plugin and component sales.
+  reason: 840 plugins, published instantly with no review, and Framer does not bill for plugins (buyers pay creators
+    directly), so there is no built-in checkout. Creators in Framer's own community report $0 from marketplace plugin
+    and component sales.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-14T23:29:03Z'
 - name: Stripe App Marketplace apps
-  reason: No built-in billing (apps charge merchants directly), and the catalog (about 125 apps by 2024) is mostly established SaaS vendors adding a Stripe
-    panel. Review requires real business functionality, so there is no thin-supply niche a new entrant could fill cheaply.
+  reason: No built-in billing (apps charge merchants directly), and the catalog (about 125 apps by 2024) is mostly
+    established SaaS vendors adding a Stripe panel. Review requires real business functionality, so there is no
+    thin-supply niche a new entrant could fill cheaply.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-14T23:33:41Z'
 - name: Clover App Market apps (gap angle)
-  reason: 'Small pie: Clover bills merchants and pays 70%, but says it has paid developers close to $8 million in total to date, across every app since
-    launch. Apps also need Android builds for Clover hardware and a functional review.'
+  reason: 'Small pie: Clover bills merchants and pays 70%, but says it has paid developers close to $8 million in
+    total to date, across every app since launch. Apps also need Android builds for Clover hardware and a functional
+    review.'
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-14T23:43:08Z'
 - name: BigCommerce Theme Marketplace themes
-  reason: 'Small and gated: theme vendors must first be accepted as BigCommerce Agency Partners, themes sell for $75-235, and BigCommerce has a small fraction
-    of Shopify''s stores. Worth a port only after a Shopify theme is approved, since the design carries over.'
+  reason: 'Small and gated: theme vendors must first be accepted as BigCommerce Agency Partners, themes sell for
+    $75-235, and BigCommerce has a small fraction of Shopify''s stores. Worth a port only after a Shopify theme
+    is approved, since the design carries over.'
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-14T23:52:44Z'
 - name: WooCommerce.com Marketplace extensions and themes
-  reason: 'Measured 2026-12-14 (1,618 products, 381 vendors): weak demand inside the marketplace and bulk sellers. Median product has 0 reviews, p90 14,
-    and the most-reviewed (PayPal Payments) has 341, against Shopify themes where the median is 30. FmeAddons (92 products), Addify (86) and Flintop (56)
-    already list in bulk, and Woo keeps 30%. Woo merchants mostly buy plugins elsewhere.'
+  reason: 'Measured 2026-12-14 (1,618 products, 381 vendors): weak demand inside the marketplace and bulk sellers.
+    Median product has 0 reviews, p90 14, and the most-reviewed (PayPal Payments) has 341, against Shopify themes
+    where the median is 30. FmeAddons (92 products), Addify (86) and Flintop (56) already list in bulk, and Woo
+    keeps 30%. Woo merchants mostly buy plugins elsewhere.'
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-15T00:20:58Z'
 - name: Wix Studio template marketplace
-  reason: 'Crowded and cheap: 2,442 Studio templates, most of them free (agencies use them for leads), paid ones at $29-55. Partners plan dozens of templates
-    a year each, and review takes up to 60 days.'
+  reason: 'Crowded and cheap: 2,442 Studio templates, most of them free (agencies use them for leads), paid ones
+    at $29-55. Partners plan dozens of templates a year each, and review takes up to 60 days.'
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-15T00:22:53Z'
 - name: Shopify App Store category gaps (new apps for thin categories)
-  reason: 'Measured 2026-12-15 across 148 categories: even the thinnest real categories hold 40-160 apps, each with established leaders (returns and warranty:
-    56 apps, leader 1,542 reviews; gift cards: 58 apps, leaders 550/193/187; pre-orders: 134 apps, leaders 4,119/4,058). Categories whose leaders are weak
-    (staff notifications, payment experience, support other) are weak because demand is small. The rescue route (taking over existing paid apps) stays the
-    better way in.'
+  reason: 'Measured 2026-12-15 across 148 categories: even the thinnest real categories hold 40-160 apps, each with
+    established leaders (returns and warranty: 56 apps, leader 1,542 reviews; gift cards: 58 apps, leaders 550/193/187;
+    pre-orders: 134 apps, leaders 4,119/4,058). Categories whose leaders are weak (staff notifications, payment
+    experience, support other) are weak because demand is small. The rescue route (taking over existing paid apps)
+    stays the better way in.'
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-15T00:45:21Z'
 - name: HighLevel (GoHighLevel) App Marketplace apps and snapshots
-  reason: 'Parked, not measured: HighLevel bills agencies for apps, takes 0% through 2026-12-31 and lets agencies resell apps to their clients, with 1,273
-    listings from 352 partners in Oct 2025 (growing about 4.5% a month); one top app reports about 40,000 installs. But the listings live inside HighLevel
-    (a paid account, $97+/month, to browse), so there is no public crowding data. Revisit if a free developer-portal account shows install counts.'
+  reason: 'Parked, not measured: HighLevel bills agencies for apps, takes 0% through 2026-12-31 and lets agencies
+    resell apps to their clients, with 1,273 listings from 352 partners in Oct 2025 (growing about 4.5% a month);
+    one top app reports about 40,000 installs. But the listings live inside HighLevel (a paid account, $97+/month,
+    to browse), so there is no public crowding data. Revisit if a free developer-portal account shows install counts.'
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-15T00:50:01Z'
 - name: Squarespace templates
-  reason: 'No official template store: about 100 independent shops sell Squarespace templates from their own sites, and sellers themselves call the market
-    saturated in 2026. No built-in demand or billing to tap.'
+  reason: 'No official template store: about 100 independent shops sell Squarespace templates from their own sites,
+    and sellers themselves call the market saturated in 2026. No built-in demand or billing to tap.'
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-15T01:00:44Z'
 - name: Square App Marketplace apps
-  reason: Thin supply for millions of sellers (about 438 listings) and Square now offers in-marketplace subscriptions, but Square paused onboarding new
-    app partners for marketplace listing (developer forum, Oct 2026). Recheck when onboarding reopens.
+  reason: Thin supply for millions of sellers (about 438 listings) and Square now offers in-marketplace subscriptions,
+    but Square paused onboarding new app partners for marketplace listing (developer forum, Oct 2026). Recheck when
+    onboarding reopens.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-15T01:27:17Z'
 - name: Webflow App Marketplace apps
-  reason: About 300 apps, but Webflow does not bill for apps (developers charge on their own), and the list leans to integrations from established SaaS
-    companies (HubSpot, Zapier, Clay). Thin supply without built-in checkout or demand signals to measure.
+  reason: About 300 apps, but Webflow does not bill for apps (developers charge on their own), and the list leans
+    to integrations from established SaaS companies (HubSpot, Zapier, Clay). Thin supply without built-in checkout
+    or demand signals to measure.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-15T01:29:43Z'
 - name: Adopt abandoned WordPress.org plugins (adopt-me tag and stale popular plugins), sell premium add-ons
-  reason: 'Measured 2026-12-15 (wporg_adopt.yaml, documented WordPress.org API): only 17 plugins carry adopt-me, 3,920 installs in total, median 10, none
-    at 10k+. 146 popular plugins with 10k+ installs have had no update for 2+ years, but taking one over needs the owner''s consent or a 30-day wait and
-    then the Plugins Team''s discretion, which weighs the requester''s directory history (inexperience is a listed reason to refuse; 100k+ plugins rarely
+  reason: 'Measured 2026-12-15 (wporg_adopt.yaml, documented WordPress.org API): only 17 plugins carry adopt-me,
+    3,920 installs in total, median 10, none at 10k+. 146 popular plugins with 10k+ installs have had no update
+    for 2+ years, but taking one over needs the owner''s consent or a 30-day wait and then the Plugins Team''s discretion,
+    which weighs the requester''s directory history (inexperience is a listed reason to refuse; 100k+ plugins rarely
     move). A fork starts at 0 installs. Revisit only after Danny has a WP.org track record.'
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-15T01:56:20Z'
-- name: Shopify apps for EU e-invoicing mandates (ZUGFeRD/XRechnung, Factur-X, KSeF, Peppol, Verifactu) and US/EU packaging EPR reporting
-  reason: 'Measured 2026-12-15 on half the Shopify app census: at least 12 e-invoicing apps naming these formats and 5 EPR packaging apps launched in 2025-2026
-    (Attesta, InvoPass, Billbase, BOO EU E-Invoicing, Docufacture, Kurswacht, FacturX, FacturePro, GoRoute KSeF; EPR Insights, EPR Pack Report, EPR Scan,
-    Lektoro, Assuro). Compliance deadlines fill with new apps within months now that apps are cheap to build.'
+- name: Shopify apps for EU e-invoicing mandates (ZUGFeRD/XRechnung, Factur-X, KSeF, Peppol, Verifactu) and US/EU
+    packaging EPR reporting
+  reason: 'Measured 2026-12-15 on half the Shopify app census: at least 12 e-invoicing apps naming these formats
+    and 5 EPR packaging apps launched in 2025-2026 (Attesta, InvoPass, Billbase, BOO EU E-Invoicing, Docufacture,
+    Kurswacht, FacturX, FacturePro, GoRoute KSeF; EPR Insights, EPR Pack Report, EPR Scan, Lektoro, Assuro). Compliance
+    deadlines fill with new apps within months now that apps are cheap to build.'
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-15T01:56:20Z'
 - name: Odoo Apps Store ports of popular modules to each new Odoo version
-  reason: Odoo ships a major version every year, so porting is a recurring race, but large module shops (Emipro, Cybrosys, Webkul) already port and price
-    connectors at $600+, and apps.odoo.com disallows crawling its browse pages, so the gap cannot be measured cleanly.
+  reason: Odoo ships a major version every year, so porting is a recurring race, but large module shops (Emipro,
+    Cybrosys, Webkul) already port and price connectors at $600+, and apps.odoo.com disallows crawling its browse
+    pages, so the gap cannot be measured cleanly.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-15T01:56:20Z'
-- name: Forge apps that restore what Opsgenie customers lose on Jira Service Management Free/Standard (Opsgenie shuts down 2027-04-05)
-  reason: 'Measured 2026-12-15 (atlassian_search.yaml, Marketplace REST API): the gap is already flooded with new Forge apps that have almost no installs
-    (On-call & Alerts Dashboard 18, On-Call Scheduler 8, On-Call Pay 1, Heartbeat Monitor for JSM 0, Ops Essentials for JSM 1, Passdown 0, UpBeat 2, StatusPulse
-    0). Bidirectional integrations being Premium-only is real, but new marketplace gaps now fill with AI-built apps within weeks and none of them gets traction.'
+- name: Forge apps that restore what Opsgenie customers lose on Jira Service Management Free/Standard (Opsgenie
+    shuts down 2027-04-05)
+  reason: 'Measured 2026-12-15 (atlassian_search.yaml, Marketplace REST API): the gap is already flooded with new
+    Forge apps that have almost no installs (On-call & Alerts Dashboard 18, On-Call Scheduler 8, On-Call Pay 1,
+    Heartbeat Monitor for JSM 0, Ops Essentials for JSM 1, Passdown 0, UpBeat 2, StatusPulse 0). Bidirectional integrations
+    being Premium-only is real, but new marketplace gaps now fill with AI-built apps within weeks and none of them
+    gets traction.'
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-15T02:11:54Z'
 - name: Parcel late-delivery refund recovery app for Shopify merchants
-  reason: FedEx and UPS guarantees cover only air and express services in 2026; ground and economy, which carry most e-commerce parcels, have no money-back
-    guarantee. Parcel audit is an established industry (Intelligent Audit and others).
+  reason: FedEx and UPS guarantees cover only air and express services in 2026; ground and economy, which carry
+    most e-commerce parcels, have no money-back guarantee. Parcel audit is an established industry (Intelligent
+    Audit and others).
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-15T02:11:54Z'
 - name: Ludlow Exchange liquidity provider program
-  reason: Filed 2026-07-14 (rules07142610128.pdf). A low-priced side only scores when the opposite bid is within a paired spread threshold or the bid is
-    above a $0.50-0.99 solo price, with a $5 minimum order risk, so the long-shot strategy that works on Kalshi and ForecastEx does not.
+  reason: Filed 2026-07-14 (rules07142610128.pdf). A low-priced side only scores when the opposite bid is within
+    a paired spread threshold or the bid is above a $0.50-0.99 solo price, with a $5 minimum order risk, so the
+    long-shot strategy that works on Kalshi and ForecastEx does not.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-15T02:11:54Z'
 - name: Roblox Creator Store paid plugins
-  reason: Sellers must be 18+, only individual accounts can buy, buyers are mostly young hobby developers, and there is no forcing event or public sales
-    data to measure demand.
+  reason: Sellers must be 18+, only individual accounts can buy, buyers are mostly young hobby developers, and there
+    is no forcing event or public sales data to measure demand.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-15T02:11:54Z'
 - name: Datadog Marketplace paid integrations (integration factory, 80/20 revenue share)
-  reason: Real money exists (RapDev reports $30-50K a month from Marketplace deals across 50+ integrations, 1-2 day approvals), but deals run through enterprise
-    trials and multi-year contracts that need sales calls, Datadog already ships 1,000+ integrations, and the remaining gaps are proprietary or legacy systems
-    (IBM i, HP-UX, PBXs, EHR engines) that agents cannot build or test without access to the software. Needs a Technology Partner application.
+  reason: Real money exists (RapDev reports $30-50K a month from Marketplace deals across 50+ integrations, 1-2
+    day approvals), but deals run through enterprise trials and multi-year contracts that need sales calls, Datadog
+    already ships 1,000+ integrations, and the remaining gaps are proprietary or legacy systems (IBM i, HP-UX, PBXs,
+    EHR engines) that agents cannot build or test without access to the software. Needs a Technology Partner application.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-15T02:14:03Z'
 - name: Earn-out takeovers of neglected-but-used App Store apps (we maintain, owner keeps a share)
-  reason: 'Measured 2026-12-15 with Apple''s documented Search API (appstore_neglected.yaml): 39,127 apps sampled across 220 business and prosumer terms,
-    5,292 with 500+ ratings, 651 of those with no update in 2+ years, only 78 paid upfront. They are mostly consumer apps (games, Bible readers, weather,
-    translators); about 70 are business or finance. Revenue is invisible for free apps with subscriptions, the transfer needs an adult''s Apple developer
-    account and Mac builds, and outreach is one owner at a time. Much weaker than the Connect and Shopify rescues, which carry platform-billed revenue.'
+  reason: 'Measured 2026-12-15 with Apple''s documented Search API (appstore_neglected.yaml): 39,127 apps sampled
+    across 220 business and prosumer terms, 5,292 with 500+ ratings, 651 of those with no update in 2+ years, only
+    78 paid upfront. They are mostly consumer apps (games, Bible readers, weather, translators); about 70 are business
+    or finance. Revenue is invisible for free apps with subscriptions, the transfer needs an adult''s Apple developer
+    account and Mac builds, and outreach is one owner at a time. Much weaker than the Connect and Shopify rescues,
+    which carry platform-billed revenue.'
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-15T02:45:27Z'
-- name: Merchant API replacement feed plugins for stores stranded by the Content API for Shopping shutdown (early 2027)
-  reason: Official channels (Google for WooCommerce, Shopify's Google channel, Adobe's Magento channel) already moved to the Merchant API, and most feed
-    tools submit scheduled XML/CSV feeds that the shutdown does not touch.
+- name: Merchant API replacement feed plugins for stores stranded by the Content API for Shopping shutdown (early
+    2027)
+  reason: Official channels (Google for WooCommerce, Shopify's Google channel, Adobe's Magento channel) already
+    moved to the Merchant API, and most feed tools submit scheduled XML/CSV feeds that the shutdown does not touch.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-15T02:45:27Z'
 - name: Procore App Marketplace apps
-  reason: High willingness to pay, but listing needs partner vetting, a signed framework agreement and real beta customers, vendors bill customers themselves,
-    and Procore said in 2026 the marketplace is becoming more curated. No path without sales work.
+  reason: High willingness to pay, but listing needs partner vetting, a signed framework agreement and real beta
+    customers, vendors bill customers themselves, and Procore said in 2026 the marketplace is becoming more curated.
+    No path without sales work.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-15T04:56:13Z'
 - name: Kalshi sports-prop combo-legs liquidity program (pays leg makers 10.25x combo fees)
-  reason: Open to direct Kalshi members and rich, but it pays for filled maker volume on sports props (adverse selection against sharp bettors), and Ohio
-    can now enforce its gambling law against Kalshi's sports contracts (6th Cir. 2026-09-25), so an Ohio account should not trade them.
+  reason: Open to direct Kalshi members and rich, but it pays for filled maker volume on sports props (adverse selection
+    against sharp bettors), and Ohio can now enforce its gambling law against Kalshi's sports contracts (6th Cir.
+    2026-09-25), so an Ohio account should not trade them.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-15T04:56:13Z'
 - name: JuiceX maker liquidity rebate and ElectronX binary options liquidity program
-  reason: JuiceX (2026-12-21 to 2027-01-31) pays 25-40% of taker fees only to enrolled proprietary Members on athletic spread contracts; FCM customers must
-    become self-clearing. ElectronX pays only selected power market makers with a 5-year track record.
+  reason: JuiceX (2026-12-21 to 2027-01-31) pays 25-40% of taker fees only to enrolled proprietary Members on athletic
+    spread contracts; FCM customers must become self-clearing. ElectronX pays only selected power market makers
+    with a 5-year track record.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-15T04:56:13Z'
 - name: ServiceNow Store apps withdrawn for missing family-release recertification
-  reason: Apps that fall behind ServiceNow's twice-yearly releases are withdrawn from the Store, but taking one over needs a paid Build partner membership,
-    certification credits and enterprise support contracts, and withdrawn apps vanish from public listings, so the pool cannot be measured. Enterprise sales,
-    not a background rescue.
+  reason: Apps that fall behind ServiceNow's twice-yearly releases are withdrawn from the Store, but taking one
+    over needs a paid Build partner membership, certification credits and enterprise support contracts, and withdrawn
+    apps vanish from public listings, so the pool cannot be measured. Enterprise sales, not a background rescue.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-15T07:52:17Z'
 - name: Pipedrive Marketplace apps
-  reason: Pipedrive does not bill for marketplace apps (developers bill their own customers), so there is no platform payout or listing transfer to build
-    a rescue or a marketplace play on.
+  reason: Pipedrive does not bill for marketplace apps (developers bill their own customers), so there is no platform
+    payout or listing transfer to build a rescue or a marketplace play on.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-15T07:52:17Z'
 - name: SketchUp extensions broken by SketchUp 2027 (embedded Ruby 3.4)
-  reason: SketchUp 2027 (Oct 30, 2026) moved to Ruby 3.4 and broke some extensions, but nothing forces users off 2026, most paid extensions are sold through
-    the developers' own stores or Sketchucation rather than Trimble's Extension Warehouse billing, and the popular paid ones (e.g. Mindsight Studio) are
-    being updated by active developers. Small pool, weak forcing function.
+  reason: SketchUp 2027 (Oct 30, 2026) moved to Ruby 3.4 and broke some extensions, but nothing forces users off
+    2026, most paid extensions are sold through the developers' own stores or Sketchucation rather than Trimble's
+    Extension Warehouse billing, and the popular paid ones (e.g. Mindsight Studio) are being updated by active developers.
+    Small pool, weak forcing function.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-15T08:22:01Z'
+- name: Statamic Marketplace addons stranded by Statamic 6 (Vue 3 control panel)
+  reason: Statamic 6 shipped 2026-01-28 and addons with custom Vue components need a rewrite (statamic.dev/upgrade-guide/vue-2-to-3).
+    But Statamic 5 sites keep running and v5 security support ends 2026-12-31 (endoflife.date/statamic), so nothing
+    breaks in the 3-15 month window. The pool is also tiny.
+  run_id: r-20261215T114338-af45ef
+  at: '2026-12-15T11:48:18Z'
+- name: Wix App Market apps on the legacy Wix CLI (end of life 2027-02-28)
+  reason: Dated and real, but it only blocks releasing new versions. Wix's docs say apps built with deprecated CLIs
+    keep working, so paid apps don't stop. Wix was already rejected; this date doesn't change that.
+  run_id: r-20261215T114338-af45ef
+  at: '2026-12-15T11:48:18Z'
+- name: Apps broken by the Exchange Web Services shutdown in Exchange Online (off by default 2026-10-01, removed
+    2027-04-01)
+  reason: A real hard break (techcommunity.microsoft.com Exchange Team post, Feb 2026), but affected apps are SaaS
+    products that bill customers directly. No platform bills for them, so a listing transfer moves no revenue. There
+    is also no public, scriptable list of which apps use EWS.
+  run_id: r-20261215T114338-af45ef
+  at: '2026-12-15T11:48:18Z'
+- name: HubSpot Marketplace apps on v4 APIs (unsupported from March 2027) and legacy apps (September 2027)
+  reason: HubSpot was already rejected because apps bill customers directly. Migration shops (ClonePartner, Atlantic
+    Works) already advertise 2027 HubSpot migration guides.
+  run_id: r-20261215T114338-af45ef
+  at: '2026-12-15T11:48:18Z'
+- name: Apps hosted on Anything (offline 2027-01-04) and Firebase Studio (shuts 2027-03-22)
+  reason: These are app-builder shutdowns, not marketplaces. The apps belong to users and no platform bills for
+    them. Anything's cutoff is less than 3 months away, and with Firebase Studio the underlying Firebase project
+    keeps running.
+  run_id: r-20261215T114338-af45ef
+  at: '2026-12-15T11:48:18Z'
+- name: ICE Encompass SDK sunset (2026-12-31, fees from January 2027)
+  reason: The deadline is about 2 weeks away, outside the 3-15 month window. Plugins are lenders' own custom code,
+    not billed through a marketplace. Consultancies (encompasslosconsulting.com) already sell the migration.
+  run_id: r-20261215T114338-af45ef
+  at: '2026-12-15T11:48:18Z'
+- name: Adobe Photoshop CEP panels (possible disable-by-default in December 2027)
+  reason: A search snippet citing Adobe's 2026-09 developer blog says Photoshop disables CEP by default from December
+    2027, which contradicts the earlier rejection's December 2028 date. I couldn't verify it because the proxy refused
+    adobe.com. Worth one re-check, but it is the same pool that was already rejec
+  run_id: r-20261215T114338-af45ef
+  at: '2026-12-15T11:48:18Z'
+- name: Heroku Elements add-ons
+  reason: Heroku bills customers and pays add-on partners, but no forced change is dated. The last one, the Partner
+    API v1 deprecation, was in 2022.
+  run_id: r-20261215T114338-af45ef
+  at: '2026-12-15T11:48:18Z'
+- name: Snowflake Marketplace Native Apps
+  reason: Snowflake bills, but the only provider-breaking change (Python 3.8/3.9 decommission, BCR-2072) was scheduled
+    for October 2025. No 2027 item was found.
+  run_id: r-20261215T114338-af45ef
+  at: '2026-12-15T11:48:18Z'
+- name: DigitalOcean Marketplace SaaS add-ons
+  reason: Vendors keep about 75% and DigitalOcean bills, but the program is live and nothing is deprecated (release
+    notes checked 2026-07).
+  run_id: r-20261215T114338-af45ef
+  at: '2026-12-15T11:48:18Z'
+- name: Twilio Marketplace add-ons
+  reason: The Preview API to v1 move is only a base-URL change, with no end-of-life date published.
+  run_id: r-20261215T114338-af45ef
+  at: '2026-12-15T11:48:18Z'
+- name: Discord Premium Apps
+  reason: Discord bills customers (developers keep about 70%), but no forced change is dated in the window.
+  run_id: r-20261215T114338-af45ef
+  at: '2026-12-15T11:48:18Z'
+- name: Trello Power-Ups, Lightspeed X-Series, Toast, Mindbody, athenahealth, Vercel, Azure and Google Cloud Marketplace
+  reason: No forced change dated in the window. Trello has no Forge requirement. Lightspeed guarantees each API
+    version only 12 months, with no cutoff found. Mindbody's v5 shutdown (2026-06-30) is past. Vercel's legacy integrations
+    are already removed. Azure and Google Cloud publisher release notes list no de
+  run_id: r-20261215T114338-af45ef
+  at: '2026-12-15T11:48:18Z'
 angles_last_used:
   615633d1fc: '2026-12-14T11:48:34Z'
   c443e6aa80: '2026-12-14T17:50:42Z'
+  85c66fa43d: '2026-12-15T11:48:18Z'
 scans:
 - run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
   angle: New money windows. Laws, court rulings, refund regimes, settlement funds, incent
   added: []
   rejected: 10
-  checked: 'About 20 searches on the new-money-window angle. Government programs: DOJ Antitrust whistleblower rewards (Jul 2025, first $1M award Jan 2026),
-    DOJ Fraud Whistleblower Incentive Program (Oct 2026), customs FCA qui tam settlements and relator shares (Ceratizit, Perfectus, Royal Canadian Steel,
-    Redi-Bag), DOJ FY2025 FCA statistics (1,297 qui tams), Trade Fraud Task Force, CBP 19 USC 1619 informant pay, and a state whistleblower-law scan (only
-    Maryland bills, unconfirmed). Refund windows: Kwong v. US (closed 2026-07-10) and a generic scan for unconstitutional-tax refunds. Incentive programs:
-    util'
+  checked: 'About 20 searches on the new-money-window angle. Government programs: DOJ Antitrust whistleblower rewards
+    (Jul 2025, first $1M award Jan 2026), DOJ Fraud Whistleblower Incentive Program (Oct 2026), customs FCA qui
+    tam settlements and relator shares (Ceratizit, Perfectus, Royal Canadian Steel, Redi-Bag), DOJ FY2025 FCA statistics
+    (1,297 qui tams), Trade Fraud Task Force, CBP 19 USC 1619 informant pay, and a state whistleblower-law scan
+    (only Maryland bills, unconfirmed). Refund windows: Kwong v. US (closed 2026-07-10) and a generic scan for unconstitutional-tax
+    refunds. Incentive programs: util'
 - run_id: r-20261214T174407-5198fc
   at: '2026-12-14T17:50:42Z'
   angle: 'Rescue pools: app stores, plugin marketplaces and integration directories with a'
   added: []
   rejected: 15
-  checked: '2026-12-14 run, about 20 searches and 4 page fetches. The proxy refused all 4 fetches (Adobe migration center, Figma platform update, TechTimes
-    Rosetta article, elogic upgrade tracker), so the evidence comes from search-result extracts of primary pages. Platforms checked for dated forced changes
-    from 2027-03 to 2028-03: Azure DevOps Marketplace (billing FAQ), Bubble (Plugin API v4), Autodesk App Store and APS (publisher FAQ, APS pricing), Zoho
-    Marketplace (Marketplace Functions end 2026-11-30, V2 API end of life), Adobe Creative Cloud Marketplace (CEP-to-UXP timeline, FastSpring 90/10 payout
-    i'
+  checked: '2026-12-14 run, about 20 searches and 4 page fetches. The proxy refused all 4 fetches (Adobe migration
+    center, Figma platform update, TechTimes Rosetta article, elogic upgrade tracker), so the evidence comes from
+    search-result extracts of primary pages. Platforms checked for dated forced changes from 2027-03 to 2028-03:
+    Azure DevOps Marketplace (billing FAQ), Bubble (Plugin API v4), Autodesk App Store and APS (publisher FAQ, APS
+    pricing), Zoho Marketplace (Marketplace Functions end 2026-11-30, V2 API end of life), Adobe Creative Cloud
+    Marketplace (CEP-to-UXP timeline, FastSpring 90/10 payout i'
+- run_id: r-20261215T114338-af45ef
+  at: '2026-12-15T11:48:18Z'
+  angle: 'Rescue pools (start from initiatives/scout/data/changelog_watch.yaml: daily LLM-'
+  added: []
+  rejected: 13
+  checked: 'I couldn''t read initiatives/scout/data/changelog_watch.yaml: this session had only web tools and no
+    file reader, so this run did not use the diff of new changelog items. Fix: give the scout run a Read tool, or
+    paste the new items into the prompt. Instead I ran 19 web searches and attempted 2 fetches; adobe.com was refused
+    by the proxy. Searches covered: generic 2027 marketplace deprecation, sunset and removal phrasings; Heroku Elements;
+    Statamic 6 and its support policy; Adobe CEP and UXP; Trello Power-Ups; Lightspeed X-Series; Snowflake Native
+    Apps; 2027 host shutdowns (found Anything and Fir'
