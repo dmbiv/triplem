@@ -67,14 +67,25 @@ def body_for(apps: list[dict[str, Any]], active: bool, terms: dict[str, Any]) ->
             f"If either works, a one-line reply is enough and I'll send a one-page term sheet.\n\n{SIGNATURE}\n")
 
 
+def offered_before(initiative: str, day: str) -> set[str]:
+    """Addresses that already got an offer in an earlier batch (outputs/<initiative>/<other date>/offers.json)."""
+    seen: set[str] = set()
+    for p in (ROOT / "outputs" / initiative).glob("20*/offers.json"):
+        if p.parent.name == day:
+            continue
+        seen |= {o.get("to", "").lower() for o in json.loads(p.read_text(encoding="utf-8")).get("offers", [])}
+    return seen
+
+
 def build(day: str) -> list[dict[str, Any]]:
     targets = yaml.safe_load((HERE / "data" / "targets.yaml").read_text(encoding="utf-8"))["rows"]
     settings = yaml.safe_load((HERE / "settings.yaml").read_text(encoding="utf-8"))
     skip = [s.lower() for s in settings.get("skip_vendors") or []]
+    sent_before = offered_before("connect_rescue", day)
     groups: dict[str, list[dict[str, Any]]] = {}
     for r in targets:
         email = (r.get("contact_email") or "").strip().lower()
-        if not email or any(s in (r.get("vendor") or "").lower() or s in email for s in skip):
+        if not email or email in sent_before or any(s in (r.get("vendor") or "").lower() or s in email for s in skip):
             continue
         groups.setdefault(email, []).append(r)
     offers = []

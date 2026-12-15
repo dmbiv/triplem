@@ -32,7 +32,7 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 OUT = DATA / "atlassian_connect.yaml"
 RAW = DATA / "atlassian_connect_raw.json"
 FREEZE = date(2026, 3, 31)          # Connect descriptors could not be updated after this
-APPS = ("jira", "confluence", "jsm")
+APPS = ("jira", "confluence", "jsm", "bitbucket")  # Bitbucket Cloud Connect also ends support 2027-01-31
 
 
 def list_cloud_apps(application: str, *, cap: int = 6000, page: int = 50) -> tuple[list[dict], dict | None]:

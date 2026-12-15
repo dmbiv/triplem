@@ -219,10 +219,13 @@ def body_quiet(app: dict[str, Any], terms: dict[str, Any]) -> str:
 def build(day: str) -> list[dict[str, Any]]:
     terms = yaml.safe_load((ROOT / "initiatives" / "connect_rescue" / "settings.yaml").read_text())
     contacts = (yaml.safe_load(CONTACTS.read_text()) or {}).get("contacts", {}) if CONTACTS.exists() else {}
+    from initiatives.connect_rescue.offers import offered_before
+
+    sent_before = offered_before("shopify_rescue", day)
     groups: dict[str, list[dict[str, Any]]] = {}
     for r in targets():
         c = contacts.get(r["handle"]) or {}
-        if c.get("emails"):
+        if c.get("emails") and c["emails"][0].lower() not in sent_before:
             groups.setdefault(c["emails"][0], []).append(r)
     offers = []
     for email, apps in groups.items():
@@ -235,7 +238,7 @@ def build(day: str) -> list[dict[str, Any]]:
                        "installs": sum(a.get("reviews") or 0 for a in apps),  # reviews stand in for installs
                        "subject": f"{apps[0]['name'].split(':')[0].strip()} and Shopify's January deadlines",
                        "body": body_for(apps, terms)})
-    taken = {o["to"] for o in offers}
+    taken = {o["to"] for o in offers} | sent_before
     for r in quiet_script_tag_targets():
         c = contacts.get(r["handle"]) or {}
         if not c.get("emails") or c["emails"][0] in taken:
