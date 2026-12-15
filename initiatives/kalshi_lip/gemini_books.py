@@ -76,6 +76,7 @@ async def depth_snapshots(symbols: list[str], wait_s: float = 40.0) -> dict[str,
 
 
 TRADE_SAMPLE: list[Any] = []
+OTHER_MSGS: list[Any] = []
 
 
 async def sample_trades(symbols: list[str], seconds: float = 240.0) -> dict[str, list[tuple[float, float]]]:
@@ -96,6 +97,8 @@ async def sample_trades(symbols: list[str], seconds: float = 240.0) -> dict[str,
             msg = json.loads(raw)
             data = msg.get("data", msg) if isinstance(msg, dict) else {}
             if not isinstance(data, dict) or "p" not in data:
+                if len(OTHER_MSGS) < 6:
+                    OTHER_MSGS.append(msg if len(json.dumps(msg)) < 2000 else {"truncated": json.dumps(msg)[:2000]})
                 continue
             if len(TRADE_SAMPLE) < 5:
                 TRADE_SAMPLE.append(msg)
@@ -226,7 +229,7 @@ def main() -> int:
     out = {"generated": now, "config": cfg, "events_scored": len(rows), "symbols_requested": len(symbols),
            "books_received": len(books), "by_capital": curve,
            "events": sorted(rows, key=lambda r: -r["first_contract_usd_day"]),
-           "ws_sample": RAW_SAMPLE, "trade_sample": TRADE_SAMPLE,
+           "ws_sample": RAW_SAMPLE, "trade_sample": TRADE_SAMPLE, "tape_other_messages": OTHER_MSGS,
            "tape_seconds": sample_s, "tape_trades": sum(len(v) for k, v in tape.items() if k not in probe_syms),
            "tape_trades_crypto_check": sum(len(v) for k, v in tape.items() if k in probe_syms),
            "method": __doc__.split("\n\n")[1].replace("\n", " ")}
