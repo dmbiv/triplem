@@ -99,7 +99,7 @@ jobs:
             sleep $((i * 5))
           done
       - name: Dispatch the next run of the chain
-        if: success() && steps.gate.outputs.skip == '0'
+        if: always() && steps.gate.outputs.skip == '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run kalshi-sim.yml --ref "$GITHUB_REF_NAME"

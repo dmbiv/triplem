@@ -48,3 +48,31 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest -q
+
+  chain-watchdog:
+    # Restarts the read-only simulation chains (kalshi-sim, gemini-shadow) if a runner died mid-loop; GitHub's cron
+    # is unreliable on this repo, and every push to main lands here.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Restart a dead chain (none in progress or queued, last run ended over 15 minutes ago)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for wf in kalshi-sim.yml gemini-shadow.yml; do
+            live=$(gh run list --workflow "$wf" --limit 10 --json status \
+              -q '[.[] | select(.status != "completed")] | length')
+            last=$(gh run list --workflow "$wf" --limit 1 --json updatedAt -q '.[0].updatedAt // ""')
+            age=99999
+            if [ -n "$last" ]; then age=$(( $(date +%s) - $(date -d "$last" +%s) )); fi
+            if [ "$live" = "0" ] && [ "$age" -gt 900 ]; then
+              echo "restarting $wf (idle ${age}s)"; gh workflow run "$wf" --ref main
+            else
+              echo "$wf ok (live=$live, last update ${age}s ago)"
+            fi
+          done

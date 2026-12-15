@@ -1,13 +1,14 @@
-# Gemini Predictions: score a small two-sided quote against the real books every 3 hours (read-only, LLM-free).
+# Gemini Predictions shadow: score a small two-sided quote against the real books (read-only, LLM-free, no account).
+# GitHub drops crons on this repo, so each run loops by itself (one pass every 90 minutes for about 5.5 hours) and
+# then dispatches the next run; the CI watchdog restarts the chain if a runner dies.
 name: gemini-shadow
 
 on:
-  schedule:
-    - cron: "41 */3 * * *"
-  workflow_dispatch:
+  workflow_dispatch: {}
 
 permissions:
   contents: write
+  actions: write   # dispatch the next run of the chain
 
 concurrency:
   group: triplem-gemini-shadow
@@ -16,22 +17,36 @@ concurrency:
 jobs:
   shadow:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: pip install pyyaml websockets
-      - name: Score a 100-contract two-sided quote on every calm reward event
-        run: python -m initiatives.kalshi_lip.gemini_books
-      - name: Commit
-        if: always()
+      - name: Score a 100-contract two-sided quote on every calm reward event, every 90 minutes
         run: |
           git config user.name "triplem-gemini-shadow"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add initiatives/kalshi_lip/data/gemini_books.yaml initiatives/kalshi_lip/data/gemini_books_history.jsonl
-          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
-          git commit -m "gemini-shadow: $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
-          exit 1
+          d=initiatives/kalshi_lip/data
+          start=$(date +%s)
+          while [ $(( $(date +%s) - start )) -lt 19200 ]; do
+            t0=$(date +%s)
+            git pull -q --rebase origin "$GITHUB_REF_NAME" || true
+            python -m initiatives.kalshi_lip.gemini_books || echo "pass failed; next pass in 90 minutes"
+            git add $d/gemini_books.yaml $d/gemini_books_history.jsonl
+            if ! git diff --cached --quiet; then
+              git commit -q -m "gemini-shadow: $(date -u +%Y-%m-%dT%H:%MZ)"
+              for i in 1 2 3 4; do
+                if git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then break; fi
+                sleep $((i * 5))
+              done
+            fi
+            wait=$(( 5400 - ( $(date +%s) - t0 ) ))
+            if [ $wait -gt 0 ] && [ $(( $(date +%s) + wait - start )) -lt 19200 ]; then sleep $wait; else break; fi
+          done
+      - name: Dispatch the next run of the chain
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run gemini-shadow.yml --ref "$GITHUB_REF_NAME"
