@@ -325,8 +325,20 @@ def notice_pass(delay: float = 1.0) -> int:
         for h, ts, fn, off, ln in page:
             if ts >= RECORDS.get(h, {}).get("timestamp", ""):
                 RECORDS[h] = {"timestamp": ts, "filename": fn, "offset": off, "length": ln}
-    rows = []
-    for a in [x for x in load_apps() if x.get("delisted_notice")]:
+    prev = {}
+    if NOTICE_OUT.exists():  # resume: keep apps already read from an archive
+        prev = {r["handle"]: r for r in (yaml.safe_load(NOTICE_OUT.read_text()) or {}).get("apps") or []
+                if r.get("name")}
+    rows = list(prev.values())
+
+    def write() -> None:
+        rows.sort(key=lambda r: -(r.get("reviews") or 0))
+        NOTICE_OUT.write_text(yaml.safe_dump(
+            {"generated": datetime.now(UTC).isoformat(timespec="seconds"),
+             "note": "Pages with Shopify's 'not currently available' notice, enriched from archived copies taken "
+                     "before the delisting.", "apps": rows}, sort_keys=False, width=140, allow_unicode=True))
+
+    for a in [x for x in load_apps() if x.get("delisted_notice") and x["handle"] not in prev]:
         h = a["handle"]
         url = f"{sa.BASE}/{h}"
         html, src, when = "", None, None
@@ -334,7 +346,7 @@ def notice_pass(delay: float = 1.0) -> int:
             html, src, when = warc_html(RECORDS[h]), "commoncrawl", RECORDS[h].get("timestamp")
         if not html:
             caps = cdx_rows(f"apps.shopify.com/{h}", "20260101", "20261119", limit=50)
-            for cap in reversed(caps):
+            for cap in list(reversed(caps))[:3]:  # newest three captures at most
                 st, page = sa.fetch(f"https://web.archive.org/web/{cap[1]}id_/{url}")
                 if st == 200 and page and not sa.DELISTED.search(page):
                     html, src, when = page, "wayback", cap[1]
@@ -347,13 +359,10 @@ def notice_pass(delay: float = 1.0) -> int:
             rec.update({k: parsed.get(k) for k in ("name", "developer", "pricing", "reviews", "rating", "launched")})
             rec["archived_privacy_url"] = parse_pointers(html).get("privacy_url")
         rows.append(rec)
+        write()  # checkpoint after every app: Wayback lookups are slow and the step can time out
         print(f"  {h}: {src or 'no archive'} {rec.get('reviews')} reviews {rec.get('pricing')}", flush=True)
         time.sleep(delay)
-    rows.sort(key=lambda r: -(r.get("reviews") or 0))
-    NOTICE_OUT.write_text(yaml.safe_dump({"generated": datetime.now(UTC).isoformat(timespec="seconds"),
-                                          "note": "Pages with Shopify's 'not currently available' notice, enriched "
-                                                  "from archived copies taken before the delisting.",
-                                          "apps": rows}, sort_keys=False, width=140, allow_unicode=True))
+    write()
     print(f"delisted-notice apps: {len(rows)}; with archived details: {sum(1 for r in rows if r.get('name'))}")
     return 0
 

@@ -87,9 +87,9 @@ jobs:
         run: python -m initiatives.shopify_rescue.delisted --probe
       - name: Shopify apps with the delisted notice, details from archived copies
         if: env.ONLY == 'shopify-delisted-notice'
-        timeout-minutes: 40
+        timeout-minutes: 110
         run: |
-          python -m initiatives.shopify_rescue.delisted --notice --delay 1.0
+          timeout 80m python -m initiatives.shopify_rescue.delisted --notice --delay 1.0 || true
           python -m initiatives.shopify_rescue.offers --resolve
           python -m initiatives.shopify_rescue.offers --date "$(date -u +%F)"
           python -m initiatives.connect_rescue.send_page --date "$(date -u +%F)" --initiative shopify_rescue
