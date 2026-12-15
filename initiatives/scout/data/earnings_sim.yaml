@@ -1,78 +1,85 @@
-generated: '2026-12-15T04:57:14+00:00'
+generated: '2026-12-15T07:43:44+00:00'
 worlds: 20000
 year_one_usd:
   connect_rescue:
-    p10: 20459
-    p50: 112489
-    p90: 366824
-    mean: 161893
-    p_zero: 0.007
-    p_over_100k: 0.545
+    p10: 22095
+    p50: 115890
+    p90: 368024
+    mean: 164114
+    p_zero: 0.006
+    p_over_100k: 0.558
     apps_won_p50: 7
   shopify_rescue:
-    p10: 8695
-    p50: 31784
-    p90: 90497
-    mean: 43620
+    p10: 8668
+    p50: 31324
+    p90: 88768
+    mean: 43554
     p_zero: 0.0
-    p_over_100k: 0.079
+    p_over_100k: 0.077
     apps_won_p50: 19
   total_zero_capital:
-    p10: 52149
-    p50: 158167
-    p90: 418414
-    mean: 205512
+    p10: 54402
+    p50: 160688
+    p90: 422459
+    mean: 207667
     p_zero: 0.0
-    p_over_100k: 0.711
+    p_over_100k: 0.72
   tips_five_year_cumulative:
     p10: 0
     p50: 0
-    p90: 1560739
-    mean: 1091396
-    p_zero: 0.831
-    p_over_100k: 0.169
+    p90: 1568244
+    mean: 1154380
+    p_zero: 0.827
+    p_over_100k: 0.173
   drawback_leads:
     p10: 0
     p50: 0
-    p90: 7966
-    mean: 2157
-    p_zero: 0.703
+    p90: 7803
+    mean: 2116
+    p_zero: 0.702
     p_over_100k: 0.0
   alt_data:
     p10: 0
     p50: 0
-    p90: 13911
-    mean: 3146
-    p_zero: 0.801
+    p90: 14132
+    mean: 3179
+    p_zero: 0.799
     p_over_100k: 0.0
   shopify_themes:
     p10: 0
-    p50: 3904
-    p90: 33726
-    mean: 16322
-    p_zero: 0.348
-    p_over_100k: 0.027
+    p50: 3826
+    p90: 33617
+    mean: 16259
+    p_zero: 0.355
+    p_over_100k: 0.026
   shopify_themes_run_rate_month_12:
     p10: 0
-    p50: 14080
-    p90: 89000
-    mean: 43883
-    p_zero: 0.348
-    p_over_100k: 0.083
+    p50: 14117
+    p90: 87572
+    mean: 43303
+    p_zero: 0.355
+    p_over_100k: 0.081
   wix_apps:
-    p10: 145
-    p50: 2767
-    p90: 33036
-    mean: 12120
-    p_zero: 0.034
-    p_over_100k: 0.019
+    p10: 157
+    p50: 2771
+    p90: 32839
+    mean: 12054
+    p_zero: 0.031
+    p_over_100k: 0.02
   wix_apps_run_rate_month_12:
-    p10: 460
-    p50: 8315
-    p90: 94187
-    mean: 33053
-    p_zero: 0.034
-    p_over_100k: 0.092
+    p10: 494
+    p50: 8417
+    p90: 91732
+    mean: 32675
+    p_zero: 0.031
+    p_over_100k: 0.091
+  gemini_twosided:
+    p10: 37813
+    p50: 94425
+    p90: 153168
+    mean: 95171
+    p_zero: 0.0
+    p_over_100k: 0.462
   total_if_acceptance_halved:
     p10: 15177
     p50: 65404
@@ -94,6 +101,31 @@ wix_inputs:
   reviews_p50: 1
   reviews_p90: 90
 kalshi_cheap_inputs: null
+gemini_inputs:
+  curve:
+  - - 0.0
+    - 0.0
+  - - 100.0
+    - 50.0
+  - - 250.0
+    - 62.5
+  - - 500.0
+    - 100.0
+  - - 1000.0
+    - 162.5
+  - - 2500.0
+    - 256.61
+  - - 5000.0
+    - 303.06
+  - - 24700.0
+    - 839.11
+  - - 49400.0
+    - 1159.28
+  program_daily_pool: 4900.0
+  calm:
+    events: 52
+    daily_pool: 2150.0
+    median_makers: 3
 assumptions:
   connect:
     paid_fraction_of_installs: &id003
@@ -212,6 +244,12 @@ assumptions:
     - 6
     - 15
     revenue_share_year_one: 1.0
+  gemini_twosided:
+    start_capital: 250
+    realization_vs_static:
+    - 0.2
+    - 0.6
+    days_in_year_one: 315
   kalshi_cheap:
     start_capital: 250
     program_survives_jan_1:
@@ -222,7 +260,7 @@ assumptions:
     - 0.8
     days_live_before_jan_1: 10
 kalshi_simulator:
-  note: only 3.7 simulated hours so far; numbers after 24h
+  note: only 6.7 simulated hours so far; numbers after 24h
 notes:
   tips: no program pays within a year of a tip; the row shows five-year totals
   kalshi: live trading needs capital; see kalshi_simulator for measured $/day by budget

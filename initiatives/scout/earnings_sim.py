@@ -90,6 +90,11 @@ ASSUME = {
         "price_per_month": (6, 15),
         "revenue_share_year_one": 1.0,               # Wix pays developers 100% in their first year, then 80%
     },
+    "gemini_twosided": {
+        "start_capital": 250,                        # a second adult account, funded once; rewards are reinvested
+        "realization_vs_static": (0.2, 0.6),         # static estimate: fills not netted, makers may join or quote tighter
+        "days_in_year_one": 315,                     # program terms run to 2027-10-31
+    },
     "kalshi_cheap": {
         "start_capital": 250,                        # an adult's account, funded once; rewards are reinvested
         "program_survives_jan_1": (0.4, 0.8),        # LIP terms end 2027-01-01; CFTC letter 26-23 pressure
@@ -334,6 +339,38 @@ def kalshi_cheap_model():
     return draw, meta
 
 
+def gemini_model():
+    """Year one for two-sided quoting on Gemini Predictions, from the static estimate (pools and maker counts measured,
+    shares assumed); rewards reinvested from a small start. None until initiatives/kalshi_lip/data/static_gemini.yaml exists."""
+    a = ASSUME["gemini_twosided"]
+    sp = ROOT / "initiatives/kalshi_lip/data/static_gemini.yaml"
+    if not sp.exists():
+        return None, None
+    st = yaml.safe_load(sp.read_text()) or {}
+    pts = [(0.0, 0.0)] + [(float(b["capital_usd"]), float(b["gross_usd_per_day"])) for b in st.get("by_capital_others_300") or []]
+    pts += [(float(x["capital_usd"]), float(x["gross_usd_per_day"])) for x in st.get("scenarios") or []
+            if x.get("others_per_side") == 300 and x.get("size_per_side", 0) > 100]
+    pts = sorted(set(pts))
+    meta = {"curve": pts, "program_daily_pool": st.get("program_total_daily_pool"), "calm": st.get("calm_non_sports")}
+
+    def per_day(capital: float) -> float:
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            if capital <= x1:
+                return y0 + (y1 - y0) * (capital - x0) / (x1 - x0) if x1 > x0 else y1
+        return pts[-1][1]
+
+    def draw(rng):
+        real = u(rng, a["realization_vs_static"])
+        cap, total = float(a["start_capital"]), 0.0
+        for _ in range(a["days_in_year_one"]):
+            e = per_day(cap) * real
+            total += e
+            cap += e
+        return total
+
+    return draw, meta
+
+
 def kalshi_measured():
     p = ROOT / "initiatives/kalshi_lip/data/summary.yaml"
     if not p.exists():
@@ -354,6 +391,7 @@ def run():
     th_draw, th_meta = themes_model()
     wx_draw, wx_meta = wix_model()
     kc_draw, kc_meta = kalshi_cheap_model()
+    gm_draw, gm_meta = gemini_model()
     rows = defaultdict(list)
     wins = defaultdict(list)
     for _ in range(N):
@@ -376,6 +414,8 @@ def run():
         rows["wix_apps_run_rate_month_12"].append(wr)
         if kc_draw:
             rows["kalshi_cheap"].append(kc_draw(rng))
+        if gm_draw:
+            rows["gemini_twosided"].append(gm_draw(rng))
     summ = {}
     for k, xs in rows.items():
         summ[k] = {"p10": round(pct(xs, 0.10)), "p50": round(pct(xs, 0.50)), "p90": round(pct(xs, 0.90)),
@@ -403,7 +443,7 @@ def run():
                                           "p_over_100k": round(sum(1 for x in half if x >= 100000) / len(half), 3)}
     doc = {"generated": datetime.now(UTC).isoformat(timespec="seconds"), "worlds": N,
            "year_one_usd": summ, "connect_inputs": c_meta, "theme_inputs": th_meta, "wix_inputs": wx_meta,
-           "kalshi_cheap_inputs": kc_meta, "assumptions": ASSUME,
+           "kalshi_cheap_inputs": kc_meta, "gemini_inputs": gm_meta, "assumptions": ASSUME,
            "kalshi_simulator": kalshi_measured(),
            "notes": {"tips": "no program pays within a year of a tip; the row shows five-year totals",
                      "kalshi": "live trading needs capital; see kalshi_simulator for measured $/day by budget"}}
@@ -423,7 +463,8 @@ def run():
              "shopify_themes_run_rate_month_12": "Shopify themes, yearly run-rate at month 12",
              "wix_apps": "Wix App Market apps for thin jobs (new)",
              "wix_apps_run_rate_month_12": "Wix apps, yearly run-rate at month 12",
-             "kalshi_cheap": "Kalshi cheap-side quoting from $250, reinvested (measured)"}
+             "kalshi_cheap": "Kalshi cheap-side quoting from $250, reinvested (measured)",
+             "gemini_twosided": "Gemini two-sided quoting from $250, reinvested (static estimate)"}
     for k, v in summ.items():
         lines.append(f"| {names[k]} | ${v['p10']:,} | ${v['p50']:,} | ${v['p90']:,} | ${v['mean']:,} | "
                      f"{v['p_zero']:.0%} | {v['p_over_100k']:.0%} |")
