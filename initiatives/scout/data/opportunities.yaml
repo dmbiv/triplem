@@ -358,9 +358,12 @@ opportunities:
     liquidity rewards in 2026 (DeFi Rate).
   est_annual_usd_low: 10000
   est_annual_usd_high: 400000
-  est_reasoning: The measured pool is about $37M a year. A static upper bound for one entrant is $45K a day, but it ignores everyone else's response and
+  est_reasoning: 'The measured pool is about $37M a year. A static upper bound for one entrant is $45K a day, but it ignores everyone else''s response and
     would need $5.3M of resting capital. A realistic small operation with $10-50K quoting data-driven series keeps rewards minus losses to informed traders,
-    which only the shadow run can measure.
+    which only the shadow run can measure. Low-capital route (2026-12-15): Kalshi scores contracts, not dollars, and pays each side half the pool, so quoting
+    only the 1-5c long-shot side earns up to half a pool on $10-50 of collateral per market (worst case: lose that collateral). Static bound from the 2026-12-14
+    books, quiet markets only: $100 -> ~$130/day, $500 -> ~$420/day, $1,000 -> ~$660/day (initiatives/kalshi_lip/data/static_cheap.yaml). The shadow run
+    now measures this "cheap" strategy with real fills.'
   crowding:
     summary: 'Contested where the money is: the top 25 of 381 series hold half the pool, and the biggest (Rotten Tomatoes, $10.5K a day) trade at a median
       1-cent spread. Open at the edges: 515 programs had a short side, 105 YouTube-views programs ($1.5K a day) were all short, and the formula has no spread
@@ -371,10 +374,10 @@ opportunities:
     oldest_competitor: null
     verdict: contested
   danny_one_time:
-  - 'after the shadow run: an adult''s Kalshi account funded with about $5-10K, plus an API key'
+  - 'after the shadow run: an adult''s Kalshi account funded with $100-500 for the cheap strategy (or $5-10K for two-sided quoting), plus an API key'
   - your OK for the bot to place and cancel orders on its own (like the Metaculus exception)
   danny_recurring: []
-  capital_usd: 10000
+  capital_usd: 250
   days_to_first_dollar: 21
   agent_work: Snapshot every incentivized book and trade print (public API, read-only). Write one fair-value model per high-pool series from its resolution
     source. Run a shadow quoting engine for two weeks that scores the rewards it would have earned and the fills it would have taken. Then, only with Danny's
@@ -386,6 +389,8 @@ opportunities:
   - fills against better-informed traders can cost more than the rewards
   - Kalshi's current program terms run to 2027-01-01 (extended before; Polymarket US's runs to 2027-11-18)
   - real capital at risk; never trade on non-public information (CFTC fined a mention-market insider in 2026)
+  - the cheap side fills when someone buys the near-certain side; each fill can cost the whole collateral on that market
+  - Polymarket US scores contracts too and pays one-sided quotes when a program has no max spread, but its incentives API needs an account, so it is unmeasured
   first_step: 'Two-week shadow run, read-only on public data: hourly book and trade snapshots, fair-value models for Rotten Tomatoes, PortWatch chokepoints,
     CPI and YouTube views, and a simulated quoting P&L.'
   sources:
