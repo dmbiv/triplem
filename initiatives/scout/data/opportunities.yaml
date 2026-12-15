@@ -369,7 +369,10 @@ opportunities:
     program on 2026-12-05, running to 2027-12-31. It also scores contracts, not dollars, with no price or spread limits and no per-person cap, and its paid
     market makers are excluded. But its pools are small: 3-day volume / 3000 per product, about $380 a day across 128 products (21 days of ForecastEx public
     data). Static bound for the same long-shot strategy: $100 -> ~$17/day, $500 -> ~$44/day, $1,000 -> ~$58/day, $5,000 -> ~$94/day (initiatives/kalshi_lip/data/static_forecastex.yaml).
-    Worth running only if Kalshi''s program lapses, and only if IBKR passes the rewards to its customers.'
+    Worth running only if Kalshi''s program lapses, and only if IBKR passes the rewards to its customers. Capital bootstrap (measured from CFTC filings
+    2026-12-15): regulated venues run one-per-person welcome campaigns for natural persons, e.g. OG.com Markets ''Trade $25, Get $50'' and Polymarket US
+    deposit/trade campaigns (capped at $25,000 per person per campaign, terms posted 24h before each campaign). Only the actual account holder can take
+    them.'
   crowding:
     summary: 'Contested where the money is: the top 25 of 381 series hold half the pool, and the biggest (Rotten Tomatoes, $10.5K a day) trade at a median
       1-cent spread. Open at the edges: 515 programs had a short side, 105 YouTube-views programs ($1.5K a day) were all short, and the formula has no spread
@@ -404,6 +407,8 @@ opportunities:
     2027-01-01 and could be renewed with such rules; Kalshi can also revoke rewards it sees as abusive.'
   - ForecastEx pays FCM customers only if the FCM has arranged to pass rewards through; it is not yet confirmed that Interactive Brokers has. CFTC staff
     stayed an exchange incentive program for the first time on 2026-11-25 (OG.com), citing letter 26-23.
+  - 'Ohio: the 6th Circuit (2026-09-25) let Ohio enforce its gambling law against Kalshi''s sports contracts, so an Ohio account should skip sports markets
+    (about 7% of the pool). That also rules out Kalshi''s new sports-prop combo-legs program, which pays leg makers 10.25x the combo fees.'
   first_step: 'Two-week shadow run, read-only on public data: hourly book and trade snapshots, fair-value models for Rotten Tomatoes, PortWatch chokepoints,
     CPI and YouTube views, and a simulated quoting P&L.'
   sources:
@@ -1013,6 +1018,21 @@ rejected:
     tools submit scheduled XML/CSV feeds that the shutdown does not touch.
   run_id: chat-2026-12-14-new-categories
   at: '2026-12-15T02:45:27Z'
+- name: Procore App Marketplace apps
+  reason: High willingness to pay, but listing needs partner vetting, a signed framework agreement and real beta customers, vendors bill customers themselves,
+    and Procore said in 2026 the marketplace is becoming more curated. No path without sales work.
+  run_id: chat-2026-12-14-new-categories
+  at: '2026-12-15T04:56:13Z'
+- name: Kalshi sports-prop combo-legs liquidity program (pays leg makers 10.25x combo fees)
+  reason: Open to direct Kalshi members and rich, but it pays for filled maker volume on sports props (adverse selection against sharp bettors), and Ohio
+    can now enforce its gambling law against Kalshi's sports contracts (6th Cir. 2026-09-25), so an Ohio account should not trade them.
+  run_id: chat-2026-12-14-new-categories
+  at: '2026-12-15T04:56:13Z'
+- name: JuiceX maker liquidity rebate and ElectronX binary options liquidity program
+  reason: JuiceX (2026-12-21 to 2027-01-31) pays 25-40% of taker fees only to enrolled proprietary Members on athletic spread contracts; FCM customers must
+    become self-clearing. ElectronX pays only selected power market makers with a 5-year track record.
+  run_id: chat-2026-12-14-new-categories
+  at: '2026-12-15T04:56:13Z'
 angles_last_used:
   615633d1fc: '2026-12-14T11:48:34Z'
   c443e6aa80: '2026-12-14T17:50:42Z'
