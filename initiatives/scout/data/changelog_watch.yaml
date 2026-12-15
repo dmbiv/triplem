@@ -1,10 +1,9 @@
-generated: '2026-12-15T08:27:05+00:00'
+generated: '2026-12-15T08:28:41+00:00'
 sources:
   Shopify developers:
     page: 200
-    feed: null
-    headlines: 16
-    changed: false
+    feed: https://shopify.dev/changelog/feed.xml
+    entries: 822
   Atlassian developers:
     page: 200
     feed: null
@@ -34,10 +33,6 @@ sources:
     feed: null
     headlines: 34
     changed: false
-  Xero developers:
-    page: 403
-    feed: null
-    error: unreachable
   BigCommerce developers:
     page: 200
     feed: https://docs.bigcommerce.com/changelog/rss.xml
@@ -68,7 +63,7 @@ sources:
     entries: 9
   GitHub changelog:
     page: 200
-    feed: https://blog.github.com/feed/
+    feed: https://github.blog/changelog/feed/
     entries: 10
   Zoom developers:
     page: 200
@@ -84,10 +79,6 @@ sources:
     page: 200
     feed: https://www.figma.com/docs/plugins/updates/rss.xml
     entries: 0
-  Canva apps:
-    page: 404
-    feed: null
-    error: unreachable
   WooCommerce developers:
     page: 200
     feed: https://developer.woocommerce.com/feed/
@@ -108,16 +99,12 @@ sources:
     entries: 25
   SketchUp developers:
     page: 200
-    feed: https://forums.sketchup.com/posts.rss
-    entries: 50
+    feed: https://forums.sketchup.com/c/developers/12.rss
+    entries: 25
   Kalshi API:
     page: 200
     feed: https://docs.kalshi.com/changelog/rss.xml
     entries: 15
-  Gemini developers:
-    page: 404
-    feed: null
-    error: unreachable
   Polymarket docs:
     page: 200
     feed: https://docs.polymarket.com/changelog/predictions/rss.xml
@@ -137,8 +124,2109 @@ fingerprints:
   Slack API: 28669ae8d3b2d7eb5ae019cfaaf8e3ac7239d4e1
   Stripe: 37b1565208ce10917b412898fd596d9d33fbc143
   Twilio: 38aacc97dbc88c331092c0ecb395d0787fa13e6b
-new_today: 12
+new_today: 171
 items:
+- id: 32b87aac097f4a89
+  platform: Shopify developers
+  category: rescue
+  title: Resolved market metafields on Localization in API version 2027-01
+  link: https://shopify.dev/changelog/resolved-market-metafields-on-localization-in-api-version-2027-01
+  date: Mon, 14 Dec 2026 17:00:00 +0000
+  summary: 'As of API version 2027-01 , the Storefront API, Function APIs, checkout UI extensions, and order status UI extensions add resolved
+    market metafield fields on Localization . They return metafield values resolved across every market a buyer matches. This replaces metafield
+    reads through the deprecated Localization.market field and adds market metafield reads to UI extensions. No immediate action is '
+  matched:
+  - deprecat
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 4af635fde4f496bc
+  platform: Shopify developers
+  category: rescue
+  title: Public apps without an IP allowlist will be uninstalled
+  link: https://shopify.dev/changelog/public-apps-without-an-ip-allowlist-will-be-uninstalled
+  date: Fri, 11 Dec 2026 18:45:00 +0000
+  summary: 'Public apps that aren''t enforcing an IP allowlist have been delisted from the Shopify App Store and blocked from new installs since
+    November 20, 2026. These apps will now be uninstalled from all merchant stores and permanently removed from the Shopify App Store unless they
+    turn on IP allowlist enforcement. Turn on enforcement by December 14, 2026 at 11:59 PM ET to avoid merchant notifications. If '
+  matched:
+  - delist
+  - will be removed
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 08291ab50c8faf6e
+  platform: Shopify developers
+  category: rescue
+  title: '`marketUpdate` now honours `enabled: false` for condition-backed markets for every API version'
+  link: https://shopify.dev/changelog/marketupdate-now-honours-enabled-false-for-condition-backed-markets
+  date: Wed, 02 Dec 2026 19:40:00 +0000
+  summary: 'The Admin GraphQL API’s marketUpdate mutation now sets the status of markets that use conditions to DRAFT when you supply enabled:
+    false without status. This is a breaking bug fix: apps using this input should review their calls because they can now change a market’s status
+    or return validation errors. What changed The marketUpdate mutation now treats enabled: false as status: DRAFT for markets th'
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 1fea2cedd3c49839
+  platform: Shopify developers
+  category: rescue
+  title: 'App security updates: IP allowlist due tomorrow'
+  link: https://shopify.dev/changelog/app-security-updates-ip-allowlist-due-tomorrow
+  date: Thu, 19 Nov 2026 21:20:00 +0000
+  summary: The busiest shopping weeks of the year are almost here. Thanks to everyone who’s already turned on an IP allowlist, enabled expiring
+    tokens, and taken other steps to help keep merchants protected when it matters most. This Friday, November 20, is the deadline for IP allowlist.
+    We’re also sharing requirements that start December 1, and tooling updates to help you get ready for the next round of sec
+  matched:
+  - delist
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 890f1e0a9dfbbd05
+  platform: Shopify developers
+  category: rescue
+  title: Network access declarations are now required for apps that run on the online store
+  link: https://shopify.dev/changelog/network-access-declarations-are-now-required-for-apps-that-run-on-the-online-store
+  date: Thu, 19 Nov 2026 17:00:00 +0000
+  summary: 'We''re adding network access declarations as a requirement to better protect merchants. Apps that run code on the online store must
+    declare allowed_sources in the network_access section of shopify.app.toml . Timeline Shopify rejects deploys and delists apps that haven''t
+    added the required declarations on the following schedule: Public apps December 8, 2026 : Shopify rejects deploys and Shopify App '
+  matched:
+  - delist
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 34f6492d6e9c10d6
+  platform: Shopify developers
+  category: rescue
+  title: 'App security updates: Thank you, plus what''s required next'
+  link: https://shopify.dev/changelog/app-security-updates-thank-you-plus-what-s-required-next
+  date: Sat, 14 Nov 2026 00:00:00 +0000
+  summary: 'Thanks to you, we''ve already seen the vast majority of apps that run bulk operations adopt an IP allowlist. That''s a big step toward
+    keeping merchants protected heading into the busiest weeks of the year. Here''s what''s required, what''s new, and what''s coming next. Action
+    required All public apps that call the Admin API: Turn on an IP allowlist by November 20, 2026 at 11:59 PM ET. Apps without one '
+  matched:
+  - delist
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 4837b5e7a8bce39b
+  platform: Shopify developers
+  category: rescue
+  title: Market.metafields matches keys in any case as of Storefront API version 2027-01
+  link: https://shopify.dev/changelog/market-metafields-matches-keys-in-any-case-as-of-storefront-api-version-2027-01
+  date: Fri, 13 Nov 2026 17:00:00 +0000
+  summary: 'As of Storefront API version 2027-01 , the metafields field on the Market object matches each requested key in any case, as Market.metafield
+    already does. This is a breaking change for apps and custom storefronts that request a market metafield key in a different case from the stored
+    key, or that read a key that the buyer''s markets store that differ by letter case. If your app does either, review '
+  matched:
+  - breaking change
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: efd21883face658b
+  platform: Shopify developers
+  category: rescue
+  title: Remove your app from the Shopify App Store yourself
+  link: https://shopify.dev/changelog/remove-your-app-from-the-shopify-app-store-yourself
+  date: Thu, 12 Nov 2026 18:20:00 +0000
+  summary: You can now start sunsetting your app and remove it from the Shopify App Store yourself, from the Partner Dashboard. You no longer
+    need to contact Shopify Support. What's new In the Partner Dashboard, go to Apps > your app > Distribution , and click Remove from App Store
+    . Choose a sunset date at least 30 days from now. This gives your merchants time to prepare and find an alternative. Shopify rem
+  matched:
+  - sunset
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 0a1bc9681a01b312
+  platform: Shopify developers
+  category: rescue
+  title: Storefront MCP policies and FAQs tool is being deprecated in favor of UCP MCP Ask tool
+  link: https://shopify.dev/changelog/storefront-mcp-policies-and-faqs-tool-is-being-deprecated-in-favor-of-ucp-mcp-ask-tool
+  date: Wed, 11 Nov 2026 17:00:00 +0000
+  summary: Storefront MCP search_shop_policies_and_faqs is deprecated. Migrate to UCP MCP's ask_business tool by January 15, 2027. What's changing
+    The search_shop_policies_and_faqs tool on the Storefront MCP server ( https://{shop}.myshopify.com/api/mcp ) is deprecated in favor of the
+    UCP Ask MCP tool. UCP MCP implements the UCP ask capability ( dev.ucp.common.ask ) and exposes the following tool at the http
+  matched:
+  - deprecat
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 62959553f747288a
+  platform: Shopify developers
+  category: rescue
+  title: IP allowlists are now required for public apps
+  link: https://shopify.dev/changelog/ip-allowlists-are-now-required-for-public-apps
+  date: Thu, 05 Nov 2026 15:59:00 +0000
+  summary: 'We''re enhancing protection of merchants by adding IP allowlist configuration as a requirement for public apps. All public apps using
+    bulk operations must configure an allowlist by November 12, 2026 , and all other public apps must configure an allowlist by November 20, 2026
+    . If an app is not migrated by these dates: November 12, 2026 at 11:59 PM ET.: Bulk operations from public apps without an IP'
+  matched:
+  - delist
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 03de51562a018bd2
+  platform: Shopify developers
+  category: rescue
+  title: currententrychange now returns the previous page in event.from for customer account full-page extensions
+  link: https://shopify.dev/changelog/currententrychange-now-returns-the-previous-page-in-event-from-for-customer-account-full-page-extensions
+  date: Sat, 31 Oct 2026 16:00:00 +0000
+  summary: Starting in API version 2027-01 , in customer account full-page extensions the Navigation API currententrychange event sets event.from
+    to the page the customer navigated away from, instead of the page they navigated to. This is a breaking change for customer account full-page
+    extensions that read the new page from event.from . Update them to read shopify.navigation.currentEntry before you move the
+  matched:
+  - breaking change
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 9a8c425a19b348f0
+  platform: Shopify developers
+  category: rescue
+  title: 'Introducing theme app add-ons: Build and bundle apps with your themes'
+  link: https://shopify.dev/changelog/introducing-theme-app-add-ons-build-and-bundle-apps-with-your-themes
+  date: Wed, 28 Oct 2026 15:50:00 +0000
+  summary: 'Theme developers can now build storefront apps using theme app extensions and bundle them with their theme listings on the Theme Store.
+    Theme app add-ons extend your theme with advanced functionality while creating new monetization opportunities through Shopify App Pricing.
+    Use theme app extensions to build app blocks that integrate natively with your theme, such as: Product customization and conf'
+  matched:
+  - monetiz
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: f0eeaa5aae45ee6d
+  platform: Shopify developers
+  category: rescue
+  title: Store and app install details in the Dev Dashboard
+  link: https://shopify.dev/changelog/store-and-app-install-details-in-the-dev-dashboard
+  date: Tue, 27 Oct 2026 23:30:00 +0000
+  summary: 'You can now view your organization’s installed apps, collaborator access, earnings, and app activity in one place in the Dev Dashboard.
+    Use the store page to view apps, users, and earnings for a store: Apps from your organization installed on the store. Users in your organization
+    who have collaborator access to the store. Earnings from the store, including total app earnings, total theme earnings,'
+  matched:
+  - revenue share
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 234c88c6aaaae5b3
+  platform: Shopify developers
+  category: rescue
+  title: Manage payouts, billing, and settings in Dev Dashboard
+  link: https://shopify.dev/changelog/manage-partner-payouts-billing-and-settings-from-organization-settings
+  date: Tue, 27 Oct 2026 23:30:00 +0000
+  summary: You now manage your Partner business details, payouts, billing, and the remaining Partner Dashboard settings in Dev Dashboard 's Organization
+    settings . New Partners also complete business verification there during setup. Existing Partners don’t need to take action because your current
+    payout and billing settings stay the same. What changed The Settings and Payouts links in Partner Dashboard and t
+  matched:
+  - payout
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 7c8870e3e3f05c45
+  platform: Shopify developers
+  category: rescue
+  title: 'Security update: Offline token dates, new security features'
+  link: https://shopify.dev/changelog/app-security-updates-october-2026
+  date: Tue, 27 Oct 2026 17:00:00 +0000
+  summary: 'On October 20, we asked all app devs to secure their app , and told you we''d share more before any security change takes effect.
+    Here''s what''s new, and what you need to do. Offline access tokens The migration timeline for offline access tokens remains the same : All
+    public apps that call the Admin API must migrate to expiring offline access tokens by January 1, 2027. We''re sharing an updated enfor'
+  matched:
+  - delist
+  - migrat
+  - must migrate
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: eacb65f3be64c62c
+  platform: Shopify developers
+  category: rescue
+  title: Migrate to expiring offline access tokens before January 1, 2027
+  link: https://shopify.dev/changelog/migrate-to-expiring-offline-access-tokens-before-january-2027
+  date: Tue, 27 Oct 2026 16:40:00 +0000
+  summary: Public apps still using non-expiring offline access tokens must migrate to use expiring offline access tokens before January 1, 2027
+    to remain listed in the Shopify App Store and continue accepting new installs. New client credentials access helps your backend recover access
+    without waiting for a merchant to reopen your app. Using a request signed with your app's private key, your backend can obta
+  matched:
+  - migrat
+  - must migrate
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 6e74b81464e6cb30
+  platform: Shopify developers
+  category: rescue
+  title: Promoted Placements beta now includes Shop Campaigns
+  link: https://shopify.dev/changelog/promoted-placements-beta-now-includes-shop-campaigns
+  date: Tue, 27 Oct 2026 13:00:00 +0000
+  summary: Promoted Placements is now in beta, and it includes Shop Campaigns. When a search_catalog result comes from a merchant running Shop
+    Campaigns, you earn the commission that merchant funds, added to Shopify's base rate. No action is required. What changed Merchants running
+    Shop Campaigns with external platforms turned on now include the Catalog API as one of those platforms. On their products, place
+  matched:
+  - commission
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: f949c3488637a900
+  platform: Shopify developers
+  category: rescue
+  title: POS UI extensions now support reactive storage access
+  link: https://shopify.dev/changelog/pos-ui-extensions-now-support-reactive-storage-access
+  date: Thu, 22 Oct 2026 16:00:00 +0000
+  summary: 'The new shopify.storage.current API lets POS UI extension developers respond automatically when stored values change across extension
+    targets on the same POS device. It’s now available in API version 2026-10 . No changes are required for existing extensions. What changed
+    shopify.storage.current exposes each storage key as a read-only reactive signal. You can read its current value or subscribe to '
+  matched:
+  - removal
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 8da850dd40bd3e73
+  platform: Shopify developers
+  category: rescue
+  title: Global Catalog REST API stops serving traffic on November 2, 2026
+  link: https://shopify.dev/changelog/global-catalog-rest-api-stops-serving-traffic-on-november-2-2026
+  date: Fri, 09 Oct 2026 16:00:00 +0000
+  summary: The Global Catalog REST API, which was deprecated in April 2026, stops serving traffic on November 2, 2026. If your app still calls
+    it, you need to migrate to Global Catalog MCP, which implements the Universal Commerce Protocol (UCP), before that date.
+  matched:
+  - deprecat
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 242374ad6cc3fc5d
+  platform: Shopify developers
+  category: rescue
+  title: Cart mutations reject unconfirmed writes in POS UI extensions 2026-10
+  link: https://shopify.dev/changelog/cart-mutations-reject-unconfirmed-writes-in-pos-ui-extensions-2026-10
+  date: Wed, 07 Oct 2026 16:00:00 +0000
+  summary: In POS UI extensions API version 2026-10 , Cart API mutations reject when Shopify POS doesn't confirm that the cart changed. In earlier
+    versions these mutations resolve whether or not POS applied the write. This is a breaking change for apps that adopt 2026-10 , and those apps
+    need to handle a rejected promise on every cart mutation they call. Apps on 2026-07 and earlier are unaffected. What chang
+  matched:
+  - breaking change
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: ee56dac7524ecb57
+  platform: Shopify developers
+  category: rescue
+  title: '`metafieldInteger` collection condition removed in API version 2027-01'
+  link: https://shopify.dev/changelog/metafieldinteger-collection-condition-removed-in-api-version-2027-01
+  date: Thu, 01 Oct 2026 16:00:00 +0000
+  summary: 'As of API version 2027-01 , the metafieldInteger collection source condition inputs and types is removed from GraphQL Admin API. If
+    you use metafieldInteger to create or read collection source conditions, you need to migrate to metafieldInt before you upgrade to API version
+    2027-01 . What changed With metafieldInt , the value field on integer metafield conditions changes type from Int to String , '
+  matched:
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 6b940a2ff209559c
+  platform: Shopify developers
+  category: rescue
+  title: Added parseWarnings to ShopifyqlQueryResponse
+  link: https://shopify.dev/changelog/added-parsewarnings-to-shopifyqlqueryresponse
+  date: Thu, 01 Oct 2026 16:00:00 +0000
+  summary: 'Starting in API version 2026-10, the shopifyqlQuery query in the GraphQL Admin API returns a new parseWarnings field on ShopifyqlQueryResponse
+    . This field surfaces non-fatal issues, such as the use of fields scheduled for deprecation, so you can detect and address them proactively.
+    What changed shopifyqlQuery now returns a parseWarnings field alongside your results. The field is always present: i'
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 0218268ac12f8367
+  platform: Shopify developers
+  category: rescue
+  title: SMS marketing consent now available on the CustomerPhoneNumber object
+  link: https://shopify.dev/changelog/sms-marketing-consent-now-available-on-the-customerphonenumber-object
+  date: Thu, 01 Oct 2026 16:00:00 +0000
+  summary: 'SMS marketing consent is now available through the new smsMarketingConsent field on the CustomerPhoneNumber object. This field uses
+    the same structured consent model as WhatsApp. The existing flat SMS marketing consent fields on CustomerPhoneNumber remain available for
+    backward compatibility but are now deprecated. New integrations should use smsMarketingConsent , and existing integrations should '
+  matched:
+  - deprecat
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: e7feb8087fe7c8f7
+  platform: Shopify developers
+  category: rescue
+  title: New SubscriptionContractCalculation API for subscription management
+  link: https://shopify.dev/changelog/new-subscriptioncontractcalculation-api-for-subscription-management
+  date: Thu, 01 Oct 2026 15:30:00 +0000
+  summary: 'A new SubscriptionContractCalculation API is now available to manage subscriptions. This new API runs subscription contract edits
+    through Shopify''s checkout engine, enabling new capabilities: Shopify Functions, including cart transforms and delivery customizations are
+    supported during contract calculations Contract edits align with what the subscriber sees during billing Get a preview of the full '
+  matched:
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 9c25cf564bdd3148
+  platform: Shopify developers
+  category: rescue
+  title: New APIs for buyer-requested order edits
+  link: https://shopify.dev/changelog/new-apis-for-buyer-requested-order-edits
+  date: Thu, 01 Oct 2026 04:00:00 +0000
+  summary: You can now manage buyer-requested order edits through the GraphQL Admin API, Customer Account API, and three new webhook topics in
+    API version 2026-10 . Buyers can request the removal of unfulfilled line items from an order, and merchants (or apps acting on their behalf)
+    can review, resolve, or decline those requests. What changed Buyers can now request edits to the unfulfilled line items on an o
+  matched:
+  - removal
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: ea25f6f295c81373
+  platform: Shopify developers
+  category: rescue
+  title: More resilient token exchanges when migrating tokens without a user session
+  link: https://shopify.dev/changelog/more-resilient-token-exchanges-when-migrating-tokens-without-a-user-session
+  date: Tue, 29 Sep 2026 16:00:00 +0000
+  summary: More resilient token exchanges when migrating to expiring offline access tokens When you migrate an app from non-expiring offline tokens
+    to expiring offline access tokens without a user session, you can now recover a lost migration response by retrying the exchange with the
+    original non-expiring token for up to seven days. This reduces how often you need a merchant to reopen the app to restore acc
+  matched:
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: ec07a8e38ef3c0fb
+  platform: Shopify developers
+  category: rescue
+  title: Move existing subscriptions to Shopify App Pricing
+  link: https://shopify.dev/changelog/move-existing-subscriptions-to-shopify-app-pricing
+  date: Tue, 29 Sep 2026 13:00:00 +0000
+  summary: Apps that bill with the Billing API can now move their existing subscriptions to Shopify App Pricing by using the migration tool in
+    the Partner Dashboard or new commands in Shopify CLI. Subscriptions move at the start of their next billing cycle, and merchants don’t need
+    to re-approve charges. What changed You can now migrate existing Billing API subscriptions to Shopify App Pricing instead of cre
+  matched:
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: f4e209f80e389637
+  platform: Shopify developers
+  category: rescue
+  title: Removing marketCurrencySettingsUpdate mutation
+  link: https://shopify.dev/changelog/removing-marketcurrencysettingsupdate-mutation
+  date: Tue, 22 Sep 2026 16:00:00 +0000
+  summary: As of GraphQL Admin API version 2027-01 , the marketCurrencySettingsUpdate mutation is removed, along with the MarketCurrencySettingsUpdatePayload
+    , MarketCurrencySettingsUserError , and MarketCurrencySettingsUserErrorCode types. The mutation already returns an error for every request,
+    so this removes an endpoint that can no longer be used. What's changed In API version 2027-01 , the Admin GraphQL
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: d7ad435de9f68adf
+  platform: Shopify developers
+  category: rescue
+  title: New translatable boolean field for Metafield GraphQL Object
+  link: https://shopify.dev/changelog/is-translatable-metafield-field
+  date: Mon, 21 Sep 2026 16:00:00 +0000
+  summary: API version 2026-10 adds a non-null translatable field to the Metafield object in the GraphQL Admin API. Apps that fetch translatable
+    metafields and migrate to 2026-10 can now see whether a metafield’s value is translatable directly on the metafield itself. If your app doesn’t
+    query for translatable metafields by shop, you don’t need to change anything. What changed The Metafield object in the Gra
+  matched:
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: c66c5c6c9664ac82
+  platform: Shopify developers
+  category: rescue
+  title: The `automaticDiscounts` query is removed in API version 2027-01
+  link: https://shopify.dev/changelog/automaticdiscounts-query-is-removed-in-api-version-2027-01
+  date: Fri, 18 Sep 2026 16:00:00 +0000
+  summary: 'The deprecated automaticDiscounts query is removed from the GraphQL Admin API in version 2027-01 . If your app reads a shop’s automatic
+    discounts through automaticDiscounts , you need to move to the discountNodes query with a method:automatic filter before you upgrade to 2027-01
+    . Apps on 2026-10 and earlier keep working unchanged while those versions are supported. What changed As of API version '
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: effd7fc0656223f8
+  platform: Shopify developers
+  category: rescue
+  title: Removed session.currentSession.staffMemberId from POS UI Extensions (2026-10)
+  link: https://shopify.dev/changelog/removed-session-currentsession-staffmemberid-from-pos-ui-extensions-2026-10
+  date: Thu, 17 Sep 2026 16:00:00 +0000
+  summary: As of API version 2026-10, the static session.currentSession.staffMemberId field has been removed from the POS UI Extensions Session
+    API. It was deprecated in 2026-07 in favour of session.staffMember, a reactive signal that updates when a different staff member pins into
+    POS. Before targeting API version 2026-10, replace reads of session.currentSession.staffMemberId with session.staffMember.value?
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 2b98a29f41a480c6
+  platform: Shopify developers
+  category: rescue
+  title: Customer Address APIs now support countryCode
+  link: https://shopify.dev/changelog/customer-address-apis-now-support-countrycode
+  date: Tue, 08 Sep 2026 16:00:00 +0000
+  summary: Starting with Customer Account API version 2026-10, customer address inputs and objects support countryCode . The existing territoryCode
+    field is deprecated but remains fully supported, so current integrations continue working without interruption. Developers should migrate
+    to countryCode when adopting API version 2026-10. What changed The CustomerAddressInput input object and CustomerAddress obje
+  matched:
+  - deprecat
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 156db206bd7908dd
+  platform: Shopify developers
+  category: rescue
+  title: The Polaris CDN is adopting semantic versioning
+  link: https://shopify.dev/changelog/the-polaris-cdn-is-adopting-semantic-versioning
+  date: Mon, 31 Aug 2026 16:15:00 +0000
+  summary: 'Polaris Web Components loaded from the Shopify CDN are moving to semantic versioning. Most apps will continue receiving compatible
+    improvements automatically, while developers can choose when to adopt breaking changes. Existing apps don’t need to take immediate action.
+    What changed Polaris CDN releases now follow familiar semantic versioning rules: Major releases may contain breaking API or behavi'
+  matched:
+  - breaking change
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 98769d8c3eb697dd
+  platform: Shopify developers
+  category: rescue
+  title: More resilient refreshes for expiring offline access tokens
+  link: https://shopify.dev/changelog/more-resilient-refreshes-for-expiring-offline-access-tokens
+  date: Fri, 28 Aug 2026 14:00:00 +0000
+  summary: Expiring offline access token refreshes now retain the previously used refresh token until an app begins using its replacement. This
+    rollout helps apps recover when a refresh response is lost or isn’t persisted. No migration is required, but apps should continue to store
+    every refreshed token pair atomically. What changed Previously, after an app used a refresh token, it could retry that token for
+  matched:
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: dd308595c5dd1d6f
+  platform: Shopify developers
+  category: rescue
+  title: Password Protected Shop Dev flows on Shopify Theme CLI v3.83.x and older to be deprecated
+  link: https://shopify.dev/changelog/password-protected-shop-dev-flows-on-shopify-theme-cli-v3-83-x-and-older-to-be-deprecated
+  date: Thu, 27 Aug 2026 16:00:00 +0000
+  summary: Starting September 23, 2026, Theme commands on Shopify CLI for password protected storefronts will require version 3.84.0 or later
+    . Versions 3.83.x and earlier will no longer be supported for theme development workflows on password protected storefronts. If you use Theme
+    commands on Shopify CLI to develop or preview themes, upgrade to the latest version before September 23, 2026. Alternatively, y
+  matched:
+  - deprecat
+  - no longer be supported
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 82eb2522d5adc76a
+  platform: Shopify developers
+  category: rescue
+  title: Script tags are deprecated and will stop running on March 1, 2027
+  link: https://shopify.dev/changelog/online-store-script-tags-deprecation
+  date: Mon, 24 Aug 2026 16:00:00 +0000
+  summary: Starting October 1, 2026, the scriptTagCreate and scriptTagUpdate mutations will return an user error, and the ScriptTag REST Admin
+    API resource will reject POST and PUT . The deprecation applies to all API versions, including older ones, so pinning won't defer it. On March
+    1, 2027, Shopify will stop injecting script tags into storefronts. Storefronts are the last place script tags still run, sinc
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 2eaac520fc7dcf4e
+  platform: Shopify developers
+  category: rescue
+  title: Draft order and transfer/shipment inventory is moving from reserved to committed
+  link: https://shopify.dev/changelog/draft-order-and-transfer-shipment-inventory-is-moving-from-reserved-to-committed
+  date: Wed, 05 Aug 2026 16:00:00 +0000
+  summary: We're consolidating how in-progress inventory holds are represented. Inventory that was previously tracked under the reserved quantity
+    state for draft orders, transfers, and shipments is being moved to the committed quantity state. This change aligns these holds with how order
+    inventory is already represented, so that committed reflects all inventory that is spoken for but not yet fulfilled. What'
+  matched:
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: bb6ac96999e27038
+  platform: Shopify developers
+  category: rescue
+  title: POS UI extensions can now print directly to hardware receipt printers
+  link: https://shopify.dev/changelog/pos-ui-extensions-can-now-print-directly-to-hardware-receipt-printers
+  date: Mon, 27 Jul 2026 16:00:00 +0000
+  summary: POS UI Extensions 2026-07 introduces the Printing API ( shopify.printing ), which enables extensions to discover hardware printers
+    with getPrinters() and send documents directly to a connected receipt printer with print() . The Printing API supersedes shopify.print , which
+    is now deprecated. No immediate action is required; plan to migrate when you adopt 2026-07 . What changed shopify.printing.get
+  matched:
+  - deprecat
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 12ccbe3e12eb66ea
+  platform: Shopify developers
+  category: rescue
+  title: Invalid metafield queries now return errors in the GraphQL Admin API
+  link: https://shopify.dev/changelog/invalid-metafield-queries-now-return-errors-in-the-graphql-admin-api
+  date: Fri, 24 Jul 2026 16:00:00 +0000
+  summary: 'Starting in API version 2026-10, the GraphQL Admin API returns an error when a query filters by a metafield that isn''t set up for
+    filtering, instead of silently returning incorrect results. This is a breaking change. It affects apps that filter resources by metafield
+    on version 2026-10 or later, and you''ll need to update affected queries before you upgrade. What changed In API version 2026-10 and '
+  matched:
+  - breaking change
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 832654f92fdc9f28
+  platform: Shopify developers
+  category: rescue
+  title: Card deposit endpoint now requires mTLS certificate
+  link: https://shopify.dev/changelog/card-deposit-endpoint-now-requires-mtls-certificate
+  date: Thu, 16 Jul 2026 16:00:00 +0000
+  summary: Shopify's card-deposit endpoint now requires a Shopify-issued mTLS client certificate. Apps that store cardholder data with the customerPaymentMethodCreditCardCreate
+    and customerPaymentMethodCreditCardUpdate GraphQL Admin API mutations must first deposit that data at Shopify's /sessions card-deposit endpoint
+    to receive a session identifier. That deposit call must present a Shopify-issued certifica
+  matched:
+  - must update
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: f7b6b49abafbd627
+  platform: Shopify developers
+  category: rescue
+  title: Prepare your app for migration to Shopify App Pricing
+  link: https://shopify.dev/changelog/prepare-your-app-for-migration-to-shopify-app-pricing
+  date: Tue, 07 Jul 2026 16:00:00 +0000
+  summary: Developers using the Billing API can now begin preparing their apps to move to Shopify App Pricing. The first part of our migration
+    tool lets you generate, review, edit, and test Shopify App Pricing plans before moving any existing merchant subscriptions. This gives you
+    time to confirm that your pricing configuration is ready while your app continues using its current billing setup. Shopify App Pr
+  matched:
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 975761d4239240dd
+  platform: Shopify developers
+  category: rescue
+  title: 'Shopify Flow: Changes to Action extensions result in fewer breaking changes'
+  link: https://shopify.dev/changelog/shopify-flow-changes-to-action-extensions-result-in-fewer-breaking-changes
+  date: Tue, 07 Jul 2026 16:00:00 +0000
+  summary: 'Your server-side code now has more control over how breaking changes to an action’s configuration fields are handled. Instead of failing
+    validation when there’s a field mismatch, workflows that use older versions of an action will continue to execute, and Shopify will still
+    send the request to the configured endpoint URL. Your server can then decide how to handle schema differences: for example, i'
+  matched:
+  - breaking change
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 4e375d942e08ee80
+  platform: Shopify developers
+  category: rescue
+  title: 'Updated App Store Requirements: 1.3 Always Use Honest and Transparent Review Practices'
+  link: https://shopify.dev/changelog/updated-app-store-requirements-13-always-use-honest-and-transparent-review-practices
+  date: Mon, 06 Jul 2026 16:30:00 +0000
+  summary: 'All apps published to Shopify’s App Store are subject to policy 1.3 “Always use honest and transparent review practices”. What’s changing:
+    The Shopify App Store requirements policy 1.3 further clarifies our enforcement on the existing Partner Program Agreement Section C.2.1 about
+    reviews in Shopify’s App Store. Incentivizing reviews: While incentivizing reviews has always been against policy, we’r'
+  matched:
+  - delist
+  - removal
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 4f13c077ce55ccf9
+  platform: Shopify developers
+  category: rescue
+  title: Customer Account API Customer.lastIncompleteCheckout and Checkout types removed in 2026-10
+  link: https://shopify.dev/changelog/customer-account-api-last-incomplete-checkout-and-checkout-types-removed
+  date: Mon, 06 Jul 2026 16:00:00 +0000
+  summary: 'As of Customer Account API version 2026-10, the deprecated Customer.lastIncompleteCheckout field is removed. This also removes the
+    now-unreachable Customer Account API Checkout type subtree, including: Checkout Checkout.appliedGiftCards AppliedGiftCard AvailableShippingRates
+    CheckoutLineItem CheckoutLineItemConnection CheckoutLineItemEdge ShippingRate The Customer.lastIncompleteCheckout field was '
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 2576903c667a5e1a
+  platform: Shopify developers
+  category: rescue
+  title: Markets APIs now support MarketRegionSubdivision
+  link: https://shopify.dev/changelog/markets-apis-now-support-marketregionsubdivision
+  date: Fri, 03 Jul 2026 16:00:00 +0000
+  summary: Sub-region Markets are available in the Admin GraphQL API 2026-07 Apps using Admin GraphQL 2026-07 can encounter Markets configured
+    with country-subdivision regions, such as states and provinces as merchants upgrade to market-driven shipping. Apps can get more informtion
+    about market-drive shipping feature preview shipping upgrade guide Use MarketRegionSubdivision as the stable country-subdivision
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: b51358d277ffc328
+  platform: Shopify developers
+  category: rescue
+  title: Deprecating the useBuyerJourneyIntercept API on checkout UI extensions
+  link: https://shopify.dev/changelog/deprecating-the-usebuyerjourneyintercept-api-on-checkout-ui-extensions
+  date: Thu, 02 Jul 2026 16:00:00 +0000
+  summary: 'Starting in version 2026-07 , the useBuyerJourneyIntercept hook on checkout UI extensions, and the block_progress capability it depends
+    on, are deprecated. Existing extensions will continue to work on current and prior API versions, but this API will be removed in a future
+    version , so you should plan to migrate. The following are deprecated: useBuyerJourneyIntercept (Preact hook) in checkout UI e'
+  matched:
+  - deprecat
+  - migrat
+  - will be removed
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 1479d4c555685751
+  platform: Shopify developers
+  category: rescue
+  title: Deprecation of cumulative marketing engagements
+  link: https://shopify.dev/changelog/deprecation-of-cumulative-marketing-engagements
+  date: Wed, 01 Jul 2026 16:00:00 +0000
+  summary: The isCumulative argument to the marketingEngagementCreate mutation is being deprecated, defaulting to false . Please update your integration
+    to send non-cumulative engagements, as needed. Existing activities that have been sending cumulative metrics can migrate to non-cumulative
+    at any time.
+  matched:
+  - deprecat
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 86b36a7519cb0c5c
+  platform: Shopify developers
+  category: rescue
+  title: '`discountedUnitPrice` on `DraftOrderLineItem` Customer Account API deprecation'
+  link: https://shopify.dev/changelog/discountedunitprice-on-draftorderlineitem-customer-account-api-deprecation
+  date: Wed, 01 Jul 2026 16:00:00 +0000
+  summary: The discountedUnitPrice field on the DraftOrderLineItem object in the Customer Account API is now deprecated. Use approximateDiscountedUnitPrice
+    instead. This new field calculates the discounted total divided by the quantity, resulting in an approximate per-unit price reduction. Update
+    your queries to use approximateDiscountedUnitPrice .
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 1d4857652803d6d4
+  platform: Shopify developers
+  category: rescue
+  title: Merchant-owned delivery profile APIs are deprecated for market-driven shipping
+  link: https://shopify.dev/changelog/merchant-owned-delivery-profile-apis-are-deprecated-for-market-driven-shipping
+  date: Wed, 01 Jul 2026 13:00:00 +0000
+  summary: What's changing We’re moving merchant-owned shipping configuration from legacy delivery profiles to Markets as part of market-driven
+    shipping, a new model where shipping is configured per Market. When a shop uses market-driven shipping, the legacy delivery profile fields
+    and mutations in the Admin GraphQL API no longer represent the shop’s live merchant-owned shipping configuration. Reads may retu
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 5b0561bbf45215fc
+  platform: Shopify developers
+  category: rescue
+  title: Carrier services will no longer be automatically added to the default shipping profile
+  link: https://shopify.dev/changelog/carrier-services-will-no-longer-be-automatically-added-to-the-default-shipping-profile
+  date: Fri, 26 Jun 2026 16:00:00 +0000
+  summary: 'Starting with GraphQL Admin API version 2026-10, creating a carrier service no longer automatically adds it to the shop’s General
+    shipping profile. This breaking change affects carrier services created using: GraphQL Admin API: carrierServiceCreate REST Admin API: POST
+    /admin/api/{version}/carrier_services.json Previously, active API carrier services created through these APIs were automatically a'
+  matched:
+  - breaking change
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: e413de88f99d8a22
+  platform: Shopify developers
+  category: rescue
+  title: Storefront MCP cart tools are being deprecated in favour of UCP Cart MCP
+  link: https://shopify.dev/changelog/storefront-mcp-cart-tools-are-being-deprecated-in-favour-of-ucp-cart-mcp
+  date: Wed, 24 Jun 2026 16:00:00 +0000
+  summary: 'What''s changing The cart tools on the Storefront MCP server are being deprecated in favour of the UCP-conforming Cart MCP tools:
+    get_cart and update_cart on https://{shop}.myshopify.com/api/mcp are deprecated. Cart MCP implements the UCP cart capability ( dev.ucp.shopping.cart
+    , version 2026-04-08 ) and exposes the following tools at the https://{shop-domain}/api/ucp/mcp endpoint: create_cart : Cr'
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 10c91135793d36f8
+  platform: Shopify developers
+  category: rescue
+  title: '`DraftOrderDiscountNotAppliedWarning.priceRule` removed in GraphQL Admin API 2026-10'
+  link: https://shopify.dev/changelog/remove-pricerule-from-draft-order-discount-warning
+  date: Tue, 23 Jun 2026 18:00:00 +0000
+  summary: Starting with GraphQL Admin API version 2026-10 , the deprecated priceRule field on the DraftOrderDiscountNotAppliedWarning object
+    is removed. This is a breaking change for apps that query priceRule on DraftOrderDiscountNotAppliedWarning , which is returned in draft order
+    discount warnings from mutations such as draftOrderCalculate , draftOrderCreate , and draftOrderUpdate . If your app selects pr
+  matched:
+  - breaking change
+  - deprecat
+  - must update
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: a51e8cf9004ca95d
+  platform: Shopify developers
+  category: rescue
+  title: Removal of ITEM_NOT_STOCKED_AT_LOCATION error
+  link: https://shopify.dev/changelog/removal-of-itemnotstockedatlocation-error
+  date: Fri, 19 Jun 2026 16:00:00 +0000
+  summary: The ITEM_NOT_STOCKED_AT_LOCATION error will be removed from InventoryAdjustQuantities , InventoryMoveQuantities , InventorySetOnHandQuantities
+    , and InventorySetQuantitiesUserErrorCode as of API version 2026-10. Following the changes described here , inventory quantities can now be
+    adjusted at any location. As a result, the condition that previously triggered ITEM_NOT_STOCKED_AT_LOCATION can no lo
+  matched:
+  - removal
+  - will be removed
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: f8bb34700cc5d46b
+  platform: Shopify developers
+  category: rescue
+  title: Shopify AI Toolkit for upgrading extensions to Polaris web components
+  link: https://shopify.dev/changelog/shopify-ai-toolkit-for-upgrading-extensions-to-polaris-web-components
+  date: Thu, 11 Jun 2026 18:00:00 +0000
+  summary: The Shopify AI Toolkit now supports upgrading checkout and customer account UI extensions to new API versions, including the migration
+    to Polaris web components. Use the AI Toolkit with your preferred AI coding agent to skip repetitive manual work and speed up the heavy lifting.
+    Your agent will leverage the Shopify AI Toolkit, paired with our enhanced developer documentation, to go through the req
+  matched:
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 03341fb7ac5f2b3e
+  platform: Shopify developers
+  category: rescue
+  title: Local currency support gift cards now available in the GraphQL Admin API
+  link: https://shopify.dev/changelog/gift-card-local-currency-support
+  date: Fri, 05 Jun 2026 16:00:00 +0000
+  summary: 'Starting in API version 2026-07 , the GraphQL Admin API supports local currency gift cards. You can create gift card products that
+    are issued in a specific currency, and control whether buyers can redeem those gift cards across currencies. If your app creates gift cards
+    directly, migrate from the deprecated initialValue field to initialAmount . What changed Use the new giftCardProductSet mutation '
+  matched:
+  - deprecat
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: f4d0bd618a8263f4
+  platform: Shopify developers
+  category: rescue
+  title: 'Shopify CLI 4.0: SemVer, auto-updates, removing deprecated flags and commands'
+  link: https://shopify.dev/changelog/shopify-cli-40-semver-auto-updates-removing-deprecated-flags-and-commands
+  date: Thu, 21 May 2026 21:00:00 +0000
+  summary: 'The release of Shopify CLI 4.0 today brings clarity to CLI versioning, the introduction of automatic updates, and the announced removal
+    of the deprecated --force flag from shopify app deploy . Semantic Versioning Shopify CLI is now following semantic versioning practices. Releases
+    with new features will be minor versions, and bug fixes will be patch versions. When required, major version releases '
+  matched:
+  - breaking change
+  - deprecat
+  - removal
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 7c3aebd9752a01e3
+  platform: Shopify developers
+  category: rescue
+  title: Removing deprecated PRIVATE and PUBLIC_READ enums on metaobject definitions
+  link: https://shopify.dev/changelog/removing-deprecated-private-and-publicread-enums-on-metaobject-definitions
+  date: Wed, 20 May 2026 16:00:00 +0000
+  summary: We are updating the MetaobjectAdminAccess enum by deprecating the PRIVATE and PUBLIC_READ values. These values are now obsolete and
+    are never returned by the API. This change removes ambiguity, as the deprecated access values do not accurately reflect the actual access
+    behaviors. There are no required changes, but updating your code will help maintain clarity and prevent potential access issues.
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 6211ce2297d2facb
+  platform: Shopify developers
+  category: rescue
+  title: Checkout And Accounts Configuration API for unified branding across checkout, customer accounts, and sign-in
+  link: https://shopify.dev/changelog/checkout-and-accounts-configuration-api-for-unified-branding-across-checkout-customer-accounts-and-sign-in
+  date: Wed, 13 May 2026 15:00:00 +0000
+  summary: As of API version 2026-04, the new Checkout And Accounts Configuration API is now available to unlock consistent branding customizations
+    across checkout, customer accounts, and sign-in surfaces. This API is exclusively available to Shopify Plus merchants. This new API replaces
+    the Checkout Profile API and Checkout Branding API (both are now deprecated). All capabilities to customize settings and b
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 9f7d98e9c274b8bf
+  platform: Shopify developers
+  category: rescue
+  title: Polaris web components migration guides now available for Checkout and Customer Account UI extensions
+  link: https://shopify.dev/changelog/polaris-web-components-migration-guides-now-available-for-checkout-and-customer-account-ui-extensions
+  date: Wed, 13 May 2026 13:30:00 +0000
+  summary: 'We’ve published new migration guides to help you upgrade Checkout and Customer Account UI extensions to the latest API version and
+    Polaris web components. The new guides include: Guidance for moving from React or JavaScript extension APIs to Preact, Polaris web components,
+    and the global shopify object. More than 60 component-specific migration pages, covering components such as Button , Checkbox '
+  matched:
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 09ff85b0b90d2b2e
+  platform: Shopify developers
+  category: rescue
+  title: Publish and unpublish product variants independently from product
+  link: https://shopify.dev/changelog/publish-and-unpublish-product-variants-independently-from-product
+  date: Thu, 07 May 2026 17:00:00 +0000
+  summary: 'ProductVariant is now a Publishable . Variants can be published or unpublished per publication (channel or catalog) in API version
+    2026-07, giving merchants — and your apps — fine-grained control over where each variant is visible without deleting variants, duplicating
+    products, or hiding them via storefront code. This is a non-breaking, additive change: Product-level publishing is unchanged and s'
+  matched:
+  - unpublish
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 833f705af4f200d0
+  platform: Shopify developers
+  category: rescue
+  title: Multiple product discounts can apply on a single cart line
+  link: https://shopify.dev/changelog/multiple-product-discounts-can-apply-on-a-single-cart-line
+  date: Thu, 30 Apr 2026 11:00:00 +0000
+  summary: In version 2026-04 of the GraphQL Admin API, we're introducing support for applying multiple product discounts on a single cart line.
+    This feature will enable merchants to continue migrating Scripts ahead of the June 30th, 2026 sunset date. To learn more about configuring
+    discount combinations, please refer to the documentation for the GraphQL Admin API .
+  matched:
+  - migrat
+  - sunset
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: e39da5711a4cd911
+  platform: Shopify developers
+  category: rescue
+  title: Deprecation of checkout metafields in checkout and customer account UI extensions
+  link: https://shopify.dev/changelog/deprecation-of-checkout-metafields-in-checkout-and-customer-account-ui-extensions
+  date: Mon, 27 Apr 2026 15:30:00 +0000
+  summary: As of API version 2026-04, the ability to read and write checkout metafields in checkout and customer account UI extensions has been
+    removed. Instead, checkout metafields have been replaced by cart metafields in checkout UI extensions and order metafields in customer account
+    UI extensions. Action Required If you are using checkout metafields in older API versions, it is essential to upgrade to ver
+  matched:
+  - deprecat
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 012f11368b81559c
+  platform: Shopify developers
+  category: rescue
+  title: Storefront Catalog MCP now implements UCP
+  link: https://shopify.dev/changelog/storefront-catalog-mcp-now-implements-ucp
+  date: Wed, 22 Apr 2026 19:30:00 +0000
+  summary: 'What’s changing The following UCP catalog tools in Storefront Catalog are now available: - `search_catalog`: Search a store''s product
+    catalog with filters, pagination, and buyer context - `lookup_catalog`: Batch lookup products or variants by identifier with inputs correlation
+    - `get_product`: Retrieve full product details with interactive variant selection, availability signals, and more Tool cal'
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 0f6ebc13d01c0b9b
+  platform: Shopify developers
+  category: rescue
+  title: DraftOrderLineItem.grams field removed in 2026-07
+  link: https://shopify.dev/changelog/draftorderlineitemgrams-field-removed-in-2026-07
+  date: Mon, 13 Apr 2026 14:00:00 +0000
+  summary: What's changing We are removing the grams field from the DraftOrderLineItem object in the Admin GraphQL API, starting with version
+    2026-07. This field was deprecated over 8 years ago. After the 2026-04 API version becomes unsupported, any queries referencing DraftOrderLineItem.grams
+    will return an error. What you need to do Replace any usage of grams with the weight field on DraftOrderLineItem . T
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 844e7d2db3866605
+  platform: Shopify developers
+  category: rescue
+  title: New discount fields in the Storefront API's cart types
+  link: https://shopify.dev/changelog/new-discount-fields-in-the-storefront-cart-graphql-api
+  date: Fri, 10 Apr 2026 19:00:00 +0000
+  summary: 'As of API version 2026-07, several changes have been introduced to the discount fields and amounts in the Storefront API . What''s
+    changed Deprecated Fields : The cart.discountAllocations field is deprecated. Use cart.lines[].discountAllocations(lineLevelOnly: false) and
+    cart.deliveryGroups[].discountAllocations instead. The cartDiscountAllocation.discountApplication field is deprecated. Use source'
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: deec620092f3f182
+  platform: Shopify developers
+  category: rescue
+  title: Hydrogen April 2026 release
+  link: https://shopify.dev/changelog/hydrogen-april-2026-release
+  date: Thu, 09 Apr 2026 16:00:00 +0000
+  summary: 'The Hydrogen April 2026 release (v2026.4.0) is out. This release updates the Storefront API and Customer Account API to 2026-04 and
+    includes breaking changes to consent handling and the API proxy. Updated Storefront API and Customer Account API to 2026-04 ( #3651 ) Breaking:
+    The Storefront API proxy is now always enabled. The proxyStandardRoutes option has been removed from createRequestHandler . '
+  matched:
+  - breaking change
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 9c8b3c482eb7cfc0
+  platform: Shopify developers
+  category: rescue
+  title: Shopify Scripts will be deprecated on June 30, 2026
+  link: https://shopify.dev/changelog/shopify-scripts-will-be-deprecated-on-june-30-2026
+  date: Thu, 09 Apr 2026 16:00:00 +0000
+  summary: We are enhancing Shopify Functions with new capabilities for discounts, shipping, and payments. These improvements aim to replace the
+    functionalities you previously achieved using Shopify Scripts, allowing you to build custom logic tailored to your unique business needs.
+    To assist with your migration planning, we recommend using the Shopify Scripts customizations report . This tool will help you i
+  matched:
+  - deprecat
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 668f981f39671b45
+  platform: Shopify developers
+  category: rescue
+  title: Create subscriptions contracts without payment methods
+  link: https://shopify.dev/changelog/create-subscriptions-contracts-without-payment-methods
+  date: Wed, 01 Apr 2026 04:00:00 +0000
+  summary: In the API 2026-04 release candidate version, the paymentMethodId field is no longer required when creating a subscription contract
+    using the subscriptionContractAtomicCreate and subscriptionContractCreate mutations. This allows you to migrate subscription contracts even
+    if they have missing or expired payment methods. For implementation instructions, see our docs on how to build a subscription co
+  matched:
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 3bea7d9f303f5e1d
+  platform: Shopify developers
+  category: rescue
+  title: Role-based access control and org management for partners
+  link: https://shopify.dev/changelog/role-based-access-control-and-org-management-for-partners
+  date: Mon, 30 Mar 2026 16:00:00 +0000
+  summary: 'We have revamped the way partner organizations manage users and stores. Role-based Access Control: Assign roles to users instead of
+    configuring permissions individually. We offer seven system roles that cover organization-wide administration, store access, app development,
+    and merchant-granted collaborator permissions. You can also create custom roles for any needs not covered by the system roles.'
+  matched:
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 26ead12713907d81
+  platform: Shopify developers
+  category: rescue
+  title: Removing `visible_to_storefront_api` field on metaobject field definitions
+  link: https://shopify.dev/changelog/removing-storefront-visibility-field-on-metaobject-field-definitions
+  date: Mon, 30 Mar 2026 16:00:00 +0000
+  summary: 'What''s changing The visibleToStorefrontApi field/input field is deprecated and removed from the unstable version of the GraphQL Admin
+    API for the following types: MetaobjectFieldDefinition MetaobjectFieldDefinitionCreateInput MetaobjectFieldDefinitionUpdateInput StandardMetaobjectDefinitionFieldTemplate
+    Who''s affected Anyone using visibleToStorefrontApi field or input field on a Metaobject field d'
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: b0c0c6591e5dd284
+  platform: Shopify developers
+  category: rescue
+  title: The Shopify CLI app release `--force` flag is deprecated and will be removed
+  link: https://shopify.dev/changelog/the-shopify-cli-app-release-force-flag-is-deprecated-and-will-be-removed
+  date: Wed, 25 Mar 2026 14:00:00 +0000
+  summary: We are deprecating the --force flag on the shopify app deploy and shopify app release commands. The flag will be removed in a Shopify
+    CLI release in May 2026. Why we're making this change The --force flag skips all confirmation prompts, including for extension deletions that
+    can permanently remove data on installed shops. It doesn't distinguish between low-risk operations (adding or updating exten
+  matched:
+  - deprecat
+  - will be removed
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 6246195385bfcd7b
+  platform: Shopify developers
+  category: rescue
+  title: Removal of pre_tax_price from the Order REST Admin API
+  link: https://shopify.dev/changelog/removal-of-pretaxprice-from-the-order-rest-admin-api
+  date: Mon, 23 Mar 2026 16:00:00 +0000
+  summary: The pre_tax_price and pre_tax_price_set fields on order line items in the REST Admin API are being removed. These fields were previously
+    available to stores with the Avalara AvaTax 1.0 integration enabled, which was deprecated in April 2025. What you should do Use the GraphQL
+    Admin API to access order line item pricing data.
+  matched:
+  - deprecat
+  - removal
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: aeec6a390f12e675
+  platform: Shopify developers
+  category: rescue
+  title: ShopifyQL returns fields deprecated and replaced with sales reversals fields
+  link: https://shopify.dev/changelog/shopifyql-returns-fields-deprecated-and-replaced-with-sales-reversals-fields
+  date: Sat, 14 Mar 2026 00:30:00 +0000
+  summary: In GraphQL Admin API version 2026-04 , several Returns fields in analytics, which can be queried through ShopifyQL , have been deprecated
+    and replaced with renamed versions (e.g., sales_reversals , reversed_quantity ) to better reflect that they capture all order adjustments,
+    including refunds, returns, order edits, and cancellations. The definitions remain unchanged. Deprecation timeline Deprecat
+  matched:
+  - deprecat
+  - will be removed
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 68fdfdf9eee004bb
+  platform: Shopify developers
+  category: rescue
+  title: '`inventorySetScheduledChanges` mutation is being removed with no replacement'
+  link: https://shopify.dev/changelog/inventorysetscheduledchanges-mutation-is-being-removed-with-no-replacement
+  date: Mon, 09 Mar 2026 16:00:00 +0000
+  summary: 'The inventorySetScheduledChanges mutation will be removed from the GraphQL Admin API in version 2026-07 . This mutation has no replacement,
+    so any apps currently using it should stop relying on it to avoid disruptions. This change is part of our ongoing efforts to streamline and
+    modernize the inventory management APIs, focusing on more robust and consistent methods for handling inventory updates. '
+  matched:
+  - will be removed
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: b734201385ba8662
+  platform: Shopify developers
+  category: rescue
+  title: Bare query strings no longer bust the cache for assets
+  link: https://shopify.dev/changelog/bare-query-strings-no-longer-bust-the-cache-for-assets
+  date: Mon, 02 Mar 2026 14:15:00 +0000
+  summary: Action required We're enhancing Shopify's asset caching to improve load times. As part of this update, we are modifying the URL query
+    parameters recognized for cache busting. Effective March 24, 2026, bare query strings (a ? followed by a value with no key) will not refresh
+    cached assets. Previously, these strings appeared to refresh assets because altering the URL could bypass the cache; this inc
+  matched:
+  - will be discontinued
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: c2141f9329f1617d
+  platform: Shopify developers
+  category: rescue
+  title: Legacy customer accounts are now deprecated
+  link: https://shopify.dev/changelog/legacy-customer-accounts-are-deprecated
+  date: Thu, 26 Feb 2026 15:15:00 +0000
+  summary: Legacy customer accounts are no longer available to new stores and existing stores not using it. Shopify will stop providing feature
+    updates and technical support for this older version. A final sunset date for legacy customer accounts will be announced later in 2026. We
+    strongly recommend that merchants upgrade their customer accounts ahead of the deadline. If you build themes Theme developers sh
+  matched:
+  - deprecat
+  - no longer available
+  - sunset
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: e804db0a16a826b6
+  platform: Shopify developers
+  category: rescue
+  title: New APIs to read and write shipping options in delivery profile
+  link: https://shopify.dev/changelog/new-apis-to-read-and-write-shipping-options-in-delivery-profile
+  date: Tue, 24 Feb 2026 15:35:00 +0000
+  summary: 'As part of the enhanced UI for creating shipping options, a shipping option can now include multiple tiered rates grouped together.
+    If your app integrates with delivery profiles and uses DeliveryMethodDefinition and DeliveryMethodDefinitionInput to manage shipping options,
+    then evaluate if you need to transition to the new APIs in the unstable version: If your app reads merchant-managed DeliveryPr'
+  matched:
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: e75e36724af5e770
+  platform: Shopify developers
+  category: rescue
+  title: 'Subscriptions APIs: Introduce SubscriptionBillingAttemptState'
+  link: https://shopify.dev/changelog/subscriptions-apis-introduce-subscriptionbillingattemptstate
+  date: Mon, 23 Feb 2026 17:00:00 +0000
+  summary: As of April 2026, you now have access to the SubscriptionBillingAttemptState field in the GraphQL Admin API. This new field replaces
+    several loosely-typed nullable fields with a discriminated union pattern, enhancing the API's ergonomics and self-documentation. | Deprecated
+    Field | New Equivalent | Notes | |
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: f49adce3abe168c3
+  platform: Shopify developers
+  category: rescue
+  title: Enhanced Discount Function configuration with Admin UI extensions
+  link: https://shopify.dev/changelog/enhanced-discount-function-configuration-with-admin-ui-extensions
+  date: Wed, 28 Jan 2026 17:00:00 +0000
+  summary: Admin UI extensions for Discount Functions can now interact with the selected discount method and manage discount classes, letting
+    you customize the discount configuration experience directly within the Shopify admin. This is a non-breaking change that adds new functionality
+    to existing discount UI extensions. What's new We've added a new discounts object to the Discount Function Settings API on t
+  matched:
+  - breaking change
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 9c6597d8a0de3931
+  platform: Shopify developers
+  category: rescue
+  title: Events data now limited to one year retention
+  link: https://shopify.dev/changelog/events-data-now-limited-to-one-year-retention
+  date: Tue, 27 Jan 2026 17:00:00 +0000
+  summary: Access to events data older than one year is no longer available via the Admin GraphQL Event interface or the Admin REST events resource
+    . This update is part of our ongoing efforts to optimize data management and improve system performance. Please review and update any dependencies
+    on these events. If you have any questions or need further assistance, feel free to reach out on the Shopify Develop
+  matched:
+  - no longer available
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: efcdc55edb03bfa7
+  platform: Shopify developers
+  category: rescue
+  title: Migrate metafields with `shopify app import-custom-data-definitions`
+  link: https://shopify.dev/changelog/migrate-metafields-with-shopify-app-import-custom-data-definitions
+  date: Thu, 22 Jan 2026 14:00:00 +0000
+  summary: 'shopify app import-custom-data-definitions is now available in Shopify CLI version 3.89. This command helps you migrate existing metafield
+    and metaobject definitions for your app to declarative TOML management . All app-owned definitions configured on your dev store are automatically
+    converted to their TOML equivalent. These definitions include those with a namespace like $app or metaobjects with '
+  matched:
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 71361ae33d265997
+  platform: Shopify developers
+  category: rescue
+  title: Deprecating shopify_y and shopify_s cookies for Hydrogen
+  link: https://shopify.dev/changelog/tracking-cookie-deprecation-hydrogen
+  date: Sat, 17 Jan 2026 17:00:00 +0000
+  summary: 'Shopify will stop setting the shopify_y and shopify_s cookies in 2026. If you use these cookies, your storefront will continue to
+    work normally. However, if you don’t upgrade, visitor and session attribution won''t be reliable in in Shopify Analytics. For Hydrogen storefronts,
+    upgrade by April 30, 2026. What you need to do: If you’re using Hydrogen (React Router) deployed to Oxygen: Run the Hydroge'
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 756d4f0c907e7bdb
+  platform: Shopify developers
+  category: rescue
+  title: Deprecated `deliveryShippingOriginAssign` mutation
+  link: https://shopify.dev/changelog/deprecate-deliveryshippingoriginassign-mutation
+  date: Thu, 08 Jan 2026 17:00:00 +0000
+  summary: 'Support for legacy mode profiles in shipping has been discontinued, as this feature has been inactive for some time. Consequently,
+    the GraphQL Admin API is being updated to align with this change. The following mutation is now marked as deprecated: deliveryShippingOriginAssign
+    Developers are advised to cease using this mutation, as it will be removed in a future API version. To ensure compatibilit'
+  matched:
+  - deprecat
+  - discontinu
+  - will be removed
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 29cfdb5f227645f5
+  platform: Shopify developers
+  category: rescue
+  title: Deprecation of `Shop.billingAddress` in favor of `Shop.shopAddress`
+  link: https://shopify.dev/changelog/deprecation-of-shop-billingaddress-in-favor-of-shop-shopaddress
+  date: Mon, 22 Dec 2025 17:00:00 +0000
+  summary: As of API version 2026-01, the shopAddress field will be introduced to the Shop object in the GraphQL Admin API. This new field replaces
+    the now-deprecated billingAddress field, which will be removed in a future version. shopAddress will have identical structure and values as
+    billingAddress . Billing account address currently corresponds to the shop address. This change makes that relationship cle
+  matched:
+  - deprecat
+  - will be removed
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 53b11fe17ff69b33
+  platform: Shopify developers
+  category: rescue
+  title: Customer marketing URL fields now require write access
+  link: https://shopify.dev/changelog/customer-marketing-url-fields-now-require-write-access
+  date: Thu, 18 Dec 2025 17:00:00 +0000
+  summary: 'Effective immediately : The following customer-related fields now require the write_customers scope and the create_and_edit_customers
+    permission: Customer.emailOpenTrackingUrl (deprecated) Customer.unsubscribeUrl (deprecated) CustomerEmailAddress.openTrackingUrl CustomerEmailAddress.marketingUnsubscribeUrl
+    CustomerPhoneNumber.marketingUnsubscribeUrl Reason for change This update addresses a securi'
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: dc5eefe9d7b10998
+  platform: Shopify developers
+  category: rescue
+  title: Removal of payment method requirement on API created Subscription contracts
+  link: https://shopify.dev/changelog/removal-of-payment-method-requirement-on-api-created-subscription-contracts
+  date: Fri, 12 Dec 2025 17:00:00 +0000
+  summary: We've made it possible create subscription contracts without an attached payment method using the GraphQL Admin API. Contracts created
+    through checkout will continue to require a payment method. With this update, if you’re importing existing contracts with missing or expired
+    payment methods, you can still migrate them to Shopify first and collect or update payment details later—removing a common o
+  matched:
+  - migrat
+  - removal
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 33645eff52faaa1c
+  platform: Shopify developers
+  category: rescue
+  title: Deprecation of `OrderTransaction.authorizationCode` in favor of `OrderTransaction.paymentId`
+  link: https://shopify.dev/changelog/deprecation-of-ordertransaction-authorizationcode-in-favor-of-ordertransactionpaymentid
+  date: Fri, 12 Dec 2025 17:00:00 +0000
+  summary: Starting with the 2026-01 API version, the authorizationCode field on the OrderTransaction object is deprecated. We recommend using
+    the paymentId field instead. The paymentId field provides a consistent, standardized identifier for payment reconciliation across all payment
+    providers on Shopify. Adopting paymentId ensures your integration relies on the most stable and supported field for tracking a
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: fe033d0bfedfcca2
+  platform: Shopify developers
+  category: rescue
+  title: New compare and swap syntax for the `inventorySetQuantities` mutation
+  link: https://shopify.dev/changelog/finalizing-compare-and-swap-redesign-for-inventory-set-quantities
+  date: Fri, 12 Dec 2025 17:00:00 +0000
+  summary: This changelog is relates to concurrency protection features . We're making the changeFromQuantity field introduced in 2026-01 mandatory
+    and removing the compareQuantity and ignoreCompareQuantity fields for the inventorySetQuantities mutation. This is a breaking change. Note
+    that even though the changeFromQuantity field doesn't show up as mandatory at the schema level, calling these mutations with
+  matched:
+  - breaking change
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 25293f2cb1bcdf94
+  platform: Shopify developers
+  category: rescue
+  title: Concurrency protection features for inventory and refund mutations
+  link: https://shopify.dev/changelog/concurrency-protection-features
+  date: Fri, 12 Dec 2025 17:00:00 +0000
+  summary: 'This changelog consolidates all updates related to concurrency protection features for inventory and refund mutations. Compare and
+    swap changes To prevent race conditions in inventory updates, we''re introducing compare and swap protection through the changeFromQuantity
+    field across multiple API versions: 2026-01 : Introducing a changeFromQuantity field for various inventory mutations 2026-01 : Int'
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 094df0913dc9ed36
+  platform: Shopify developers
+  category: rescue
+  title: Making `changeFromQuantity` field required (with explicit opt-out)
+  link: https://shopify.dev/changelog/making-changefromquantity-field-required
+  date: Fri, 12 Dec 2025 17:00:00 +0000
+  summary: 'This changelog relates to concurrency protection features . Starting in 2026-04 , the changeFromQuantity field will be required for
+    the following mutations: inventoryAdjustQuantities : Available on the InventoryChangeInput input type inventoryMoveQuantities : Available
+    on the InventoryMoveQuantityTerminalInput input type inventorySetOnHandQuantities : Available on the InventorySetQuantityInput inp'
+  matched:
+  - breaking change
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: a65511c7171bdd08
+  platform: Shopify developers
+  category: rescue
+  title: Improved compare and swap inventory updates for the `inventorySetQuantities` mutation
+  link: https://shopify.dev/changelog/compare-and-swap-redesign-for-inventory-set-quantities
+  date: Fri, 12 Dec 2025 17:00:00 +0000
+  summary: This changelog relates to concurrency protection features . We've enhanced the compare-and-swap functionality in the inventorySetQuantities
+    mutation to make concurrent inventory updates more intuitive. You can now use the new changeFromQuantity field in InventoryQuantityInput to
+    explicitly choose whether to perform quantity comparison checks. The use of compareQuantity and ignoreCompareQuantity wi
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 4045109d7c004022
+  platform: Shopify developers
+  category: rescue
+  title: Binary testing for Shopify Functions
+  link: https://shopify.dev/changelog/binary-testing-for-shopify-functions
+  date: Wed, 10 Dec 2025 14:30:00 +0000
+  summary: 'We''ve released the @shopify/shopify-function-test-helpers package to simplify writing comprehensive integration tests for Shopify
+    Functions using real production data. All function extension templates now include integration tests powered by this package. Why this matters
+    Test the actual WASM binary : Integration tests validate the compiled code uploaded to Shopify''s infrastructure, helping to cat'
+  matched:
+  - breaking change
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 355a8d7409e1ffaf
+  platform: Shopify developers
+  category: rescue
+  title: InventoryItem.variant field deprecated in favor of InventoryItem.variants connection
+  link: https://shopify.dev/changelog/inventory-item-variant-field-deprecation
+  date: Tue, 02 Dec 2025 17:00:00 +0000
+  summary: The InventoryItem.variant field has been deprecated and will be removed in a future API version. Use the new InventoryItem.variants
+    connection instead. To learn more, see InventoryItem object or inventoryItem query in the GraphQL Admin API reference. Why we're making this
+    change The new variants connection allows for retrieving ProductVariants through a paginated connection, rather than a single v
+  matched:
+  - deprecat
+  - will be removed
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 04759600c0d59f30
+  platform: Shopify developers
+  category: rescue
+  title: Support metafield and metaobject standards in Declarative Custom Data Definitions
+  link: https://shopify.dev/changelog/support-metafield-and-metaobject-standards-in-declarative-custom-data-definitions
+  date: Fri, 31 Oct 2025 16:00:00 +0000
+  summary: 'We now support enabling and referencing standard metafield and metaobject definitions through an app’s TOML file. Key benefits include:
+    Standard metafield and metaobject definitions can be enabled through TOML, and managed through the app dev or app deploy command. Shopify
+    automatically distributes these definitions to multiple shops simultaneously, significantly speeding up migration processes. U'
+  matched:
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: cf645209ec71c93d
+  platform: Shopify developers
+  category: rescue
+  title: Bulk operations group objects default changed to `false`
+  link: https://shopify.dev/changelog/bulk-operations-group-objects-default-changed-to-false
+  date: Wed, 29 Oct 2025 14:00:00 +0000
+  summary: We have optimized the output of bulk operations in the GraphQL Admin API to enhance speed and reliability. What's Changed Bulk Queries
+    ( bulkOperationRunQuery ) The groupObjects argument now defaults to false . Grouping objects can slow down operations and increase failure
+    rates, especially with large datasets. Bulk Mutations ( bulkOperationRunMutation ) The groupObjects argument is now deprecated
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: d6bfb7ea02e9d5cf
+  platform: Shopify developers
+  category: rescue
+  title: The product variant limit is now 2048 for all merchants
+  link: https://shopify.dev/changelog/the-product-variant-limit-is-now-2048-for-all-merchants
+  date: Wed, 15 Oct 2025 13:30:00 +0000
+  summary: It is now possible for all Shopify merchants to create products with up to 2,048 variants in Shopify, exceeding our historical variant
+    limit of 100. Please note that merchants using apps that are not using the in-support GraphQL product APIs may have a downgraded or broken
+    experience when creating or viewing products with more than 100 variants. Learn more about 2048 variants, including informatio
+  matched:
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: c235db31d6c96c15
+  platform: Shopify developers
+  category: rescue
+  title: Fulfillment service callback url is now optional
+  link: https://shopify.dev/changelog/fulfillment-service-callback-url-is-now-optional
+  date: Mon, 13 Oct 2025 15:00:00 +0000
+  summary: As of the Admin API version 2026-01, the callbackUrl argument in the fulfillmentServiceCreate and fulfillmentServiceUpdate mutations
+    is now optional. If your app's fulfillment services do not have a callback URL but have either inventoryManagement or trackingSupport enabled,
+    they will need to submit the information required by these features via the API. For submitting tracking information and han
+  matched:
+  - required by
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: bb98d988cf96a89a
+  platform: Shopify developers
+  category: rescue
+  title: Deprecate delivery legacy modes fields
+  link: https://shopify.dev/changelog/deprecate-delivery-legacy-modes-fields
+  date: Wed, 08 Oct 2025 16:00:00 +0000
+  summary: 'Support for legacy mode profiles in shipping has been discontinued. This feature has been disabled for a while, and the the GraphQL
+    Admin API is being updated to reflect this. The following fields are being marked as deprecated: DeliveryProfile.legacyMode The following
+    fields are effectively deprecated, as they are no longer functional: DeliverySetting.legacyModeBlocked DeliverySetting.legacyModeP'
+  matched:
+  - deprecat
+  - discontinu
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 150f4a7a67016c55
+  platform: Shopify developers
+  category: rescue
+  title: 'New: Support for USDC Credit field in Shopify Payments Payout GraphQL'
+  link: https://shopify.dev/changelog/new-support-for-usdc-credit-field-in-shopify-payments-payout-graphql
+  date: Wed, 01 Oct 2025 16:00:00 +0000
+  summary: As of GraphQL Admin API version 2025-10 , ShopifyPaymentsPayoutSummary now includes a usdcRebateCreditAmount field, which provides
+    a total of all USDC rebate credits issued as part of the payout. For more information about ShopifyPaymentsPayoutSummary , visit the Shopify.dev
+    documentation .
+  matched:
+  - payout
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: c7c1cd38c5e0e09f
+  platform: Shopify developers
+  category: rescue
+  title: Dynamic complexity cost for `productCreate` and `productUpdate` mutations
+  link: https://shopify.dev/changelog/dynamic-complexity-cost-for-productcreate-and-productupdate-mutations
+  date: Wed, 01 Oct 2025 04:00:00 +0000
+  summary: 'The productCreate and productUpdate mutations now use dynamic complexity costing to more accurately reflect the actual computational
+    cost of operations. What''s changing With the release of Dynamic Complexity, the productCreate and productUpdate mutations will now have a
+    base cost of 10-points, and additional points will be calcuated based on the complexity of the input. Base cost : 10 points Per p'
+  matched:
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 04324ed1e615a7d3
+  platform: Shopify developers
+  category: rescue
+  title: Removal of deprecated `Shop.draftOrders` connection in the GraphQL Admin API
+  link: https://shopify.dev/changelog/removal-of-deprecated-shopdraftorders-connection-in-admin-graphql-api
+  date: Fri, 26 Sep 2025 16:00:00 +0000
+  summary: We are removing the Shop.draftOrders connection, which has already been deprecated for some time. This change is part of our ongoing
+    efforts to streamline and improve the API's efficiency and functionality. What You Need to Do To ensure your integrations continue to function
+    smoothly, please update your applications to use the QueryRoot.draftOrders object for retrieving multiple draft orders. If y
+  matched:
+  - deprecat
+  - removal
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 5fee41cf68b0b0ef
+  platform: Shopify developers
+  category: rescue
+  title: Built for Shopify grace period extended for uninstall and app embed requirements
+  link: https://shopify.dev/changelog/built-for-shopify-grace-period-update-for-uninstall-and-app-embed-requirements
+  date: Thu, 25 Sep 2025 15:00:00 +0000
+  summary: 'We have extended the grace period for Built for Shopify (BFS) apps that no longer meet specific automated criteria from immediate
+    to 60 days . This extension applies to the following criteria: Uninstall cleanly using theme app extensions. Are embedded within the Shopify
+    admin. This change provides you with additional time to resolve any issues without immediately losing your BFS badge. During the '
+  matched:
+  - will be removed
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 1ba2f5ec86301bcd
+  platform: Shopify developers
+  category: rescue
+  title: App recommendations in Sidekick now available
+  link: https://shopify.dev/changelog/app-recommendations-in-sidekick-now-available
+  date: Wed, 17 Sep 2025 15:30:00 +0000
+  summary: 'App discovery and recommendations are now part of Sidekick, allowing merchants to find, compare, and install apps in chat. Sidekick
+    uses App Store listing content to render standardized app cards, reducing steps to install. Key features: Up to three relevant app cards for
+    broad queries A single highlighted app card for strongly-matched apps App‑to‑app comparisons highlight key differences and Buil'
+  matched:
+  - retire
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: aa22e7a9c746bfb1
+  platform: Shopify developers
+  category: rescue
+  title: Setting `permitsSkuSharing` argument to `false` when creating a fulfillment service returns an error
+  link: https://shopify.dev/changelog/setting-permitsskusharing-argument-to-false-when-creating-a-fulfillment-service-returns-an-error
+  date: Fri, 05 Sep 2025 04:00:00 +0000
+  summary: 'With the 2025-10 API version, the permitsSkuSharing argument has been updated for both the fulfillmentServiceCreate mutation and the
+    FulfillmentService#create REST endpoint to return an error if a false value is passed in. Non-SKU sharing fulfillment services have been deprecated,
+    and this pushes us in the direction of making all Fulfillment Services Sku sharing enabled. If your app or service is '
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: d6e663e995d856ad
+  platform: Shopify developers
+  category: rescue
+  title: Introducing the new `context` field to specify discount eligibility
+  link: https://shopify.dev/changelog/discount-eligibility-management
+  date: Mon, 18 Aug 2025 20:20:00 +0000
+  summary: As of API version 2025-10, you can use context to specify whether code or automatic discounts are eligible for all customers, specific
+    customers, or customer segments. Specifying customer eligibility is a new feature for automatic discounts. For code discounts, context replaces
+    customerSelection , which is now marked as deprecated and will be removed in a future version. API versions older than 20
+  matched:
+  - deprecat
+  - will be removed
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 9ebc5427bcbaae56
+  platform: Shopify developers
+  category: rescue
+  title: 'Font library updates: automatic replacement for deprecated fonts'
+  link: https://shopify.dev/changelog/font-library-updates-automatic-replacement-for-deprecated-fonts
+  date: Mon, 18 Aug 2025 16:00:00 +0000
+  summary: As part of our ongoing move towards open source fonts, we're implementing a gradual automatic font replacement. All deprecated fonts
+    used in online store themes, checkout, and the Shopify Forms app will be automatically replaced with fonts of a similar style. This automatic
+    replacement will happen gradually throughout August 2025. Merchants using deprecated fonts will see their stores updated with
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: c0fbbafe214b35a0
+  platform: Shopify developers
+  category: rescue
+  title: Deprecation of the checkout_and_accounts_configurations/update webhook
+  link: https://shopify.dev/changelog/deprecation-of-checkoutandaccountsconfigurationsupdate-webhook
+  date: Tue, 12 Aug 2025 20:00:00 +0000
+  summary: 'The checkout_and_accounts_configurations/update webhook, originally introduced in API version 2025-04 to help track updates to checkout
+    and accounts configurations, will be removed on January 1, 2026. Action required: Apps still subscribed to the checkout_and_accounts_configurations/update
+    webhook should unsubscribe before the removal date. For tracking Thank You and Order status page upgrades, we'
+  matched:
+  - deprecat
+  - removal
+  - will be removed
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 3bfe1213eb0f8687
+  platform: Shopify developers
+  category: rescue
+  title: The `cartDeliveryAddressesUpdate` mutation now supports removing all addresses from a cart
+  link: https://shopify.dev/changelog/the-cartdeliveryaddressesupdate-mutation-now-supports-removing-all-addresses-from-a-cart
+  date: Fri, 08 Aug 2025 16:00:00 +0000
+  summary: To clear all delivery addresses associated with a cart, you can now call the cartDeliveryAddressesUpdate mutation and set addresses
+    to an empty array( [] ). Previously, to clear a cart’s addresses, you could call the cartBuyerIdentityUpdate mutation and set buyerIdentity.deliveryAddressPreferences
+    to an empty array. However, deliveryAddressPreferences is deprecated. Action required before API vers
+  matched:
+  - deprecat
+  - required before
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: c42d45ea7fdd17e7
+  platform: Shopify developers
+  category: rescue
+  title: '`webhookSubscriptionCreate` and `webhookSubscriptionUpdate` support all URI types'
+  link: https://shopify.dev/changelog/consolidate-webhook-graphql-surfaces
+  date: Fri, 08 Aug 2025 16:00:00 +0000
+  summary: 'The webhookSubscriptionCreate and webhookSubscriptionUpdate GraphQL mutations now support a unified uri field in the webhookSubscription
+    ( WebhookSubscriptionInput ) argument, which accepts: HTTPS URLs Google Pub/Sub URIs ( pubsub://{project-id}:{topic-id} ) Amazon EventBridge
+    event source ARNs The WebhookSubscription object has been updated to include this new uri field, and the webhookSubscripti'
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 5bcb9c15dd6a5a88
+  platform: Shopify developers
+  category: rescue
+  title: Removal of support for the "Sell from all locations" fulfillable inventory setting
+  link: https://shopify.dev/changelog/removal-of-support-for-sell-from-all-locations-fulfillable-inventory-setting
+  date: Fri, 01 Aug 2025 18:00:00 +0000
+  summary: As of July 28, 2025, "Sell only within configured shipping zones" has been enabled on nearly all shops at checkout. This change ensures
+    that customers can only purchase products that are available at fulfillment locations configured to deliver to their shipping zone. This setting
+    will continue to be removed up until September 30, 2025. "Sell from all locations to all shipping zones" remains an opt
+  matched:
+  - removal
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 01c43388e025550c
+  platform: Shopify developers
+  category: rescue
+  title: Shopify Payments Payout GraphQL type supports `external_trace_id`
+  link: https://shopify.dev/changelog/shopify-payments-payout-graphql-type-supports-externaltraceid
+  date: Fri, 01 Aug 2025 16:00:00 +0000
+  summary: As of GraphQL Admin API version 2025-10 , ShopifyPaymentsPayout now includes externalTraceId field The externalTraceId field provides
+    a unique reference identifier for tracking payouts across external payment systems and financial institutions. For more information about
+    ShopifyPaymentsPayout , visit the Shopify.dev documentation .
+  matched:
+  - payout
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: c46d8a5606156a14
+  platform: Shopify developers
+  category: rescue
+  title: Deprecation of the `ProductVariant.taxCode` field
+  link: https://shopify.dev/changelog/deprecation-of-tax-code-field
+  date: Wed, 30 Jul 2025 18:46:00 +0000
+  summary: As of Admin GraphQL API version 2025-10 , we are deprecating the taxCode field from the ProductVariant object. This change is part
+    of the Avalara AvaTax app deprecation and will affect how you handle tax classification for product variants. The taxCode field on ProductVariant
+    objects will not be available in future API versions. If your app currently relies on this field for tax calculations or re
+  matched:
+  - deprecat
+  - must update
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 3dcb26a1c38c83c9
+  platform: Shopify developers
+  category: rescue
+  title: Shopify App Store reviews now move between published and archived states based on merchant status
+  link: https://shopify.dev/changelog/shopify-app-store-reviews-now-move-between-published-and-archived-states-based-on-merchant-status
+  date: Thu, 17 Jul 2025 16:15:00 +0000
+  summary: Our review system continues to evolve to prioritize relevant and trusted reviews. Reviews are archived if they’re left by stores that
+    are on a trial or discounted plan, or that are no longer active. Archived reviews are automatically re-published once the store has paid for
+    a full priced plan or reactivates. Developers will receive an email notification for each new review, indicating if it is pub
+  matched:
+  - unpublish
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: e9f3e55b95579ed6
+  platform: Shopify developers
+  category: rescue
+  title: Updates effective July 16 to our Partner Program Agreement and API License and Terms of Use
+  link: https://shopify.dev/changelog/updates-effective-july-16-to-our-partner-program-agreement-and-api-license-and-terms-of-use
+  date: Wed, 16 Jul 2025 21:00:00 +0000
+  summary: EFFECTIVE Wednesday, July 16, 2025 ACTION REQUIRED We've made changes to our Partner Program Agreement and API License and Terms of
+    Use . These updates include terms that are intended to support the growth of Shopify Partners and Merchants, while ensuring the continued
+    reliability and performance of our platform and its offerings. These changes come into effect as of today, July 16 2025. Updates t
+  matched:
+  - revenue share
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 4c6a9b13e9a3d3cd
+  platform: Shopify developers
+  category: rescue
+  title: Sunsetting Flex sections developer preview
+  link: https://shopify.dev/changelog/sunsetting-flex-sections-developer-preview
+  date: Mon, 14 Jul 2025 16:00:00 +0000
+  summary: We've closed the Flex sections developer preview as of July 14th. This preview included theme blocks and style settings. Theme blocks
+    are now available to all theme developers. You can start using theme blocks immediately to create reusable modules for structuring content
+    within sections. Learn more about theme blocks in our documentation. Style settings are no longer supported as we plan to explo
+  matched:
+  - no longer supported
+  - sunset
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: c5a0775be39f6baf
+  platform: Shopify developers
+  category: rescue
+  title: POS UI Extensions 2025-07 update
+  link: https://shopify.dev/changelog/pos-ui-extensions-2025-07-update
+  date: Thu, 03 Jul 2025 16:00:00 +0000
+  summary: 'As of July 3, 2025, we''ve made the following updates to POS UI Extensions: Breaking Changes We''ve removed the deprecated FormattedTextField
+    component. Update your code to use TextField instead. FormattedTextField still works in POS 10.6.0, but will no longer function in POS 10.7.0.
+    Deprecations We''ve deprecated the following property values on the Icon component: For the size property, we''ve depre'
+  matched:
+  - breaking change
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 98995277a113050f
+  platform: Shopify developers
+  category: rescue
+  title: Order cancellation now supports refunds to store credit
+  link: https://shopify.dev/changelog/ordercancel-mutation-now-supports-refunds-to-store-credit
+  date: Tue, 01 Jul 2025 16:00:00 +0000
+  summary: 'As of GraphQL Admin API version 2025-07 , the orderCancel mutation allows you to issue refunds as store credit, in addition to the
+    original payment methods, when orders are cancelled. This update introduces a new refundMethod input , which offers greater flexibility in
+    handling customer refunds during order cancellations, and deprecates the existing refund input . Action required: If you want to c'
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: c9ea563c0f081ddf
+  platform: Shopify developers
+  category: rescue
+  title: New warning `DraftOrderMarketRegionCountryCodeNotSupportedWarning` added to `DraftOrder`
+  link: https://shopify.dev/changelog/new-warning-draftordermarketregioncountrycodenotsupportedwarning-added-to-draftorder
+  date: Tue, 01 Jul 2025 16:00:00 +0000
+  summary: 'We''ve added a new new type of warning to the DraftOrder object : DraftOrderMarketRegionCountryCodeNotSupportedWarning . The marketRegionCountryCode
+    field is deprecated and does not affect draft orders on shops that use Markets . Because of this, the DraftOrderMarketRegionCountryCodeNotSupportedWarning
+    warning indicates that the marketRegionCountryCode field was set when creating, calculating, or u'
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 2451f355dd641ca1
+  platform: Shopify developers
+  category: rescue
+  title: New field for discount classes on `DraftOrderPlatformDiscount`
+  link: https://shopify.dev/changelog/new-field-for-discount-classes-on-draftorderplatformdiscount
+  date: Tue, 01 Jul 2025 16:00:00 +0000
+  summary: The discountClass field in the DraftOrderPlatformDiscount object has been deprecated. Please use the discountClasses field instead,
+    which allows for the representation of multiple discount classes associated with the backing price rule of the DraftOrderPlatformDiscount
+    . To determine the specific impact of a DraftOrderPlatformDiscount on a draft order, continue using the presentationLevel field.
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: b9c9cffa639ad5fa
+  platform: Shopify developers
+  category: rescue
+  title: Remove unprocessed exchange lines from a return
+  link: https://shopify.dev/changelog/remove-unprocessed-exchange-lines-from-a-return
+  date: Tue, 01 Jul 2025 05:00:00 +0000
+  summary: 'We''re introducing the removeFromReturn mutation, which allows you to remove unprocessed items from returns efficiently. What''s new
+    This mutation enables the removal of: Return line items Exchange line items Replaces previous mutation The removeFromReturn mutation supersedes
+    the returnLineItemRemoveFromReturn mutation, which was limited to removing only return line items. Availability Currently ava'
+  matched:
+  - removal
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: dfb04c197f3fdd24
+  platform: Shopify developers
+  category: rescue
+  title: Returns Processing APIs replaces Return Refund APIs
+  link: https://shopify.dev/changelog/returns-processing-api
+  date: Tue, 01 Jul 2025 05:00:00 +0000
+  summary: As announced previously , we're introducing important changes to simplify and enhance return management in the Shopify Admin API. What's
+    changing? The returnRefund mutation is deprecated and replaced by the new returnProcess mutation. The returnProcess mutation streamlines return
+    lifecycle management by combining disposition decisions and financial processing into a single call. The field Return.s
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 5b534adab411f0d5
+  platform: Shopify developers
+  category: rescue
+  title: Removed tax-related fields from the `ShopFeatures` object
+  link: https://shopify.dev/changelog/removed-tax-related-fields-from-the-shopfeatures-object
+  date: Mon, 30 Jun 2025 16:00:00 +0000
+  summary: The EligibleForShopifyTaxReporting and ShopifyTaxReportingLegacyAutoTaxMigrated fields have been removed from the ShopFeatures object
+    as it is no longer utilized in Shopify tax reporting. There are no replacements for these fields for external-facing apps. If you rely on
+    these fields, you should update your integration accordingly.
+  matched:
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 663b892a666f291f
+  platform: Shopify developers
+  category: rescue
+  title: 'Deprecation of POST requests without a Content-Length or Transfer-Encoding: chunked header'
+  link: https://shopify.dev/changelog/deprecation-of-post-requests-without-a-content-length-or-transfer-encoding-chunked-header
+  date: Sat, 28 Jun 2025 16:00:00 +0000
+  summary: 'We''re making changes to our HTTP/1.0 and HTTP/1.1 request handling to improve security and compliance with web standards. Starting
+    August 1, 2025, all POST requests to Shopify APIs must include either a Content-Length header or Transfer-Encoding: chunked header, or they''ll
+    return an HTTP 411 error. What you need to do Update your client libraries and API integrations to ensure all POST requests in'
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: c42d75e8cd3dbb5e
+  platform: Shopify developers
+  category: rescue
+  title: Buy Button JS must be upgraded to the latest version
+  link: https://shopify.dev/changelog/buy-button-js-must-be-upgraded-to-the-latest-version
+  date: Fri, 27 Jun 2025 17:30:00 +0000
+  summary: Last year, we announced the deprecation of the Checkout APIs , which Buy Button JS is dependent on. As part of this deprecation, checkout
+    functionality will stop working on older versions of Buy Button JS on August 1, 2025 11:00 AM ET. To maintain functionality for customers
+    to complete purchases, ensure that your app or storefront is on the latest major version of Buy Button JS (v3.0) . For docum
+  matched:
+  - deprecat
+  - must update
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 37a971c06960d5f7
+  platform: Shopify developers
+  category: rescue
+  title: Deprecation of legacy return APIs and improvements to return management
+  link: https://shopify.dev/changelog/deprecation-of-legacy-return-apis-and-improvements-to-return-management
+  date: Wed, 21 May 2025 17:00:00 +0000
+  summary: We're introducing important changes to simplify and enhance return management in the Shopify Admin API. What's changing? The returnRefund
+    mutation is deprecated and replaced by the new returnProcess mutation. The returnProcess mutation streamlines return lifecycle management
+    by combining disposition decisions and financial processing into a single call. The field Return.suggestedReturnRefund is de
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 3e0f8c4681a25777
+  platform: Shopify developers
+  category: rescue
+  title: Deprecation of Product, Order, and Shipping Discount Function APIs
+  link: https://shopify.dev/changelog/deprecation-product-order-shipping-discount-function-apis
+  date: Wed, 21 May 2025 12:21:00 +0000
+  summary: 'As of API version 2025-04, the following Function APIs are deprecated: Product Discount Function API Order Discount Function API Shipping
+    Discount Function API These APIs will be removed from all future stable and unstable API versions. To replace these APIs, we''ve created the
+    new Discount Function API , unifying the functionality of the previous APIs into a single extension. If you use the existi'
+  matched:
+  - deprecat
+  - migrat
+  - will be removed
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: a9c9d2276fa5f9b1
+  platform: Shopify developers
+  category: rescue
+  title: 'Early access: Declarative Custom Data Definitions'
+  link: https://shopify.dev/changelog/declarative-custom-data-definitions
+  date: Wed, 21 May 2025 12:00:00 +0000
+  summary: 'Declarative custom data definitions offer a streamlined approach for managing and maintaining metafields and metaobjects. Key benefits
+    include: Metafield and metaobject definitions are organized in TOML, and managed through the improved app dev command. Shopify automatically
+    distributes these definitions to multiple shops simultaneously, significantly speeding up migration processes. Updates are a'
+  matched:
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 07aefb90f1682d42
+  platform: Shopify developers
+  category: rescue
+  title: Uncapped counts in GraphQL
+  link: https://shopify.dev/changelog/uncapped-graphql-counts
+  date: Wed, 21 May 2025 12:00:00 +0000
+  summary: 'All count APIs in GraphQL now return uncapped results. To retrieve an uncapped count, set the limit argument to null . As part of
+    this update, we''ve standardized the implementation across all GraphQL APIs. This change introduces a breaking change: all APIs now include
+    a limit argument, with a default value of 10000 . List of APIs impacted abandonedCheckoutsCount blogsCount catalogsCount collection'
+  matched:
+  - breaking change
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 79e0d7d467174798
+  platform: Shopify developers
+  category: rescue
+  title: Introducing the new Discount Function API
+  link: https://shopify.dev/changelog/new-discount-function-api
+  date: Wed, 21 May 2025 12:00:00 +0000
+  summary: In API version 2025-04, we introduced a new Discount Function API , combining the functionality of the Product, Order, and Shipping
+    Discount Function APIs. This API allows you to create discounts that apply simultaneous savings to products, order totals, and/or shipping
+    costs—a use case historically supported by Shopify Scripts. To learn more about the new Discount Function API, read our developer
+  matched:
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: e60bd6e197cdab75
+  platform: Shopify developers
+  category: rescue
+  title: Hydrogen April 2025 Release
+  link: https://shopify.dev/changelog/hydrogen-april-2025-release
+  date: Tue, 20 May 2025 11:30:00 +0000
+  summary: 'The latest version of Hydrogen v2025.4.0 is out. This release contains updates to internationalization, cart functionality, and template
+    improvements, as well as the latest SFAPI version. Update SFAPI to 2025-04 ( #2886 ) Fixed duplicate content issues with internationalized
+    product handles ( #2821 ). Fixed cart quantity validation ( #2855 ) Improved customer account logout handling ( #2843 ) Depr'
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: e5c2ec6e2055dae7
+  platform: Shopify developers
+  category: rescue
+  title: Public access for app owned metafields and metaobjects is now disabled
+  link: https://shopify.dev/changelog/public-access-for-app-owned-metafields-and-metaobjects-is-now-disabled
+  date: Mon, 19 May 2025 17:00:00 +0000
+  summary: 'In line with last year''s announcement regarding metafields access simplification, we are now implementing the removal of PUBLIC access
+    for app-owned metafields and metaobjects. The following updates have been applied across all API versions: Metafields and metaobjects previously
+    set to PUBLIC_READ_WRITE are now set to MERCHANT_READ_WRITE . Metafields and metaobjects previously set to PUBLIC_READ a'
+  matched:
+  - must migrate
+  - removal
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 7a0eaeeff220a99e
+  platform: Shopify developers
+  category: rescue
+  title: Deprecating `gates` types and fields across the GraphQL Admin, Storefront, and Functions APIs
+  link: https://shopify.dev/changelog/gates-api-sunset
+  date: Tue, 06 May 2025 16:00:00 +0000
+  summary: 'Shopify is retiring gates types and fields due to limited usage and our commitment to enhancing developer tools with more robust APIs.
+    To ensure your applications continue to function optimally, we recommend transitioning your implementations to metafields and metaobjects.
+    These solutions offer powerful capabilities for managing structured custom data, seamlessly integrated across Shopify''s Admin '
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 68f4cab2b2409ab0
+  platform: Shopify developers
+  category: rescue
+  title: Post-purchase extension development without Chrome extension
+  link: https://shopify.dev/changelog/post-purchase-extension-development-without-chrome-extension
+  date: Sat, 03 May 2025 04:00:00 +0000
+  summary: 'The shopify app dev command now supports post-purchase checkout extensions without requiring the deprecated Chrome extension. This
+    enhancement simplifies development, aligning it more closely with other checkout UI extension patterns. Now, when you run shopify app dev
+    with a post-purchase extension, the CLI will: Automatically configure cart permalinks with the necessary parameters for testing. Al'
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: bb475bde335d7e5c
+  platform: Shopify developers
+  category: rescue
+  title: Deprecation of `draftOrderCreateMerchantCheckout` mutation
+  link: https://shopify.dev/changelog/deprecation-of-draftordercreatemerchantcheckout-mutation
+  date: Thu, 01 May 2025 16:00:00 +0000
+  summary: As of API version 2025-07, the draftOrderCreateMerchantCheckout mutation has been deprecated. Please use the draftOrderComplete mutation
+    instead. For more information, please visit our help docs .
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: d108eb5b124c3528
+  platform: Shopify developers
+  category: rescue
+  title: Update to Shopify’s app developer revenue share
+  link: https://shopify.dev/changelog/update-to-shopifys-app-developer-revenue-share
+  date: Thu, 24 Apr 2025 18:30:00 +0000
+  summary: During the pandemic, we lowered our revshare to help small developers and introduced an exemption on the first $1M earned each year.
+    Our ecosystem is stronger than ever—merchants have more than 16,000 apps to choose from, and we paid out more than $1B to developers last
+    year. The time has now come to sunset the annual exemption reset. Developers will continue to enjoy a revshare exemption on the f
+  matched:
+  - revenue share
+  - sunset
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 9ecfd3ab3c651812
+  platform: Shopify developers
+  category: rescue
+  title: Adding `publicDisplayName` field on `ShopPlan`
+  link: https://shopify.dev/changelog/adding-publicdisplayname-field-on-shopplan
+  date: Thu, 17 Apr 2025 13:00:00 +0000
+  summary: 'The publicDisplayName field is being added to the ShopPlan object. This field provides the publicly displayable name of the shop''s
+    current plan when requesting shop properties . The publicDisplayName field returns a standardized set of plan names, similar to those currently
+    provided by the displayName field. This standardization aims to simplify and unify the plan names that are publicly exposed. '
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 21534dba5aefbf94
+  platform: Shopify developers
+  category: rescue
+  title: App ratings now factor in trust signals, with reviews from lower-trust shops carrying less weight.
+  link: https://shopify.dev/changelog/app-ratings-now-factor-in-trust-signals
+  date: Wed, 09 Apr 2025 16:30:00 +0000
+  summary: App star ratings now factor in trust signals alongside recency to provide timely, fair assessments. Reviews from lower-trust shops
+    will carry less weight, and may be unpublished. Partners may see their app’s star rating adjusted—increasing or decreasing—to better reflect
+    reviews from trusted shops. We’re creating a fairer, more reliable ecosystem for developers and merchants alike. If you have que
+  matched:
+  - unpublish
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: cc5a3372633dc29e
+  platform: Shopify developers
+  category: rescue
+  title: Stable GraphQL API versions to backfill enum values
+  link: https://shopify.dev/changelog/stable-graphql-api-versions-to-backfill-enum-values
+  date: Tue, 01 Apr 2025 16:00:00 +0000
+  summary: 'Our stable API versions will retroactively add values into GraphQL Enum types, making them non-exhaustive going forward. This assures
+    that new application data values can be represented in older API versions, which provides better stability. While this is a non-breaking change,
+    it can cause disruptions to development toolchains. We recommend that you periodically refresh introspection caches, and '
+  matched:
+  - breaking change
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: cb97ef4c8b80cbc7
+  platform: Shopify developers
+  category: rescue
+  title: Draft Orders automatically purged after 1 year of inactivity
+  link: https://shopify.dev/changelog/draft-orders-automatically-purged-after-1-year-of-inactivity
+  date: Mon, 24 Mar 2025 17:00:00 +0000
+  summary: Draft orders created on or after April 1, 2025 will be automatically purged after one year of inactivity, simplifying data management
+    and improving performance for apps interacting with draft orders. Automatic removal of inactive draft orders will begin on April 1, 2026.
+    Learn more about draft order deletion .
+  matched:
+  - removal
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 5298f78576a27d50
+  platform: Shopify developers
+  category: rescue
+  title: Deprecating PriceListUserErrorCode values
+  link: https://shopify.dev/changelog/deprecating-pricelistusererrorcode-values
+  date: Mon, 17 Mar 2025 13:00:00 +0000
+  summary: 'Starting in API version 2025-04, PriceListErrorCode values that are currently not returned by the API will be hidden. These error
+    codes include: CATALOG_ASSIGNMENT_NOT_ALLOWED CATALOG_CANNOT_CHANGE_CONTEXT_TYPE APP_CATALOG_PRICE_LIST_ASSIGNMENT CONTEXT_RULE_MARKET_LOCKED'
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: d915bb403cddf487
+  platform: Shopify developers
+  category: rescue
+  title: 'Now available: JS Buy SDK v3.0'
+  link: https://shopify.dev/changelog/now-available-js-buy-sdk-v30
+  date: Thu, 13 Mar 2025 17:00:00 +0000
+  summary: 'We released the last and final version of JavaScript Buy SDK v3.0 to extend its useful life following the Checkout API deprecation
+    . Upgrading to v3.0 will extend the grace period of SDK''s .checkout interface by replacing it with an equivalent interface based on the Cart
+    API with some limitations inherent to the different scope of both APIs. See this upgrade guide with supported use cases to help '
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 1d1478334c7db990
+  platform: Shopify developers
+  category: rescue
+  title: End of Compatibility for Old POS UI Extensions Versions
+  link: https://shopify.dev/changelog/end-of-compatibility-for-old-pos-ui-extensions-versions
+  date: Fri, 07 Mar 2025 17:00:00 +0000
+  summary: 'Shopify''s API version policy supports stable versions for 12 months. With the release of Shopify API 2025.04, we will discontinue
+    support for the following POS UI Extension versions: 1.0.0 1.0.1 1.1.2 1.2.0 1.3.0 1.4.0 1.5.1 1.6.0 1.7.0 2024-04 Starting with POS version
+    9.31, POS UI extensions built on these unsupported versions will no longer function. If your application uses any of these versio'
+  matched:
+  - discontinu
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: c544ecaa25fc8a77
+  platform: Shopify developers
+  category: rescue
+  title: Introducing the .dev Assistant VSCode Extension
+  link: https://shopify.dev/changelog/introducing-the-dev-assistant-vscode-extension
+  date: Mon, 03 Mar 2025 14:00:00 +0000
+  summary: The .dev Assistant extension for VSCode is now deprecated. The extension was a tool to integrate the .dev assistant into your IDE,
+    but our new MCP server solves all the use cases for the extension and more. For the latest features and access to Shopify’s development resources,
+    use the Shopify.dev MCP server with your preferred AI development tool, such as Cursor or Claude Desktop. The MCP server l
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 9d9076649b0905d4
+  platform: Shopify developers
+  category: rescue
+  title: Checkout APIs will be shut down April 1, 2025
+  link: https://shopify.dev/changelog/checkout-apis-will-be-shut-down-april-1-2025
+  date: Sun, 02 Mar 2025 14:00:00 +0000
+  summary: 'Reminder: The Checkout APIs (Storefront Checkout Mutations and REST Checkout Endpoints) are deprecated and will be shut off on April
+    1, 2025. Customers will not be able to create or complete checkouts using the deprecated Checkout APIs after the deadline. To prevent disruptions,
+    all impacted apps, including mobile apps, need to update to the Storefront Cart API before April 1, 2025. In addition to'
+  matched:
+  - deprecat
+  - will be shut down
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: d536e15311c5c9ea
+  platform: Shopify developers
+  category: rescue
+  title: Metafield description input field removal
+  link: https://shopify.dev/changelog/metafield-description-field-removal
+  date: Thu, 27 Feb 2025 17:00:00 +0000
+  summary: The description field on metafield is being removed from the MetafieldInput GraphQL input object. The change will appear in unstable
+    and will be included in the 2025-07 API version. The description field is optional and isn't exposed to merchants. You can safely stop including
+    the field in queries and mutations. If you want to set or get the description of a metafield, use the description field on
+  matched:
+  - removal
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 7b65c80db9e45db6
+  platform: Shopify developers
+  category: rescue
+  title: The `X-Shopify-API-Deprecated-Reason` HTTP header will return actual GraphQL deprecations if any
+  link: https://shopify.dev/changelog/graphql-return-actual-deprecation-reasons
+  date: Mon, 24 Feb 2025 17:00:00 +0000
+  summary: 'As of 2025-04 , the X-Shopify-API-Deprecated-Reason HTTP header will return the list of detected deprecations instead of a generic
+    URL. Example As of 2025-04 : X-Shopify-API-Deprecated-Reason: Shop.products, Shop.productVariants Before 2025-04 : X-Shopify-API-Deprecated-Reason:
+    https://shopify.dev/api/usage/versioning#deprecation-practices'
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: af25c44049a2eb23
+  platform: Shopify developers
+  category: rescue
+  title: Explicit access grants for metafields removed
+  link: https://shopify.dev/changelog/explicit-access-grants-for-metafields-full-deprecation
+  date: Mon, 17 Feb 2025 17:00:00 +0000
+  summary: Completing the transition that began with the deprecation of explicit grants , existing explicit grants in the system will stop working
+    on February 24, 2025.
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 34a4516cfc993cef
+  platform: Shopify developers
+  category: rescue
+  title: Hydrogen January 2025 release
+  link: https://shopify.dev/changelog/hydrogen-january-2025-release
+  date: Fri, 31 Jan 2025 17:20:00 +0000
+  summary: 'The January 2025 Hydrogen release contains several upgrades: Turn on Remix future flag v3_lazyRouteDiscovery ( #2702 ) Update SFAPI
+    to 2025-01 ( #2715 ) Workaround for “Error: failed to execute ‘insertBefore’ on ‘Node’” that sometimes happen during development ( #2701 )
+    Bump vite, Remix package versions and bump tailwind v4 alpha to beta ( #2696 ) Fix getProductOptions crashing when one of the var'
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 43d34bd157b05526
+  platform: Shopify developers
+  category: rescue
+  title: New Catalog APIs
+  link: https://shopify.dev/changelog/new-catalog-apis
+  date: Wed, 29 Jan 2025 17:00:00 +0000
+  summary: As of April 2025, the Catalog APIs have been updated to support changes in how markets are managed. For more details, see the New Markets
+    APIs . With these updates, multiple markets can now be assigned to a single catalog. Consequently, the MarketCatalog.markets connection will
+    no longer guarantee the return of a single entry. Additionally, the Market object now supports new conditions. Previously
+  matched:
+  - must update
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: d589fafa454eb6a9
+  platform: Shopify developers
+  category: rescue
+  title: Payout statuses In Transit and Scheduled have been merged
+  link: https://shopify.dev/changelog/payout-statuses-in-transit-and-scheduled-have-been-merged
+  date: Wed, 29 Jan 2025 17:00:00 +0000
+  summary: 'Deprecation Announcement: Payout Status Changes We’ve made a significant update to the payout statuses in our system. As part of our
+    ongoing efforts to streamline and enhance your experience, we have merged the payout statuses "In Transit" and "Scheduled" into a single status:
+    Scheduled . Key Changes Merged Payout Statuses: The previous statuses of "In Transit" and "Scheduled" will now be represen'
+  matched:
+  - deprecat
+  - payout
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 4395fa64b248f9ab
+  platform: Shopify developers
+  category: rescue
+  title: shop.metaobjects is now just metaobjects in liquid
+  link: https://shopify.dev/changelog/shopmetaobjects-is-now-just-metaobjects-in-liquid
+  date: Tue, 28 Jan 2025 17:00:00 +0000
+  summary: We've simplified access to metaobjects in Liquid. You can now access metaobjects using the streamlined syntax metaobjects.type.handle
+    , aligning with conventions used for other resource types. This new approach is more standardized and is now the preferred method. The previous
+    access syntax, shop.metaobjects.type.handle , remains functional and backward compatible but is officially deprecated. Lea
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: fbac30d3c4530a98
+  platform: Shopify developers
+  category: rescue
+  title: Optional `role` argument for `themeCreate` mutation
+  link: https://shopify.dev/changelog/optional-role-argument-for-theme-create-mutation
+  date: Thu, 23 Jan 2025 17:00:00 +0000
+  summary: We've added an optional role argument on the themeCreate mutation, which allows clients to specify a role for the newly created theme.
+    Only UNPUBLISHED and DEVELOPMENT roles are permitted for newly created themes.
+  matched:
+  - unpublish
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 1f76da0d03ced191
+  platform: Shopify developers
+  category: rescue
+  title: New Buyer Consent Requirement
+  link: https://shopify.dev/changelog/new-buyer-consent-requirement
+  date: Thu, 16 Jan 2025 08:00:00 +0000
+  summary: 'As of Tuesday, February 18, 2025, all published apps must display costs and obtain explicit buyer consent before adding any optional
+    paid items to Storefront, Cart, or Checkout. These requirements are already being enforced on unpublished apps. We''ve updated our Checkout
+    UI extension app requirements and prohibited app types to make buying experiences more trustworthy. These requirements apply to '
+  matched:
+  - unpublish
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 7dbf26f14a717c2e
+  platform: Shopify developers
+  category: rescue
+  title: Shopify Functions template and Shopify CLI changes to support Rust 1.84
+  link: https://shopify.dev/changelog/shopify-functions-template-and-shopify-cli-changes-to-support-rust-184
+  date: Wed, 08 Jan 2025 05:00:00 +0000
+  summary: In anticipation of the removal of the wasm32-wasi build target in Rust 1.84 , Shopify has updated its Shopify Functions templates for
+    Rust. The cargo-wasi utility has been removed because it is incompatible with Rust 1.84 and later versions. Additionally, starting with Shopify
+    CLI 3.73, all function builds now include an optimization pass by default. Previously, this optimization was handled by ca
+  matched:
+  - removal
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 36355e829fbea296
+  platform: Shopify developers
+  category: rescue
+  title: POS UI Extensions 2025-01 Update
+  link: https://shopify.dev/changelog/pos-ui-extensions-2025-01-update
+  date: Mon, 06 Jan 2025 17:00:00 +0000
+  summary: 'As of January 20, we added the following updates to POS UI Extensions: Breaking Changes Removed the deprecated ActionItem component.
+    Use a Button instead. Removed the deprecated SmartGridApi. Use the ActionApi instead. Removed the deprecated DiscountType. Use CartDiscountType
+    and LineItemDiscountType instead. Removed the deprecated badge prop from the List component. Use badges instead. Removed th'
+  matched:
+  - breaking change
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 14aeb05274216808
+  platform: Shopify developers
+  category: rescue
+  title: New customer input field for the OrderCreate mutation
+  link: https://shopify.dev/changelog/new-customer-input-field-for-the-ordercreate-mutation
+  date: Wed, 01 Jan 2025 17:00:00 +0000
+  summary: As of GraphQL Admin API 2025-01 version, we're deprecating the customer_id field in favor of the new customer field which you can use
+    to either associate an existing customer or upsert a customer record. This provides some added flexibility when creating an order by saving
+    the caller an extra step in fetching the customer ID before initiating the order creation. Learn more about orderCreate on Sho
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 7ce83d864a79cd2e
+  platform: Shopify developers
+  category: rescue
+  title: Deprecation of `storefrontCustomerAccessTokenCreate` Mutation
+  link: https://shopify.dev/changelog/deprecation-of-storefrontcustomeraccesstokencreate-mutation
+  date: Wed, 01 Jan 2025 13:00:00 +0000
+  summary: As of API version 2025-01 , the storefrontCustomerAccessTokenCreate mutation is deprecated. This mutation, which was used to exchange
+    the Customer Access Token in the Authorization header for a Storefront Customer Access Token, is no longer necessary. The Storefront API now
+    directly supports Access Tokens from the Customer Accounts API via the @inContext BuyerInput#customerAccessToken , and can be
+  matched:
+  - deprecat
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: e6b83ec1c3ef0bfc
+  platform: Shopify developers
+  category: rescue
+  title: Public apps must use new GraphQL Product APIs to be accepted in the Shopify App Store
+  link: https://shopify.dev/changelog/public-apps-must-use-new-graphql-product-apis-to-be-accepted-in-the-shopify-app-store
+  date: Wed, 01 Jan 2025 05:01:00 +0000
+  summary: 'Starting January 6, 2025, all new apps submitted to the Shopify App Store must use the new GraphQL Product APIs . After this date,
+    apps that query deprecated REST API product resources won’t be approved. As of February 1, 2025, all public apps must migrate to the new GraphQL
+    Product APIs . This includes apps already listed in the Shopify App Store. Public apps are always required to use currently '
+  matched:
+  - deprecat
+  - migrat
+  - must migrate
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: fd4b4b2b502b6fc3
+  platform: Shopify developers
+  category: rescue
+  title: Cart Delivery Address Management
+  link: https://shopify.dev/changelog/cart-delivery-address-management
+  date: Wed, 01 Jan 2025 05:00:00 +0000
+  summary: 'We''ve refined and improved how delivery addresses are handled by making deliveryAddresses a required input field within a new delivery
+    object. As of API version 2025-01, the deliveryAddressPreferences field on the CartBuyerIdentity object is deprecated. Use the new addresses
+    field on the CartDelivery object instead. We''ve added the following new mutations for managing delivery addresses on carts: '
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 0694ab0222dd58d3
+  platform: Shopify developers
+  category: rescue
+  title: Change to FulfillmentOrderSortKeys
+  link: https://shopify.dev/changelog/change-to-fulfillmentordersortkeys
+  date: Wed, 01 Jan 2025 05:00:00 +0000
+  summary: Starting in API version 2025-01 , RELEVANCE will be removed as a valid value from FulfillmentOrderSortKeys in the GraphQL Admin API.
+  matched:
+  - will be removed
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 356617846f574444
+  platform: Shopify developers
+  category: rescue
+  title: Introduce 3DS support for verifications
+  link: https://shopify.dev/changelog/introduce-3ds-support-for-verifications
+  date: Wed, 01 Jan 2025 05:00:00 +0000
+  summary: 'As of version 2025-01 , payments extensions that support vaulting will now be able to process 3DS challenges for verifications. That
+    is possible through : A new mutation, VerificationSessionRedirect New arguments to the existing VerificationSessionResolve and VerificationSessionReject
+    mutations. If 3DS is required for a verification, you must use the VerificationSessionRedirect mutation. When reso'
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: f9c0cea8659088e6
+  platform: Shopify developers
+  category: rescue
+  title: Apply multiple holds to a single fulfillment order
+  link: https://shopify.dev/changelog/apply-multiple-holds-to-a-single-fulfillment-order
+  date: Wed, 01 Jan 2025 05:00:00 +0000
+  summary: With the introduction of support for placing more than one hold per fulfillment order, you can quickly and easily add another hold
+    each time an issue arises. With all of the reasons captured separately, you can release individual holds confidently, safe in the knowledge
+    that all other reasons are captured in their own holds. Migrating to the 2025-01 GraphQL API version Fetch all holds for a fulfil
+  matched:
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: dac3bac161f10987
+  platform: Shopify developers
+  category: rescue
+  title: Tax and Duties are deprecated in Storefront Cart API
+  link: https://shopify.dev/changelog/tax-and-duties-are-deprecated-in-storefront-cart-api
+  date: Wed, 01 Jan 2025 05:00:00 +0000
+  summary: As of API version 2025-01 , we're deprecating the tax and duty fields in Storefront API Cart. Tax and Duties are calculated at Checkout
+    where they can be finalized with the complete context of the buyer's information, ensuring greater accuracy.
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: fbcfc564c7254099
+  platform: Shopify developers
+  category: rescue
+  title: Introduce a `tax_exempt` field associated to a `CompanyLocation`
+  link: https://shopify.dev/changelog/introduce-a-tax_exempt-field-associated-to-a-companylocation
+  date: Wed, 01 Jan 2025 05:00:00 +0000
+  summary: The CompanyLocationTaxSettings now also contains the tax_exemptions and tax_registration_id . As a result, we have deprecated these
+    fields from the root of CompanyLocation.
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 018032730a9e6cd3
+  platform: Shopify developers
+  category: rescue
+  title: Deprecate customer_payment_method_remote_credit_card_create
+  link: https://shopify.dev/changelog/deprecate-customerpaymentmethodremotecreditcardcreate
+  date: Tue, 31 Dec 2024 17:00:00 +0000
+  summary: The mutation for CustomerPaymentMethodRemoteCreditCardCreate has been deprecated and is now hidden. This mutation, which was used to
+    create remote credit card payment methods for customers, is no longer supported as of API version 2025-01. Developers should update their
+    integrations to use alternative methods for handling customer payment methods.
+  matched:
+  - deprecat
+  - no longer supported
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: faecd8b440cc0801
+  platform: Shopify developers
+  category: rescue
+  title: Updates effective December 30 to our Partner Program Agreement and API License and Terms of Use
+  link: https://shopify.dev/changelog/updates-effective-december-30-to-our-partner-program-agreement-and-api-license-and-terms-of-use
+  date: Mon, 30 Dec 2024 20:30:00 +0000
+  summary: 'EFFECTIVE DECEMBER 30, 2024 ACTION REQUIRED We''ve made changes to our Partner Program Agreement and API License and Terms of Use
+    . These updates include terms that are intended to support the growth of Shopify Partners and Merchants, while maintaining the security and
+    integrity of products and services offered on our platform. These changes come into effect as of today, December 30, 2024. Updates '
+  matched:
+  - revenue share
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: c611b277c089e232
+  platform: Shopify developers
+  category: rescue
+  title: 'Updated requirement: Draft apps must not make calls to APIs that will be deprecated in 90 days or less'
+  link: https://shopify.dev/changelog/updated-requirement-draft-apps-must-not-make-calls-to-apis-that-will-be-deprecated-in-90-days-or-less
+  date: Thu, 19 Dec 2024 17:00:00 +0000
+  summary: Starting January 6, 2025, draft apps that make calls to APIs that will be deprecated in 90 days or less will not be able to submit
+    their apps for review. This is an updated requirement. Be sure to check your API Health report in your Partner Dashboard to ensure your app
+    is querying supported APIs. Public apps are always required to use currently supported APIs. To learn more about the specific cha
+  matched:
+  - deprecat
+  - migrat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 4c166c49608b1b0e
+  platform: Shopify developers
+  category: rescue
+  title: Deprecated `SubscriptionMailingAddress` in favor of `MailingAddress`
+  link: https://shopify.dev/changelog/deprecate-subscriptionmailingaddress-in-favour-of-mailingaddress
+  date: Thu, 19 Dec 2024 17:00:00 +0000
+  summary: As of the 2025-07 version of the GraphQL Admin API, we've deprecated the SubscriptionMailingAddress object. Use the MailingAddress
+    object instead.
+  matched:
+  - deprecat
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: b4166dea0d1d3021
+  platform: Shopify developers
+  category: rescue
+  title: Removal of deprecated shop fields
+  link: https://shopify.dev/changelog/removal-of-unused-deprecated-fields
+  date: Wed, 18 Dec 2024 15:00:00 +0000
+  summary: 'As of Admin GraphQL API 2025-01 , some previously deprecated fields have been removed which have replacements: Shop.collectionByHandle
+    → QueryRoot.collectionByHandle Shop.collectionSavedSearches → QueryRoot.collectionSavedSearches Shop.customerSavedSearches → QueryRoot.customerSavedSearches
+    Shop.draftOrderSavedSearches → QueryRoot.draftOrderSavedSearches Shop.marketingEvents → QueryRoot.marketingE'
+  matched:
+  - deprecat
+  - removal
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 47e213b18f50047f
+  platform: Shopify developers
+  category: rescue
+  title: New revocation reasons for payment methods for 2025-01
+  link: https://shopify.dev/changelog/new-revocation-reasons-for-payment-methods-for-2025-01
+  date: Mon, 16 Dec 2024 14:36:00 +0000
+  summary: As of GraphQL Admin API version 2025-01, we've added new values to the CustomerPaymentMethodRevocationReason enum to provide more granular
+    information about payment method revocations. This enhancement helps apps better understand and handle scenarios where a customer's payment
+    method needs to be revoked. No action is required for existing implementations, as this is a non-breaking change that add
+  matched:
+  - breaking change
+  first_seen: '2026-12-15T08:28:41+00:00'
+- id: 6887430835c05fb7
+  platform: SketchUp developers
+  category: rescue
+  title: 'Question for EW Vendors: How does the first payout process usually work?'
+  link: https://forums.sketchup.com/t/question-for-ew-vendors-how-does-the-first-payout-process-usually-work/352544
+  date: Wed, 25 Nov 2026 10:21:51 +0000
+  summary: 'Hi everyone, I became an approved Extension Warehouse vendor earlier this year. My extensions have made some sales, nothing big, just
+    modest numbers, though it should be enough to trigger a payout. Since this is my first year as a vendor, I’m still unsure how Trimble’s payout
+    process actually works, as I haven’t received my first payment yet. I’ve emailed support and the supplier team to check on '
+  matched:
+  - payout
+  first_seen: '2026-12-15T08:28:41+00:00'
 - id: 2cf31893e35ee335
   platform: HubSpot developers
   category: rescue
