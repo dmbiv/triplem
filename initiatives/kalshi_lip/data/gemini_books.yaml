@@ -1,4 +1,4 @@
-generated: '2026-12-15T14:10:50+00:00'
+generated: '2026-12-15T15:40:51+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -6,30 +6,30 @@ config:
   min_size_threshold: '100'
   min_spread_floor: '0.001'
   spread_penalty_exponent: '2'
-events_scored: 34
-symbols_requested: 460
-books_received: 460
+events_scored: 33
+symbols_requested: 461
+books_received: 461
 by_capital:
 - capital_usd: 100
-  usd_per_day: 46.32
+  usd_per_day: 35.18
   capital_used: 95
 - capital_usd: 250
-  usd_per_day: 92.05
+  usd_per_day: 57.89
   capital_used: 190
 - capital_usd: 500
-  usd_per_day: 186.4
+  usd_per_day: 107.27
   capital_used: 475
 - capital_usd: 1000
-  usd_per_day: 253.13
+  usd_per_day: 156.09
   capital_used: 950
 - capital_usd: 2500
-  usd_per_day: 345.95
+  usd_per_day: 249.25
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 391.99
+  usd_per_day: 312.01
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 403.98
+  usd_per_day: 325.25
   capital_used: 9975
 events:
 - event: XAU2612182200
@@ -39,38 +39,28 @@ events:
   makers: 3
   volume24h: '3'
   contracts_with_books: 2
-  first_contract_usd_day: 46.32
-  first_contract_share: 0.9265
-  contracts_through_our_quotes_per_day: 0.0
-- event: BRENT2612182200
-  title: Oil (Brent) price on December 18?
-  category: Oil (Brent)
-  daily_pool: 50.0
-  makers: 7
-  volume24h: '0'
-  contracts_with_books: 2
-  first_contract_usd_day: 45.73
-  first_contract_share: 0.9145
-  contracts_through_our_quotes_per_day: 0.0
-- event: COPPER2612182200
-  title: Copper price on December 18?
-  category: Copper
-  daily_pool: 50.0
-  makers: 2
-  volume24h: '0'
-  contracts_with_books: 4
-  first_contract_usd_day: 45.47
-  first_contract_share: 0.9095
+  first_contract_usd_day: 35.18
+  first_contract_share: 0.7035
   contracts_through_our_quotes_per_day: 0.0
 - event: NGAS2612182200
   title: Natural Gas price on December 18?
   category: Natural Gas
   daily_pool: 50.0
   makers: 1
-  volume24h: '0'
+  volume24h: '18'
   contracts_with_books: 5
-  first_contract_usd_day: 24.26
-  first_contract_share: 0.4853
+  first_contract_usd_day: 22.71
+  first_contract_share: 0.4543
+  contracts_through_our_quotes_per_day: 0.0
+- event: AVENGERSDOOMSDAYRT
+  title: 'Avengers Doomsday: Rotten Tomatoes Score'
+  category: Movies
+  daily_pool: 100.0
+  makers: 5
+  volume24h: '1193'
+  contracts_with_books: 13
+  first_contract_usd_day: 19.69
+  first_contract_share: 0.1969
   contracts_through_our_quotes_per_day: 0.0
 - event: XAG2612182200
   title: Silver price on December 18?
@@ -78,9 +68,9 @@ events:
   daily_pool: 50.0
   makers: 4
   volume24h: '0'
-  contracts_with_books: 6
-  first_contract_usd_day: 18.9
-  first_contract_share: 0.3779
+  contracts_with_books: 5
+  first_contract_usd_day: 15.78
+  first_contract_share: 0.3157
   contracts_through_our_quotes_per_day: 0.0
 - event: FRA2027
   title: French Presidential Election Winner 2027?
@@ -101,6 +91,16 @@ events:
   contracts_with_books: 1
   first_contract_usd_day: 9.4
   first_contract_share: 0.188
+  contracts_through_our_quotes_per_day: 0.0
+- event: COPPER2612182200
+  title: Copper price on December 18?
+  category: Copper
+  daily_pool: 50.0
+  makers: 2
+  volume24h: '12'
+  contracts_with_books: 5
+  first_contract_usd_day: 6.92
+  first_contract_share: 0.1383
   contracts_through_our_quotes_per_day: 0.0
 - event: ALITORETIRE
   title: When will Justice Alito retire from the Supreme Court?
@@ -129,18 +129,18 @@ events:
   makers: 1
   volume24h: '0'
   contracts_with_books: 1
-  first_contract_usd_day: 3.48
-  first_contract_share: 0.0696
+  first_contract_usd_day: 3.72
+  first_contract_share: 0.0744
   contracts_through_our_quotes_per_day: 0.0
 - event: SOL2612182200
   title: SOL price on December 18
   category: Solana
   daily_pool: 10.0
   makers: 3
-  volume24h: '1'
-  contracts_with_books: 8
-  first_contract_usd_day: 3.24
-  first_contract_share: 0.3245
+  volume24h: '2'
+  contracts_with_books: 7
+  first_contract_usd_day: 3.72
+  first_contract_share: 0.3724
   contracts_through_our_quotes_per_day: 0.0
 - event: ILPM26
   title: Who will be the next Prime Minister of Israel after the next election?
@@ -151,16 +151,6 @@ events:
   contracts_with_books: 2
   first_contract_usd_day: 2.85
   first_contract_share: 0.057
-  contracts_through_our_quotes_per_day: 0.0
-- event: AVENGERSDOOMSDAYRT
-  title: 'Avengers Doomsday: Rotten Tomatoes Score'
-  category: Movies
-  daily_pool: 100.0
-  makers: 5
-  volume24h: '1110'
-  contracts_with_books: 13
-  first_contract_usd_day: 2.1
-  first_contract_share: 0.021
   contracts_through_our_quotes_per_day: 0.0
 - event: PRES2028
   title: Presidential Election Winner 2028?
@@ -189,8 +179,18 @@ events:
   makers: 7
   volume24h: '0'
   contracts_with_books: 14
-  first_contract_usd_day: 0.55
-  first_contract_share: 0.011
+  first_contract_usd_day: 0.35
+  first_contract_share: 0.0071
+  contracts_through_our_quotes_per_day: 0.0
+- event: BRENT2612182200
+  title: Oil (Brent) price on December 18?
+  category: Oil (Brent)
+  daily_pool: 50.0
+  makers: 7
+  volume24h: '0'
+  contracts_with_books: 3
+  first_contract_usd_day: 0.24
+  first_contract_share: 0.0047
   contracts_through_our_quotes_per_day: 0.0
 - event: XRP2612182200
   title: XRP price on December 18
@@ -198,29 +198,9 @@ events:
   daily_pool: 10.0
   makers: 4
   volume24h: '0'
-  contracts_with_books: 6
-  first_contract_usd_day: 0.25
-  first_contract_share: 0.0246
-  contracts_through_our_quotes_per_day: 0.0
-- event: ETH2612182200
-  title: ETH price on December 18
-  category: Ether
-  daily_pool: 10.0
-  makers: 3
-  volume24h: '109.93'
-  contracts_with_books: 8
-  first_contract_usd_day: 0.16
-  first_contract_share: 0.0157
-  contracts_through_our_quotes_per_day: 0.0
-- event: WTI2612182200
-  title: Oil (WTI) price on December 18?
-  category: Oil (WTI)
-  daily_pool: 50.0
-  makers: 7
-  volume24h: '0'
-  contracts_with_books: 1
-  first_contract_usd_day: 0.11
-  first_contract_share: 0.0022
+  contracts_with_books: 7
+  first_contract_usd_day: 0.14
+  first_contract_share: 0.014
   contracts_through_our_quotes_per_day: 0.0
 - event: ZEC2612182200
   title: ZEC price on December 18
@@ -228,26 +208,36 @@ events:
   daily_pool: 10.0
   makers: 3
   volume24h: '295.89'
-  contracts_with_books: 10
+  contracts_with_books: 8
   first_contract_usd_day: 0.09
   first_contract_share: 0.009
   contracts_through_our_quotes_per_day: 0.0
-- event: SOLYEPRICE26
-  title: Solana price at the end of 2026
-  category: Solana
-  daily_pool: 25.0
-  makers: 6
-  volume24h: '0'
-  contracts_with_books: 2
+- event: ETH2612182200
+  title: ETH price on December 18
+  category: Ether
+  daily_pool: 10.0
+  makers: 3
+  volume24h: '109.93'
+  contracts_with_books: 7
   first_contract_usd_day: 0.07
-  first_contract_share: 0.0028
+  first_contract_share: 0.007
+  contracts_through_our_quotes_per_day: 0.0
+- event: XRPYEPRICE26
+  title: XRP price at the end of 2026
+  category: XRP
+  daily_pool: 25.0
+  makers: 8
+  volume24h: '25'
+  contracts_with_books: 4
+  first_contract_usd_day: 0.06
+  first_contract_share: 0.0024
   contracts_through_our_quotes_per_day: 0.0
 - event: DUNEPART3RT
   title: 'Dune: Part Three: Rotten Tomatoes Score'
   category: Movies
   daily_pool: 100.0
   makers: 8
-  volume24h: '1093'
+  volume24h: '3114'
   contracts_with_books: 6
   first_contract_usd_day: 0.04
   first_contract_share: 0.0004
@@ -292,6 +282,16 @@ events:
   first_contract_usd_day: 0.01
   first_contract_share: 0.0002
   contracts_through_our_quotes_per_day: 0.0
+- event: HYPEYEPRICE26
+  title: HYPE price at the end of 2026
+  category: HYPE
+  daily_pool: 25.0
+  makers: 9
+  volume24h: '0'
+  contracts_with_books: 4
+  first_contract_usd_day: 0.01
+  first_contract_share: 0.0002
+  contracts_through_our_quotes_per_day: 0.0
 - event: FEDCRIME26
   title: Who will be charged with a federal crime in 2026?
   category: Courts
@@ -328,29 +328,19 @@ events:
   daily_pool: 25.0
   makers: 6
   volume24h: '0'
-  contracts_with_books: 4
-  first_contract_usd_day: 0.0
-  first_contract_share: 0.0
-  contracts_through_our_quotes_per_day: 0.0
-- event: HYPEYEPRICE26
-  title: HYPE price at the end of 2026
-  category: HYPE
-  daily_pool: 25.0
-  makers: 9
-  volume24h: '0'
-  contracts_with_books: 11
+  contracts_with_books: 5
   first_contract_usd_day: 0.0
   first_contract_share: 0.0001
   contracts_through_our_quotes_per_day: 0.0
-- event: XRPYEPRICE26
-  title: XRP price at the end of 2026
-  category: XRP
+- event: SOLYEPRICE26
+  title: Solana price at the end of 2026
+  category: Solana
   daily_pool: 25.0
-  makers: 8
-  volume24h: '25'
-  contracts_with_books: 5
+  makers: 6
+  volume24h: '0'
+  contracts_with_books: 2
   first_contract_usd_day: 0.0
-  first_contract_share: 0.0
+  first_contract_share: 0.0001
   contracts_through_our_quotes_per_day: 0.0
 - event: ZECYEPRICE26
   title: ZEC price at the end of 2026
@@ -358,7 +348,7 @@ events:
   daily_pool: 25.0
   makers: 8
   volume24h: '0'
-  contracts_with_books: 13
+  contracts_with_books: 9
   first_contract_usd_day: 0.0
   first_contract_share: 0.0001
   contracts_through_our_quotes_per_day: 0.0
@@ -376,14 +366,6 @@ ws_sample:
 - id: '0'
   status: 200
   result:
-    lastUpdateId: 1794983557136362
-    bids: []
-    asks:
-    - - '0.9900'
-      - '10.00'
-- id: '1'
-  status: 200
-  result:
     lastUpdateId: 1794983564002646
     bids:
     - - '0.9500'
@@ -393,28 +375,34 @@ ws_sample:
     asks:
     - - '0.9700'
       - '1.00'
-- id: '2'
+- id: '1'
   status: 200
   result:
-    lastUpdateId: 1794983577290339
+    lastUpdateId: 1794983583673408
     bids:
     - - '0.8800'
       - '1.00'
     - - '0.8700'
       - '1.00'
     - - '0.8600'
-      - '252.00'
+      - '2.00'
     - - '0.8500'
       - '16.00'
     - - '0.8400'
-      - '6.00'
+      - '256.00'
     - - '0.8300'
-      - '4.00'
+      - '5.00'
+    - - '0.8200'
+      - '2.00'
+    - - '0.8100'
+      - '5.00'
     - - '0.0100'
       - '20.00'
     asks:
-    - - '0.9100'
-      - '250.00'
+    - - '0.8900'
+      - '256.00'
+    - - '0.9000'
+      - '3.00'
     - - '0.9200'
       - '5.00'
     - - '0.9300'
@@ -423,32 +411,36 @@ ws_sample:
       - '6.00'
     - - '0.9500'
       - '1.00'
-- id: '3'
+- id: '2'
   status: 200
   result:
-    lastUpdateId: 1794983577365603
+    lastUpdateId: 1794983583201899
     bids:
-    - - '0.8100'
-      - '2.00'
-    - - '0.7900'
-      - '12.00'
     - - '0.7800'
       - '14.00'
     - - '0.7700'
-      - '256.00'
+      - '6.00'
     - - '0.7600'
       - '7.00'
     - - '0.7400'
-      - '4.00'
+      - '254.00'
     - - '0.7300'
-      - '14.00'
+      - '13.00'
     - - '0.7200'
-      - '4.00'
+      - '6.00'
+    - - '0.7100'
+      - '2.00'
+    - - '0.7000'
+      - '6.00'
     - - '0.0100'
       - '20.00'
     asks:
+    - - '0.7900'
+      - '257.00'
+    - - '0.8000'
+      - '1.00'
     - - '0.8200'
-      - '268.00'
+      - '17.00'
     - - '0.8300'
       - '1.00'
     - - '0.8400'
@@ -463,10 +455,10 @@ ws_sample:
       - '10.00'
     - - '0.8900'
       - '3.00'
-- id: '4'
+- id: '3'
   status: 200
   result:
-    lastUpdateId: 1794983576501437
+    lastUpdateId: 1794983583877014
     bids:
     - - '0.6700'
       - '6.00'
@@ -483,16 +475,18 @@ ws_sample:
     - - '0.6100'
       - '1.00'
     - - '0.6000'
-      - '6.00'
+      - '11.00'
     - - '0.5900'
-      - '2.00'
+      - '13.00'
+    - - '0.5800'
+      - '5.00'
     - - '0.5500'
       - '25.00'
     - - '0.0100'
       - '10.00'
     asks:
     - - '0.6800'
-      - '2.00'
+      - '18.00'
     - - '0.6900'
       - '8.00'
     - - '0.7000'
@@ -511,36 +505,74 @@ ws_sample:
       - '1.00'
     - - '0.7900'
       - '1.00'
+- id: '4'
+  status: 200
+  result:
+    lastUpdateId: 1794983583855349
+    bids:
+    - - '0.5000'
+      - '7.00'
+    - - '0.4900'
+      - '6.00'
+    - - '0.4800'
+      - '16.00'
+    - - '0.4700'
+      - '15.00'
+    - - '0.4600'
+      - '1.00'
+    - - '0.4500'
+      - '1.00'
+    - - '0.4400'
+      - '4.00'
+    - - '0.4300'
+      - '10.00'
+    - - '0.4200'
+      - '8.00'
+    - - '0.4000'
+      - '1.00'
+    - - '0.3900'
+      - '2.00'
+    - - '0.3700'
+      - '1.00'
+    - - '0.3600'
+      - '25.00'
+    asks:
+    - - '0.5100'
+      - '25.00'
+    - - '0.5200'
+      - '19.00'
+    - - '0.5300'
+      - '4.00'
+    - - '0.5600'
+      - '8.00'
+    - - '0.5700'
+      - '22.00'
+    - - '0.5800'
+      - '11.00'
+    - - '0.5900'
+      - '23.00'
+    - - '0.6000'
+      - '19.00'
+    - - '0.6100'
+      - '1.00'
 trade_sample:
-- E: 1797343612257344466
-  s: gemi-btc05m2612151410-up
-  t: 1893456014969976
-  p: '0.7500'
-  q: '25.00'
+- E: 1797349061121810888
+  s: gemi-btc05m2612151540-up
+  t: 1893456014972828
+  p: '0.9700'
+  q: '10.00'
   m: false
-- E: 1797343685790863432
-  s: gemi-avengersdoomsdayrt-above55
-  t: 1893456014969980
-  p: '0.8100'
+- E: 1797349197633764605
+  s: gemi-xrp2612182200-hi0d80
+  t: 1893456014972843
+  p: '0.1400'
   q: '1.00'
   m: true
-- E: 1797343685790863432
-  s: gemi-avengersdoomsdayrt-above55
-  t: 1893456014969981
-  p: '0.8100'
+- E: 1797349203871892328
+  s: gemi-btc15m2612151545-up
+  t: 1893456014972845
+  p: '0.6100'
   q: '1.00'
-  m: true
-- E: 1797343743681296634
-  s: gemi-btc05m2612151410-up
-  t: 1893456014969987
-  p: '0.9900'
-  q: '53.82'
-  m: false
-- E: 1797343782498924498
-  s: gemi-btc05m2612151410-up
-  t: 1893456014970007
-  p: '0.8200'
-  q: '100.00'
   m: false
 tape_other_messages:
 - id: t0
@@ -556,7 +588,7 @@ tape_other_messages:
 - id: t250
   status: 200
 tape_seconds: 240.0
-tape_trades: 11
+tape_trades: 3
 tape_trades_crypto_check: 0
 method: 'Replaces the static guess in static_gemini.py ("others quote 300 contracts at our distance") with measured books. Each run pulls the
   reward events (daily pool, qualifying makers), each calm event''s contracts, and a top-20 depth snapshot per contract from the public WebSocket,
@@ -566,37 +598,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 48.72
-  runs: 7
-  min: 46.32
+  usd_per_day: 47.03
+  runs: 8
+  min: 35.18
   max: 50.0
 - capital_usd: 250
-  usd_per_day: 96.14
-  runs: 7
-  min: 92.05
+  usd_per_day: 91.36
+  runs: 8
+  min: 57.89
   max: 99.96
 - capital_usd: 500
-  usd_per_day: 205.38
-  runs: 7
-  min: 181.1
+  usd_per_day: 193.12
+  runs: 8
+  min: 107.27
   max: 248.8
 - capital_usd: 1000
-  usd_per_day: 288.62
-  runs: 7
-  min: 249.73
+  usd_per_day: 272.05
+  runs: 8
+  min: 156.09
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 380.79
-  runs: 7
-  min: 345.95
+  usd_per_day: 364.35
+  runs: 8
+  min: 249.25
   max: 458.03
 - capital_usd: 5000
-  usd_per_day: 423.56
-  runs: 7
-  min: 391.73
+  usd_per_day: 409.62
+  runs: 8
+  min: 312.01
   max: 516.26
 - capital_usd: 10000
-  usd_per_day: 440.82
-  runs: 7
-  min: 403.98
+  usd_per_day: 426.38
+  runs: 8
+  min: 325.25
   max: 552.12
