@@ -5,7 +5,8 @@ Each run pulls the reward events (daily pool, qualifying makers), each calm even
 snapshot per contract from the public WebSocket, then scores a hypothetical 100-contract bid and ask joined at the
 best prices with Gemini's formula: order score = size / max(distance_from_mid, floor) ** exponent, two-sided only,
 pool shared across all contracts of an event. Every resting level within the max spread counts as competition
-(conservative: some of it is one-sided and scores zero). Fills are not simulated; volume24h is kept as a risk proxy.
+(conservative: some of it is one-sided and scores zero). Fills are not simulated: a 4-minute sample of the public
+trade tape gives, per quoted contract, the contracts per day that traded at or through our prices (a risk proxy).
 
     python -m initiatives.kalshi_lip.gemini_books
 Output: initiatives/kalshi_lip/data/gemini_books.yaml (latest) and gemini_books_history.jsonl (one line per run)
@@ -72,6 +73,38 @@ async def depth_snapshots(symbols: list[str], wait_s: float = 40.0) -> dict[str,
             if sym and isinstance(res, dict) and ("bids" in res or "asks" in res):
                 books[sym] = {"bids": res.get("bids") or [], "asks": res.get("asks") or []}
     return books
+
+
+TRADE_SAMPLE: list[Any] = []
+
+
+async def sample_trades(symbols: list[str], seconds: float = 240.0) -> dict[str, list[tuple[float, float]]]:
+    """Listen to the public trade streams for a few minutes; returns symbol -> [(price, qty)] (YES space)."""
+    import websockets
+
+    trades: dict[str, list[tuple[float, float]]] = {}
+    async with websockets.connect(WS, max_size=2**23, open_timeout=20) as ws:
+        for i in range(0, len(symbols), 50):
+            await ws.send(json.dumps({"id": f"t{i}", "method": "subscribe",
+                                      "params": [f"{x}@trade" for x in symbols[i:i + 50]]}))
+        deadline = time.monotonic() + seconds
+        while time.monotonic() < deadline:
+            try:
+                raw = await asyncio.wait_for(ws.recv(), timeout=max(0.1, deadline - time.monotonic()))
+            except TimeoutError:
+                break
+            msg = json.loads(raw)
+            data = msg.get("data", msg) if isinstance(msg, dict) else {}
+            if not isinstance(data, dict) or "p" not in data:
+                continue
+            if len(TRADE_SAMPLE) < 5:
+                TRADE_SAMPLE.append(msg)
+            sym = data.get("s") or (msg.get("stream") or "").split("@")[0]
+            try:
+                trades.setdefault(sym, []).append((float(data["p"]), float(data.get("q") or 0)))
+            except (TypeError, ValueError):
+                continue
+    return trades
 
 
 def side_levels(levels: list) -> list[tuple[float, float]]:
@@ -144,6 +177,12 @@ def main() -> int:
         detail[e["event_ticker"]] = {"event": e, "contracts": cs, "volume24h": body.get("volume24h")}
         symbols += [c["instrumentSymbol"] for c in cs]
     books = asyncio.run(depth_snapshots(symbols)) if symbols else {}
+    sample_s = 240.0
+    try:
+        tape = asyncio.run(sample_trades(symbols, sample_s)) if symbols else {}
+    except Exception as exc:  # noqa: BLE001 - the tape is a risk proxy; scoring still stands without it
+        print(f"trade sample failed: {exc}")
+        tape = {}
     rows, steps_all = [], []
     for tk, d in detail.items():
         pool = g.num(d["event"].get("daily_pool_usd"))
@@ -155,14 +194,17 @@ def main() -> int:
             last = g.num((c.get("prices") or {}).get("lastTradePrice")) or None
             sc = contract_scores(b, cfg or {}, last)
             if sc:
-                scored.append({"symbol": c["instrumentSymbol"], **sc})
+                hits = sum(q for p_, q in tape.get(c["instrumentSymbol"], []) if p_ <= sc["bid"] or p_ >= sc["ask"])
+                scored.append({"symbol": c["instrumentSymbol"], **sc, "through_per_day": hits * 86400 / sample_s})
         if not scored or pool <= 0:
             continue
         plan = event_plan(pool, scored)
         rows.append({"event": tk, "title": str(d["event"].get("title"))[:80], "category": d["event"].get("category"),
                      "daily_pool": pool, "makers": d["event"].get("qualifying_maker_count"),
                      "volume24h": d["volume24h"], "contracts_with_books": len(scored),
-                     "first_contract_usd_day": plan[0]["marginal_usd_day"], "first_contract_share": plan[0]["share"]})
+                     "first_contract_usd_day": plan[0]["marginal_usd_day"], "first_contract_share": plan[0]["share"],
+                     "contracts_through_our_quotes_per_day": round(sum(x["through_per_day"] for x in scored
+                                                                       if x["symbol"] == plan[0]["contract"]), 1)})
         steps_all += [{"event": tk, **s} for s in plan]
     ranked = sorted(steps_all, key=lambda s: -(s["marginal_usd_day"] / s["capital"]))
     curve = []
@@ -178,7 +220,8 @@ def main() -> int:
     out = {"generated": now, "config": cfg, "events_scored": len(rows), "symbols_requested": len(symbols),
            "books_received": len(books), "by_capital": curve,
            "events": sorted(rows, key=lambda r: -r["first_contract_usd_day"]),
-           "ws_sample": RAW_SAMPLE,
+           "ws_sample": RAW_SAMPLE, "trade_sample": TRADE_SAMPLE,
+           "tape_seconds": sample_s, "tape_trades": sum(len(v) for v in tape.values()),
            "method": __doc__.split("\n\n")[1].replace("\n", " ")}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(yaml.safe_dump(out, sort_keys=False, width=140, allow_unicode=True))
