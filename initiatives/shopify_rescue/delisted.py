@@ -67,7 +67,27 @@ def archived_handles(start: str = "20261001", end: str = "20261119") -> dict[str
     return out
 
 
+def probe() -> int:
+    """Print raw CDX replies for a few query shapes (debugging an empty result)."""
+    tries = [
+        {"url": "apps.shopify.com/", "matchType": "prefix", "from": "20261001", "to": "20261119",
+         "showNumPages": "true"},
+        {"url": "apps.shopify.com/*", "from": "20261001", "to": "20261119", "output": "json", "limit": "20",
+         "fl": "original,timestamp,statuscode"},
+        {"url": "apps.shopify.com/", "matchType": "prefix", "from": "2026", "output": "json", "limit": "20",
+         "fl": "original,timestamp,statuscode"},
+        {"url": "apps.shopify.com/judgeme", "output": "json", "limit": "5", "fl": "original,timestamp,statuscode"},
+    ]
+    for t in tries:
+        st, body = sa.fetch(CDX + "?" + urllib.parse.urlencode(t))
+        print(json.dumps({"params": t, "status": st, "body": body[:600]}), flush=True)
+        time.sleep(3)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
+    if argv is None and "--probe" in sys.argv:
+        return probe()
     p = argparse.ArgumentParser()
     p.add_argument("--max", type=int, default=4000)
     p.add_argument("--delay", type=float, default=1.2)

@@ -11,7 +11,7 @@ on:
         description: "Which miners to run"
         type: choice
         default: all
-        options: [all, atlassian, rescue, shopify-probe, shopify-a, shopify-b, jetbrains-probe, jetbrains, kalshi, wix-probe, wix, shopify-themes, shopify-theme-facets, woo-probe, woo, shopify-cats-probe, shopify-cats, polyus-probe, polyus, wporg, forecastex, atlassian-search, appstore, cftc-probe, cftc, railway, gemini, gemini-probe, shopify-atrisk, shopify-delisted]
+        options: [all, atlassian, rescue, shopify-probe, shopify-a, shopify-b, jetbrains-probe, jetbrains, kalshi, wix-probe, wix, shopify-themes, shopify-theme-facets, woo-probe, woo, shopify-cats-probe, shopify-cats, polyus-probe, polyus, wporg, forecastex, atlassian-search, appstore, cftc-probe, cftc, railway, gemini, gemini-probe, shopify-atrisk, shopify-delisted, shopify-delisted-probe]
 
 permissions:
   contents: write  # commits miner data back to the repo
@@ -71,6 +71,10 @@ jobs:
         if: env.ONLY == 'shopify-delisted'
         timeout-minutes: 150
         run: python -m initiatives.shopify_rescue.delisted --max 4000 --delay 1.0
+      - name: Archive CDX probe for the delisted finder
+        if: env.ONLY == 'shopify-delisted-probe'
+        timeout-minutes: 10
+        run: python -m initiatives.shopify_rescue.delisted --probe
       - name: JetBrains Marketplace probe
         if: env.ONLY == 'jetbrains-probe'
         run: python -m initiatives.scout.miners.jetbrains_paid --probe
