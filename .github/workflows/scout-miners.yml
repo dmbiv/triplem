@@ -11,7 +11,7 @@ on:
         description: "Which miners to run"
         type: choice
         default: all
-        options: [all, atlassian, rescue, shopify-probe, shopify-a, shopify-b, jetbrains-probe, jetbrains, kalshi, wix-probe, wix, shopify-themes, shopify-theme-facets, woo-probe, woo, shopify-cats-probe, shopify-cats, polyus-probe, polyus, wporg, forecastex, atlassian-search, appstore, cftc-probe, cftc, railway, gemini]
+        options: [all, atlassian, rescue, shopify-probe, shopify-a, shopify-b, jetbrains-probe, jetbrains, kalshi, wix-probe, wix, shopify-themes, shopify-theme-facets, woo-probe, woo, shopify-cats-probe, shopify-cats, polyus-probe, polyus, wporg, forecastex, atlassian-search, appstore, cftc-probe, cftc, railway, gemini, gemini-probe]
 
 permissions:
   contents: write  # commits miner data back to the repo
@@ -59,6 +59,10 @@ jobs:
         if: env.ONLY == 'gemini'
         timeout-minutes: 15
         run: python -m initiatives.scout.miners.gemini_lrp
+      - name: Gemini event details probe (contracts and order books)
+        if: env.ONLY == 'gemini-probe'
+        timeout-minutes: 10
+        run: python -m initiatives.scout.miners.gemini_lrp --probe-events
       - name: JetBrains Marketplace probe
         if: env.ONLY == 'jetbrains-probe'
         run: python -m initiatives.scout.miners.jetbrains_paid --probe

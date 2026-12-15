@@ -83,7 +83,23 @@ def list_events(cap: int = 3000) -> tuple[list[dict[str, Any]], Any]:
     return out, first
 
 
+def probe_events(n: int = 3) -> int:
+    """Dump raw event details (contracts, pricing, contractOrderbooks) for a few calm reward events."""
+    events, _ = list_events()
+    calm = [e for e in events if not e.get("recurring_duration_value")]
+    out = []
+    for e in calm[:n]:
+        st, body = get("/events/" + urllib.parse.quote(str(e.get("event_ticker")), safe=""))
+        out.append({"event": e, "status": st, "body": body})
+        time.sleep(0.5)
+    (DATA / "gemini_event_probe.json").write_text(json.dumps(out, indent=1)[:600_000], encoding="utf-8")
+    print(f"probed {len(out)} events: statuses {[o['status'] for o in out]}")
+    return 0
+
+
 def main() -> int:
+    if "--probe-events" in sys.argv:
+        return probe_events()
     DATA.mkdir(parents=True, exist_ok=True)
     st_cfg, cfg = get("/liquidity-rewards/config")
     events, first = list_events()
