@@ -26,7 +26,7 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from initiatives.kalshi_lip.sim import Position, Quote, apply_fills, plan_quote, settle
+from initiatives.kalshi_lip.sim import Position, Quote, apply_fills, plan_quote, settle, side_share
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
@@ -94,6 +94,19 @@ def levels(side):
 
 def pos_of(d):
     return Position(**{k: v for k, v in (d or {}).items() if k in Position.__dataclass_fields__})
+
+
+def rescore(q: Quote, yes, no, target: float) -> float:
+    """Share our unchanged quote would have on a later book (others' orders moved; ours sits behind same-price size)."""
+    sy, qy = side_share(yes, q.yes_price, q.size if q.yes_price is not None else 0, target)
+    sn, qn = side_share(no, q.no_price, q.size if q.no_price is not None else 0, target)
+    return (sy + sn) / 2 if (qy and qn) else 0.0
+
+
+def adjust(bk: dict, t: str, delta: float) -> None:
+    bk["rewards"] += delta
+    ser = t.split("-")[0]
+    bk["reward_by"][ser] = bk["reward_by"].get(ser, 0.0) + delta
 
 
 def load_state():
@@ -225,6 +238,7 @@ def step(st):
     if truncated:
         st["notes"].append(f"{datetime.now(timezone.utc).isoformat()} trade pull truncated at {pages} pages")
     held = set()
+    basis: dict = {}  # strategy -> ticker -> (quote, pool x resting fraction) credited at the start-of-interval share
     for s in STRATEGIES:
         bk = st["books"][s]
         for t, qd in list(st["quotes"][s].items()):
@@ -243,6 +257,7 @@ def step(st):
                 rest.append((q.size + left_n) / 2 / q.size)
             frac = min(rest) if rest else 0.0
             earned = q.share * pool * frac
+            basis.setdefault(s, {})[t] = (q, pool * frac)
             bk["rewards"] += earned
             ser = t.split("-")[0]
             bk["reward_by"][ser] = bk["reward_by"].get(ser, 0.0) + earned
@@ -291,9 +306,17 @@ def step(st):
         ob = d.get("orderbook_fp") or d.get("orderbook") or {}
         yes, no = levels(ob.get("yes_dollars") or ob.get("yes")), levels(ob.get("no_dollars") or ob.get("no"))
         for s in STRATEGIES:
+            prev = basis.get(s, {}).pop(t, None)
+            if prev:
+                end = rescore(prev[0], yes, no, target)
+                adjust(st["books"][s], t, prev[1] * (end - prev[0].share) / 2)
             q = plan_quote(yes, no, target, s)
             if q and q.share > 0:
                 st["quotes"][s][t] = asdict(q)
+    # quotes whose market closed or dropped out: assume the share fell to zero by the end of the interval
+    for s, left in basis.items():
+        for t, (q, pf) in left.items():
+            adjust(st["books"][s], t, -pf * q.share / 2)
     st["programs_seen"] = {t: v for t, v in progs.items() if t in set(want)}
     st["last_ts"] = now
     st["runs"] += 1

@@ -106,3 +106,41 @@ def test_plan_quote_cheap_never_crosses():
     q = plan_quote([(0.01, 5000.0)], [(0.98, 5000.0)], 1000, "cheap")
     # YES may not go above 1c without crossing the 98c NO bid, so it joins at 1c behind 5000
     assert q is None or q.yes_price == 0.01
+
+
+def test_collector_credits_average_of_start_and_end_share(monkeypatch, tmp_path):
+    """If someone outbids our quote during the interval, we only get credit for the average share."""
+    monkeypatch.setattr(collect, "DATA", tmp_path)
+    monkeypatch.setattr(collect, "STATE", tmp_path / "state.json.gz")
+    monkeypatch.setattr(collect, "SUMMARY", tmp_path / "summary.yaml")
+    monkeypatch.setattr(collect, "RUNS", tmp_path / "runs.jsonl")
+    clock = {"now": 1_800_000_000.0}
+    monkeypatch.setattr(collect.time, "time", lambda: clock["now"])
+    monkeypatch.setattr(collect.time, "sleep", lambda s: None)
+    prog = {"incentive_type": "liquidity", "paid_out": False, "market_ticker": "KXTEST-1", "series_ticker": "KXTEST",
+            "start_date": "2027-01-01T00:00:00Z", "end_date": "2027-02-01T00:00:00Z",
+            "period_reward": 31 * 100 * 10000, "target_size_fp": "1000.00"}
+    book = {"yes": [["0.4100", "5000.00"]], "no": [["0.5500", "4000.00"]]}
+
+    def fake_get(path, params=None, tries=5):
+        if path == "/incentive_programs":
+            return {"incentive_programs": [prog]}
+        if path == "/markets":
+            return {"markets": [{"ticker": "KXTEST-1", "status": "active", "result": ""}]}
+        if path.endswith("/orderbook"):
+            return {"orderbook_fp": {"yes_dollars": book["yes"], "no_dollars": book["no"]}}
+        if path == "/markets/trades":
+            return {"trades": [], "cursor": ""}
+        return None
+
+    monkeypatch.setattr(collect, "get", fake_get)
+    st = collect.load_state()
+    assert collect.step(st)
+    q = st["quotes"]["fair"]["KXTEST-1"]
+    assert q["share"] == 1.0 and q["yes_price"] == 0.42 and q["no_price"] == 0.56
+    # by the next run another trader sits at 43c YES with 1000 (full target): our 42c YES bid scores 0.5x on 0 of
+    # the first 1000 contracts, so our YES side share is 0 and the market share falls from 1.0 to 0.5
+    book["yes"] = [["0.4100", "5000.00"], ["0.4300", "1000.00"]]
+    clock["now"] += 3600
+    assert collect.step(st)
+    assert abs(st["books"]["fair"]["rewards"] - 100 / 24 * 0.75) < 1e-6
