@@ -162,3 +162,19 @@ def test_plan_quote_cheap10_reaches_further():
     assert plan_quote(yes, no, 1000, "cheap") is None          # 8c is above the 5c cap
     q = plan_quote(yes, no, 1000, "cheap10")
     assert q is not None and q.yes_price == 0.08 and q.no_price is None
+
+
+def test_budget_curve_funds_best_return_first():
+    from initiatives.kalshi_lip.collect import budget_curve
+    ranked = [("A", 10.0, 100.0), ("B", 5.0, 100.0), ("C", 1.0, 1000.0)]
+    out = budget_curve(ranked, [100, 250])
+    assert out["$100"]["usd_per_day"] == 10.0
+    assert out["$250"]["usd_per_day"] == 15.05
+
+
+def test_series_category_unknown_is_blank(monkeypatch):
+    import initiatives.kalshi_lip.collect as c
+    monkeypatch.setattr(c, "get", lambda *a, **k: None)
+    st = {}
+    assert c.series_category(st, "KXFOO") == ""
+    assert st["series_cat"]["KXFOO"] == ""

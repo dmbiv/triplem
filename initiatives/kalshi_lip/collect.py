@@ -111,6 +111,34 @@ def maker_rate(st: dict, series: str) -> float:
     return fees[series]
 
 
+def series_category(st: dict, series: str) -> str:
+    """Kalshi's category for a series ('Sports', 'Economics', ...), cached in state; '' when unknown."""
+    cats = st.setdefault("series_cat", {})
+    if series not in cats:
+        d = get(f"/series/{urllib.parse.quote(series)}") or {}
+        sd = d.get("series") or d
+        cats[series] = str(sd.get("category") or "")
+    return cats[series]
+
+
+def budget_curve(ranked: list, budgets=None) -> dict:
+    """Greedy: fund series by net per dollar of capital until each budget is spent (ex post, so optimistic)."""
+    out = {}
+    for b in (budgets or BUDGETS):
+        used = got = 0.0
+        for _ser, perday, cap in ranked:
+            if cap <= 0 or perday <= 0:
+                continue
+            if used + cap > b:
+                got += perday * (b - used) / cap
+                used = b
+                break
+            used += cap
+            got += perday
+        out[f"${b:,}"] = {"usd_per_day": round(got, 2), "usd_per_year": round(got * 365)}
+    return out
+
+
 def rescore(q: Quote, yes, no, target: float) -> float:
     """Share our unchanged quote would have on a later book (others' orders moved; ours sits behind same-price size)."""
     sy, qy = side_share(yes, q.yes_price, q.size if q.yes_price is not None else 0, target)
@@ -389,19 +417,10 @@ def report(st):
             cap_ser[t.split("-")[0]] += v / max(hours, 1e-9)
         ranked = sorted(((ser, per[ser][0] / days, cap_ser.get(ser, 0.0)) for ser in set(per) | set(cap_ser)),
                         key=lambda x: -(x[1] / x[2]) if x[2] > 0 else 0)
-        budgets = {}
-        for b in BUDGETS:
-            used = got = 0.0
-            for _ser, perday, cap in ranked:
-                if cap <= 0 or perday <= 0:
-                    continue
-                if used + cap > b:
-                    got += perday * (b - used) / cap
-                    used = b
-                    break
-                used += cap
-                got += perday
-            budgets[f"${b:,}"] = {"usd_per_day": round(got, 2), "usd_per_year": round(got * 365)}
+        budgets = budget_curve(ranked)
+        # An Ohio account should skip sports markets (6th Cir. 2026-09-25 lets Ohio enforce its gambling law on them).
+        no_sports = [r for r in ranked if series_category(st, r[0]).lower() != "sports"]
+        budgets_no_sports = budget_curve(no_sports)
         out["strategies"][s] = {
             "rewards": round(bk["rewards"], 2), "realized_pnl": round(bk["realized"], 2),
             "unrealized_pnl_at_mid": round(unreal, 2), "net": round(net, 2),
@@ -410,6 +429,7 @@ def report(st):
             "avg_capital_in_use": round(avg_cap, 2), "capital_now": round(rest_cap + open_cap, 2),
             "net_return_per_day_on_avg_capital": round(net / days / avg_cap, 5) if avg_cap else None,
             "by_capital_budget_ex_post": budgets,
+            "by_capital_budget_ex_post_no_sports": budgets_no_sports,
             "top_series_by_net": [{"series": ser, "net_per_day": round(v, 2), "avg_capital": round(c, 2)}
                                   for ser, v, c in sorted(ranked, key=lambda x: -x[1])[:25]],
             "worst_series_by_net": [{"series": ser, "net_per_day": round(v, 2), "avg_capital": round(c, 2)}

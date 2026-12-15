@@ -293,10 +293,16 @@ def kalshi_cheap_model():
         return None, None
     best = max(strat.items(), key=lambda kv: kv[1].get("net_return_per_day_on_avg_capital") or -1)
     r_meas = best[1].get("net_return_per_day_on_avg_capital") or 0.0
+    # Danny's adult account would be in Ohio, which can enforce its gambling law on Kalshi sports contracts:
+    # scale the measured return by how much of the $1,000 curve survives without sports series.
+    allc = ((best[1].get("by_capital_budget_ex_post") or {}).get("$1,000") or {}).get("usd_per_day") or 0.0
+    nosp = ((best[1].get("by_capital_budget_ex_post_no_sports") or {}).get("$1,000") or {}).get("usd_per_day")
+    sports_haircut = (nosp / allc) if (nosp is not None and allc > 0) else 1.0
+    r_meas *= min(1.0, sports_haircut)
     cap_meas = best[1].get("avg_capital_in_use") or 0.0
     static = yaml.safe_load(sp.read_text()) or {}
     curve = sorted((float(b), v["usd_per_day_if_books_hold"]) for b, v in (static.get("budgets") or {}).items())
-    meta = {"strategy": best[0], "measured_return_per_day": r_meas, "measured_avg_capital": cap_meas,
+    meta = {"strategy": best[0], "measured_return_per_day": r_meas, "ohio_no_sports_factor": round(sports_haircut, 3), "measured_avg_capital": cap_meas,
             "measured_net_per_day": best[1].get("net_per_day"), "simulated_hours": s.get("simulated_hours")}
 
     def per_day(capital: float) -> float:
