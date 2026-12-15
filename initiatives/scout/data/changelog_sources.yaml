@@ -2,30 +2,27 @@
 # pages without a feed are fingerprinted). category: rescue (platforms with paid apps), liquidity (exchanges), other.
 # Add a source by adding a line; a wrong URL only shows up as an error in changelog_watch.yaml.
 sources:
-  - {name: Shopify developers, category: rescue, url: "https://shopify.dev/changelog"}
+  - {name: Shopify developers, category: rescue, url: "https://shopify.dev/changelog/feed.xml", is_feed: true}
   - {name: Atlassian developers, category: rescue, url: "https://developer.atlassian.com/changelog/"}
   - {name: Atlassian Marketplace, category: rescue, url: "https://developer.atlassian.com/platform/marketplace/changelog/"}
   - {name: HubSpot developers, category: rescue, url: "https://developers.hubspot.com/changelog"}
   - {name: Zendesk developers, category: rescue, url: "https://developer.zendesk.com/api-reference/changelog/changelog/"}
   - {name: monday.com API, category: rescue, url: "https://developer.monday.com/api-reference/changelog"}
   - {name: Freshworks apps, category: rescue, url: "https://developers.freshworks.com/docs/app-sdk/v3.0/lead/whats-new/"}
-  - {name: Xero developers, category: rescue, url: "https://devblog.xero.com/"}
   - {name: BigCommerce developers, category: rescue, url: "https://developer.bigcommerce.com/changelog"}
   - {name: Clover developers, category: rescue, url: "https://docs.clover.com/changelog"}
   - {name: Square developers, category: rescue, url: "https://developer.squareup.com/docs/changelog/connect"}
   - {name: Wix developers, category: rescue, url: "https://dev.wix.com/docs"}
   - {name: Microsoft Teams platform, category: rescue, url: "https://learn.microsoft.com/en-us/microsoftteams/platform/whats-new"}
   - {name: Google Workspace Marketplace, category: rescue, url: "https://developers.google.com/workspace/marketplace/release-notes"}
-  - {name: GitHub changelog, category: rescue, url: "https://github.blog/changelog/"}
+  - {name: GitHub changelog, category: rescue, url: "https://github.blog/changelog/feed/", is_feed: true}
   - {name: Zoom developers, category: rescue, url: "https://developers.zoom.us/changelog/"}
   - {name: Slack API, category: rescue, url: "https://api.slack.com/changelog"}
   - {name: Figma plugins, category: rescue, url: "https://www.figma.com/plugin-docs/updates/"}
-  - {name: Canva apps, category: rescue, url: "https://www.canva.dev/docs/apps/changelog/"}
   - {name: WooCommerce developers, category: rescue, url: "https://developer.woocommerce.com/"}
   - {name: Stripe, category: rescue, url: "https://docs.stripe.com/changelog"}
   - {name: Twilio, category: rescue, url: "https://www.twilio.com/en-us/changelog"}
   - {name: Heroku, category: rescue, url: "https://devcenter.heroku.com/changelog"}
-  - {name: SketchUp developers, category: rescue, url: "https://forums.sketchup.com/c/developers/12"}
+  - {name: SketchUp developers, category: rescue, url: "https://forums.sketchup.com/c/developers/12.rss", is_feed: true}
   - {name: Kalshi API, category: liquidity, url: "https://docs.kalshi.com/changelog"}
-  - {name: Gemini developers, category: liquidity, url: "https://developer.gemini.com/changelog"}
   - {name: Polymarket docs, category: liquidity, url: "https://docs.polymarket.com/changelog"}

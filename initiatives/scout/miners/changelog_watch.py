@@ -123,14 +123,14 @@ def main() -> int:
             status[name] = {"page": st, "feed": None, "error": "unreachable"}
         for e in entries:
             blob = f"{e['title']} {e['summary']}"
-            hit = KEYWORDS.findall(blob)
+            hit = sorted({m.group(0).lower() for m in KEYWORDS.finditer(blob)})
             if not hit:
                 continue
             iid = hashlib.sha1(f"{name}|{e['title']}|{e['link']}".encode()).hexdigest()[:16]
             if iid not in items:
                 items[iid] = {"id": iid, "platform": name, "category": s.get("category"), "title": e["title"],
                               "link": e["link"], "date": e["date"], "summary": e["summary"][:400],
-                              "matched": sorted({h if isinstance(h, str) else h[0] for h in hit})[:6],
+                              "matched": hit[:6],
                               "first_seen": now}
         time.sleep(0.5)
     ordered = sorted(items.values(), key=lambda i: i["first_seen"], reverse=True)[:KEEP]
