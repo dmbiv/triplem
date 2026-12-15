@@ -476,6 +476,59 @@ opportunities:
   run_id: chat-2026-12-14-new-categories
   score: 3.55
   notion_page: 4360394d-f800-81ef-ac49-fc52f233ed66
+- id: wix-app-market-apps-for-thin-jobs
+  name: Small paid apps for the thin spots in the Wix App Market
+  one_liner: 'Wix bills merchants for apps and pays developers 100% of revenue in their first year (80% after). Its App Market has only 1,920 third-party
+    apps, and apps there collect about 3x the reviews of Shopify apps at the same percentile. Jobs that are crowded on Shopify are nearly empty or badly
+    served on Wix (size charts: 6 apps; order tracking: 3; tax/VAT: 10 apps rated 1.1 stars). Agents build a portfolio of small apps for those jobs.'
+  structure: marketplace product (monthly subscriptions billed by Wix)
+  payer: Wix site owners through Wix billing; Wix pays developers monthly
+  payment_terms: Recurring, usage-based or one-time pricing set by us. 100% revenue share in the first year, then 80%. Paid monthly once $200 accrues. App
+    review feedback within 15 business days.
+  payment_evidence: 'Census 2026-12-14 of all 1,989 apps: median third-party app has 1 review, p75 15, p90 90, p99 1,033 (Shopify App Store first half:
+    p75 5, p90 32). Wix reported over 2.5 million app installs in 2022. 80% of apps are freemium or trial.'
+  est_annual_usd_low: 0
+  est_annual_usd_high: 94000
+  est_reasoning: 'Simulated from the census (docs/earnings-sim.md): 3-6 apps launched from month 2-4. Year one median $2.8K, P90 $33K. Yearly run-rate at
+    month 12 median $8.3K, P90 $94K. Assumes 40-100 installs per review, 3-10% paid conversion at $6-15 a month.'
+  crowding:
+    competitor_count: 1920
+    oldest_competitor: null
+    verdict: open
+    summary: '1,920 third-party apps for 6M+ premium sites; per-app demand is about 3x Shopify''s at p75 and p90. Thin jobs: size charts 6 apps (42 reviews
+      in total), order tracking 3 (44), product options 6 (93), digital downloads 3 (top app 3.8 stars), tax/VAT 10 (median 1.1 stars), live chat 18 (median
+      3.9 stars). Wishlist, pre-orders and back-in-stock look empty but Wix covers them natively, so they are not gaps.'
+  danny_one_time:
+  - create the Wix developer account and payout/tax details (Waveletic LLC or an adult)
+  danny_recurring: []
+  capital_usd: 0
+  days_to_first_dollar: 75
+  agent_work: Build each app with the Wix CLI (self-hosted backend, no LLM in the product), set freemium plans in Wix billing, write listings and docs,
+    submit for review, then watch reviews and ship fixes. Support answers are drafted from docs.
+  llm_in_product: none
+  adult_account_needed: true
+  account_note: 'Payouts need a bank account and tax details: Waveletic LLC or an adult.'
+  risks:
+  - Wix can ship a native feature that replaces an app (it already did for wishlist, pre-orders, back-in-stock)
+  - small merchants convert to paid slowly; most apps never pass a handful of reviews
+  - support load grows with installs
+  first_step: Size charts and product personalization first (largest gap against Shopify demand), then tax/VAT invoices, where the incumbents rate 1.1 stars.
+  sources:
+  - https://dev.wix.com/docs/build-apps/launch-your-app/pricing-and-billing/about-monetizing-your-app
+  - https://dev.wix.com/docs/build-apps/launch-your-app/pricing-and-billing/payments-and-billing-faqs
+  - https://dev.to/madza/how-to-earn-money-by-creating-apps-for-the-wix-app-market-248m-users-4gl8
+  - initiatives/scout/data/wix_gaps.yaml
+  scores:
+    autonomy: 4
+    evidence: 3
+    money: 2
+    openness: 4
+    speed: 4
+  angle: 'chat: marketplaces with built-in demand (Wix)'
+  status: new
+  found: '2026-12-15T00:15:48Z'
+  run_id: chat-2026-12-14-new-categories
+  score: 3.25
 rejected:
 - name: Justin Sun Prize Lean formalization
   reason: 'Killed 2026-12-14: every target taken. plby/lean-proofs holds 600+ Erdős proofs; 130 of 131 remaining targets have competing Lean PRs, mostly

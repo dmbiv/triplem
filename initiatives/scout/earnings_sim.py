@@ -79,6 +79,16 @@ ASSUME = {
         "price": 300,                                # census median paid price $320
         "platform_fee": 0.15,                        # Theme Store revenue share since 2025-01-01
     },
+    "wix_apps": {
+        "apps_built_year_one": (3, 6),               # small apps for thin jobs (size charts, product options, tax, chat)
+        "first_launch_month": (2, 4),                # build + Wix review (feedback within 15 business days)
+        "months_between_apps": (1, 2),
+        "gap_boost": (1.0, 3.0),                     # a thin job vs the average app (census: median app has 1 review)
+        "installs_per_review": (40, 100),            # Wix: 2.5M app installs in 2022 vs ~114k lifetime reviews now
+        "paid_conversion": (0.03, 0.10),             # freemium; 80% of Wix apps are freemium or trial
+        "price_per_month": (6, 15),
+        "revenue_share_year_one": 1.0,               # Wix pays developers 100% in their first year, then 80%
+    },
 }
 
 
@@ -230,6 +240,35 @@ def themes_model():
     return draw, meta
 
 
+def wix_model():
+    import gzip
+    a = ASSUME["wix_apps"]
+    with gzip.open(ROOT / "initiatives/scout/data/wix_apps.json.gz", "rt") as f:
+        rows = json.load(f)["rows"]
+    reviews = [int(r.get("reviews") or 0) for r in rows if r.get("name") and not r.get("made_by_wix")]
+    meta = {"third_party_apps": len(reviews), "reviews_p50": sorted(reviews)[len(reviews) // 2],
+            "reviews_p90": sorted(reviews)[int(len(reviews) * .9)]}
+
+    def draw(rng):
+        year, run_rate = 0.0, 0.0
+        month = u(rng, a["first_launch_month"])
+        boost, ipr = u(rng, a["gap_boost"]), u(rng, a["installs_per_review"])
+        conv, price = u(rng, a["paid_conversion"]), u(rng, a["price_per_month"])
+        for _ in range(int(round(u(rng, a["apps_built_year_one"])))):
+            if month >= 12:
+                break
+            active = 12 - month
+            # reviews a typical app collects in its lifetime, scaled to the months it is live in year one
+            installs = min(rng.choice(reviews), 1033) * boost * ipr * min(1.0, active / 36)  # lifetime ~3 years; p99 cap
+            paying_end = installs * conv
+            year += paying_end / 2 * price * active * a["revenue_share_year_one"]  # linear ramp from zero
+            run_rate += paying_end * price * 12 * 0.8
+            month += u(rng, a["months_between_apps"])
+        return year, run_rate
+
+    return draw, meta
+
+
 def kalshi_measured():
     p = ROOT / "initiatives/kalshi_lip/data/summary.yaml"
     if not p.exists():
@@ -248,6 +287,7 @@ def run():
     s_draw, _ = shopify_model()
     t_draw, d_draw, a_draw = tips_model(), drawback_model(), altdata_model()
     th_draw, th_meta = themes_model()
+    wx_draw, wx_meta = wix_model()
     rows = defaultdict(list)
     wins = defaultdict(list)
     for _ in range(N):
@@ -265,6 +305,9 @@ def run():
         ty, tr = th_draw(rng)
         rows["shopify_themes"].append(ty)
         rows["shopify_themes_run_rate_month_12"].append(tr)
+        wy, wr = wx_draw(rng)
+        rows["wix_apps"].append(wy)
+        rows["wix_apps_run_rate_month_12"].append(wr)
     summ = {}
     for k, xs in rows.items():
         summ[k] = {"p10": round(pct(xs, 0.10)), "p50": round(pct(xs, 0.50)), "p90": round(pct(xs, 0.90)),
@@ -291,7 +334,7 @@ def run():
                                           "p_zero": round(sum(1 for x in half if x <= 0) / len(half), 3),
                                           "p_over_100k": round(sum(1 for x in half if x >= 100000) / len(half), 3)}
     doc = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "worlds": N,
-           "year_one_usd": summ, "connect_inputs": c_meta, "theme_inputs": th_meta, "assumptions": ASSUME,
+           "year_one_usd": summ, "connect_inputs": c_meta, "theme_inputs": th_meta, "wix_inputs": wx_meta, "assumptions": ASSUME,
            "kalshi_simulator": kalshi_measured(),
            "notes": {"tips": "no program pays within a year of a tip; the row shows five-year totals",
                      "kalshi": "live trading needs capital; see kalshi_simulator for measured $/day by budget"}}
@@ -308,7 +351,9 @@ def run():
              "drawback_leads": "Duty drawback leads (not Go yet)",
              "alt_data": "Alt data for funds (not Go yet)",
              "shopify_themes": "Shopify Theme Store themes (new)",
-             "shopify_themes_run_rate_month_12": "Shopify themes, yearly run-rate at month 12"}
+             "shopify_themes_run_rate_month_12": "Shopify themes, yearly run-rate at month 12",
+             "wix_apps": "Wix App Market apps for thin jobs (new)",
+             "wix_apps_run_rate_month_12": "Wix apps, yearly run-rate at month 12"}
     for k, v in summ.items():
         lines.append(f"| {names[k]} | ${v['p10']:,} | ${v['p50']:,} | ${v['p90']:,} | ${v['mean']:,} | "
                      f"{v['p_zero']:.0%} | {v['p_over_100k']:.0%} |")
