@@ -49,7 +49,9 @@ GENERIC = {"amazonaws.com", "cloudfront.net", "b-cdn.net", "azureedge.net", "goo
            "myshopify.com", "herokuapp.com", "vercel.app", "netlify.app", "fly.dev", "onrender.com",
            "firebaseapp.com", "web.app", "appspot.com", "workers.dev", "pages.dev", "gadget.app",
            "digitaloceanspaces.com", "jsdelivr.net", "unpkg.com", "cloudwaysapps.com", "azurewebsites.net",
-           "github.io", "ngrok.app", "railway.app", "render.com", "glitch.me", "replit.app"}
+           "github.io", "ngrok.app", "railway.app", "render.com", "glitch.me", "replit.app", "aliyuncs.com",
+           "kxcdn.com", "akamaized.net", "fastly.net", "cloudflare.com", "r2.dev", "wasabisys.com",
+           "backblazeb2.com", "googleusercontent.com", "core.windows.net", "bunnycdn.com"}
 
 
 def registered(host: str) -> str:
