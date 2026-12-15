@@ -11,7 +11,7 @@ on:
         description: "Which miners to run"
         type: choice
         default: all
-        options: [all, atlassian, rescue, shopify-probe, shopify-a, shopify-b, jetbrains-probe, jetbrains, kalshi, wix-probe, wix, shopify-themes, shopify-theme-facets, woo-probe, woo, shopify-cats-probe, shopify-cats]
+        options: [all, atlassian, rescue, shopify-probe, shopify-a, shopify-b, jetbrains-probe, jetbrains, kalshi, wix-probe, wix, shopify-themes, shopify-theme-facets, woo-probe, woo, shopify-cats-probe, shopify-cats, polyus-probe, polyus]
 
 permissions:
   contents: write  # commits miner data back to the repo
@@ -94,6 +94,13 @@ jobs:
         if: env.ONLY == 'shopify-cats'
         timeout-minutes: 90
         run: python -m initiatives.scout.miners.shopify_app_categories
+      - name: Polymarket US rewards probe (public pages and documented public endpoints)
+        if: env.ONLY == 'polyus-probe'
+        run: python -m initiatives.scout.miners.polymarket_us --probe
+      - name: Polymarket US rewards snapshot
+        if: env.ONLY == 'polyus'
+        timeout-minutes: 60
+        run: python -m initiatives.scout.miners.polymarket_us
       - name: Commit miner data
         if: always()  # keep checkpointed partial data when a long crawl times out
         run: |
