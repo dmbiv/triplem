@@ -11,7 +11,7 @@ on:
         description: "Which miners to run"
         type: choice
         default: all
-        options: [all, atlassian, rescue, shopify-probe, shopify-a, shopify-b, jetbrains-probe, jetbrains, kalshi, wix-probe, wix, shopify-themes, shopify-theme-facets, woo-probe, woo]
+        options: [all, atlassian, rescue, shopify-probe, shopify-a, shopify-b, jetbrains-probe, jetbrains, kalshi, wix-probe, wix, shopify-themes, shopify-theme-facets, woo-probe, woo, shopify-cats-probe, shopify-cats]
 
 permissions:
   contents: write  # commits miner data back to the repo
@@ -87,6 +87,13 @@ jobs:
         if: env.ONLY == 'woo'
         timeout-minutes: 120
         run: python -m initiatives.scout.miners.woo_marketplace --delay 1.0
+      - name: Shopify App Store categories probe
+        if: env.ONLY == 'shopify-cats-probe'
+        run: python -m initiatives.scout.miners.shopify_app_categories --probe
+      - name: Shopify App Store supply and demand by category
+        if: env.ONLY == 'shopify-cats'
+        timeout-minutes: 90
+        run: python -m initiatives.scout.miners.shopify_app_categories
       - name: Commit miner data
         if: always()  # keep checkpointed partial data when a long crawl times out
         run: |
