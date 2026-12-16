@@ -324,3 +324,19 @@ def test_bad_private_key_pings_and_stays_on_paper(monkeypatch, tmp_path):
     monkeypatch.setattr(live, "ping", lambda *a, **k: pings.append(a[0]))
     assert live.main(["--once"]) == 0
     assert pings == ["Kalshi bot can't read its key"] and (tmp_path / "p.yaml").exists()
+
+
+def test_three_cycles_of_rejections_ping_once(monkeypatch):
+    monkeypatch.setattr(collect, "get", fake_public)
+    monkeypatch.setattr(collect.time, "sleep", lambda s: None)
+    pings = []
+    monkeypatch.setattr(live, "ping", lambda *a, **k: pings.append((a[0], a[1])))
+    s = live.load_settings("strategy: cheap\n")
+    c = FakeClient()
+    c.create = lambda bodies: [{"order_id": None, "client_order_id": b["client_order_id"],
+                                "error": {"code": "invalid_order", "message": "x"}} for b in bodies]
+    st = live.blank_live()
+    for i in range(4):
+        live.live_cycle(st, s, c, NOW + 300 * i)
+    assert [t for t, _ in pings] == ["Kalshi bot: every order rejected"] and "invalid_order" in pings[0][1]
+    assert "KXTEST-1" in st["touched"]

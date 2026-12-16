@@ -627,7 +627,7 @@ def ping(title: str, message: str, urgent: bool = False) -> None:
 
 
 def blank_live() -> dict:
-    return {"scan_pos": 0, "cands": {}, "series_cat": {}, "series_fees": {}, "touched": [], "day": None,
+    return {"scan_pos": 0, "cands": {}, "series_cat": {}, "series_fees": {}, "touched": {}, "day": None,
             "day_start_equity": None, "halt_until": 0.0, "halt_reason": "", "halted_for_good": "", "errors": 0,
             "summary_sent": None, "went_live_ping": False, "verified": False}
 
@@ -695,7 +695,9 @@ def live_cycle(st: dict, settings: dict, client: Client, now: float) -> dict:
     own = defaultdict(list)
     for o in resting:
         own[o["ticker"]].append((o["leg"], o["price"], o["remaining"]))
-    touched = set(st["touched"])
+    if isinstance(st["touched"], list):  # older state kept a plain list
+        st["touched"] = {t: now for t in st["touched"]}
+    touched = set(st["touched"])  # every market the bot has quoted: its positions count against the budget
     keep = set(own) | {t for t in touched if t in positions}
     rank(st, settings, progs, now, keep=keep | shortlist(st, settings["budget_usd"], settings["max_market_usd"]),
          own=own)
@@ -728,9 +730,19 @@ def live_cycle(st: dict, settings: dict, client: Client, now: float) -> dict:
         res = client.create(bodies)
         ok = [r for r in res if not r.get("error")]
         counts["placed"], counts["rejected"] = len(ok), len(res) - len(ok)
+        codes = sorted({str((r.get("error") or {}).get("code")) for r in res if r.get("error")})
+        if codes:
+            log("rejections: " + ", ".join(codes))  # error codes only; nothing about the account
+        st["reject_streak"] = st.get("reject_streak", 0) + 1 if res and not ok else 0
+        if st["reject_streak"] >= 3 and st.get("reject_ping") != day:
+            st["reject_ping"] = day
+            ping("Kalshi bot: every order rejected", f"Three cycles in a row Kalshi rejected all of the bot's orders "
+                 f"({', '.join(codes) or 'no code given'}). It keeps trying every cycle.", urgent=True)
         if not st["verified"] and ok:
             verify(st, client, bodies, ok, now)
-    st["touched"] = sorted(touched | {w.ticker for w in wants})[-2000:]
+    for w in wants:
+        st["touched"][w.ticker] = now
+    st["touched"] = {t: ts for t, ts in st["touched"].items() if t in positions or ts > now - 30 * 86400}
     counts["markets"] = len({w.ticker for w in wants})
     if not st["went_live_ping"] and counts["placed"]:
         st["went_live_ping"] = True
