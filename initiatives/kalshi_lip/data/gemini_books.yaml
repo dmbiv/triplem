@@ -1,4 +1,4 @@
-generated: '2026-12-16T11:29:29+00:00'
+generated: '2026-12-16T11:34:06+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -20,16 +20,16 @@ by_capital:
   usd_per_day: 141.66
   capital_used: 475
 - capital_usd: 1000
-  usd_per_day: 187.11
+  usd_per_day: 188.13
   capital_used: 950
 - capital_usd: 2500
-  usd_per_day: 260.21
+  usd_per_day: 271.32
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 296.45
+  usd_per_day: 318.48
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 307.12
+  usd_per_day: 330.82
   capital_used: 9975
 events:
 - event: COPPER2612182200
@@ -89,6 +89,16 @@ events:
   makers: 4
   volume24h: '18'
   contracts_with_books: 5
+  first_contract_usd_day: 9.21
+  first_contract_share: 0.1842
+  contracts_through_our_quotes_per_day: 0.0
+- event: XAG2612182200
+  title: Silver price on December 18?
+  category: Silver
+  daily_pool: 50.0
+  makers: 5
+  volume24h: '4'
+  contracts_with_books: 5
   first_contract_usd_day: 8.9
   first_contract_share: 0.1779
   contracts_through_our_quotes_per_day: 0.0
@@ -142,16 +152,6 @@ events:
   first_contract_usd_day: 0.93
   first_contract_share: 0.0186
   contracts_through_our_quotes_per_day: 0.0
-- event: XAG2612182200
-  title: Silver price on December 18?
-  category: Silver
-  daily_pool: 50.0
-  makers: 5
-  volume24h: '4'
-  contracts_with_books: 6
-  first_contract_usd_day: 0.66
-  first_contract_share: 0.0131
-  contracts_through_our_quotes_per_day: 0.0
 - event: DEMVP28
   title: Who will be the Democratic VP nominee in 2028?
   category: Presidential
@@ -190,17 +190,7 @@ events:
   volume24h: '10.15'
   contracts_with_books: 8
   first_contract_usd_day: 0.14
-  first_contract_share: 0.0139
-  contracts_through_our_quotes_per_day: 0.0
-- event: ETH2612182200
-  title: ETH price on December 18
-  category: Ether
-  daily_pool: 10.0
-  makers: 3
-  volume24h: '826.76'
-  contracts_with_books: 7
-  first_contract_usd_day: 0.12
-  first_contract_share: 0.0119
+  first_contract_share: 0.0135
   contracts_through_our_quotes_per_day: 0.0
 - event: SOLYEPRICE26
   title: Solana price at the end of 2026
@@ -211,6 +201,16 @@ events:
   contracts_with_books: 2
   first_contract_usd_day: 0.07
   first_contract_share: 0.0028
+  contracts_through_our_quotes_per_day: 0.0
+- event: ETH2612182200
+  title: ETH price on December 18
+  category: Ether
+  daily_pool: 10.0
+  makers: 3
+  volume24h: '826.76'
+  contracts_with_books: 7
+  first_contract_usd_day: 0.06
+  first_contract_share: 0.0059
   contracts_through_our_quotes_per_day: 0.0
 - event: AVENGERSDOOMSDAYRT
   title: 'Avengers Doomsday: Rotten Tomatoes Score'
@@ -328,7 +328,7 @@ events:
   daily_pool: 25.0
   makers: 7
   volume24h: '0'
-  contracts_with_books: 4
+  contracts_with_books: 5
   first_contract_usd_day: 0.0
   first_contract_share: 0.0001
   contracts_through_our_quotes_per_day: 0.0
@@ -366,7 +366,7 @@ ws_sample:
 - id: '0'
   status: 200
   result:
-    lastUpdateId: 1794983651648132
+    lastUpdateId: 1794983651710925
     bids:
     - - '0.6900'
       - '250.00'
@@ -376,7 +376,7 @@ ws_sample:
 - id: '1'
   status: 200
   result:
-    lastUpdateId: 1794983651655733
+    lastUpdateId: 1794983651842584
     bids:
     - - '0.2300'
       - '250.00'
@@ -415,19 +415,7 @@ ws_sample:
       - '250.00'
     - - '0.1100'
       - '4.00'
-trade_sample:
-- E: 1797420427534943112
-  s: gemi-eth15m2612161130-up
-  t: 1893456015008822
-  p: '0.9900'
-  q: '10.00'
-  m: false
-- E: 1797420428315762453
-  s: gemi-eth15m2612161130-up
-  t: 1893456015008826
-  p: '0.9900'
-  q: '10.00'
-  m: false
+trade_sample: []
 tape_other_messages:
 - id: t0
   status: 200
@@ -442,7 +430,7 @@ tape_other_messages:
 - id: t250
   status: 200
 tape_seconds: 240.0
-tape_trades: 2
+tape_trades: 0
 tape_trades_crypto_check: 0
 method: 'Replaces the static guess in static_gemini.py ("others quote 300 contracts at our distance") with measured books. Each run pulls the
   reward events (daily pool, qualifying makers), each calm event''s contracts, and a top-20 depth snapshot per contract from the public WebSocket,
@@ -452,37 +440,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 47.52
-  runs: 25
+  usd_per_day: 47.62
+  runs: 26
   min: 34.83
   max: 50.0
 - capital_usd: 250
-  usd_per_day: 87.12
-  runs: 25
+  usd_per_day: 87.58
+  runs: 26
   min: 54.15
   max: 100.0
 - capital_usd: 500
-  usd_per_day: 160.26
-  runs: 25
+  usd_per_day: 159.55
+  runs: 26
   min: 94.06
   max: 248.8
 - capital_usd: 1000
-  usd_per_day: 218.69
-  runs: 25
+  usd_per_day: 217.52
+  runs: 26
   min: 143.73
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 300.88
-  runs: 25
+  usd_per_day: 299.74
+  runs: 26
   min: 231.13
   max: 458.03
 - capital_usd: 5000
-  usd_per_day: 343.19
-  runs: 25
+  usd_per_day: 342.24
+  runs: 26
   min: 270.61
   max: 516.26
 - capital_usd: 10000
-  usd_per_day: 355.81
-  runs: 25
+  usd_per_day: 354.85
+  runs: 26
   min: 280.44
   max: 552.12
