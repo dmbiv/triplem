@@ -1,4 +1,4 @@
-generated: '2026-12-16T07:04:25+00:00'
+generated: '2026-12-16T22:15:55+00:00'
 sources:
   Shopify developers:
     page: 200
@@ -8,7 +8,7 @@ sources:
     page: 200
     feed: null
     headlines: 6
-    changed: true
+    changed: false
   Atlassian Marketplace:
     page: 200
     feed: null
@@ -27,7 +27,7 @@ sources:
     page: 200
     feed: null
     headlines: 10
-    changed: false
+    changed: true
   Freshworks apps:
     page: 200
     feed: null
@@ -92,7 +92,7 @@ sources:
     page: 200
     feed: null
     headlines: 12
-    changed: true
+    changed: false
   Heroku:
     page: 200
     feed: https://devcenter.heroku.com/changelog/feed
@@ -141,21 +141,75 @@ fingerprints:
   Atlassian developers: 2f5b5631efc98c58c35a0876d1a773520bf08223
   Atlassian Marketplace: 83030f4c7f1644e6825bcbad6a7ba5a5214ea5d2
   Zendesk developers: 8ad66b587113a7d404071356ea0761e9836d2625
-  monday.com API: f03004307e0229e2e2217560e4a8f5efb5d39f8b
+  monday.com API: 003fa510a94026f746c34dd72528d6ee27464a61
   Freshworks apps: 8e3a58e7343a3091032110f9a6e422d0714a87ff
   Clover developers: 254eee4719011af59c7d29e2bc7e710b06588158
   Square developers: 401d68621d5b19edc47f9edd4942933f6754a656
   Wix developers: da39a3ee5e6b4b0d3255bfef95601890afd80709
   Microsoft Teams platform: 992fa05aeec3a68f6359c6ce61ac7382a4d7e288
   Zoom developers: 2263f0a258676f3ec90cba9607e99df733c27e3e
-  Slack API: adfad110e7a6f79ae8051599dc916797c5d7ff26
+  Slack API: 2b5946afd97de85e15cd31def767fb23056d6b31
   Stripe: 37b1565208ce10917b412898fd596d9d33fbc143
   Twilio: 99108a601f115fbc86e5c367954f1cf0f6510ca2
   CFTC press releases: 4287ec6a45facfaced695881e99e9c4bc96cceaa
   Gemini blog: b6a8abbaae3c1374c1de77f852847ad45c8ef157
   Gadget blog: f175c96119f37a07adf063748e687cde7813d50c
-new_today: 4
+new_today: 5
 items:
+- id: 849e1036e49caa0a
+  platform: Shopify developers
+  category: rescue
+  title: Function-backed Admin API objects now share consistent function references
+  link: https://shopify.dev/changelog/function-backed-admin-api-objects-now-share-consistent-function-references
+  date: Wed, 16 Dec 2026 17:00:00 +0000
+  summary: 'Starting in GraphQL Admin API version 2027-01 , function-backed objects use one consistent pattern: Read a Function through the shopifyFunction
+    field. Get a deleted object''s ID back from its delete mutation as deletedId . These changes are additive. Fields deprecated in 2027-01 still
+    return the same values, and earlier API versions are unchanged. What changed functionId is deprecated in favor of s'
+  matched:
+  - deprecat
+  first_seen: '2026-12-16T22:15:55+00:00'
+- id: da06475a7e38b617
+  platform: monday.com API
+  category: rescue
+  title: 'API updates: scope requirements and breaking changes, November 2026'
+  link: https://developer.monday.com/api-reference/changelog
+  date: '2026-12-16'
+  summary: ''
+  matched:
+  - breaking change
+  first_seen: '2026-12-16T22:15:55+00:00'
+- id: 2cbfbd3c71b86a12
+  platform: monday.com API
+  category: rescue
+  title: Deprecated automationIds and workflowEntityIds filters on trigger_events
+  link: https://developer.monday.com/api-reference/changelog
+  date: '2026-12-16'
+  summary: ''
+  matched:
+  - deprecat
+  first_seen: '2026-12-16T22:15:55+00:00'
+- id: 357c986bec2f117d
+  platform: BigCommerce developers
+  category: rescue
+  title: TD Online Mart moves to new Shift4 domains
+  link: https://docs.bigcommerce.com/changelog#2026-12-16
+  date: Wed, 16 Dec 2026 13:28:53 GMT
+  summary: TD Online Mart links and the manual order card form move to Shift4 domains before the old Bambora domains are retired on December 31,
+    2026.
+  matched:
+  - retire
+  first_seen: '2026-12-16T22:15:55+00:00'
+- id: 19838b8100d1fe43
+  platform: GitHub changelog
+  category: rescue
+  title: New IP ranges for GitHub Enterprise Importer
+  link: https://blog.github.com/changelog/2026-12-16-adding-new-github-enterprise-importer-gei-ip-ranges-to-support-gc-cus-02-traffic/
+  date: Wed, 16 Dec 2026 16:11:41 +0000
+  summary: 'If you''ve configured an allowlist for migrations to GitHub Enterprise Cloud, you''ll need to add six new outbound IP ranges as part
+    of an infrastructure transition: The post New IP ranges for GitHub Enterprise Importer appeared first on The GitHub Blog .'
+  matched:
+  - migrat
+  first_seen: '2026-12-16T22:15:55+00:00'
 - id: ca59fa27914ec4ca
   platform: Shopify developers
   category: rescue
