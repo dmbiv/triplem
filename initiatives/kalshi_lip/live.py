@@ -653,8 +653,18 @@ def live_cycle(st: dict, settings: dict, client: Client, now: float) -> dict:
     resting = client.resting()
     positions = client.positions()
     progs = collect.fetch_programs()
-    if not progs:
-        raise RuntimeError("no incentive programs returned")
+    if not progs:  # program ended (terms run to Jan 1, 2027 unless renewed) or the API is down: never quote blind
+        if resting:
+            client.cancel(resting)
+            counts["cancelled"] = len(resting)
+        st["no_programs"] = st.get("no_programs", 0) + 1
+        if st["no_programs"] >= 3 and st.get("no_programs_ping") != day:
+            st["no_programs_ping"] = day
+            ping("Kalshi bot paused: no reward programs listed", "Kalshi's API has listed no liquidity programs for "
+                 "three cycles in a row (the program may have ended, or the API is down). The bot cancelled its "
+                 "orders and checks again every cycle; it resumes by itself if programs come back.", urgent=True)
+        return counts
+    st["no_programs"] = 0
     own = defaultdict(list)
     for o in resting:
         own[o["ticker"]].append((o["leg"], o["price"], o["remaining"]))

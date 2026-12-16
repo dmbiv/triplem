@@ -282,3 +282,19 @@ def test_live_cycle_with_cash_on_the_wrong_shard_places_nothing_and_says_why(mon
     assert pings and pings[0][0] == "Kalshi bot is on but quoting nothing" and "exchange 3" in pings[0][1]
     live.live_cycle(st, s, c, NOW + 300)
     assert len(pings) == 1  # once a day
+
+
+def test_live_cycle_cancels_and_waits_when_no_programs_are_listed(monkeypatch):
+    monkeypatch.setattr(collect, "get", fake_public)
+    monkeypatch.setattr(collect.time, "sleep", lambda s: None)
+    pings = []
+    monkeypatch.setattr(live, "ping", lambda *a, **k: pings.append(a[0]))
+    s = live.load_settings("strategy: cheap\n")
+    st, c = live.blank_live(), FakeClient()
+    live.live_cycle(st, s, c, NOW)
+    assert len(c.orders) == 1
+    monkeypatch.setattr(collect, "get", lambda p, params=None, tries=5: {"incentive_programs": []}
+                        if p == "/incentive_programs" else fake_public(p, params))
+    for i in range(1, 5):
+        live.live_cycle(st, s, c, NOW + 300 * i)
+    assert c.orders == {} and pings.count("Kalshi bot paused: no reward programs listed") == 1
