@@ -1,14 +1,14 @@
-generated: '2026-12-15T08:28:41+00:00'
+generated: '2026-12-16T07:04:25+00:00'
 sources:
   Shopify developers:
     page: 200
     feed: https://shopify.dev/changelog/feed.xml
-    entries: 822
+    entries: 826
   Atlassian developers:
     page: 200
     feed: null
-    headlines: 7
-    changed: false
+    headlines: 6
+    changed: true
   Atlassian Marketplace:
     page: 200
     feed: null
@@ -74,7 +74,7 @@ sources:
     page: 200
     feed: null
     headlines: 60
-    changed: false
+    changed: true
   Figma plugins:
     page: 200
     feed: https://www.figma.com/docs/plugins/updates/rss.xml
@@ -92,7 +92,7 @@ sources:
     page: 200
     feed: null
     headlines: 12
-    changed: false
+    changed: true
   Heroku:
     page: 200
     feed: https://devcenter.heroku.com/changelog/feed
@@ -109,9 +109,36 @@ sources:
     page: 200
     feed: https://docs.polymarket.com/changelog/predictions/rss.xml
     entries: 15
+  CFTC press releases:
+    page: 200
+    feed: null
+    headlines: 4
+    changed: false
+  Kalshi blog:
+    page: 429
+    feed: null
+    error: unreachable
+  Gemini blog:
+    page: 200
+    feed: null
+    headlines: 6
+    changed: false
+  Shutdowns tracker (flaviocopes):
+    page: 200
+    feed: https://flaviocopes.com/rss.xml
+    entries: 30
+  Gadget blog:
+    page: 200
+    feed: null
+    headlines: 15
+    changed: false
+  Shopify developer community announcements:
+    page: 200
+    feed: https://community.shopify.dev/c/announcements/5.rss
+    entries: 25
 fingerprints:
   Shopify developers: f01b82ae0e58de1dd17e9e6eff320ce8cf2d1415
-  Atlassian developers: 7a9e9f9574e2e3cef136eb86801ad591e33aecd5
+  Atlassian developers: 2f5b5631efc98c58c35a0876d1a773520bf08223
   Atlassian Marketplace: 83030f4c7f1644e6825bcbad6a7ba5a5214ea5d2
   Zendesk developers: 8ad66b587113a7d404071356ea0761e9836d2625
   monday.com API: f03004307e0229e2e2217560e4a8f5efb5d39f8b
@@ -121,11 +148,60 @@ fingerprints:
   Wix developers: da39a3ee5e6b4b0d3255bfef95601890afd80709
   Microsoft Teams platform: 992fa05aeec3a68f6359c6ce61ac7382a4d7e288
   Zoom developers: 2263f0a258676f3ec90cba9607e99df733c27e3e
-  Slack API: 28669ae8d3b2d7eb5ae019cfaaf8e3ac7239d4e1
+  Slack API: adfad110e7a6f79ae8051599dc916797c5d7ff26
   Stripe: 37b1565208ce10917b412898fd596d9d33fbc143
-  Twilio: 38aacc97dbc88c331092c0ecb395d0787fa13e6b
-new_today: 171
+  Twilio: 99108a601f115fbc86e5c367954f1cf0f6510ca2
+  CFTC press releases: 4287ec6a45facfaced695881e99e9c4bc96cceaa
+  Gemini blog: b6a8abbaae3c1374c1de77f852847ad45c8ef157
+  Gadget blog: f175c96119f37a07adf063748e687cde7813d50c
+new_today: 4
 items:
+- id: ca59fa27914ec4ca
+  platform: Shopify developers
+  category: rescue
+  title: Shop Campaigns performance data now available via ShopifyQL
+  link: https://shopify.dev/changelog/shop-campaigns-shopifyql
+  date: Mon, 10 Aug 2026 20:10:00 +0000
+  summary: The shop_campaign_insights schema is now available in the ShopifyQL . Analytics and reporting apps can query Shop Campaigns performance
+    data on behalf of authorized merchants using the existing shopifyqlQuery field with read_reports scope. Available data Campaign-level and
+    segment-level metrics including ad spend, sales, orders, ROAS, average order value, and average customer acquisition cost. Dat
+  matched:
+  - acquisition
+  first_seen: '2026-12-16T07:04:25+00:00'
+- id: f0cc6787092cf5a4
+  platform: GitHub changelog
+  category: rescue
+  title: GitHub Copilot models deprecated on December 14, 2026
+  link: https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/
+  date: Tue, 15 Dec 2026 21:59:30 +0000
+  summary: As of December 14, 2026, we have deprecated the following models across most GitHub Copilot experiences, including Copilot Chat, inline
+    edits, ask and agent modes, and code completions. Claude Haiku… The post GitHub Copilot models deprecated on December 14, 2026 appeared first
+    on The GitHub Blog .
+  matched:
+  - deprecat
+  first_seen: '2026-12-16T07:04:25+00:00'
+- id: 5604134c4731e3c3
+  platform: Slack API
+  category: rescue
+  title: Breaking changes ​
+  link: https://api.slack.com/changelog
+  date: '2026-12-16'
+  summary: ''
+  matched:
+  - breaking change
+  first_seen: '2026-12-16T07:04:25+00:00'
+- id: b10ddedb63e1cffd
+  platform: Shopify developer community announcements
+  category: platform
+  title: How to Recover Existing Deployed Theme App Extension Source Code
+  link: https://community.shopify.dev/t/how-to-recover-existing-deployed-theme-app-extension-source-code/40273
+  date: Wed, 02 Dec 2026 08:46:44 +0000
+  summary: Hi, Unfortunately, we have lost the original local source code of Theme App Extension associated with our Shopify app. However, the
+    extension is still deployed and associated with our existing app installations. We are currently trying to update our app configuration to
+    include the new network_access declaration. During deployment using shopify app deploy , Shopify CLI identifies the existing exte
+  matched:
+  - no longer available
+  first_seen: '2026-12-16T07:04:25+00:00'
 - id: 32b87aac097f4a89
   platform: Shopify developers
   category: rescue
