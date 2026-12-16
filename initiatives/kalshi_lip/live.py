@@ -747,8 +747,8 @@ def live_cycle(st: dict, settings: dict, client: Client, now: float) -> dict:
     if not st["went_live_ping"] and counts["placed"]:
         st["went_live_ping"] = True
         ping("Kalshi bot is live", f"Quoting {counts['markets']} markets with up to "
-             f"${settings['budget_usd']:,.0f} of collateral. Stop it any time: set enabled: false in "
-             "initiatives/kalshi_lip/live.yaml.", urgent=True)
+             f"${settings['budget_usd']:,.0f} of collateral. Stop it any time: tell Claude 'stop the Kalshi bot', "
+             "or set enabled: false in initiatives/kalshi_lip/live.yaml.", urgent=True)
     hour = datetime.fromtimestamp(now, ET).hour
     if hour >= settings["daily_summary_hour_et"] and st["summary_sent"] != day:
         st["summary_sent"] = day
@@ -761,6 +761,25 @@ def live_cycle(st: dict, settings: dict, client: Client, now: float) -> dict:
              f"({bal['equity'] - st['day_start_equity']:+,.2f}) since midnight ET.\n"
              f"Quoting {counts['markets']} markets; {len(fills)} fills today.")
     return counts
+
+
+def stop_cycle(st: dict, client: Client) -> None:
+    """Credentials present, switch off: cancel the bot's own orders. Also proves the key works before Danny flips
+    the switch (a rejected key pings once a day)."""
+    try:
+        n = cancel_ours(client)
+        if n:
+            log(f"switch is off: cancelled {n} of the bot's orders")
+    except ApiError as e:
+        log(f"switch is off; account check failed (HTTP {e.status})")
+        day = datetime.now(ET).date().isoformat()
+        if e.status in (401, 403) and st.get("auth_ping") != day:
+            st["auth_ping"] = day
+            ping("Kalshi bot can't sign in", f"Kalshi refused the API key (HTTP {e.status}). Check that "
+                 "KALSHI_API_KEY_ID matches the key in KALSHI_PRIVATE_KEY and that the key is still active.",
+                 urgent=True)
+    except Exception as e:
+        log(f"switch is off; account check failed ({type(e).__name__})")
 
 
 def verify(st: dict, client: Client, bodies: list[dict], ok: list[dict], now: float) -> None:
@@ -843,9 +862,7 @@ def main(argv=None) -> int:
                     f"rejected {c['rejected']}")
             else:
                 if m == "stop":
-                    n = cancel_ours(client)
-                    if n:
-                        log(f"switch is off: cancelled {n} of the bot's orders")
+                    stop_cycle(live, client)
                 paper_cycle(paper, settings, t0)
                 PAPER_SUMMARY.write_text(yaml.safe_dump(paper_report(paper, settings), sort_keys=False, width=120))
                 log(f"paper cycle {paper['cycles']}: {len(paper['cands'])} ranked markets")

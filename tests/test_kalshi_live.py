@@ -340,3 +340,22 @@ def test_three_cycles_of_rejections_ping_once(monkeypatch):
         live.live_cycle(st, s, c, NOW + 300 * i)
     assert [t for t, _ in pings] == ["Kalshi bot: every order rejected"] and "invalid_order" in pings[0][1]
     assert "KXTEST-1" in st["touched"]
+
+
+def test_stop_mode_cancels_our_orders_and_flags_a_refused_key(monkeypatch):
+    pings = []
+    monkeypatch.setattr(live, "ping", lambda *a, **k: pings.append(a[0]))
+    c = FakeClient()
+    c.orders["1"] = {"order_id": "1", "coid": "tmlip1", "ticker": "KX-1", "leg": "no", "price": 0.05,
+                     "remaining": 1000.0, "expires": NOW}
+    st = live.blank_live()
+    live.stop_cycle(st, c)
+    assert c.orders == {} and pings == []
+
+    def refused():
+        raise live.ApiError(401, "unauthorized")
+
+    c.resting = refused
+    live.stop_cycle(st, c)
+    live.stop_cycle(st, c)
+    assert pings == ["Kalshi bot can't sign in"]
