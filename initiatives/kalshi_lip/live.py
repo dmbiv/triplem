@@ -670,6 +670,15 @@ def live_cycle(st: dict, settings: dict, client: Client, now: float) -> dict:
         room[shard] = room.get(shard, 0.0) + o["price"] * o["remaining"]
     sel = select(list(cands.values()), settings["budget_usd"], settings["max_market_usd"], used=used,
                  shard_room=room)
+    if not sel and st.get("idle_ping") != day:
+        st["idle_ping"] = day
+        if used >= settings["budget_usd"]:
+            why = f"open positions already use the whole ${settings['budget_usd']:,.0f} budget."
+        else:
+            funded = ", ".join(f"exchange {k}: ${v:,.2f}" for k, v in sorted(bal["shards"].items()))
+            why = (f"no market fits. Cash by exchange shard: {funded}. Almost every incentivized market trades on "
+                   "exchange 0, so the money has to sit there.")
+        ping("Kalshi bot is on but quoting nothing", "It is live, but " + why, urgent=True)
     wants = wants_for(sel, positions, settings["max_fill_multiple"])
     cancels, creates = reconcile(wants, resting, now, min_life=2 * settings["interval_seconds"])
     if cancels:

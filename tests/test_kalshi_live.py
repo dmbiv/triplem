@@ -267,3 +267,18 @@ def test_verify_halts_for_good_on_a_leg_mismatch(monkeypatch):
                      "remaining": 1000.0, "expires": NOW + 1800}
     live.verify(st, c, [body], [{"order_id": "9", "client_order_id": "tmlipz"}], NOW)
     assert st["halted_for_good"] and c.orders == {}
+
+
+def test_live_cycle_with_cash_on_the_wrong_shard_places_nothing_and_says_why(monkeypatch):
+    monkeypatch.setattr(collect, "get", fake_public)
+    monkeypatch.setattr(collect.time, "sleep", lambda s: None)
+    pings = []
+    monkeypatch.setattr(live, "ping", lambda *a, **k: pings.append((a[0], a[1])))
+    s = live.load_settings("strategy: cheap\n")
+    c = FakeClient(1000.0)
+    c.balance = lambda: {"cash": 1000.0, "equity": 1000.0, "shards": {3: 1000.0}}
+    st = live.blank_live()
+    assert live.live_cycle(st, s, c, NOW)["placed"] == 0
+    assert pings and pings[0][0] == "Kalshi bot is on but quoting nothing" and "exchange 3" in pings[0][1]
+    live.live_cycle(st, s, c, NOW + 300)
+    assert len(pings) == 1  # once a day
