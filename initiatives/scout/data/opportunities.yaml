@@ -659,6 +659,88 @@ opportunities:
   score: 3.25
   notion_page: 4370394d-f800-8100-a9b6-dec01bfff52e
   sim_median_year_one: 2767
+- id: stalled-connect-on-forge-apps-from-the-forge-apps-com-tracke
+  name: Stalled Connect-on-Forge apps from the forge-apps.com tracker, moved to the Forge rate after transfer
+  one_liner: Agents pull every paid Jira/Confluence app that forge-apps.com still shows as red 'Connect' or stalled
+    'Connect on Forge (x%)', check its listing for stale releases, and prepare takeover offers. A transferred app
+    is then moved to Runs on Atlassian Forge, where Atlassian keeps billing the customers and a new partner pays
+    0% revenue share until it reaches $1M in lifetime Forge revenue (the current owner pays 25% on Connect since
+    Oct 2026).
+  structure: marketplace
+  payer: Atlassian Marketplace (Paid via Atlassian; Atlassian bills customers and remits to the listing's partner)
+  payment_terms: 'Partners keep 75% on Connect apps and 83% on Forge apps from 2026-10-01. Runs on Atlassian Forge
+    apps keep 100% until the partner company reaches $1M in lifetime Forge revenue; revenue earned while an app
+    was on Connect does not count toward the cap. Rates: https://www.atlassian.com/blog/developer/updates-to-marketplace-revenue-share-2026
+    and https://www.atlassian.com/blog/developer/runs-on-atlassian-apps-can-now-take-home-100-of-marketplace-revenue.
+    Listing transfer: by support ticket, with the seller''s admin approving (https://developer.atlassian.com/platform/marketplace/knowledge-base/transfering-apps-between-vendors/).'
+  payment_evidence: 'Atlassian says Marketplace partners passed $7B in lifetime sales in Oct 2026 (https://www.atlassian.com/blog/teamwork/atlassian-marketplace-7-billion).
+    Documented small-portfolio takeovers: Appfire bought 13 Lizard Brain Cloud apps and Power-Ups (BusinessWire,
+    2021-05-05, https://www.businesswire.com/news/home/20210505005194/en/Appfire-Acquires-Atlassian-Cloud-Apps-and-Trello-Power-Ups-from-Lizard-Brain),
+    plus SoftwarePlant and Mohami in 2021. No 2026 takeover of a solo developer''s app was found in public.'
+  est_annual_usd_low: 3000
+  est_annual_usd_high: 60000
+  est_reasoning: 'Prior measurement: 45 paid stale Connect apps with 13,433 installs. The tracker adds a second
+    tier: partly migrated ''Connect on Forge (27%)''-style apps whose owners started and stalled (Actonic, 2026).
+    Taking over 1-3 small apps at $250-5,000 MRR each is $3k-60k a year. Keeping 100% instead of 75% makes each
+    app worth about 33% more to Waveletic than to its current owner, which funds the offer.'
+  crowding:
+    summary: 'Measured 2026-12-16 from search results; forge-apps.com itself could not be fetched, so the red/yellow
+      app totals are not counted yet. Atlassian says over 95% of paid app seats are on Forge (about 134 days ago),
+      so the leftover pool is the long tail. Seibert Group built and runs the tracker. At least 4 shops advertise
+      Connect-to-Forge migration for vendors (Wombats Corp, DS Solution, Peakforce, Move Work Forward). Consolidators:
+      Appfire (120+ products, 140k installs; 2021 roll-ups), TIMETOACT (Zuara, STAGIL, 2023) and TecnoFor (MrAddon,
+      2022). No buyer publicly targets small orphaned Connect apps. Window: Forge-only new listings since 2025-09-17,
+      Connect updates blocked since about March 2026, end of support 2027-01-31.'
+    verdict: contested
+    competitor_count: 7
+    oldest_competitor: '2021-05-05'
+  danny_one_time:
+  - Approve Waveletic LLC as an Atlassian Marketplace partner (accept the Partner Agreement, add payout bank details)
+  - Approve the batched list of takeover offers before agents send them (one Your Move task)
+  - Confirm each transfer in Atlassian's support ticket and sign the asset-purchase note
+  danny_recurring:
+  - Approve new outreach batches, about once a month
+  capital_usd: 2000
+  days_to_first_dollar: 75
+  agent_work: 'Weekly: rebuild the target list from the Marketplace API and the forge-apps.com status labels, flag
+    apps with no release in 9+ months, and draft offers. After a transfer: port to Runs on Atlassian Forge, cut
+    a release that keeps the Connect key, answer support email, and watch Atlassian''s changelog.'
+  llm_in_product: none
+  adult_account_needed: true
+  account_note: The Atlassian Partner Agreement and payout account need an adult signer for Waveletic LLC.
+  risks:
+  - Connect apps keep running after 2027-01-31 ('at own risk'), so many owners feel no pressure to sell
+  - Small owners may refuse or never reply; outreach is a Danny-approved step
+  - Revenue earned on Connect does not count toward the $1M cap, but the 0% incentive is marked temporary (6 months'
+    notice)
+  - The tracker is run by Seibert, a vendor that could buy the same apps
+  first_step: Scrape the public forge-apps.com status for every paid Cloud app (red Connect, yellow Connect on Forge
+    with %), join it to the existing Marketplace API census, and count the paid apps in each tier, with installs
+    and last release date.
+  sources:
+  - https://www.forge-apps.com/blog/connect-end-of-support-timeline
+  - https://actonic.de/en/we-did-it-full-forge-migration-complete-for-actonic-data-protection-apps/
+  - https://www.atlassian.com/blog/developer/updates-to-marketplace-revenue-share-2026
+  - https://www.atlassian.com/blog/developer/runs-on-atlassian-apps-can-now-take-home-100-of-marketplace-revenue
+  - https://developer.atlassian.com/platform/marketplace/knowledge-base/transfering-apps-between-vendors/
+  - https://www.businesswire.com/news/home/20210505005194/en/Appfire-Acquires-Atlassian-Cloud-Apps-and-Trello-Power-Ups-from-Lizard-Brain
+  - https://aventis-advisors.com/wp-content/uploads/2025/08/Aventis-Advisors-Atlassian-ecosystem-1.pdf
+  - https://www.dssolution.vn/en/direct-migration-vs-connect-on-forge-which-path-should-you-choose/
+  - https://www.peakforce.dev/blog/why-migration-to-forge-is-non-negotiable-for-atlassian-apps-and-how-to-get-started
+  - https://www.moveworkforward.com/blog/5-apps-from-connect-to-forge-in-2-months
+  - https://www.atlassian.com/blog/development/getting-ready-for-connect-end-of-support
+  scores:
+    money: 2
+    evidence: 3
+    openness: 3
+    autonomy: 3
+    speed: 2
+  score: 2.65
+  status: new
+  found: '2026-12-16T11:47:05Z'
+  run_id: r-20261216T114323-6701c5
+  angle: 'Rescue-pool scale: for the live platforms (Atlassian Connect, Shopify) and any p'
+  notion_page: 4380394d-f800-8150-befe-d770282e21f0
 rejected:
 - name: Justin Sun Prize Lean formalization
   reason: 'Killed 2026-12-14: every target taken. plby/lean-proofs holds 600+ Erdős proofs; 130 of 131 remaining
@@ -1288,10 +1370,39 @@ rejected:
     are already removed. Azure and Google Cloud publisher release notes list no de
   run_id: r-20261215T114338-af45ef
   at: '2026-12-15T11:48:18Z'
+- name: Bitbucket Cloud Connect apps (end of support 2027-01-31)
+  reason: The deadline is real and dated (Atlassian developer community), but Paid via Atlassian is not available
+    for Bitbucket Cloud or Compass apps. Bitbucket Connect apps could only be listed as free, so there is no platform-billed
+    revenue to transfer.
+  run_id: r-20261216T114323-6701c5
+  at: '2026-12-16T11:47:05Z'
+- name: Atlassian apps listed for sale on Acquire.com, Flippa or broker sites
+  reason: Searches across Acquire, Flippa and broker sites found no Jira or Confluence app sale listings. Atlassian
+    owners sell privately through support-ticket transfers or to consolidators like Appfire. There is no public
+    sale pool to mine.
+  run_id: r-20261216T114323-6701c5
+  at: '2026-12-16T11:47:05Z'
+- name: Shopify apps listed on Acquire.com, Flippa and FE International (script-tag rescue pool)
+  reason: Plenty of listings (for example $5.7k MRR asking $248k, $9.7k MRR asking $540k, $13.8k MRR on Flippa),
+    but they are priced at 4-7x earnings in a buyer-crowded market. Most are 'Built for Shopify', so already compliant.
+    This repeats the rejected Acquire/Flippa micro-SaaS idea.
+  run_id: r-20261216T114323-6701c5
+  at: '2026-12-16T11:47:05Z'
+- name: Public tracker of Shopify apps still on script tags (cutoff 2027-03-01)
+  reason: No official or third-party list exists. Shopify's changelog only dates the cutoff (no new tags from 2026-10-01;
+    tags stop running 2027-03-01), and every source tells merchants to audit their own storefronts.
+  run_id: r-20261216T114323-6701c5
+  at: '2026-12-16T11:47:05Z'
+- name: connectToForgeMigration declarations (NO/UNDECIDED) as a not-migrating list
+  reason: The module lives in a Forge manifest (Connect-only apps can't declare it), and the answer appears only
+    as a banner on customers' Connected Apps admin page. It is not public, so a script can't list it.
+  run_id: r-20261216T114323-6701c5
+  at: '2026-12-16T11:47:05Z'
 angles_last_used:
   615633d1fc: '2026-12-14T11:48:34Z'
   c443e6aa80: '2026-12-14T17:50:42Z'
   85c66fa43d: '2026-12-15T11:48:18Z'
+  a7e19282fb: '2026-12-16T11:47:05Z'
 scans:
 - run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
@@ -1326,3 +1437,15 @@ scans:
     by the proxy. Searches covered: generic 2027 marketplace deprecation, sunset and removal phrasings; Heroku Elements;
     Statamic 6 and its support policy; Adobe CEP and UXP; Trello Power-Ups; Lightspeed X-Series; Snowflake Native
     Apps; 2027 host shutdowns (found Anything and Fir'
+- run_id: r-20261216T114323-6701c5
+  at: '2026-12-16T11:47:05Z'
+  angle: 'Rescue-pool scale: for the live platforms (Atlassian Connect, Shopify) and any p'
+  added:
+  - stalled-connect-on-forge-apps-from-the-forge-apps-com-tracke
+  rejected: 5
+  checked: '2026-12-16, 17 web searches and 6 page fetches. The agent proxy refused every fetch (forge-apps.com,
+    Atlassian developer community, Marketplace REST), so the evidence comes from search results. Covered: Bitbucket
+    Cloud Connect end of support and Paid via Atlassian availability; Atlassian app sale listings on Acquire.com,
+    Flippa and broker sites, plus forum ''for sale'' posts; Atlassian consolidator acquisitions (Appfire, TIMETOACT,
+    TecnoFor); forge-apps.com tracker and community migration audits; the connectToForgeMigration module and admin
+    banners; Marketplace revenue share 2026 and the Runs on'
