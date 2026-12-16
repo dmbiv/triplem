@@ -298,3 +298,29 @@ def test_live_cycle_cancels_and_waits_when_no_programs_are_listed(monkeypatch):
     for i in range(1, 5):
         live.live_cycle(st, s, c, NOW + 300 * i)
     assert c.orders == {} and pings.count("Kalshi bot paused: no reward programs listed") == 1
+
+
+def test_paper_cap_drops_a_full_side_and_rescores():
+    c = cand("A-1", 10, 100, yp=0.04, np_=0.05)
+    assert live.capped(c, 0, 2, None) == c.quote
+    book = ([(0.03, 2000.0)], [(0.04, 2000.0)], 1000.0)  # others' YES bids at 3c, NO bids at 4c
+    q = live.capped(c, -2000, 2, book)  # 2,000 NO already held: stop bidding NO
+    assert q["no_price"] is None and q["yes_price"] == 0.04 and q["share"] == 0.5
+    assert live.capped(cand("B-1", 10, 50, np_=0.05), -2000, 2, book) is None
+
+
+def test_bad_private_key_pings_and_stays_on_paper(monkeypatch, tmp_path):
+    monkeypatch.setattr(live, "DATA", tmp_path)
+    monkeypatch.setattr(live, "PAPER_STATE", tmp_path / "p.json.gz")
+    monkeypatch.setattr(live, "PAPER_SUMMARY", tmp_path / "p.yaml")
+    monkeypatch.setattr(live, "LIVE_STATE", tmp_path / "l.json.gz")
+    monkeypatch.setattr(collect, "get", fake_public)
+    monkeypatch.setattr(collect.time, "sleep", lambda s: None)
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    monkeypatch.setenv("KALSHI_API_KEY_ID", "k")
+    monkeypatch.setenv("KALSHI_PRIVATE_KEY", "not a key")
+    monkeypatch.setenv("KALSHI_LIVE", "true")
+    pings = []
+    monkeypatch.setattr(live, "ping", lambda *a, **k: pings.append(a[0]))
+    assert live.main(["--once"]) == 0
+    assert pings == ["Kalshi bot can't read its key"] and (tmp_path / "p.yaml").exists()

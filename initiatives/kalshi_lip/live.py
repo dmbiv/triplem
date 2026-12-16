@@ -360,6 +360,25 @@ def wants_for(sel: list[Cand], positions: dict, max_fill_multiple: float) -> lis
     return out
 
 
+def capped(c: Cand, net: float, max_fill_multiple: float, book) -> dict | None:
+    """Paper version of the live position cap: drop a side whose net position (+YES / -NO) reached the cap and
+    rescore what is left on the cycle's book. None when nothing scoring is left."""
+    q = dict(c.quote)
+    if q.get("yes_price") is not None and net >= max_fill_multiple * c.target:
+        q["yes_price"] = None
+    if q.get("no_price") is not None and -net >= max_fill_multiple * c.target:
+        q["no_price"] = None
+    if q == c.quote:
+        return q
+    if (q["yes_price"] is None and q["no_price"] is None) or not book:
+        return None
+    yes, no, target = book
+    sy, qy = side_share(yes, q["yes_price"], q["size"] if q["yes_price"] is not None else 0, target)
+    sn, qn = side_share(no, q["no_price"], q["size"] if q["no_price"] is not None else 0, target)
+    q["share"] = (sy + sn) / 2 if (qy and qn) else 0.0
+    return q if q["share"] > 0 else None
+
+
 def reconcile(wants: list[Want], resting: list[dict], now: float, min_life: float) -> tuple[list[dict], list[Want]]:
     """Orders to cancel and bids to create so the resting book matches the plan.
 
@@ -515,8 +534,9 @@ def paper_cycle(st: dict, settings: dict, now: float) -> None:
             frac = min(rest) if rest else 0.0
             a["rewards"] += q.share * pool * frac
             basis.setdefault(name, {})[t] = (q, pool * frac)
-            cap = q.size * ((q.yes_price or 0) + (q.no_price or 0)) + pos.capital()
-            a["dollar_hours"] += cap * (now - since) / 3600
+        cap = sum(Quote(**qd).size * ((qd["yes_price"] or 0) + (qd["no_price"] or 0)) for qd in a["quotes"].values())
+        cap += sum(collect.pos_of(p).capital() for p in a["positions"].values())
+        a["dollar_hours"] += cap * (now - since) / 3600 if since else 0.0
     if any(a["positions"] for a in accts.values()):
         mk = collect.fetch_markets({t for a in accts.values() for t in a["positions"]})
         for a in accts.values():
@@ -545,7 +565,12 @@ def paper_cycle(st: dict, settings: dict, now: float) -> None:
     for name, a in accts.items():
         used = sum(collect.pos_of(p).capital() for p in a["positions"].values())
         sel = select(cands, float(name), settings["max_market_usd"], used=used)
-        a["quotes"] = {c.ticker: c.quote for c in sel}
+        a["quotes"] = {}
+        for c in sel:
+            pos = collect.pos_of(a["positions"].get(c.ticker))
+            q = capped(c, pos.yes - pos.no, settings["max_fill_multiple"], books.get(c.ticker))
+            if q:
+                a["quotes"][c.ticker] = q
     st["programs_seen"] = {t: v for t, v in progs.items() if t in held or t in st["cands"]}
     st["last_ts"] = now
     st["cycles"] += 1
@@ -619,7 +644,7 @@ def next_midnight_et(now: float) -> float:
     return datetime(d.year, d.month, d.day, tzinfo=ET).timestamp()
 
 
-def halt(st: dict, client: Client, until: float, reason: str, for_good: bool = False) -> None:
+def halt(st: dict, client: Client, until: float, reason: str, for_good: bool = False, quiet: bool = False) -> None:
     try:
         cancel_ours(client)
     except Exception as e:  # orders still expire by themselves within order_life_minutes
@@ -628,6 +653,8 @@ def halt(st: dict, client: Client, until: float, reason: str, for_good: bool = F
     st["halt_reason"] = reason
     if for_good:
         st["halted_for_good"] = reason
+    if quiet:
+        return
     ping("Kalshi bot stopped", f"{reason}\nIt cancelled its own orders"
          + (" and stays off until the code is fixed." if for_good else " and resumes "
             + datetime.fromtimestamp(until, ET).strftime("%a %-I:%M %p ET.")), urgent=True)
@@ -781,12 +808,22 @@ def main(argv=None) -> int:
     live = load(LIVE_STATE, blank_live())
     client = None
     if os.environ.get("KALSHI_API_KEY_ID") and os.environ.get("KALSHI_PRIVATE_KEY"):
-        client = Client(os.environ["KALSHI_API_KEY_ID"], load_key(os.environ["KALSHI_PRIVATE_KEY"]), settings["env"])
+        try:
+            client = Client(os.environ["KALSHI_API_KEY_ID"], load_key(os.environ["KALSHI_PRIVATE_KEY"]),
+                            settings["env"])
+        except Exception as e:
+            log(f"KALSHI_PRIVATE_KEY does not load ({type(e).__name__}); staying in paper mode")
+            day = datetime.now(ET).date().isoformat()
+            if live.get("key_ping") != day:
+                live["key_ping"] = day
+                ping("Kalshi bot can't read its key", "The KALSHI_PRIVATE_KEY secret doesn't load as a private key. "
+                     "Paste the whole key file into the secret, BEGIN and END lines included. The bot stays in "
+                     "paper mode until then.", urgent=True)
     end = time.time() + a.minutes * 60
     while True:
         t0 = time.time()
         settings = fresh_settings(settings)
-        m = mode(settings)
+        m = mode(settings) if client is not None else "paper"
         try:
             if m == "live":
                 c = live_cycle(live, settings, client, t0)
@@ -806,7 +843,10 @@ def main(argv=None) -> int:
             log(f"{m} cycle failed: {type(e).__name__}")
             if m == "live" and live["errors"] >= 3:
                 live["errors"] = 0
-                halt(live, client, t0 + 3600, f"Three cycles in a row failed ({type(e).__name__}); pausing an hour.")
+                what = f"{type(e).__name__} {getattr(e, 'status', '')}".strip()
+                quiet = live.get("error_ping") == datetime.now(ET).date().isoformat()
+                live["error_ping"] = datetime.now(ET).date().isoformat()
+                halt(live, client, t0 + 3600, f"Three cycles in a row failed ({what}); pausing an hour.", quiet=quiet)
         if client is not None:
             save(LIVE_STATE, live)
         save(PAPER_STATE, paper)
