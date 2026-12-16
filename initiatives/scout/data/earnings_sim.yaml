@@ -1,83 +1,90 @@
-generated: '2026-12-15T15:31:05+00:00'
+generated: '2026-12-16T00:43:25+00:00'
 worlds: 20000
 year_one_usd:
   connect_rescue:
-    p10: 21156
-    p50: 110597
-    p90: 345845
-    mean: 154905
+    p10: 21866
+    p50: 110095
+    p90: 353710
+    mean: 156892
     p_zero: 0.005
-    p_over_100k: 0.537
+    p_over_100k: 0.536
     apps_won_p50: 7
   shopify_rescue:
-    p10: 8599
-    p50: 31027
-    p90: 87858
-    mean: 42836
+    p10: 8490
+    p50: 31227
+    p90: 89201
+    mean: 43282
     p_zero: 0.0
-    p_over_100k: 0.073
-    apps_won_p50: 18
+    p_over_100k: 0.076
+    apps_won_p50: 19
   total_zero_capital:
-    p10: 51972
-    p50: 153792
-    p90: 398038
-    mean: 197741
+    p10: 53353
+    p50: 155085
+    p90: 406762
+    mean: 200174
     p_zero: 0.0
-    p_over_100k: 0.704
+    p_over_100k: 0.705
   tips_five_year_cumulative:
     p10: 0
     p50: 0
-    p90: 1555636
-    mean: 1142020
-    p_zero: 0.83
-    p_over_100k: 0.17
+    p90: 1592820
+    mean: 1211574
+    p_zero: 0.826
+    p_over_100k: 0.174
   drawback_leads:
     p10: 0
     p50: 0
-    p90: 7642
-    mean: 2091
-    p_zero: 0.706
+    p90: 8004
+    mean: 2163
+    p_zero: 0.704
     p_over_100k: 0.0
   alt_data:
     p10: 0
     p50: 0
-    p90: 13907
-    mean: 3175
-    p_zero: 0.8
+    p90: 14111
+    mean: 3151
+    p_zero: 0.799
     p_over_100k: 0.0
   shopify_themes:
     p10: 0
-    p50: 1045
-    p90: 17416
-    mean: 8171
-    p_zero: 0.436
+    p50: 958
+    p90: 16947
+    mean: 8093
+    p_zero: 0.442
     p_over_100k: 0.014
   shopify_themes_run_rate_month_12:
     p10: 0
-    p50: 3168
-    p90: 45183
-    mean: 21890
-    p_zero: 0.436
+    p50: 2900
+    p90: 43879
+    mean: 21299
+    p_zero: 0.442
     p_over_100k: 0.036
   wix_apps:
-    p10: 148
-    p50: 2794
-    p90: 32406
-    mean: 12009
-    p_zero: 0.033
-    p_over_100k: 0.02
+    p10: 152
+    p50: 2840
+    p90: 32209
+    mean: 11814
+    p_zero: 0.032
+    p_over_100k: 0.017
   wix_apps_run_rate_month_12:
-    p10: 474
-    p50: 8473
-    p90: 92397
-    mean: 32696
-    p_zero: 0.033
-    p_over_100k: 0.09
+    p10: 478
+    p50: 8515
+    p90: 90619
+    mean: 32228
+    p_zero: 0.032
+    p_over_100k: 0.089
+  kalshi_cheap:
+    p10: 316
+    p50: 434708
+    p90: 876466
+    mean: 389903
+    p_zero: 0.0
+    p_over_100k: 0.592
   gemini_twosided:
-    p10: 31498
-    p50: 53469
-    p90: 75833
-    mean: 53583
+    p10: 25637
+    p50: 44313
+    p90: 62673
+    mean: 44274
     p_zero: 0.0
     p_over_100k: 0.0
   total_if_acceptance_halved:
@@ -100,26 +107,32 @@ wix_inputs:
   third_party_apps: 1920
   reviews_p50: 1
   reviews_p90: 90
-kalshi_cheap_inputs: null
+kalshi_cheap_inputs:
+  strategy: cheap
+  measured_return_per_day: 0.20035521919213647
+  ohio_no_sports_factor: 1.0
+  measured_avg_capital: 25817.78
+  measured_net_per_day: 10108.61
+  simulated_hours: 24.1
 gemini_inputs:
   curve:
   - - 0.0
     - 0.0
   - - 100.0
-    - 48.72
+    - 45.87
   - - 250.0
-    - 96.14
+    - 81.55
   - - 500.0
-    - 205.38
+    - 157.38
   - - 1000.0
-    - 288.62
+    - 219.28
   - - 2500.0
-    - 380.79
+    - 306.35
   - - 5000.0
-    - 423.56
+    - 352.38
   - - 10000.0
-    - 440.82
-  source: book-based, mean of 7 runs
+    - 366.8
+  source: book-based, mean of 15 runs
   program_daily_pool: 4900.0
   calm:
     events: 52
@@ -262,7 +275,168 @@ assumptions:
     - 0.8
     days_live_before_jan_1: 10
 kalshi_simulator:
-  note: only 14.4 simulated hours so far; numbers after 24h
+  fair:
+    $100:
+      usd_per_day: 44.89
+      usd_per_year: 16384
+    $250:
+      usd_per_day: 112.22
+      usd_per_year: 40961
+    $500:
+      usd_per_day: 218.8
+      usd_per_year: 79860
+    $1,000:
+      usd_per_day: 321.16
+      usd_per_year: 117224
+    $2,500:
+      usd_per_day: 628.26
+      usd_per_year: 229316
+    $5,000:
+      usd_per_day: 1140.09
+      usd_per_year: 416135
+    $10,000:
+      usd_per_day: 2163.76
+      usd_per_year: 789773
+    $25,000:
+      usd_per_day: 5086.14
+      usd_per_year: 1856441
+    $50,000:
+      usd_per_day: 7635.34
+      usd_per_year: 2786898
+    $100,000:
+      usd_per_day: 10356.96
+      usd_per_year: 3780291
+  wide:
+    $100:
+      usd_per_day: 225.17
+      usd_per_year: 82187
+    $250:
+      usd_per_day: 341.32
+      usd_per_year: 124583
+    $500:
+      usd_per_day: 519.89
+      usd_per_year: 189761
+    $1,000:
+      usd_per_day: 837.77
+      usd_per_year: 305785
+    $2,500:
+      usd_per_day: 1387.02
+      usd_per_year: 506261
+    $5,000:
+      usd_per_day: 1929.01
+      usd_per_year: 704090
+    $10,000:
+      usd_per_day: 3001.7
+      usd_per_year: 1095622
+    $25,000:
+      usd_per_day: 6089.19
+      usd_per_year: 2222556
+    $50,000:
+      usd_per_day: 9225.04
+      usd_per_year: 3367139
+    $100,000:
+      usd_per_day: 12913.21
+      usd_per_year: 4713320
+  cheap:
+    $100:
+      usd_per_day: 326.38
+      usd_per_year: 119130
+    $250:
+      usd_per_day: 668.36
+      usd_per_year: 243952
+    $500:
+      usd_per_day: 935.11
+      usd_per_year: 341314
+    $1,000:
+      usd_per_day: 1206.82
+      usd_per_year: 440488
+    $2,500:
+      usd_per_day: 1778.27
+      usd_per_year: 649070
+    $5,000:
+      usd_per_day: 2471.11
+      usd_per_year: 901956
+    $10,000:
+      usd_per_day: 3441.81
+      usd_per_year: 1256260
+    $25,000:
+      usd_per_day: 5286.17
+      usd_per_year: 1929453
+    $50,000:
+      usd_per_day: 5343.15
+      usd_per_year: 1950250
+    $100,000:
+      usd_per_day: 5343.15
+      usd_per_year: 1950250
+  cheap_quiet:
+    $100:
+      usd_per_day: 119.63
+      usd_per_year: 43665
+    $250:
+      usd_per_day: 253.28
+      usd_per_year: 92448
+    $500:
+      usd_per_day: 367.25
+      usd_per_year: 134046
+    $1,000:
+      usd_per_day: 537.35
+      usd_per_year: 196134
+    $2,500:
+      usd_per_day: 929.86
+      usd_per_year: 339397
+    $5,000:
+      usd_per_day: 1458.35
+      usd_per_year: 532296
+    $10,000:
+      usd_per_day: 2344.27
+      usd_per_year: 855660
+    $25,000:
+      usd_per_day: 3283.84
+      usd_per_year: 1198600
+    $50,000:
+      usd_per_day: 3283.84
+      usd_per_year: 1198600
+    $100,000:
+      usd_per_day: 3283.84
+      usd_per_year: 1198600
+  cheap10:
+    $100:
+      usd_per_day: 315.09
+      usd_per_year: 115007
+    $250:
+      usd_per_day: 641.21
+      usd_per_year: 234043
+    $500:
+      usd_per_day: 1019.95
+      usd_per_year: 372282
+    $1,000:
+      usd_per_day: 1462.42
+      usd_per_year: 533783
+    $2,500:
+      usd_per_day: 2276.4
+      usd_per_year: 830885
+    $5,000:
+      usd_per_day: 3006.88
+      usd_per_year: 1097511
+    $10,000:
+      usd_per_day: 4055.32
+      usd_per_year: 1480190
+    $25,000:
+      usd_per_day: 6062.72
+      usd_per_year: 2212891
+    $50,000:
+      usd_per_day: 8190.38
+      usd_per_year: 2989489
+    $100,000:
+      usd_per_day: 8635.46
+      usd_per_year: 3151943
+  net_per_day:
+    fair: 22452.18
+    wide: 29712.96
+    cheap: 10108.61
+    cheap_quiet: 3985.06
+    cheap10: 13513.74
+  simulated_hours: 24.1
 notes:
   tips: no program pays within a year of a tip; the row shows five-year totals
   kalshi: live trading needs capital; see kalshi_simulator for measured $/day by budget

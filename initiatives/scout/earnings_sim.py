@@ -300,8 +300,17 @@ def kalshi_cheap_model():
     strat = {k: v for k, v in (s.get("strategies") or {}).items() if k.startswith("cheap")}
     if not strat:
         return None, None
-    best = max(strat.items(), key=lambda kv: kv[1].get("net_return_per_day_on_avg_capital") or -1)
-    r_meas = best[1].get("net_return_per_day_on_avg_capital") or 0.0
+    days_sim = (s.get("simulated_hours") or 24) / 24
+
+    def ret(v: dict) -> float:
+        # rewards plus realized P&L plus only the losing part of open positions: a long-shot contract marked at the
+        # mid of a 1-10c spread is not worth its mid, so a positive mark-to-mid is left out
+        net = (v.get("rewards") or 0) + (v.get("realized_pnl") or 0) + min(0.0, v.get("unrealized_pnl_at_mid") or 0)
+        capital = v.get("avg_capital_in_use") or 0
+        return net / days_sim / capital if capital else -1.0
+
+    best = max(strat.items(), key=lambda kv: ret(kv[1]))
+    r_meas = ret(best[1])
     # Danny's adult account would be in Ohio, which can enforce its gambling law on Kalshi sports contracts:
     # scale the measured return by how much of the $1,000 curve survives without sports series.
     allc = ((best[1].get("by_capital_budget_ex_post") or {}).get("$1,000") or {}).get("usd_per_day") or 0.0
