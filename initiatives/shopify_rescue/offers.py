@@ -105,7 +105,7 @@ def quiet_script_tag_targets() -> list[dict[str, Any]]:
 
 
 QUIET_MIN_REVIEWS = 20
-BATCH3_CAP = 30
+BATCH3_CAP = 45  # 125 quiet vendors after the full crawl; top 45 by reviews keeps the send under ~20 minutes
 
 
 def quiet_vendor_targets() -> list[dict[str, Any]]:
