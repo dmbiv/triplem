@@ -46,7 +46,7 @@ no multi-source SQL, and single-source SQL draws on a shared workspace quota.
   PAUSED, a task with no due date, or a task that belongs to a paused or killed initiative. If a queued notice is
   no longer true, run `python -m core.notify cancel --key <key> --reason "<why>"`.
 - For each remaining open Your Move task due within `human_task_due_within_hours`:
-  `python -m core.notify urgent --rule human_task_due --key "task:<page id>:<due date>" --title "Due <when>: <task name>" --message "<one line: what to do>" --due <due ISO datetime>`.
+  `python -m core.notify urgent --rule human_task_due --key "task:<page id, 32 hex chars, no dashes, as in the task URL>:<due date>" --title "Due <when>: <task name>" --message "<one line: what to do>" --due <due ISO datetime>`.
 - `python -m core.notify outbox` lists urgent notices that reached no channel. While
   `notifications.channel` is TBD, for each outbox notice whose rule is not `human_task_due` (those are
   already in Danny's planner), create a Your Move task due today titled
