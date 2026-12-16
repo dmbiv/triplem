@@ -1,75 +1,67 @@
-generated: '2026-12-16T09:32:05+00:00'
+generated: '2026-12-16T10:25:19+00:00'
 mode: paper (public data, no orders)
 strategy: cheap10
 cycle_minutes: 5.0
-simulated_hours: 5.2
-cycles: 66
+simulated_hours: 6.1
+cycles: 77
 method: Exactly the live bot's market selection, chosen in advance each cycle (no hindsight). Quotes sit behind all existing
   size at their price, fill from real trade prints, settle at real results; rewards use Kalshi's LIP formula averaged over
   each cycle's start and end books. Net counts unrealized losses but not unrealized gains.
 accounts:
   $100:
-    rewards: 38.83
+    rewards: 44.58
     realized_pnl: 0.0
     unrealized_pnl_at_mid: -0.5
-    net_conservative: 38.32
-    net_per_day: 176.73
-    avg_capital: 92.48
-    markets_quoted_now: 5
+    net_conservative: 44.08
+    net_per_day: 174.2
+    avg_capital: 92.41
+    markets_quoted_now: 3
     open_positions: 1
     fills: 2
     settled_markets: 0
-    est_usd_per_day_now: 172.02
+    est_usd_per_day_now: 149.94
   $250:
-    rewards: 79.93
+    rewards: 92.73
     realized_pnl: 0.0
-    unrealized_pnl_at_mid: -0.5
-    net_conservative: 79.43
-    net_per_day: 366.31
-    avg_capital: 242.88
-    markets_quoted_now: 10
+    unrealized_pnl_at_mid: -0.9
+    net_conservative: 91.83
+    net_per_day: 362.94
+    avg_capital: 243.09
+    markets_quoted_now: 12
     open_positions: 2
     fills: 3
     settled_markets: 0
-    est_usd_per_day_now: 382.98
+    est_usd_per_day_now: 327.02
   $500:
-    rewards: 139.22
+    rewards: 162.08
     realized_pnl: 0.0
-    unrealized_pnl_at_mid: -0.07
-    net_conservative: 139.14
-    net_per_day: 641.68
-    avg_capital: 492.49
-    markets_quoted_now: 32
+    unrealized_pnl_at_mid: -0.47
+    net_conservative: 161.61
+    net_per_day: 638.74
+    avg_capital: 492.88
+    markets_quoted_now: 37
     open_positions: 3
     fills: 4
     settled_markets: 0
-    est_usd_per_day_now: 664.2
+    est_usd_per_day_now: 602.28
   $1,000:
-    rewards: 234.39
+    rewards: 273.28
     realized_pnl: 0.0
-    unrealized_pnl_at_mid: 10.03
-    net_conservative: 234.39
-    net_per_day: 1080.95
-    avg_capital: 995.9
+    unrealized_pnl_at_mid: 3.3
+    net_conservative: 273.28
+    net_per_day: 1080.1
+    avg_capital: 996.32
     markets_quoted_now: 69
     open_positions: 5
     fills: 13
     settled_markets: 0
-    est_usd_per_day_now: 1116.11
+    est_usd_per_day_now: 1031.47
 best_markets_now:
-- ticker: KXRT-ART-45
-  usd_day: 50.0
-  collateral: 10.0
-  quote: YES none / NO 0.01
 - ticker: KXHORMUZWEEKLY-26DEC20-T35
   usd_day: 50.0
   collateral: 30.0
   quote: YES 0.03 / NO none
 - ticker: KXRT-ART-95
-  usd_day: 50.0
-  collateral: 30.0
-  quote: YES 0.03 / NO none
-- ticker: KXRT-DUNE-82
   usd_day: 50.0
   collateral: 30.0
   quote: YES 0.03 / NO none
@@ -82,10 +74,6 @@ best_markets_now:
   collateral: 40.0
   quote: YES none / NO 0.04
 - ticker: KXHORMUZWEEKLY-26DEC20-T30
-  usd_day: 50.0
-  collateral: 40.0
-  quote: YES 0.04 / NO none
-- ticker: KXRT-WER-90
   usd_day: 50.0
   collateral: 40.0
   quote: YES 0.04 / NO none
@@ -117,4 +105,16 @@ best_markets_now:
   usd_day: 11.0105
   collateral: 10.0
   quote: YES 0.01 / NO none
-ranked_markets: 1225
+- ticker: KXBBSINGLE-27JAN02ITS-1T2
+  usd_day: 11.0105
+  collateral: 10.0
+  quote: YES 0.01 / NO none
+- ticker: KXBBSINGLE-27JAN02ITS-21T30
+  usd_day: 11.0105
+  collateral: 10.0
+  quote: YES 0.01 / NO none
+- ticker: KXBBSINGLE-27JAN02ITS-31T40
+  usd_day: 11.0105
+  collateral: 10.0
+  quote: YES 0.01 / NO none
+ranked_markets: 1217
