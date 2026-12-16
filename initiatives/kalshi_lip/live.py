@@ -614,16 +614,39 @@ def paper_report(st: dict, settings: dict) -> dict:
 # -------------------------------------------------------------------------------------------------- live
 
 
+HELD: list = []  # pings held through Danny's quiet hours (the bot has already acted; nothing needs him at 3am)
+
+
 def ping(title: str, message: str, urgent: bool = False) -> None:
     """Straight to Danny's phone; never written to runs/ (the repo is public and these carry account figures)."""
     try:
         from core import notify
 
+        if notify.in_quiet_hours(datetime.now(UTC)):
+            HELD.append([title, message, urgent])
+            return
         ch = notify.channel_name()
         if ch:
             notify.SENDERS[ch](title, message, "urgent" if urgent else "digest")
     except Exception as e:
         log(f"notification failed ({type(e).__name__})")
+
+
+def flush_held() -> None:
+    """Send what quiet hours held, oldest first, once they are over (one message per title, latest text)."""
+    try:
+        from core import notify
+
+        if not HELD or notify.in_quiet_hours(datetime.now(UTC)):
+            return
+    except Exception:
+        return
+    latest = {}
+    for title, message, urgent in HELD:
+        latest[title] = (message, urgent or latest.get(title, ("", False))[1])
+    HELD.clear()
+    for title, (message, urgent) in latest.items():
+        ping(title, message, urgent)
 
 
 def blank_live() -> dict:
@@ -837,6 +860,7 @@ def main(argv=None) -> int:
         PAPER_SUMMARY.write_text(yaml.safe_dump(paper_report(paper, settings), sort_keys=False, width=120))
         return 0
     live = load(LIVE_STATE, blank_live())
+    HELD.extend(live.get("held_pings") or [])
     client = None
     if os.environ.get("KALSHI_API_KEY_ID") and os.environ.get("KALSHI_PRIVATE_KEY"):
         try:
@@ -876,7 +900,9 @@ def main(argv=None) -> int:
                 quiet = live.get("error_ping") == datetime.now(ET).date().isoformat()
                 live["error_ping"] = datetime.now(ET).date().isoformat()
                 halt(live, client, t0 + 3600, f"Three cycles in a row failed ({what}); pausing an hour.", quiet=quiet)
-        if client is not None:
+        flush_held()
+        live["held_pings"] = list(HELD)
+        if client is not None or HELD:
             save(LIVE_STATE, live)
         save(PAPER_STATE, paper)
         if a.once or time.time() + settings["interval_seconds"] > end:

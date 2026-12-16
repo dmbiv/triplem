@@ -359,3 +359,21 @@ def test_stop_mode_cancels_our_orders_and_flags_a_refused_key(monkeypatch):
     live.stop_cycle(st, c)
     live.stop_cycle(st, c)
     assert pings == ["Kalshi bot can't sign in"]
+
+
+def test_pings_wait_out_quiet_hours_and_collapse_by_title(monkeypatch):
+    from core import notify
+
+    sent = []
+    quiet = {"on": True}
+    monkeypatch.setattr(notify, "in_quiet_hours", lambda now, spec=None: quiet["on"])
+    monkeypatch.setattr(notify, "channel_name", lambda: "ntfy")
+    monkeypatch.setitem(notify.SENDERS, "ntfy", lambda t, m, lvl: sent.append((t, m, lvl)))
+    live.HELD.clear()
+    live.ping("Kalshi bot stopped", "first", urgent=True)
+    live.ping("Kalshi bot stopped", "second", urgent=True)
+    live.flush_held()
+    assert sent == [] and len(live.HELD) == 2
+    quiet["on"] = False
+    live.flush_held()
+    assert sent == [("Kalshi bot stopped", "second", "urgent")] and live.HELD == []
