@@ -420,6 +420,28 @@ Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
 ```
 
+## Batch 3: Lifter Apps (295 reviews)
+
+To: contact@lifterapps.com
+Subject: Lifter Pop‑Up Window and Shopify's January token deadline
+
+```
+Hi,
+
+Lifter Pop has 295 merchant reviews on the Shopify App Store, and Shopify's next deadlines are close: public apps still on non-expiring offline tokens are delisted on January 1 and lose Admin API access on April 1, storefront apps need a network access declaration by January 1, and script tags stop running on March 1. If Lifter Pop still needs any of these changes, I'd like to make sure its merchants keep a working app.
+
+Two options, whichever suits you better:
+
+1. Hand it over. Shopify Partner Support moves an app between Partner organizations on request. You'd receive 25% of its net revenue for 24 months, with nothing to do after a short handover. We make the changes and look after the merchants from then on.
+
+2. Keep it, and we do the work. We make the January and March changes under your Partner account, for 25% of its revenue for 36 months.
+
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
+
+Danny Beyerbach
+Waveletic LLC, Cincinnati, Ohio
+```
+
 ## Batch 3: Firepush Ltd (199 reviews)
 
 To: tom@firepush.io
@@ -662,6 +684,28 @@ Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
 ```
 
+## Batch 3: MLVeda (78 reviews)
+
+To: support@mlveda.com
+Subject: Fire AMP and Shopify's January token deadline
+
+```
+Hi,
+
+Fire AMP has 78 merchant reviews on the Shopify App Store, and Shopify's next deadlines are close: public apps still on non-expiring offline tokens are delisted on January 1 and lose Admin API access on April 1, storefront apps need a network access declaration by January 1, and script tags stop running on March 1. If Fire AMP still needs any of these changes, I'd like to make sure its merchants keep a working app.
+
+Two options, whichever suits you better:
+
+1. Hand it over. Shopify Partner Support moves an app between Partner organizations on request. You'd receive 25% of its net revenue for 24 months, with nothing to do after a short handover. We make the changes and look after the merchants from then on.
+
+2. Keep it, and we do the work. We make the January and March changes under your Partner account, for 25% of its revenue for 36 months.
+
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
+
+Danny Beyerbach
+Waveletic LLC, Cincinnati, Ohio
+```
+
 ## Batch 3: Webify Technology Inc (73 reviews)
 
 To: info@webifytechnology.com
@@ -728,6 +772,28 @@ Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
 ```
 
+## Batch 3: The UniCorner (70 reviews)
+
+To: support@theunisync.com
+Subject: Uni and Shopify's January token deadline
+
+```
+Hi,
+
+Uni has 70 merchant reviews on the Shopify App Store, and Shopify's next deadlines are close: public apps still on non-expiring offline tokens are delisted on January 1 and lose Admin API access on April 1, storefront apps need a network access declaration by January 1, and script tags stop running on March 1. If Uni still needs any of these changes, I'd like to make sure its merchants keep a working app.
+
+Two options, whichever suits you better:
+
+1. Hand it over. Shopify Partner Support moves an app between Partner organizations on request. You'd receive 25% of its net revenue for 24 months, with nothing to do after a short handover. We make the changes and look after the merchants from then on.
+
+2. Keep it, and we do the work. We make the January and March changes under your Partner account, for 25% of its revenue for 36 months.
+
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
+
+Danny Beyerbach
+Waveletic LLC, Cincinnati, Ohio
+```
+
 ## Batch 3: Socioh (67 reviews)
 
 To: success@socioh.com
@@ -772,6 +838,28 @@ Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
 ```
 
+## Batch 3: Smartify Apps (58 reviews)
+
+To: support@smartifyapps.com
+Subject: Tagora and Shopify's January token deadline
+
+```
+Hi,
+
+Tagora has 58 merchant reviews on the Shopify App Store, and Shopify's next deadlines are close: public apps still on non-expiring offline tokens are delisted on January 1 and lose Admin API access on April 1, storefront apps need a network access declaration by January 1, and script tags stop running on March 1. If Tagora still needs any of these changes, I'd like to make sure its merchants keep a working app.
+
+Two options, whichever suits you better:
+
+1. Hand it over. Shopify Partner Support moves an app between Partner organizations on request. You'd receive 25% of its net revenue for 24 months, with nothing to do after a short handover. We make the changes and look after the merchants from then on.
+
+2. Keep it, and we do the work. We make the January and March changes under your Partner account, for 25% of its revenue for 36 months.
+
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
+
+Danny Beyerbach
+Waveletic LLC, Cincinnati, Ohio
+```
+
 ## Batch 3: Image Optimizer (57 reviews)
 
 To: support@loyaltyharbour.com
@@ -803,6 +891,28 @@ Subject: BD Bulk Discount Price Editor and Shopify's January token deadline
 Hi,
 
 BD Bulk Discount Price Editor has 56 merchant reviews on the Shopify App Store, and Shopify's next deadlines are close: public apps still on non-expiring offline tokens are delisted on January 1 and lose Admin API access on April 1, storefront apps need a network access declaration by January 1, and script tags stop running on March 1. If BD Bulk Discount Price Editor still needs any of these changes, I'd like to make sure its merchants keep a working app.
+
+Two options, whichever suits you better:
+
+1. Hand it over. Shopify Partner Support moves an app between Partner organizations on request. You'd receive 25% of its net revenue for 24 months, with nothing to do after a short handover. We make the changes and look after the merchants from then on.
+
+2. Keep it, and we do the work. We make the January and March changes under your Partner account, for 25% of its revenue for 36 months.
+
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
+
+Danny Beyerbach
+Waveletic LLC, Cincinnati, Ohio
+```
+
+## Batch 3: Crucial Commerce Apps (54 reviews)
+
+To: hello@crucialcommerceapps.com
+Subject: SEO Image Optimizer Pro and Shopify's January token deadline
+
+```
+Hi,
+
+SEO Image Optimizer Pro has 54 merchant reviews on the Shopify App Store, and Shopify's next deadlines are close: public apps still on non-expiring offline tokens are delisted on January 1 and lose Admin API access on April 1, storefront apps need a network access declaration by January 1, and script tags stop running on March 1. If SEO Image Optimizer Pro still needs any of these changes, I'd like to make sure its merchants keep a working app.
 
 Two options, whichever suits you better:
 
@@ -882,6 +992,28 @@ Danny Beyerbach
 Waveletic LLC, Cincinnati, Ohio
 ```
 
+## Batch 3: Oiizes (48 reviews)
+
+To: support@oiizes.com
+Subject: OrderLogic ‑ Min & Max Limits and Shopify's January token deadline
+
+```
+Hi,
+
+OrderLogic has 48 merchant reviews on the Shopify App Store, and Shopify's next deadlines are close: public apps still on non-expiring offline tokens are delisted on January 1 and lose Admin API access on April 1, storefront apps need a network access declaration by January 1, and script tags stop running on March 1. If OrderLogic still needs any of these changes, I'd like to make sure its merchants keep a working app.
+
+Two options, whichever suits you better:
+
+1. Hand it over. Shopify Partner Support moves an app between Partner organizations on request. You'd receive 25% of its net revenue for 24 months, with nothing to do after a short handover. We make the changes and look after the merchants from then on.
+
+2. Keep it, and we do the work. We make the January and March changes under your Partner account, for 25% of its revenue for 36 months.
+
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
+
+Danny Beyerbach
+Waveletic LLC, Cincinnati, Ohio
+```
+
 ## Batch 3: GetButton Apps Oy (47 reviews)
 
 To: info@karkltd.com
@@ -891,6 +1023,138 @@ Subject: Upsell Product Add‑Ons • SG and Shopify's January token deadline
 Hi,
 
 Upsell Product Add has 47 merchant reviews on the Shopify App Store, and Shopify's next deadlines are close: public apps still on non-expiring offline tokens are delisted on January 1 and lose Admin API access on April 1, storefront apps need a network access declaration by January 1, and script tags stop running on March 1. If Upsell Product Add still needs any of these changes, I'd like to make sure its merchants keep a working app.
+
+Two options, whichever suits you better:
+
+1. Hand it over. Shopify Partner Support moves an app between Partner organizations on request. You'd receive 25% of its net revenue for 24 months, with nothing to do after a short handover. We make the changes and look after the merchants from then on.
+
+2. Keep it, and we do the work. We make the January and March changes under your Partner account, for 25% of its revenue for 36 months.
+
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
+
+Danny Beyerbach
+Waveletic LLC, Cincinnati, Ohio
+```
+
+## Batch 3: Piric Group (46 reviews)
+
+To: cartix-pp@piricgroup.com
+Subject: Cartix Cart Discount + Upsell and Shopify's January token deadline
+
+```
+Hi,
+
+Cartix Cart Discount + Upsell has 46 merchant reviews on the Shopify App Store, and Shopify's next deadlines are close: public apps still on non-expiring offline tokens are delisted on January 1 and lose Admin API access on April 1, storefront apps need a network access declaration by January 1, and script tags stop running on March 1. If Cartix Cart Discount + Upsell still needs any of these changes, I'd like to make sure its merchants keep a working app.
+
+Two options, whichever suits you better:
+
+1. Hand it over. Shopify Partner Support moves an app between Partner organizations on request. You'd receive 25% of its net revenue for 24 months, with nothing to do after a short handover. We make the changes and look after the merchants from then on.
+
+2. Keep it, and we do the work. We make the January and March changes under your Partner account, for 25% of its revenue for 36 months.
+
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
+
+Danny Beyerbach
+Waveletic LLC, Cincinnati, Ohio
+```
+
+## Batch 3: Coolence (45 reviews)
+
+To: info@coolence.com
+Subject: Abandon Aid and Shopify's January token deadline
+
+```
+Hi,
+
+Abandon Aid has 45 merchant reviews on the Shopify App Store, and Shopify's next deadlines are close: public apps still on non-expiring offline tokens are delisted on January 1 and lose Admin API access on April 1, storefront apps need a network access declaration by January 1, and script tags stop running on March 1. If Abandon Aid still needs any of these changes, I'd like to make sure its merchants keep a working app.
+
+Two options, whichever suits you better:
+
+1. Hand it over. Shopify Partner Support moves an app between Partner organizations on request. You'd receive 25% of its net revenue for 24 months, with nothing to do after a short handover. We make the changes and look after the merchants from then on.
+
+2. Keep it, and we do the work. We make the January and March changes under your Partner account, for 25% of its revenue for 36 months.
+
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
+
+Danny Beyerbach
+Waveletic LLC, Cincinnati, Ohio
+```
+
+## Batch 3: Gravity Software (45 reviews)
+
+To: info@gravitysoftware.co.uk
+Subject: Generate images AI Images and Shopify's January token deadline
+
+```
+Hi,
+
+Generate images AI Images has 45 merchant reviews on the Shopify App Store, and Shopify's next deadlines are close: public apps still on non-expiring offline tokens are delisted on January 1 and lose Admin API access on April 1, storefront apps need a network access declaration by January 1, and script tags stop running on March 1. If Generate images AI Images still needs any of these changes, I'd like to make sure its merchants keep a working app.
+
+Two options, whichever suits you better:
+
+1. Hand it over. Shopify Partner Support moves an app between Partner organizations on request. You'd receive 25% of its net revenue for 24 months, with nothing to do after a short handover. We make the changes and look after the merchants from then on.
+
+2. Keep it, and we do the work. We make the January and March changes under your Partner account, for 25% of its revenue for 36 months.
+
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
+
+Danny Beyerbach
+Waveletic LLC, Cincinnati, Ohio
+```
+
+## Batch 3: Talon Commerce (42 reviews)
+
+To: help@taloncommerce.com
+Subject: Talon Advanced Registration and Shopify's January token deadline
+
+```
+Hi,
+
+Talon Advanced Registration has 42 merchant reviews on the Shopify App Store, and Shopify's next deadlines are close: public apps still on non-expiring offline tokens are delisted on January 1 and lose Admin API access on April 1, storefront apps need a network access declaration by January 1, and script tags stop running on March 1. If Talon Advanced Registration still needs any of these changes, I'd like to make sure its merchants keep a working app.
+
+Two options, whichever suits you better:
+
+1. Hand it over. Shopify Partner Support moves an app between Partner organizations on request. You'd receive 25% of its net revenue for 24 months, with nothing to do after a short handover. We make the changes and look after the merchants from then on.
+
+2. Keep it, and we do the work. We make the January and March changes under your Partner account, for 25% of its revenue for 36 months.
+
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
+
+Danny Beyerbach
+Waveletic LLC, Cincinnati, Ohio
+```
+
+## Batch 3: Ampify Pte. Ltd. (42 reviews)
+
+To: chinmay@ampifyme.com
+Subject: The Amp App LLM Tracking and Shopify's January token deadline
+
+```
+Hi,
+
+The Amp App LLM Tracking has 42 merchant reviews on the Shopify App Store, and Shopify's next deadlines are close: public apps still on non-expiring offline tokens are delisted on January 1 and lose Admin API access on April 1, storefront apps need a network access declaration by January 1, and script tags stop running on March 1. If The Amp App LLM Tracking still needs any of these changes, I'd like to make sure its merchants keep a working app.
+
+Two options, whichever suits you better:
+
+1. Hand it over. Shopify Partner Support moves an app between Partner organizations on request. You'd receive 25% of its net revenue for 24 months, with nothing to do after a short handover. We make the changes and look after the merchants from then on.
+
+2. Keep it, and we do the work. We make the January and March changes under your Partner account, for 25% of its revenue for 36 months.
+
+If either works, a one-line reply is enough and I'll send a one-page term sheet. If it's not for you, say so and I won't write again.
+
+Danny Beyerbach
+Waveletic LLC, Cincinnati, Ohio
+```
+
+## Batch 3: Mod Media (39 reviews)
+
+To: apps@modmedia.com.au
+Subject: Modify Promotional Lightbox and Shopify's January token deadline
+
+```
+Hi,
+
+Modify Promotional Lightbox has 39 merchant reviews on the Shopify App Store, and Shopify's next deadlines are close: public apps still on non-expiring offline tokens are delisted on January 1 and lose Admin API access on April 1, storefront apps need a network access declaration by January 1, and script tags stop running on March 1. If Modify Promotional Lightbox still needs any of these changes, I'd like to make sure its merchants keep a working app.
 
 Two options, whichever suits you better:
 

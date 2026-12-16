@@ -11,7 +11,7 @@ draft filled in, a copy button, and a sent checkbox. Send from your own mail; no
 - Batch 2 (17): listed paid apps from quiet vendors (no merchant review in about 18 months) whose script tags still
   load on stores we sampled. Shopify delists storefront apps without a network access declaration on 2027-01-01 and
   stops running script tags on 2027-03-01.
-- Batch 3 (22): listed paid apps with 20+ reviews whose listing shows no merchant review and no developer reply since
+- Batch 3 (34): listed paid apps with 20+ reviews whose listing shows no merchant review and no developer reply since
   mid-2025; apps still on non-expiring offline tokens are delisted on 2027-01-01 and lose API access on 2027-04-01.
 
 Contacts are each vendor's own published address from its privacy policy. Terms are the Connect rescue terms
