@@ -1,72 +1,72 @@
-generated: '2026-12-16T21:44:51+00:00'
+generated: '2026-12-16T22:37:07+00:00'
 mode: paper (public data, no orders)
 strategy: cheap10
 cycle_minutes: 5.0
-simulated_hours: 17.4
-cycles: 220
+simulated_hours: 18.3
+cycles: 231
 method: Exactly the live bot's market selection, chosen in advance each cycle (no hindsight). Quotes sit behind all existing
   size at their price, fill from real trade prints, settle at real results; rewards use Kalshi's LIP formula averaged over
   each cycle's start and end books. Net counts unrealized losses but not unrealized gains.
 accounts:
   $100:
-    rewards: 101.98
+    rewards: 105.47
     realized_pnl: 0.0
-    unrealized_pnl_at_mid: -13.87
-    net_conservative: 88.12
-    net_per_day: 121.37
-    avg_capital: 94.0
+    unrealized_pnl_at_mid: -13.94
+    net_conservative: 91.53
+    net_per_day: 120.11
+    avg_capital: 94.14
     markets_quoted_now: 3
-    open_positions: 6
-    fills: 14
+    open_positions: 7
+    fills: 15
     settled_markets: 0
-    est_usd_per_day_now: 110.52
+    est_usd_per_day_now: 117.13
   $250:
-    rewards: 224.36
+    rewards: 230.56
     realized_pnl: 0.0
-    unrealized_pnl_at_mid: -51.59
-    net_conservative: 172.77
-    net_per_day: 237.97
-    avg_capital: 245.17
+    unrealized_pnl_at_mid: -51.66
+    net_conservative: 178.89
+    net_per_day: 234.76
+    avg_capital: 245.21
     markets_quoted_now: 5
-    open_positions: 10
-    fills: 28
+    open_positions: 11
+    fills: 29
     settled_markets: 0
-    est_usd_per_day_now: 198.52
+    est_usd_per_day_now: 203.92
   $500:
-    rewards: 412.94
+    rewards: 424.89
     realized_pnl: 0.0
-    unrealized_pnl_at_mid: -50.35
-    net_conservative: 362.6
-    net_per_day: 499.43
-    avg_capital: 496.09
-    markets_quoted_now: 18
-    open_positions: 15
-    fills: 59
+    unrealized_pnl_at_mid: -95.35
+    net_conservative: 329.54
+    net_per_day: 432.43
+    avg_capital: 496.04
+    markets_quoted_now: 12
+    open_positions: 16
+    fills: 70
     settled_markets: 0
-    est_usd_per_day_now: 369.47
+    est_usd_per_day_now: 382.29
   $1,000:
-    rewards: 720.53
+    rewards: 749.25
     realized_pnl: 0.0
-    unrealized_pnl_at_mid: -108.89
-    net_conservative: 611.63
-    net_per_day: 842.44
-    avg_capital: 992.51
-    markets_quoted_now: 60
-    open_positions: 17
-    fills: 54
+    unrealized_pnl_at_mid: -154.35
+    net_conservative: 594.9
+    net_per_day: 780.66
+    avg_capital: 992.75
+    markets_quoted_now: 54
+    open_positions: 18
+    fills: 65
     settled_markets: 0
-    est_usd_per_day_now: 831.91
+    est_usd_per_day_now: 844.73
 best_markets_now:
-- ticker: KXRT-AVE-57
-  usd_day: 49.5101
+- ticker: KXRT-AVE-35
+  usd_day: 50.9256
   collateral: 10.0
-  quote: YES 0.01 / NO none
-- ticker: KXAPRPOTUS-26DEC18-38.7
+  quote: YES none / NO 0.01
+- ticker: KXRT-ANG-70
   usd_day: 50.0
   collateral: 20.0
   quote: YES 0.02 / NO none
-- ticker: KXAPRPOTUS-26DEC18-38.4
-  usd_day: 49.1865
+- ticker: KXTRUMPENDORSEMENTS-26DEC18-A3
+  usd_day: 47.97
   collateral: 20.0
   quote: YES 0.02 / NO none
 - ticker: KXEURUSDEVENT-17DEC261045-T10800
@@ -77,6 +77,18 @@ best_markets_now:
   usd_day: 38.8171
   collateral: 20.0
   quote: YES 0.02 / NO none
+- ticker: KXRT-AVE-50
+  usd_day: 50.0
+  collateral: 30.0
+  quote: YES 0.03 / NO none
+- ticker: KX30YMORTW-26DEC17-T7.09
+  usd_day: 16.2024
+  collateral: 10.0
+  quote: YES none / NO 0.01
+- ticker: KXRT-DUNE-80
+  usd_day: 45.5185
+  collateral: 40.0
+  quote: YES 0.04 / NO none
 - ticker: KXBBSINGLE-27JAN02CHO-11T15
   usd_day: 11.0105
   collateral: 10.0
@@ -105,16 +117,4 @@ best_markets_now:
   usd_day: 11.0105
   collateral: 10.0
   quote: YES 0.01 / NO none
-- ticker: KXBBSINGLE-27JAN02CHO-75T100
-  usd_day: 11.0105
-  collateral: 10.0
-  quote: YES 0.01 / NO none
-- ticker: KXBBSINGLE-27JAN02CHO-7T10
-  usd_day: 11.0105
-  collateral: 10.0
-  quote: YES 0.01 / NO none
-- ticker: KXBBSINGLE-27JAN02ITS-1T2
-  usd_day: 11.0105
-  collateral: 10.0
-  quote: YES 0.01 / NO none
-ranked_markets: 1985
+ranked_markets: 2009
