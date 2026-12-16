@@ -31,3 +31,31 @@ size would itself change what traders do.
 
 Going live later needs: an adult's Kalshi account, funding, an API key, and Danny's OK for the bot to place
 and cancel orders on its own. Never trade on non-public information.
+
+## The bot (`live.py`, `.github/workflows/kalshi-live.yml`)
+
+Danny approved building it on 2026-12-15. It runs now in **paper mode**: every 5 minutes it ranks markets from
+public books, picks them in advance by estimated reward per collateral dollar within each budget in
+`live.yaml` (`paper_budgets`), and simulates exactly those quotes against real trades and results. That removes
+the hindsight in the shadow run's budget curves. Results: `data/live_paper.yaml`.
+
+Live trading needs all three, and only Danny sets them:
+
+1. GitHub secrets `KALSHI_API_KEY_ID` and `KALSHI_PRIVATE_KEY` (an API key from the adult account holder's
+   Kalshi account, funded with the budget in `live.yaml`),
+2. the repository variable `KALSHI_LIVE` = `true`,
+3. `enabled: true` in `live.yaml`.
+
+Live behaviour: post-only bids only (never takes liquidity), every order expires by itself after
+`order_life_minutes` (dead-man switch), a side stops once its position reaches `max_fill_multiple` x Target Size,
+everything is cancelled and paused until midnight ET when account value falls `max_daily_loss_usd` in a day, and
+the first orders of each run are checked against what the exchange shows (a mismatch stops the bot for good).
+The bot only manages orders whose client_order_id starts with `tmlip`; anything placed by hand is never touched.
+Account figures go to Danny's phone (ntfy) and the private Actions cache, never to the repo or the public logs.
+
+Stop it: set `enabled: false` in `live.yaml` and push (takes effect within one cycle), or set `KALSHI_LIVE` to
+anything but `true` (next hourly run). Agents never change `live.yaml`, the secrets or the variable without Danny
+saying so in chat.
+
+Not handled by the bot: moving money between Kalshi's exchange shards (fund the shard of the markets it quotes,
+or turn on Kalshi's auto-rebalancing), deposits and withdrawals.

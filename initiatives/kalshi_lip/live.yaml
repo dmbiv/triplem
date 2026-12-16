@@ -1,0 +1,26 @@
+# Kalshi liquidity-reward bot settings (initiatives/kalshi_lip/live.py). Danny's knobs: agents do not change
+# them unless Danny says so in chat. The running bot re-reads this file from main every cycle.
+#
+# Live trading needs ALL THREE: GitHub secrets KALSHI_API_KEY_ID and KALSHI_PRIVATE_KEY, the repository
+# variable KALSHI_LIVE set to true, and enabled: true below. Without them the bot paper-trades on public data
+# with exactly the same market selection. To stop a live bot fast, set enabled: false and push: within one
+# cycle it cancels every order it placed. Orders it did not place are never touched.
+
+enabled: true
+
+strategy: cheap10        # bid only the long-shot side, at most 10c (cheap = at most 5c); from the shadow run
+budget_usd: 250          # the most collateral the bot ever ties up: resting bids plus open positions
+max_market_usd: 100      # the most collateral in one market (Target Size is 1,000 contracts: 10c bid = $100)
+max_daily_loss_usd: 50   # account value down this much since midnight ET: cancel everything, pause until midnight
+min_hours_to_close: 3    # skip markets that close sooner (resolution-time fills are the worst ones)
+skip_categories: [Sports]  # an Ohio account stays out of sports contracts
+skip_series: []          # series tickers to never quote
+
+interval_seconds: 300    # one cycle every 5 minutes
+order_life_minutes: 30   # every order expires by itself after this long, so a dead bot leaves nothing behind
+max_fill_multiple: 2     # stop bidding a side once the position there reaches this many x Target Size
+scan_per_cycle: 400      # order books re-ranked per cycle; the whole program list rotates through
+env: prod                # prod or demo (Kalshi's demo exchange, play money)
+daily_summary_hour_et: 21  # live only: one private summary to Danny's phone after this hour
+
+paper_budgets: [100, 250, 500, 1000]  # paper mode tracks one simulated account per budget

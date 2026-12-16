@@ -15,6 +15,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
 nourish = ["python-docx>=1.1", "pillow>=10"]  # NOURISH package builder (also needs pandoc, LibreOffice, poppler)
+kalshi = ["cryptography>=42"]  # request signing for the Kalshi bot (initiatives/kalshi_lip/live.py)
 
 [tool.setuptools.packages.find]
 include = ["core*", "initiatives*"]
