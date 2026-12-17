@@ -1,4 +1,4 @@
-generated: '2026-12-17T10:23:35+00:00'
+generated: '2026-12-17T10:28:29+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -6,7 +6,7 @@ config:
   min_size_threshold: '100'
   min_spread_floor: '0.001'
   spread_penalty_exponent: '2'
-events_scored: 33
+events_scored: 34
 symbols_requested: 478
 books_received: 478
 by_capital:
@@ -14,22 +14,22 @@ by_capital:
   usd_per_day: 48.45
   capital_used: 95
 - capital_usd: 250
-  usd_per_day: 67.32
+  usd_per_day: 73.45
   capital_used: 190
 - capital_usd: 500
-  usd_per_day: 111.37
+  usd_per_day: 124.08
   capital_used: 475
 - capital_usd: 1000
-  usd_per_day: 157.46
+  usd_per_day: 176.39
   capital_used: 950
 - capital_usd: 2500
-  usd_per_day: 226.31
+  usd_per_day: 250.49
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 266.93
+  usd_per_day: 289.53
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 278.98
+  usd_per_day: 302.49
   capital_used: 9975
 events:
 - event: DIAZCANEL
@@ -42,6 +42,16 @@ events:
   first_contract_usd_day: 48.45
   first_contract_share: 0.969
   contracts_through_our_quotes_per_day: 0.0
+- event: WTI2612182200
+  title: Oil (WTI) price on December 18?
+  category: Oil (WTI)
+  daily_pool: 50.0
+  makers: 7
+  volume24h: '6'
+  contracts_with_books: 1
+  first_contract_usd_day: 25.0
+  first_contract_share: 0.5
+  contracts_through_our_quotes_per_day: 0.0
 - event: COPPER2612182200
   title: Copper price on December 18?
   category: Copper
@@ -51,6 +61,16 @@ events:
   contracts_with_books: 1
   first_contract_usd_day: 16.67
   first_contract_share: 0.3333
+  contracts_through_our_quotes_per_day: 0.0
+- event: NGAS2612182200
+  title: Natural Gas price on December 18?
+  category: Natural Gas
+  daily_pool: 50.0
+  makers: 5
+  volume24h: '237'
+  contracts_with_books: 6
+  first_contract_usd_day: 14.57
+  first_contract_share: 0.2913
   contracts_through_our_quotes_per_day: 0.0
 - event: FRA2027
   title: French Presidential Election Winner 2027?
@@ -81,16 +101,6 @@ events:
   contracts_with_books: 1
   first_contract_usd_day: 5.06
   first_contract_share: 0.1012
-  contracts_through_our_quotes_per_day: 0.0
-- event: NGAS2612182200
-  title: Natural Gas price on December 18?
-  category: Natural Gas
-  daily_pool: 50.0
-  makers: 5
-  volume24h: '237'
-  contracts_with_books: 5
-  first_contract_usd_day: 4.87
-  first_contract_share: 0.0974
   contracts_through_our_quotes_per_day: 0.0
 - event: DEMVP28
   title: Who will be the Democratic VP nominee in 2028?
@@ -129,8 +139,8 @@ events:
   makers: 7
   volume24h: '200'
   contracts_with_books: 3
-  first_contract_usd_day: 2.4
-  first_contract_share: 0.0481
+  first_contract_usd_day: 3.02
+  first_contract_share: 0.0603
   contracts_through_our_quotes_per_day: 0.0
 - event: XAG2612182200
   title: Silver price on December 18?
@@ -138,9 +148,9 @@ events:
   daily_pool: 50.0
   makers: 8
   volume24h: '6.28'
-  contracts_with_books: 5
-  first_contract_usd_day: 2.21
-  first_contract_share: 0.0442
+  contracts_with_books: 4
+  first_contract_usd_day: 2.31
+  first_contract_share: 0.0463
   contracts_through_our_quotes_per_day: 0.0
 - event: PRES2028
   title: Presidential Election Winner 2028?
@@ -151,6 +161,16 @@ events:
   contracts_with_books: 10
   first_contract_usd_day: 1.52
   first_contract_share: 0.0304
+  contracts_through_our_quotes_per_day: 0.0
+- event: XRP2612182200
+  title: XRP price on December 18
+  category: XRP
+  daily_pool: 10.0
+  makers: 6
+  volume24h: '10.2'
+  contracts_with_books: 5
+  first_contract_usd_day: 1.25
+  first_contract_share: 0.1251
   contracts_through_our_quotes_per_day: 0.0
 - event: UKGEN2029
   title: Which party will win the next UK general election?
@@ -169,8 +189,8 @@ events:
   makers: 9
   volume24h: '189.6'
   contracts_with_books: 2
-  first_contract_usd_day: 0.31
-  first_contract_share: 0.0061
+  first_contract_usd_day: 0.32
+  first_contract_share: 0.0064
   contracts_through_our_quotes_per_day: 0.0
 - event: DUNEPART3RT
   title: 'Dune: Part Three: Rotten Tomatoes Score'
@@ -188,19 +208,9 @@ events:
   daily_pool: 10.0
   makers: 5
   volume24h: '8'
-  contracts_with_books: 8
+  contracts_with_books: 10
   first_contract_usd_day: 0.1
-  first_contract_share: 0.0097
-  contracts_through_our_quotes_per_day: 0.0
-- event: XRP2612182200
-  title: XRP price on December 18
-  category: XRP
-  daily_pool: 10.0
-  makers: 6
-  volume24h: '10.2'
-  contracts_with_books: 4
-  first_contract_usd_day: 0.09
-  first_contract_share: 0.009
+  first_contract_share: 0.0095
   contracts_through_our_quotes_per_day: 0.0
 - event: ETH2612182200
   title: ETH price on December 18
@@ -318,9 +328,9 @@ events:
   daily_pool: 25.0
   makers: 9
   volume24h: '0'
-  contracts_with_books: 12
+  contracts_with_books: 11
   first_contract_usd_day: 0.0
-  first_contract_share: 0.0
+  first_contract_share: 0.0001
   contracts_through_our_quotes_per_day: 0.0
 - event: SOLYEPRICE26
   title: Solana price at the end of 2026
@@ -348,7 +358,7 @@ events:
   daily_pool: 25.0
   makers: 6
   volume24h: '0'
-  contracts_with_books: 13
+  contracts_with_books: 12
   first_contract_usd_day: 0.0
   first_contract_share: 0.0001
   contracts_through_our_quotes_per_day: 0.0
@@ -366,12 +376,12 @@ ws_sample:
 - id: '0'
   status: 200
   result:
-    lastUpdateId: 1794983749986555
+    lastUpdateId: 1794983750099813
     bids:
-    - - '0.1100'
+    - - '0.1000'
       - '250.00'
     asks:
-    - - '0.1600'
+    - - '0.1500'
       - '250.00'
 - id: '1'
   status: 200
@@ -412,35 +422,35 @@ ws_sample:
     - - '0.0500'
       - '348.00'
 trade_sample:
-- E: 1797502892140232552
-  s: gemi-eth15m2612171030-up
-  t: 1893456015053932
-  p: '0.5600'
-  q: '1.00'
-  m: false
-- E: 1797502892140252370
-  s: gemi-btc15m2612171030-up
-  t: 1893456015053934
-  p: '0.6100'
-  q: '50.00'
-  m: false
-- E: 1797502915407259001
-  s: gemi-eth15m2612171030-up
-  t: 1893456015053940
-  p: '0.5700'
-  q: '1.00'
+- E: 1797503167989746423
+  s: gemi-xrp2612182200-hi0d72
+  t: 1893456015054056
+  p: '0.8400'
+  q: '8.00'
   m: true
-- E: 1797502915407259001
-  s: gemi-eth15m2612171030-up
-  t: 1893456015053941
-  p: '0.5600'
-  q: '1.00'
+- E: 1797503231117491628
+  s: gemi-xrp2612182200-hi0d72
+  t: 1893456015054112
+  p: '0.8300'
+  q: '7.20'
   m: true
-- E: 1797502938723786016
+- E: 1797503298454773126
   s: gemi-eth15m2612171030-up
-  t: 1893456015053956
-  p: '0.6600'
-  q: '1.00'
+  t: 1893456015054172
+  p: '0.9900'
+  q: '10.00'
+  m: false
+- E: 1797503299170517559
+  s: gemi-eth15m2612171030-up
+  t: 1893456015054174
+  p: '0.9900'
+  q: '10.00'
+  m: false
+- E: 1797503304171184785
+  s: gemi-eth15m2612171030-up
+  t: 1893456015054176
+  p: '0.9900'
+  q: '10.00'
   m: false
 tape_other_messages:
 - id: t0
@@ -456,7 +466,7 @@ tape_other_messages:
 - id: t250
   status: 200
 tape_seconds: 240.0
-tape_trades: 10
+tape_trades: 5
 tape_trades_crypto_check: 0
 method: 'Replaces the static guess in static_gemini.py ("others quote 300 contracts at our distance") with measured books. Each run pulls the
   reward events (daily pool, qualifying makers), each calm event''s contracts, and a top-20 depth snapshot per contract from the public WebSocket,
@@ -466,37 +476,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 49.74
-  runs: 45
+  usd_per_day: 49.71
+  runs: 46
   min: 34.83
   max: 102.7
 - capital_usd: 250
-  usd_per_day: 92.5
-  runs: 45
+  usd_per_day: 92.09
+  runs: 46
   min: 54.15
   max: 152.7
 - capital_usd: 500
-  usd_per_day: 163.81
-  runs: 45
+  usd_per_day: 162.95
+  runs: 46
   min: 94.06
   max: 289.78
 - capital_usd: 1000
-  usd_per_day: 218.02
-  runs: 45
+  usd_per_day: 217.11
+  runs: 46
   min: 143.73
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 293.71
-  runs: 45
+  usd_per_day: 292.77
+  runs: 46
   min: 226.31
   max: 458.03
 - capital_usd: 5000
-  usd_per_day: 331.52
-  runs: 45
+  usd_per_day: 330.61
+  runs: 46
   min: 266.93
   max: 516.26
 - capital_usd: 10000
-  usd_per_day: 343.17
-  runs: 45
+  usd_per_day: 342.29
+  runs: 46
   min: 278.98
   max: 552.12
