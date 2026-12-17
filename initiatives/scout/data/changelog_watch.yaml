@@ -1,14 +1,14 @@
-generated: '2026-12-16T22:15:55+00:00'
+generated: '2026-12-17T19:10:44+00:00'
 sources:
   Shopify developers:
     page: 200
     feed: https://shopify.dev/changelog/feed.xml
-    entries: 826
+    entries: 829
   Atlassian developers:
     page: 200
     feed: null
-    headlines: 6
-    changed: false
+    headlines: 5
+    changed: true
   Atlassian Marketplace:
     page: 200
     feed: null
@@ -21,13 +21,13 @@ sources:
   Zendesk developers:
     page: 200
     feed: null
-    headlines: 2
-    changed: false
+    headlines: 7
+    changed: true
   monday.com API:
     page: 200
     feed: null
     headlines: 10
-    changed: true
+    changed: false
   Freshworks apps:
     page: 200
     feed: null
@@ -69,12 +69,12 @@ sources:
     page: 200
     feed: null
     headlines: 25
-    changed: false
+    changed: true
   Slack API:
     page: 200
     feed: null
     headlines: 60
-    changed: true
+    changed: false
   Figma plugins:
     page: 200
     feed: https://www.figma.com/docs/plugins/updates/rss.xml
@@ -92,7 +92,7 @@ sources:
     page: 200
     feed: null
     headlines: 12
-    changed: false
+    changed: true
   Heroku:
     page: 200
     feed: https://devcenter.heroku.com/changelog/feed
@@ -138,24 +138,37 @@ sources:
     entries: 25
 fingerprints:
   Shopify developers: f01b82ae0e58de1dd17e9e6eff320ce8cf2d1415
-  Atlassian developers: 2f5b5631efc98c58c35a0876d1a773520bf08223
+  Atlassian developers: f6ad6b91eefb0ab8c4cd37f2f2065fab187db809
   Atlassian Marketplace: 83030f4c7f1644e6825bcbad6a7ba5a5214ea5d2
-  Zendesk developers: 8ad66b587113a7d404071356ea0761e9836d2625
+  Zendesk developers: 3f47bcfc38a25212f7e62c01ad1d330d1c4dddee
   monday.com API: 003fa510a94026f746c34dd72528d6ee27464a61
   Freshworks apps: 8e3a58e7343a3091032110f9a6e422d0714a87ff
   Clover developers: 254eee4719011af59c7d29e2bc7e710b06588158
   Square developers: 401d68621d5b19edc47f9edd4942933f6754a656
   Wix developers: da39a3ee5e6b4b0d3255bfef95601890afd80709
   Microsoft Teams platform: 992fa05aeec3a68f6359c6ce61ac7382a4d7e288
-  Zoom developers: 2263f0a258676f3ec90cba9607e99df733c27e3e
+  Zoom developers: 67e15e1d388ffd780d1fb3cc09475bb787c68a40
   Slack API: 2b5946afd97de85e15cd31def767fb23056d6b31
   Stripe: 37b1565208ce10917b412898fd596d9d33fbc143
-  Twilio: 99108a601f115fbc86e5c367954f1cf0f6510ca2
+  Twilio: 270e6d1be1e48f79329958cdc5ef9daed8191381
   CFTC press releases: 4287ec6a45facfaced695881e99e9c4bc96cceaa
   Gemini blog: b6a8abbaae3c1374c1de77f852847ad45c8ef157
   Gadget blog: f175c96119f37a07adf063748e687cde7813d50c
-new_today: 5
+new_today: 1
 items:
+- id: 842b786990a45c40
+  platform: Shopify developers
+  category: rescue
+  title: '`collection_type` query filter deprecated'
+  link: https://shopify.dev/changelog/collection-type-is-deprecated
+  date: Wed, 16 Dec 2026 17:00:00 +0000
+  summary: As of API version 2027-01, collection_type is deprecated in the Admin GraphQL API, the Storefront API and the REST Admin API. The deprecation
+    covers the collection_type search filter for collections and the collection_type attribute of the REST Admin API Collection resource. It remains
+    supported in all API versions with no removal date set, but apps should stop using it. If your app filters collec
+  matched:
+  - deprecat
+  - removal
+  first_seen: '2026-12-17T19:10:44+00:00'
 - id: 849e1036e49caa0a
   platform: Shopify developers
   category: rescue
