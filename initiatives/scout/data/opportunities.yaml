@@ -1398,11 +1398,64 @@ rejected:
     as a banner on customers' Connected Apps admin page. It is not public, so a script can't list it.
   run_id: r-20261216T114323-6701c5
   at: '2026-12-16T11:47:05Z'
+- name: ElectronX Gateway Liquidity Program, Core Liquidity Provider Bridge Program and Precision Liquidity Program
+    amendment (ETRON, 2026-12-16)
+  reason: Same closed exchange. ElectronX's Precision (PLP) and Size (SLP) liquidity programs choose participants
+    through EXI staff using Exhibit A criteria (rules08172617346/47). The Nov 2026 PLP amendment (rules11102650658)
+    keeps that selection process. The two new filings could not be read because cftc.gov
+  run_id: r-20261217T114405-54629c
+  at: '2026-12-17T11:45:31Z'
+- name: ElectronX Volume Incentive Program (open enrollment, 2026-12-01 to 2027-05-31)
+  reason: Open to any participant, but it refunds execution fees once a participant passes a minimum ERCOT gross
+    traded volume. It pays for filled volume, not resting orders, and pays nothing below the threshold. That is
+    the same shape as the already-rejected Kalshi taker rebate.
+  run_id: r-20261217T114405-54629c
+  at: '2026-12-17T11:45:31Z'
+- name: Polymarket US (QCEX) Deposit and Trading Incentive Program modifications (2026-12-11)
+  reason: Natural persons approved by Polymarket US get a deposit match or fixed-dollar trading incentive, one per
+    campaign. It is an acquisition promo for trading, not a payment for resting orders.
+  run_id: r-20261217T114405-54629c
+  at: '2026-12-17T11:45:31Z'
+- name: Polymarket US Amended Market Liquidity Incentive Program (resting liquidity, rules11032642173)
+  reason: It pays for resting two-sided quotes, but only to participants who have signed a Liquidity Provider Agreement
+    that Polymarket US approved. That makes it a signed-market-maker program. Polymarket's global $5M/month sports
+    rewards are not open to US persons.
+  run_id: r-20261217T114405-54629c
+  at: '2026-12-17T11:45:31Z'
+- name: Ludlow Trading Accuracy Program, Birthday Trade Credit and Trailing 30-Day Taker Rebate (LEX, 2026-12-09/14)
+  reason: Gift cards for picking game winners are a betting reward. The $10 birthday credit is a promo, and the
+    taker rebate pays takers on confidential tiers. None of them pays for resting orders. The Ludlow LP program
+    was already rejected.
+  run_id: r-20261217T114405-54629c
+  at: '2026-12-17T11:45:31Z'
+- name: Bitnomial Crypto and Equity Perpetual Futures Incentive Program updates (BTNL, 2026-12-10; run to 2027-06-04)
+  reason: Same participant liquidity program closed on 2026-12-15 because its terms are confidential. The snippets
+    show no public maker parameters, and the security-futures rebate is for Indirect Access Participants only.
+  run_id: r-20261217T114405-54629c
+  at: '2026-12-17T11:45:31Z'
+- name: Coinbase Derivatives single-stock perps market maker program (COIN, 2026-12-14) and Crypto.com Derivatives
+    NA market maker combo program (CDNA, 2026-12-10)
+  reason: Amendments to programs for signed market makers only, which were already closed on 2026-12-15.
+  run_id: r-20261217T114405-54629c
+  at: '2026-12-17T11:45:31Z'
+- name: Kalshi Referral Partner Program and Block Trade Rebate extension (KEX, 2026-12-15)
+  reason: Neither is a payment for resting orders. One is a referral partnership and the other rebates block trades,
+    which are institutional and negotiated off the book.
+  run_id: r-20261217T114405-54629c
+  at: '2026-12-17T11:45:31Z'
+- name: CME/CBOT/NYMEX/COMEX market maker, LP, volume and fee-discount programs; FMX USTF and SOFR MM programs;
+    MIAX Futures MM, retail and broker programs; ICE US NGL screen LP; REX MM agreement (2026-12-10 to 2026-12-16)
+  reason: 'These are institutional programs for exchange-approved firms. They need applications or signed MM agreements
+    and have confidential quoting obligations, or they pay member firms, brokers or asset managers. None has public
+    parameters open to individuals. MIAX retail incentives pay brokers, as already '
+  run_id: r-20261217T114405-54629c
+  at: '2026-12-17T11:45:31Z'
 angles_last_used:
   615633d1fc: '2026-12-14T11:48:34Z'
   c443e6aa80: '2026-12-14T17:50:42Z'
   85c66fa43d: '2026-12-15T11:48:18Z'
   a7e19282fb: '2026-12-16T11:47:05Z'
+  1df41bc080: '2026-12-17T11:45:31Z'
 scans:
 - run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
@@ -1449,3 +1502,14 @@ scans:
     Flippa and broker sites, plus forum ''for sale'' posts; Atlassian consolidator acquisitions (Appfire, TIMETOACT,
     TecnoFor); forge-apps.com tracker and community migration audits; the connectToForgeMigration module and admin
     banners; Marketplace revenue share 2026 and the Runs on'
+- run_id: r-20261217T114405-54629c
+  at: '2026-12-17T11:45:31Z'
+  angle: Liquidity subsidies (Danny said Go 2026-12-14; simulate-only until there is capi
+  added: []
+  rejected: 9
+  checked: I started from the 60 incentive-type filings first seen 2026-12-09 to 2026-12-16 that were listed in
+    the prompt. Direct fetches of cftc.gov (filing pages and PDFs) were refused by the proxy, and this session had
+    no local file tool to read initiatives/scout/data/cftc_docs. So the prediction-market and retail-facing exchanges
+    (ETRON, QCEX/Polymarket US, LEX, BTNL, COIN, CDNA, KEX) were read through 7 web searches that returned the text
+    of their CFTC PDFs (rules08172617346/47, rules11102650658, rules11132652521, rules11032642173, rules12102667809,
+    rules12112669310 and others). I also checked Poly
