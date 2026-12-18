@@ -1,13 +1,13 @@
-generated: '2026-12-17T19:10:44+00:00'
+generated: '2026-12-18T19:06:57+00:00'
 sources:
   Shopify developers:
     page: 200
     feed: https://shopify.dev/changelog/feed.xml
-    entries: 829
+    entries: 834
   Atlassian developers:
     page: 200
     feed: null
-    headlines: 5
+    headlines: 10
     changed: true
   Atlassian Marketplace:
     page: 200
@@ -22,7 +22,7 @@ sources:
     page: 200
     feed: null
     headlines: 7
-    changed: true
+    changed: false
   monday.com API:
     page: 200
     feed: null
@@ -86,8 +86,8 @@ sources:
   Stripe:
     page: 200
     feed: null
-    headlines: 19
-    changed: false
+    headlines: 20
+    changed: true
   Twilio:
     page: 200
     feed: null
@@ -138,7 +138,7 @@ sources:
     entries: 25
 fingerprints:
   Shopify developers: f01b82ae0e58de1dd17e9e6eff320ce8cf2d1415
-  Atlassian developers: f6ad6b91eefb0ab8c4cd37f2f2065fab187db809
+  Atlassian developers: b58fee1963cf1bcacc9c9a0bc2e4ee6671f0fbc7
   Atlassian Marketplace: 83030f4c7f1644e6825bcbad6a7ba5a5214ea5d2
   Zendesk developers: 3f47bcfc38a25212f7e62c01ad1d330d1c4dddee
   monday.com API: 003fa510a94026f746c34dd72528d6ee27464a61
@@ -147,15 +147,28 @@ fingerprints:
   Square developers: 401d68621d5b19edc47f9edd4942933f6754a656
   Wix developers: da39a3ee5e6b4b0d3255bfef95601890afd80709
   Microsoft Teams platform: 992fa05aeec3a68f6359c6ce61ac7382a4d7e288
-  Zoom developers: 67e15e1d388ffd780d1fb3cc09475bb787c68a40
+  Zoom developers: 7767bf203f8cd0ec1a44ea61dbc0283a1228c665
   Slack API: 2b5946afd97de85e15cd31def767fb23056d6b31
-  Stripe: 37b1565208ce10917b412898fd596d9d33fbc143
-  Twilio: 270e6d1be1e48f79329958cdc5ef9daed8191381
+  Stripe: 89e7d0c87b041822b46733e47360a71792a7a132
+  Twilio: 4343985e8adc71ffe517fb9ce7b7a63e9ab6ea6c
   CFTC press releases: 4287ec6a45facfaced695881e99e9c4bc96cceaa
   Gemini blog: b6a8abbaae3c1374c1de77f852847ad45c8ef157
   Gadget blog: f175c96119f37a07adf063748e687cde7813d50c
 new_today: 1
 items:
+- id: dde3920511899af0
+  platform: Shopify developers
+  category: rescue
+  title: Record inventory counts and track stock by bin
+  link: https://shopify.dev/changelog/record-inventory-counts-and-track-stock-by-bin
+  date: Fri, 18 Dec 2026 17:00:00 +0000
+  summary: 'The 2027-01 release candidate of the GraphQL Admin API adds bin-based inventory and count APIs so you can track stock by bin at each
+    location instead of by level and state. Existing inventory reads and writes still work in 2027-01 , but if your app reads inventory through
+    InventoryLevel or uses the deprecated mutations below, you should plan to migrate. What changed You can now track stock by bin '
+  matched:
+  - deprecat
+  - migrat
+  first_seen: '2026-12-18T19:06:57+00:00'
 - id: 842b786990a45c40
   platform: Shopify developers
   category: rescue
