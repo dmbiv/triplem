@@ -1450,10 +1450,52 @@ rejected:
     parameters open to individuals. MIAX retail incentives pay brokers, as already '
   run_id: r-20261217T114405-54629c
   at: '2026-12-17T11:45:31Z'
+- name: BigCommerce App Marketplace apps built on Gadget (Gadget apps stop 2027-03-31)
+  reason: 'The deadline is real: BigCommerce changelog 2026-11-11 says existing Gadget apps run only until 2027-03-31.
+    But this is the same Gadget.dev shutdown already tracked as a live Shopify example. The pool is small and hard
+    to count. The marketplace has about 1,000-1,200 listings, and Gadget was only pro'
+  run_id: r-20261218T114332-f9d4ec
+  at: '2026-12-18T11:44:05Z'
+- name: BigCommerce TD Online Mart move to Shift4 domains (2026-12-31)
+  reason: A payment-gateway domain change for merchants, 2 weeks away (outside the 3-15 month window). No marketplace
+    apps break.
+  run_id: r-20261218T114332-f9d4ec
+  at: '2026-12-18T11:44:05Z'
+- name: Slack API breaking changes (2026-12-16) and Slack Marketplace
+  reason: Slack does not bill for Marketplace apps (developers charge customers themselves), so taking over a listing
+    moves no platform-billed revenue.
+  run_id: r-20261218T114332-f9d4ec
+  at: '2026-12-18T11:44:05Z'
+- name: GitHub Copilot model deprecations and GEI IP ranges (2026-12-14/16)
+  reason: Neither breaks paid Marketplace apps. GitHub Marketplace was already rejected.
+  run_id: r-20261218T114332-f9d4ec
+  at: '2026-12-18T11:44:05Z'
+- name: HubSpot Node 20 / design-manager serverless sunsets, property deletions, record-ID merge change (2027-01-08,
+    2027-03-01)
+  reason: 'HubSpot was already rejected: apps bill customers directly. These changes mostly hit customers'' own
+    custom code, not paid listings.'
+  run_id: r-20261218T114332-f9d4ec
+  at: '2026-12-18T11:44:05Z'
+- name: monday.com scope requirements and trigger_events filter deprecations (Nov-Dec 2026)
+  reason: 'monday was already rejected: a live marketplace app can''t be transferred to another developer.'
+  run_id: r-20261218T114332-f9d4ec
+  at: '2026-12-18T11:44:05Z'
+- name: Google Workspace Marketplace licenseNotification deprecation (2026-01-08)
+  reason: Already past, and the Workspace Marketplace was already rejected (weak monetization).
+  run_id: r-20261218T114332-f9d4ec
+  at: '2026-12-18T11:44:05Z'
+- name: WooCommerce 11.4 MPN support
+  reason: Optional new feature, not a forced change. WooCommerce Marketplace was already rejected.
+  run_id: r-20261218T114332-f9d4ec
+  at: '2026-12-18T11:44:05Z'
+- name: BigCommerce B2B Edition email translations need the new Buyer Portal
+  reason: Feature gating for merchants. Nothing stops working for apps.
+  run_id: r-20261218T114332-f9d4ec
+  at: '2026-12-18T11:44:05Z'
 angles_last_used:
   615633d1fc: '2026-12-14T11:48:34Z'
   c443e6aa80: '2026-12-14T17:50:42Z'
-  85c66fa43d: '2026-12-15T11:48:18Z'
+  85c66fa43d: '2026-12-18T11:44:05Z'
   a7e19282fb: '2026-12-16T11:47:05Z'
   1df41bc080: '2026-12-17T11:45:31Z'
 scans:
@@ -1513,3 +1555,14 @@ scans:
     (ETRON, QCEX/Polymarket US, LEX, BTNL, COIN, CDNA, KEX) were read through 7 web searches that returned the text
     of their CFTC PDFs (rules08172617346/47, rules11102650658, rules11132652521, rules11032642173, rules12102667809,
     rules12112669310 and others). I also checked Poly
+- run_id: r-20261218T114332-f9d4ec
+  at: '2026-12-18T11:44:05Z'
+  angle: 'Rescue pools (start from initiatives/scout/data/changelog_watch.yaml: daily LLM-'
+  added: []
+  rejected: 9
+  checked: 'I read all 16 changelog items supplied for this run (monday, BigCommerce x3, GitHub x2, Slack, SketchUp
+    forum, HubSpot x6, Google Workspace, WooCommerce). The only item that breaks marketplace apps with a date in
+    the window is BigCommerce''s Gadget removal (2027-03-31). Two web searches on BigCommerce Unified Billing and
+    revenue share, and on counting Gadget-built BigCommerce apps, found no count and no way to list them from directory
+    pages. The direct fetch of docs.bigcommerce.com/changelog was refused by the proxy. The run was cut short by
+    its budget: 3 tool calls, not the 10+ searches the me'
