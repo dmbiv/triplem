@@ -1,4 +1,4 @@
-generated: '2026-12-18T22:59:29+00:00'
+generated: '2026-12-18T23:04:04+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -17,19 +17,19 @@ by_capital:
   usd_per_day: 68.45
   capital_used: 190
 - capital_usd: 500
-  usd_per_day: 98.75
+  usd_per_day: 98.73
   capital_used: 475
 - capital_usd: 1000
-  usd_per_day: 129.85
+  usd_per_day: 129.88
   capital_used: 950
 - capital_usd: 2500
-  usd_per_day: 187.01
+  usd_per_day: 187.38
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 222.85
+  usd_per_day: 221.81
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 237.84
+  usd_per_day: 237.03
   capital_used: 9975
 events:
 - event: DIAZCANEL
@@ -102,16 +102,6 @@ events:
   first_contract_usd_day: 3.6
   first_contract_share: 0.072
   contracts_through_our_quotes_per_day: 0.0
-- event: XRP2612252200
-  title: XRP price on December 25
-  category: XRP
-  daily_pool: 10.0
-  makers: 1
-  volume24h: '0'
-  contracts_with_books: 6
-  first_contract_usd_day: 2.83
-  first_contract_share: 0.2826
-  contracts_through_our_quotes_per_day: 0.0
 - event: ZEC2612252200
   title: ZEC price on December 25
   category: Zcash
@@ -119,18 +109,18 @@ events:
   makers: 1
   volume24h: '0'
   contracts_with_books: 6
-  first_contract_usd_day: 2.49
-  first_contract_share: 0.2492
+  first_contract_usd_day: 2.73
+  first_contract_share: 0.2732
   contracts_through_our_quotes_per_day: 0.0
-- event: CABINET-26
-  title: Who will leave their current role in the Trump Administration in 2026?
-  category: Presidential
-  daily_pool: 50.0
-  makers: 5
-  volume24h: '371'
-  contracts_with_books: 27
-  first_contract_usd_day: 1.8
-  first_contract_share: 0.036
+- event: XRP2612252200
+  title: XRP price on December 25
+  category: XRP
+  daily_pool: 10.0
+  makers: 1
+  volume24h: '0'
+  contracts_with_books: 7
+  first_contract_usd_day: 2.56
+  first_contract_share: 0.2557
   contracts_through_our_quotes_per_day: 0.0
 - event: PRES2028
   title: Presidential Election Winner 2028?
@@ -159,8 +149,8 @@ events:
   makers: 1
   volume24h: '0'
   contracts_with_books: 7
-  first_contract_usd_day: 0.35
-  first_contract_share: 0.0354
+  first_contract_usd_day: 0.37
+  first_contract_share: 0.0372
   contracts_through_our_quotes_per_day: 0.0
 - event: DUNEPART3RT
   title: 'Dune: Part Three: Rotten Tomatoes Score'
@@ -180,7 +170,7 @@ events:
   volume24h: '0'
   contracts_with_books: 9
   first_contract_usd_day: 0.08
-  first_contract_share: 0.0082
+  first_contract_share: 0.0078
   contracts_through_our_quotes_per_day: 0.0
 - event: GOPVP28
   title: Who will be the Republican VP nominee in 2028?
@@ -211,6 +201,16 @@ events:
   contracts_with_books: 12
   first_contract_usd_day: 0.02
   first_contract_share: 0.0002
+  contracts_through_our_quotes_per_day: 0.0
+- event: CABINET-26
+  title: Who will leave their current role in the Trump Administration in 2026?
+  category: Presidential
+  daily_pool: 50.0
+  makers: 5
+  volume24h: '371'
+  contracts_with_books: 27
+  first_contract_usd_day: 0.02
+  first_contract_share: 0.0003
   contracts_through_our_quotes_per_day: 0.0
 - event: DEMNOM2028
   title: 2028 Democratic Nominee for President?
@@ -260,7 +260,7 @@ events:
   volume24h: '0'
   contracts_with_books: 12
   first_contract_usd_day: 0.0
-  first_contract_share: 0.0001
+  first_contract_share: 0.0
   contracts_through_our_quotes_per_day: 0.0
 - event: SOLYEPRICE26
   title: Solana price at the end of 2026
@@ -278,9 +278,9 @@ events:
   daily_pool: 25.0
   makers: 7
   volume24h: '433.38'
-  contracts_with_books: 13
+  contracts_with_books: 14
   first_contract_usd_day: 0.0
-  first_contract_share: 0.0002
+  first_contract_share: 0.0001
   contracts_through_our_quotes_per_day: 0.0
 - event: UCL2627
   title: Champions League Winner
@@ -339,13 +339,7 @@ ws_sample:
     asks:
     - - '0.0500'
       - '863.00'
-trade_sample:
-- E: 1797634543469305343
-  s: gemi-btc15m2612182300-up
-  t: 1893456015129066
-  p: '0.0300'
-  q: '15.00'
-  m: true
+trade_sample: []
 tape_other_messages:
 - id: t0
   status: 200
@@ -360,7 +354,7 @@ tape_other_messages:
 - id: t250
   status: 200
 tape_seconds: 240.0
-tape_trades: 1
+tape_trades: 0
 tape_trades_crypto_check: 0
 method: 'Replaces the static guess in static_gemini.py ("others quote 300 contracts at our distance") with measured books. Each run pulls the
   reward events (daily pool, qualifying makers), each calm event''s contracts, and a top-20 depth snapshot per contract from the public WebSocket,
@@ -370,37 +364,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 50.57
-  runs: 76
+  usd_per_day: 50.54
+  runs: 77
   min: 34.83
   max: 107.79
 - capital_usd: 250
-  usd_per_day: 95.23
-  runs: 76
+  usd_per_day: 94.88
+  runs: 77
   min: 54.15
   max: 157.79
 - capital_usd: 500
-  usd_per_day: 178.71
-  runs: 76
+  usd_per_day: 177.68
+  runs: 77
   min: 94.06
   max: 289.78
 - capital_usd: 1000
-  usd_per_day: 234.42
-  runs: 76
+  usd_per_day: 233.06
+  runs: 77
   min: 129.85
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 309.1
-  runs: 76
+  usd_per_day: 307.52
+  runs: 77
   min: 187.01
   max: 458.1
 - capital_usd: 5000
-  usd_per_day: 346.14
-  runs: 76
-  min: 222.85
+  usd_per_day: 344.53
+  runs: 77
+  min: 221.81
   max: 527.83
 - capital_usd: 10000
-  usd_per_day: 359.56
-  runs: 76
-  min: 237.84
+  usd_per_day: 357.97
+  runs: 77
+  min: 237.03
   max: 580.88
