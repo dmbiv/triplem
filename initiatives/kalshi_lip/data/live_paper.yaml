@@ -1,71 +1,71 @@
-generated: '2026-12-18T03:27:21+00:00'
+generated: '2026-12-18T04:19:25+00:00'
 mode: paper (public data, no orders)
 strategy: cheap10
 cycle_minutes: 5.0
-simulated_hours: 47.1
-cycles: 594
+simulated_hours: 48.0
+cycles: 605
 method: Exactly the live bot's market selection, chosen in advance each cycle (no hindsight). Quotes sit behind all existing
   size at their price, fill from real trade prints, settle at real results; rewards use Kalshi's LIP formula averaged over
   each cycle's start and end books. Net counts unrealized losses but not unrealized gains.
 accounts:
   $100:
-    rewards: 198.79
+    rewards: 200.68
     realized_pnl: -0.62
-    unrealized_pnl_at_mid: -51.03
-    net_conservative: 147.14
-    net_per_day: 74.97
-    avg_capital: 96.07
+    unrealized_pnl_at_mid: -56.03
+    net_conservative: 144.03
+    net_per_day: 72.02
+    avg_capital: 96.1
     markets_quoted_now: 1
     open_positions: 8
     fills: 20
     settled_markets: 1
-    est_usd_per_day_now: 50.0
+    est_usd_per_day_now: 50.93
   $250:
-    rewards: 343.68
+    rewards: 345.7
     realized_pnl: -0.62
-    unrealized_pnl_at_mid: -146.98
-    net_conservative: 196.08
-    net_per_day: 99.91
-    avg_capital: 246.04
+    unrealized_pnl_at_mid: -153.51
+    net_conservative: 191.57
+    net_per_day: 95.79
+    avg_capital: 246.05
     markets_quoted_now: 2
     open_positions: 13
     fills: 40
     settled_markets: 1
-    est_usd_per_day_now: 53.57
+    est_usd_per_day_now: 54.49
   $500:
-    rewards: 684.51
+    rewards: 689.94
     realized_pnl: -0.81
-    unrealized_pnl_at_mid: -266.7
-    net_conservative: 417.0
-    net_per_day: 212.48
-    avg_capital: 495.25
-    markets_quoted_now: 3
+    unrealized_pnl_at_mid: -273.32
+    net_conservative: 415.81
+    net_per_day: 207.92
+    avg_capital: 495.18
+    markets_quoted_now: 4
     open_positions: 21
     fills: 109
     settled_markets: 2
-    est_usd_per_day_now: 115.77
+    est_usd_per_day_now: 163.94
   $1,000:
-    rewards: 1503.89
+    rewards: 1520.53
     realized_pnl: -0.81
-    unrealized_pnl_at_mid: -319.3
-    net_conservative: 1183.79
-    net_per_day: 603.18
-    avg_capital: 987.44
-    markets_quoted_now: 14
+    unrealized_pnl_at_mid: -319.8
+    net_conservative: 1199.92
+    net_per_day: 600.01
+    avg_capital: 987.5
+    markets_quoted_now: 13
     open_positions: 33
     fills: 213
     settled_markets: 2
-    est_usd_per_day_now: 418.13
+    est_usd_per_day_now: 464.31
 best_markets_now:
+- ticker: KXRT-AVE-47
+  usd_day: 50.9256
+  collateral: 10.0
+  quote: YES 0.01 / NO none
 - ticker: KXHORMUZWEEKLY-26DEC20-T10
   usd_day: 50.0
   collateral: 10.0
   quote: YES none / NO 0.01
 - ticker: KXPANAMAWEEKLY-26DEC20-T220
-  usd_day: 50.0
-  collateral: 10.0
-  quote: YES 0.01 / NO none
-- ticker: KXRT-DUNE-82
   usd_day: 50.0
   collateral: 10.0
   quote: YES 0.01 / NO none
@@ -85,14 +85,6 @@ best_markets_now:
   usd_day: 50.3107
   collateral: 30.0
   quote: YES 0.03 / NO none
-- ticker: KXCBDECISIONEU-27FEB04-H25P
-  usd_day: 15.772
-  collateral: 10.0
-  quote: YES 0.01 / NO none
-- ticker: KXBRENTHIT-30DEC272359-80V88-YES
-  usd_day: 27.6064
-  collateral: 20.0
-  quote: YES none / NO 0.02
 - ticker: KXGOOGVSPEND-18DEC26-T7P7
   usd_day: 13.0172
   collateral: 10.0
@@ -105,16 +97,24 @@ best_markets_now:
   usd_day: 13.0172
   collateral: 10.0
   quote: YES none / NO 0.01
-- ticker: KXEOWEEK-26DEC19-3
-  usd_day: 50.0
-  collateral: 40.0
-  quote: YES 0.04 / NO none
 - ticker: KXHORMUZWEEKLY-26DEC20-T14
   usd_day: 49.65
   collateral: 40.0
   quote: YES none / NO 0.04
 - ticker: KXAPRPOTUS-26DEC18-37.8
-  usd_day: 48.7749
+  usd_day: 49.1863
   collateral: 40.0
   quote: YES 0.04 / NO none
-ranked_markets: 2809
+- ticker: KXBBSINGLE-27JAN02CHO-11T15
+  usd_day: 11.0105
+  collateral: 10.0
+  quote: YES 0.01 / NO none
+- ticker: KXBBSINGLE-27JAN02CHO-16T20
+  usd_day: 11.0105
+  collateral: 10.0
+  quote: YES 0.01 / NO none
+- ticker: KXBBSINGLE-27JAN02CHO-1T2
+  usd_day: 11.0105
+  collateral: 10.0
+  quote: YES 0.01 / NO none
+ranked_markets: 2748
