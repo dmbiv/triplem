@@ -128,6 +128,8 @@ The Lean factory is killed (2026-12-14): every target already had someone else's
 
 ## 6. Commit, push, and hand off
 
+- If you edited any YAML (hub/registry.yaml above all), run `python -m pytest -q tests/test_config.py` first and
+  fix what fails. A plain YAML value must not contain ": " (reword it or quote the whole value).
 - `git add -A && git commit -m "dispatcher: <what changed>" && git pull --rebase origin main && git push origin main`.
 - Anything that needs Danny becomes a Your Move task in the Tasks database, with every field required in
   hub/notion.yaml and a Description holding the exact steps, the link, the file to submit, and the deadline.
