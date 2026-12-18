@@ -603,6 +603,11 @@ def paper_report(st: dict, settings: dict) -> dict:
             "markets_quoted_now": len(quotes), "open_positions": len(a["positions"]), "fills": a["fills"],
             "settled_markets": a["settled"],
             "est_usd_per_day_now": round(sum((cands.get(t) or {}).get("usd_day", 0.0) for t in quotes), 2),
+            "position_cost": round(sum(collect.pos_of(p).cost() for p in a["positions"].values()), 2),
+            "positions": [
+                {"ticker": t, "yes": round(p.get("yes", 0.0)), "no": round(p.get("no", 0.0)),
+                 "cost": round(collect.pos_of(p).cost(), 2), "yes_mid": p.get("mid")}
+                for t, p in sorted(a["positions"].items(), key=lambda kv: -collect.pos_of(kv[1]).cost())[:12]],
         }
     top = sorted(cands.values(), key=lambda c: -(c["usd_day"] / max(c["collateral"], 0.01)))[:15]
     out["best_markets_now"] = [{"ticker": c["ticker"], "usd_day": c["usd_day"], "collateral": c["collateral"],
