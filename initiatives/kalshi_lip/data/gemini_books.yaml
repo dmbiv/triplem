@@ -1,4 +1,4 @@
-generated: '2026-12-19T21:52:31+00:00'
+generated: '2026-12-19T21:57:31+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -23,13 +23,13 @@ by_capital:
   usd_per_day: 109.02
   capital_used: 950
 - capital_usd: 2500
-  usd_per_day: 165.83
+  usd_per_day: 165.82
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 191.88
+  usd_per_day: 191.61
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 201.26
+  usd_per_day: 201.31
   capital_used: 9975
 events:
 - event: DIAZCANEL
@@ -88,9 +88,9 @@ events:
   daily_pool: 10.0
   makers: 1
   volume24h: '0'
-  contracts_with_books: 6
-  first_contract_usd_day: 2.57
-  first_contract_share: 0.2567
+  contracts_with_books: 7
+  first_contract_usd_day: 2.56
+  first_contract_share: 0.2557
   contracts_through_our_quotes_per_day: 0.0
 - event: PRES2028
   title: Presidential Election Winner 2028?
@@ -150,7 +150,7 @@ events:
   volume24h: '0'
   contracts_with_books: 13
   first_contract_usd_day: 0.11
-  first_contract_share: 0.0109
+  first_contract_share: 0.011
   contracts_through_our_quotes_per_day: 0.0
 - event: XRP2612252200
   title: XRP price on December 25
@@ -168,9 +168,9 @@ events:
   daily_pool: 10.0
   makers: 3
   volume24h: '6.47'
-  contracts_with_books: 11
+  contracts_with_books: 10
   first_contract_usd_day: 0.07
-  first_contract_share: 0.0072
+  first_contract_share: 0.0071
   contracts_through_our_quotes_per_day: 0.0
 - event: REPNOM2028
   title: 2028 Republican Nominee for President?
@@ -187,7 +187,7 @@ events:
   category: Presidential
   daily_pool: 50.0
   makers: 3
-  volume24h: '131'
+  volume24h: '511'
   contracts_with_books: 11
   first_contract_usd_day: 0.02
   first_contract_share: 0.0004
@@ -336,30 +336,36 @@ ws_sample:
     - - '0.0500'
       - '25.00'
 trade_sample:
-- E: 1797716929221658318
-  s: gemi-btc15m2612192200-up
-  t: 1893456015179266
-  p: '0.6200'
-  q: '15.13'
+- E: 1797717231995999355
+  s: gemi-btc05m2612192155-up
+  t: 1893456015179430
+  p: '0.4200'
+  q: '10.00'
+  m: false
+- E: 1797717238046591177
+  s: gemi-btc05m2612192155-up
+  t: 1893456015179434
+  p: '0.4100'
+  q: '0.32'
   m: true
-- E: 1797716935508132907
-  s: gemi-demnom2028-demnom28oss
-  t: 1893456015179268
-  p: '0.2500'
-  q: '380.00'
-  m: false
-- E: 1797716992656742018
-  s: gemi-btc15m2612192200-up
-  t: 1893456015179300
-  p: '0.7600'
-  q: '25.00'
-  m: false
-- E: 1797716994390683382
-  s: gemi-btc15m2612192200-up
-  t: 1893456015179302
-  p: '0.7600'
-  q: '7.00'
-  m: false
+- E: 1797717238201653305
+  s: gemi-btc05m2612192155-up
+  t: 1893456015179436
+  p: '0.4100'
+  q: '4.36'
+  m: true
+- E: 1797717266006355306
+  s: gemi-btc05m2612192155-up
+  t: 1893456015179473
+  p: '0.4100'
+  q: '50.00'
+  m: true
+- E: 1797717266006355306
+  s: gemi-btc05m2612192155-up
+  t: 1893456015179474
+  p: '0.4000'
+  q: '100.00'
+  m: true
 tape_other_messages:
 - id: t0
   status: 200
@@ -374,7 +380,7 @@ tape_other_messages:
 - id: t250
   status: 200
 tape_seconds: 240.0
-tape_trades: 4
+tape_trades: 8
 tape_trades_crypto_check: 0
 method: 'Replaces the static guess in static_gemini.py ("others quote 300 contracts at our distance") with measured books. Each run pulls the
   reward events (daily pool, qualifying makers), each calm event''s contracts, and a top-20 depth snapshot per contract from the public WebSocket,
@@ -384,37 +390,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 48.57
-  runs: 96
+  usd_per_day: 48.49
+  runs: 97
   min: 34.83
   max: 107.79
 - capital_usd: 250
-  usd_per_day: 87.01
-  runs: 96
+  usd_per_day: 86.67
+  runs: 97
   min: 52.18
   max: 157.79
 - capital_usd: 500
-  usd_per_day: 158.43
-  runs: 96
+  usd_per_day: 157.59
+  runs: 97
   min: 75.96
   max: 289.78
 - capital_usd: 1000
-  usd_per_day: 208.83
-  runs: 96
+  usd_per_day: 207.8
+  runs: 97
   min: 104.72
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 279.12
-  runs: 96
+  usd_per_day: 277.95
+  runs: 97
   min: 153.83
   max: 458.1
 - capital_usd: 5000
-  usd_per_day: 314.5
-  runs: 96
+  usd_per_day: 313.23
+  runs: 97
   min: 180.04
   max: 527.83
 - capital_usd: 10000
-  usd_per_day: 327.62
-  runs: 96
+  usd_per_day: 326.31
+  runs: 97
   min: 189.77
   max: 580.88
