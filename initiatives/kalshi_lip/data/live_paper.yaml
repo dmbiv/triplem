@@ -1,9 +1,9 @@
-generated: '2026-12-19T11:52:22+00:00'
+generated: '2026-12-19T12:45:28+00:00'
 mode: paper (public data, no orders)
 strategy: cheap10
 cycle_minutes: 5.0
-simulated_hours: 79.5
-cycles: 1001
+simulated_hours: 80.4
+cycles: 1012
 method: Exactly the live bot's market selection, chosen in advance each cycle (no hindsight). Quotes sit behind all existing
   size at their price, fill from real trade prints, settle at real results; rewards use Kalshi's LIP formula averaged over
   each cycle's start and end books. Net counts unrealized losses but not unrealized gains.
@@ -11,10 +11,10 @@ accounts:
   $100:
     rewards: 235.46
     realized_pnl: -1.86
-    unrealized_pnl_at_mid: -64.5
-    net_conservative: 169.09
-    net_per_day: 51.02
-    avg_capital: 96.58
+    unrealized_pnl_at_mid: -69.5
+    net_conservative: 164.09
+    net_per_day: 48.98
+    avg_capital: 96.6
     markets_quoted_now: 0
     open_positions: 7
     fills: 25
@@ -31,7 +31,7 @@ accounts:
       'yes': 1000
       'no': 0
       cost: 30.0
-      yes_mid: 0.01
+      yes_mid: 0.005
     - ticker: KXTRUMPACT-26DEC13-T8
       'yes': 1399
       'no': 0
@@ -58,12 +58,12 @@ accounts:
       cost: 0.02
       yes_mid: 0.035
   $250:
-    rewards: 410.61
+    rewards: 410.64
     realized_pnl: -1.86
-    unrealized_pnl_at_mid: -160.9
-    net_conservative: 247.85
-    net_per_day: 74.78
-    avg_capital: 245.59
+    unrealized_pnl_at_mid: -167.42
+    net_conservative: 241.36
+    net_per_day: 72.04
+    avg_capital: 245.57
     markets_quoted_now: 0
     open_positions: 12
     fills: 45
@@ -90,7 +90,7 @@ accounts:
       'yes': 1306
       'no': 0
       cost: 36.43
-      yes_mid: 0.01
+      yes_mid: 0.005
     - ticker: KXTRUMPACT-26DEC13-T8
       'yes': 1399
       'no': 0
@@ -132,11 +132,11 @@ accounts:
       cost: 0.02
       yes_mid: 0.035
   $500:
-    rewards: 827.72
+    rewards: 829.67
     realized_pnl: -54.08
-    unrealized_pnl_at_mid: -289.25
-    net_conservative: 484.38
-    net_per_day: 146.15
+    unrealized_pnl_at_mid: -297.95
+    net_conservative: 477.63
+    net_per_day: 142.56
     avg_capital: 493.58
     markets_quoted_now: 1
     open_positions: 22
@@ -169,7 +169,7 @@ accounts:
       'yes': 2259
       'no': 0
       cost: 45.96
-      yes_mid: 0.01
+      yes_mid: 0.005
     - ticker: KXRT-AVE-45
       'yes': 1000
       'no': 0
@@ -206,17 +206,17 @@ accounts:
       cost: 10.0
       yes_mid: 0.015
   $1,000:
-    rewards: 1948.17
+    rewards: 1956.3
     realized_pnl: -116.95
-    unrealized_pnl_at_mid: -340.52
-    net_conservative: 1490.7
-    net_per_day: 449.78
-    avg_capital: 988.08
-    markets_quoted_now: 5
+    unrealized_pnl_at_mid: -340.32
+    net_conservative: 1499.02
+    net_per_day: 447.41
+    avg_capital: 988.12
+    markets_quoted_now: 6
     open_positions: 37
-    fills: 282
+    fills: 283
     settled_markets: 10
-    est_usd_per_day_now: 211.1
+    est_usd_per_day_now: 232.96
     position_cost: 914.88
     positions:
     - ticker: KXRT-AVE-55
@@ -248,7 +248,7 @@ accounts:
       'yes': 2512
       'no': 0
       cost: 58.6
-      yes_mid: 0.01
+      yes_mid: 0.005
     - ticker: KXRT-AVE-35
       'yes': 0
       'no': 2819
@@ -273,7 +273,7 @@ accounts:
       'yes': 0
       'no': 2031
       cost: 30.92
-      yes_mid: 0.955
+      yes_mid: 0.95
     - ticker: KXRT-AVE-47
       'yes': 2161
       'no': 0
@@ -282,10 +282,6 @@ accounts:
 best_markets_now:
 - ticker: KXTRUMPACT-26DEC13-T5
   usd_day: 52.9412
-  collateral: 10.0
-  quote: YES 0.01 / NO none
-- ticker: KXRT-DUNE-82
-  usd_day: 50.0
   collateral: 10.0
   quote: YES 0.01 / NO none
 - ticker: KXBRENTHIT-30DEC272359-80V88-YES
@@ -340,4 +336,8 @@ best_markets_now:
   usd_day: 11.0105
   collateral: 10.0
   quote: YES 0.01 / NO none
-ranked_markets: 2492
+- ticker: KXBBSINGLE-27JAN02CHO-41T50
+  usd_day: 11.0105
+  collateral: 10.0
+  quote: YES 0.01 / NO none
+ranked_markets: 2473
