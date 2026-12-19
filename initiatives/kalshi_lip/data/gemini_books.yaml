@@ -1,4 +1,4 @@
-generated: '2026-12-19T09:43:14+00:00'
+generated: '2026-12-19T11:13:14+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -14,22 +14,22 @@ by_capital:
   usd_per_day: 40.13
   capital_used: 95
 - capital_usd: 250
-  usd_per_day: 60.13
+  usd_per_day: 53.24
   capital_used: 190
 - capital_usd: 500
-  usd_per_day: 89.95
+  usd_per_day: 76.9
   capital_used: 475
 - capital_usd: 1000
-  usd_per_day: 121.18
+  usd_per_day: 106.89
   capital_used: 950
 - capital_usd: 2500
-  usd_per_day: 177.78
+  usd_per_day: 155.9
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 208.35
+  usd_per_day: 180.04
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 220.02
+  usd_per_day: 189.77
   capital_used: 9975
 events:
 - event: DIAZCANEL
@@ -41,16 +41,6 @@ events:
   contracts_with_books: 1
   first_contract_usd_day: 40.13
   first_contract_share: 0.8027
-  contracts_through_our_quotes_per_day: 0.0
-- event: XAG2612252200
-  title: Silver price on December 25?
-  category: Silver
-  daily_pool: 50.0
-  makers: 1
-  volume24h: '0'
-  contracts_with_books: 1
-  first_contract_usd_day: 20.0
-  first_contract_share: 0.4
   contracts_through_our_quotes_per_day: 0.0
 - event: FRA2027
   title: French Presidential Election Winner 2027?
@@ -71,16 +61,6 @@ events:
   contracts_with_books: 1
   first_contract_usd_day: 6.51
   first_contract_share: 0.1302
-  contracts_through_our_quotes_per_day: 0.0
-- event: DEMVP28
-  title: Who will be the Democratic VP nominee in 2028?
-  category: Presidential
-  daily_pool: 50.0
-  makers: 4
-  volume24h: '0'
-  contracts_with_books: 13
-  first_contract_usd_day: 4.44
-  first_contract_share: 0.0888
   contracts_through_our_quotes_per_day: 0.0
 - event: ALITORETIRE
   title: When will Justice Alito retire from the Supreme Court?
@@ -132,6 +112,16 @@ events:
   first_contract_usd_day: 1.13
   first_contract_share: 0.1131
   contracts_through_our_quotes_per_day: 0.0
+- event: DEMVP28
+  title: Who will be the Democratic VP nominee in 2028?
+  category: Presidential
+  daily_pool: 50.0
+  makers: 4
+  volume24h: '0'
+  contracts_with_books: 14
+  first_contract_usd_day: 0.57
+  first_contract_share: 0.0114
+  contracts_through_our_quotes_per_day: 0.0
 - event: SOL2612252200
   title: SOL price on December 25
   category: Solana
@@ -139,8 +129,18 @@ events:
   makers: 1
   volume24h: '0'
   contracts_with_books: 12
-  first_contract_usd_day: 0.25
-  first_contract_share: 0.0254
+  first_contract_usd_day: 0.22
+  first_contract_share: 0.0224
+  contracts_through_our_quotes_per_day: 0.0
+- event: BRENT2612252200
+  title: Oil (Brent) price on December 25?
+  category: Oil (Brent)
+  daily_pool: 50.0
+  makers: 1
+  volume24h: '0'
+  contracts_with_books: 1
+  first_contract_usd_day: 0.2
+  first_contract_share: 0.0039
   contracts_through_our_quotes_per_day: 0.0
 - event: XRP2612252200
   title: XRP price on December 25
@@ -148,19 +148,9 @@ events:
   daily_pool: 10.0
   makers: 1
   volume24h: '0'
-  contracts_with_books: 6
-  first_contract_usd_day: 0.15
-  first_contract_share: 0.0153
-  contracts_through_our_quotes_per_day: 0.0
-- event: ETH2612252200
-  title: ETH price on December 25
-  category: Ether
-  daily_pool: 10.0
-  makers: 3
-  volume24h: '0'
-  contracts_with_books: 10
-  first_contract_usd_day: 0.09
-  first_contract_share: 0.0088
+  contracts_with_books: 8
+  first_contract_usd_day: 0.12
+  first_contract_share: 0.0123
   contracts_through_our_quotes_per_day: 0.0
 - event: DUNEPART3RT
   title: 'Dune: Part Three: Rotten Tomatoes Score'
@@ -172,6 +162,16 @@ events:
   first_contract_usd_day: 0.08
   first_contract_share: 0.0008
   contracts_through_our_quotes_per_day: 0.0
+- event: ETH2612252200
+  title: ETH price on December 25
+  category: Ether
+  daily_pool: 10.0
+  makers: 3
+  volume24h: '0'
+  contracts_with_books: 10
+  first_contract_usd_day: 0.06
+  first_contract_share: 0.0061
+  contracts_through_our_quotes_per_day: 0.0
 - event: REPNOM2028
   title: 2028 Republican Nominee for President?
   category: Presidential
@@ -180,14 +180,14 @@ events:
   volume24h: '4'
   contracts_with_books: 8
   first_contract_usd_day: 0.03
-  first_contract_share: 0.0006
+  first_contract_share: 0.0007
   contracts_through_our_quotes_per_day: 0.0
 - event: AVENGERSDOOMSDAYRT
   title: 'Avengers Doomsday: Rotten Tomatoes Score'
   category: Movies
   daily_pool: 100.0
   makers: 9
-  volume24h: '432'
+  volume24h: '298'
   contracts_with_books: 12
   first_contract_usd_day: 0.02
   first_contract_share: 0.0002
@@ -197,7 +197,7 @@ events:
   category: Presidential
   daily_pool: 50.0
   makers: 5
-  volume24h: '371'
+  volume24h: '664'
   contracts_with_books: 27
   first_contract_usd_day: 0.02
   first_contract_share: 0.0003
@@ -232,16 +232,6 @@ events:
   first_contract_usd_day: 0.01
   first_contract_share: 0.0001
   contracts_through_our_quotes_per_day: 0.0
-- event: ZECYEPRICE26
-  title: ZEC price at the end of 2026
-  category: Zcash
-  daily_pool: 25.0
-  makers: 7
-  volume24h: '202.21'
-  contracts_with_books: 12
-  first_contract_usd_day: 0.01
-  first_contract_share: 0.0002
-  contracts_through_our_quotes_per_day: 0.0
 - event: FEDCRIME26
   title: Who will be charged with a federal crime in 2026?
   category: Courts
@@ -260,7 +250,7 @@ events:
   volume24h: '0'
   contracts_with_books: 4
   first_contract_usd_day: 0.0
-  first_contract_share: 0.0001
+  first_contract_share: 0.0
   contracts_through_our_quotes_per_day: 0.0
 - event: HYPEYEPRICE26
   title: HYPE price at the end of 2026
@@ -268,7 +258,7 @@ events:
   daily_pool: 25.0
   makers: 8
   volume24h: '0'
-  contracts_with_books: 11
+  contracts_with_books: 12
   first_contract_usd_day: 0.0
   first_contract_share: 0.0001
   contracts_through_our_quotes_per_day: 0.0
@@ -281,6 +271,16 @@ events:
   contracts_with_books: 3
   first_contract_usd_day: 0.0
   first_contract_share: 0.0
+  contracts_through_our_quotes_per_day: 0.0
+- event: ZECYEPRICE26
+  title: ZEC price at the end of 2026
+  category: Zcash
+  daily_pool: 25.0
+  makers: 7
+  volume24h: '202.21'
+  contracts_with_books: 12
+  first_contract_usd_day: 0.0
+  first_contract_share: 0.0002
   contracts_through_our_quotes_per_day: 0.0
 - event: UCL2627
   title: Champions League Winner
@@ -296,7 +296,7 @@ ws_sample:
 - id: '0'
   status: 200
   result:
-    lastUpdateId: 1794983916564813
+    lastUpdateId: 1794983930944695
     bids:
     - - '0.0100'
       - '20.00'
@@ -306,7 +306,7 @@ ws_sample:
 - id: '1'
   status: 200
   result:
-    lastUpdateId: 1794983916564812
+    lastUpdateId: 1794983930944694
     bids:
     - - '0.0100'
       - '18.00'
@@ -316,7 +316,7 @@ ws_sample:
 - id: '2'
   status: 200
   result:
-    lastUpdateId: 1794983916564809
+    lastUpdateId: 1794983930944688
     bids: []
     asks:
     - - '0.0500'
@@ -324,7 +324,7 @@ ws_sample:
 - id: '3'
   status: 200
   result:
-    lastUpdateId: 1794983916564816
+    lastUpdateId: 1794983930944698
     bids: []
     asks:
     - - '0.0500'
@@ -334,30 +334,36 @@ ws_sample:
 - id: '4'
   status: 200
   result:
-    lastUpdateId: 1794983916564821
+    lastUpdateId: 1794983930944706
     bids: []
     asks:
     - - '0.0500'
       - '863.00'
 trade_sample:
-- E: 1797673331850708285
-  s: gemi-btc15m2612190945-up
-  t: 1893456015157492
-  p: '0.7700'
+- E: 1797678584030616262
+  s: gemi-btc15m2612191115-up
+  t: 1893456015160064
+  p: '0.6900'
   q: '1.00'
-  m: true
-- E: 1797673331850708285
-  s: gemi-btc15m2612190945-up
-  t: 1893456015157493
-  p: '0.7700'
-  q: '10.00'
-  m: true
-- E: 1797673331850708285
-  s: gemi-btc15m2612190945-up
-  t: 1893456015157494
-  p: '0.7600'
-  q: '28.54'
-  m: true
+  m: false
+- E: 1797678589393399422
+  s: gemi-btc15m2612191115-up
+  t: 1893456015160066
+  p: '0.7500'
+  q: '1.00'
+  m: false
+- E: 1797678636106058277
+  s: gemi-btc15m2612191115-up
+  t: 1893456015160070
+  p: '0.6400'
+  q: '1.00'
+  m: false
+- E: 1797678696671963287
+  s: gemi-btc15m2612191115-up
+  t: 1893456015160086
+  p: '0.8400'
+  q: '1.00'
+  m: false
 tape_other_messages:
 - id: t0
   status: 200
@@ -372,7 +378,7 @@ tape_other_messages:
 - id: t250
   status: 200
 tape_seconds: 240.0
-tape_trades: 3
+tape_trades: 4
 tape_trades_crypto_check: 0
 method: 'Replaces the static guess in static_gemini.py ("others quote 300 contracts at our distance") with measured books. Each run pulls the
   reward events (daily pool, qualifying makers), each calm event''s contracts, and a top-20 depth snapshot per contract from the public WebSocket,
@@ -382,37 +388,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 49.55
-  runs: 86
+  usd_per_day: 49.45
+  runs: 87
   min: 34.83
   max: 107.79
 - capital_usd: 250
-  usd_per_day: 90.8
-  runs: 86
+  usd_per_day: 90.37
+  runs: 87
   min: 52.18
   max: 157.79
 - capital_usd: 500
-  usd_per_day: 167.57
-  runs: 86
+  usd_per_day: 166.53
+  runs: 87
   min: 76.67
   max: 289.78
 - capital_usd: 1000
-  usd_per_day: 220.32
-  runs: 86
+  usd_per_day: 219.02
+  runs: 87
   min: 106.69
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 292.7
-  runs: 86
-  min: 159.79
+  usd_per_day: 291.13
+  runs: 87
+  min: 155.9
   max: 458.1
 - capital_usd: 5000
-  usd_per_day: 329.07
-  runs: 86
-  min: 190.3
+  usd_per_day: 327.35
+  runs: 87
+  min: 180.04
   max: 527.83
 - capital_usd: 10000
-  usd_per_day: 342.37
-  runs: 86
-  min: 201.11
+  usd_per_day: 340.61
+  runs: 87
+  min: 189.77
   max: 580.88
