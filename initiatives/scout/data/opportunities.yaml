@@ -1492,11 +1492,31 @@ rejected:
   reason: Feature gating for merchants. Nothing stops working for apps.
   run_id: r-20261218T114332-f9d4ec
   at: '2026-12-18T11:44:05Z'
+- name: Atlassian's in-product 'This app might stop working soon' banners (yellow = no migration plan shared) as
+    a not-migrating list
+  reason: 'Not a list a script can read. The banner shows only on each app''s details page inside a customer''s
+    Jira or Confluence admin (support.atlassian.com ''Prepare your apps for Connect end of support''; community.developer.atlassian.com
+    thread 100817). The only public tracker found is forge-apps.com, which '
+  run_id: r-20261219T114357-781d5a
+  at: '2026-12-19T11:44:20Z'
+- name: Atlassian App Central posts offering Connect-to-Forge rebuilds ('Give Connect App a New Life on Forge',
+    'The Connect Sunset Is Six Months Away')
+  reason: These are migration shops advertising to the same orphan pool, not owners selling apps. They add to crowding
+    on the Connect rescue, which is already being built, and don't make a new example. Not counted because the run
+    ran out of budget.
+  run_id: r-20261219T114357-781d5a
+  at: '2026-12-19T11:44:20Z'
+- name: Shopify script-tag apps for sale (repeat search)
+  reason: 'A new search for Shopify apps sold because of script tags or checkout extensibility found only migration
+    services (the Checkout Migration Expert app, Fiverr gigs) and no owner sale listings. The dates are confirmed:
+    no new or updated script tags after 2026-10-01, and script tags stop running on stor'
+  run_id: r-20261219T114357-781d5a
+  at: '2026-12-19T11:44:20Z'
 angles_last_used:
   615633d1fc: '2026-12-14T11:48:34Z'
   c443e6aa80: '2026-12-14T17:50:42Z'
   85c66fa43d: '2026-12-18T11:44:05Z'
-  a7e19282fb: '2026-12-16T11:47:05Z'
+  a7e19282fb: '2026-12-19T11:44:20Z'
   1df41bc080: '2026-12-17T11:45:31Z'
 scans:
 - run_id: r-20261214T114256-0a9023
@@ -1566,3 +1586,13 @@ scans:
     revenue share, and on counting Gadget-built BigCommerce apps, found no count and no way to list them from directory
     pages. The direct fetch of docs.bigcommerce.com/changelog was refused by the proxy. The run was cut short by
     its budget: 3 tool calls, not the 10+ searches the me'
+- run_id: r-20261219T114357-781d5a
+  at: '2026-12-19T11:44:20Z'
+  angle: 'Rescue-pool scale: for the live platforms (Atlassian Connect, Shopify) and any p'
+  added: []
+  rejected: 3
+  checked: 'Budget-limited run: 3 standard searches, no page fetches. (1) Lists or trackers of Atlassian Connect
+    apps that have not moved to Forge. Found only per-app in-admin banners and the forge-apps.com tracker, which
+    was already found. Connect end of support confirmed as 2027-01-31 (support.atlassian.com/organization-administration/docs/prepare-your-apps-for-connect-end-of-support/).
+    (2) Confluence or Jira Connect apps offered for sale or looking for a buyer. Found none; found migration-shop
+    posts on community.atlassian.com App Central (Moving-from-Connect-to-Forge td-p/3230518, The-Connect-Sunset-Is'
