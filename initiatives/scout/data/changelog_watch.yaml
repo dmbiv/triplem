@@ -1,4 +1,4 @@
-generated: '2026-12-18T19:06:57+00:00'
+generated: '2026-12-19T18:38:39+00:00'
 sources:
   Shopify developers:
     page: 200
@@ -8,7 +8,7 @@ sources:
     page: 200
     feed: null
     headlines: 10
-    changed: true
+    changed: false
   Atlassian Marketplace:
     page: 200
     feed: null
@@ -74,7 +74,7 @@ sources:
     page: 200
     feed: null
     headlines: 60
-    changed: false
+    changed: true
   Figma plugins:
     page: 200
     feed: https://www.figma.com/docs/plugins/updates/rss.xml
@@ -87,7 +87,7 @@ sources:
     page: 200
     feed: null
     headlines: 20
-    changed: true
+    changed: false
   Twilio:
     page: 200
     feed: null
@@ -147,15 +147,39 @@ fingerprints:
   Square developers: 401d68621d5b19edc47f9edd4942933f6754a656
   Wix developers: da39a3ee5e6b4b0d3255bfef95601890afd80709
   Microsoft Teams platform: 992fa05aeec3a68f6359c6ce61ac7382a4d7e288
-  Zoom developers: 7767bf203f8cd0ec1a44ea61dbc0283a1228c665
-  Slack API: 2b5946afd97de85e15cd31def767fb23056d6b31
+  Zoom developers: b8a38b3a13510db88e2c98a5da85341bbd32f671
+  Slack API: fdfdd6ab0d7248faf7b8dc0501cc366f0f638164
   Stripe: 89e7d0c87b041822b46733e47360a71792a7a132
-  Twilio: 4343985e8adc71ffe517fb9ce7b7a63e9ab6ea6c
+  Twilio: 9addf4ee9c70b2f1cdb4dbe6b1bb76dae3731df7
   CFTC press releases: 4287ec6a45facfaced695881e99e9c4bc96cceaa
   Gemini blog: b6a8abbaae3c1374c1de77f852847ad45c8ef157
   Gadget blog: f175c96119f37a07adf063748e687cde7813d50c
-new_today: 1
+new_today: 2
 items:
+- id: a449f985b2869d54
+  platform: Shopify developers
+  category: rescue
+  title: write_market_metafields scope restricted to app-owned market metafields
+  link: https://shopify.dev/changelog/write_market_metafields-scope-restricted-to-app-owned-market-metafields
+  date: Fri, 18 Dec 2026 17:00:00 +0000
+  summary: You can no longer use the write_market_metafields access scope to write to merchant-owned market metafields or definitions. This is
+    a breaking change across all supported GraphQL Admin API versions if your app uses write_market_metafields without write_markets . This includes
+    merchant-owned custom namespaces on Market resources. Move them to an app-owned $app or $app:* namespace, or request write_
+  matched:
+  - breaking change
+  first_seen: '2026-12-19T18:38:39+00:00'
+- id: 9b378c117da6a7e2
+  platform: GitHub changelog
+  category: rescue
+  title: GitHub Copilot models deprecated on December 18, 2026
+  link: https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/
+  date: Fri, 18 Dec 2026 19:18:01 +0000
+  summary: As of today, December 18, 2026, we have deprecated the following models across all GitHub Copilot experiences (including Copilot Chat,
+    inline edits, ask and agent modes, and code completions). The post GitHub Copilot models deprecated on December 18, 2026 appeared first on
+    The GitHub Blog .
+  matched:
+  - deprecat
+  first_seen: '2026-12-19T18:38:39+00:00'
 - id: dde3920511899af0
   platform: Shopify developers
   category: rescue
