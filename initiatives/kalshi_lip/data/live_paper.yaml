@@ -1,9 +1,9 @@
-generated: '2026-12-20T11:46:28+00:00'
+generated: '2026-12-20T12:38:44+00:00'
 mode: paper (public data, no orders)
 strategy: cheap10
 cycle_minutes: 5.0
-simulated_hours: 103.4
-cycles: 1297
+simulated_hours: 104.3
+cycles: 1308
 method: Exactly the live bot's market selection, chosen in advance each cycle (no hindsight). Quotes sit behind all existing
   size at their price, fill from real trade prints, settle at real results; rewards use Kalshi's LIP formula averaged over
   each cycle's start and end books. Net counts unrealized losses but not unrealized gains.
@@ -13,8 +13,8 @@ accounts:
     realized_pnl: -1.86
     unrealized_pnl_at_mid: -69.51
     net_conservative: 164.08
-    net_per_day: 38.07
-    avg_capital: 97.12
+    net_per_day: 37.75
+    avg_capital: 97.14
     markets_quoted_now: 0
     open_positions: 7
     fills: 25
@@ -62,8 +62,8 @@ accounts:
     realized_pnl: -3.8
     unrealized_pnl_at_mid: -166.79
     net_conservative: 240.21
-    net_per_day: 55.74
-    avg_capital: 244.82
+    net_per_day: 55.27
+    avg_capital: 244.79
     markets_quoted_now: 0
     open_positions: 10
     fills: 45
@@ -126,8 +126,8 @@ accounts:
     realized_pnl: -56.02
     unrealized_pnl_at_mid: -319.45
     net_conservative: 455.91
-    net_per_day: 105.78
-    avg_capital: 493.34
+    net_per_day: 104.89
+    avg_capital: 493.32
     markets_quoted_now: 0
     open_positions: 21
     fills: 133
@@ -196,12 +196,12 @@ accounts:
       cost: 10.0
       yes_mid: 0.005
   $1,000:
-    rewards: 2085.1
+    rewards: 2090.57
     realized_pnl: -119.28
     unrealized_pnl_at_mid: -457.36
-    net_conservative: 1508.46
-    net_per_day: 350.0
-    avg_capital: 989.13
+    net_conservative: 1513.93
+    net_per_day: 348.32
+    avg_capital: 989.22
     markets_quoted_now: 3
     open_positions: 36
     fills: 293
@@ -274,11 +274,11 @@ best_markets_now:
   usd_day: 50.0
   collateral: 10.0
   quote: YES none / NO 0.01
-- ticker: KXHORMUZWEEKLY-26DEC20-T14
+- ticker: KXHORMUZWEEKLY-26DEC20-T10
   usd_day: 50.0
   collateral: 10.0
   quote: YES none / NO 0.01
-- ticker: KXHORMUZWEEKLY-26DEC20-T5
+- ticker: KXHORMUZWEEKLY-26DEC20-T14
   usd_day: 50.0
   collateral: 10.0
   quote: YES none / NO 0.01
@@ -318,16 +318,16 @@ best_markets_now:
   usd_day: 16.6667
   collateral: 10.0
   quote: YES 0.01 / NO none
-- ticker: KXGOOGSHARE-26DEC21-14.1
+- ticker: KXOPENSHARE-26DEC21-19.1
   usd_day: 16.6667
   collateral: 10.0
   quote: YES 0.01 / NO none
-- ticker: KXGOOGSHARE-26DEC21-15.0
-  usd_day: 16.6667
-  collateral: 10.0
-  quote: YES 0.01 / NO none
-- ticker: KXGOOGSHARE-26DEC21-17.0
-  usd_day: 16.6667
-  collateral: 10.0
-  quote: YES 0.01 / NO none
-ranked_markets: 1159
+- ticker: KXHORMUZWEEKLY-26DEC20-T40
+  usd_day: 50.0
+  collateral: 30.0
+  quote: YES 0.03 / NO none
+- ticker: KXTRUMPNOMNUM-26DEC20-T10
+  usd_day: 49.572
+  collateral: 30.0
+  quote: YES 0.03 / NO none
+ranked_markets: 1162
