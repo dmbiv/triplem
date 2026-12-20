@@ -1,9 +1,9 @@
-generated: '2026-12-20T10:53:41+00:00'
+generated: '2026-12-20T11:46:28+00:00'
 mode: paper (public data, no orders)
 strategy: cheap10
 cycle_minutes: 5.0
-simulated_hours: 102.6
-cycles: 1286
+simulated_hours: 103.4
+cycles: 1297
 method: Exactly the live bot's market selection, chosen in advance each cycle (no hindsight). Quotes sit behind all existing
   size at their price, fill from real trade prints, settle at real results; rewards use Kalshi's LIP formula averaged over
   each cycle's start and end books. Net counts unrealized losses but not unrealized gains.
@@ -13,8 +13,8 @@ accounts:
     realized_pnl: -1.86
     unrealized_pnl_at_mid: -69.51
     net_conservative: 164.08
-    net_per_day: 38.4
-    avg_capital: 97.11
+    net_per_day: 38.07
+    avg_capital: 97.12
     markets_quoted_now: 0
     open_positions: 7
     fills: 25
@@ -62,8 +62,8 @@ accounts:
     realized_pnl: -3.8
     unrealized_pnl_at_mid: -166.79
     net_conservative: 240.21
-    net_per_day: 56.22
-    avg_capital: 244.86
+    net_per_day: 55.74
+    avg_capital: 244.82
     markets_quoted_now: 0
     open_positions: 10
     fills: 45
@@ -124,10 +124,10 @@ accounts:
   $500:
     rewards: 831.38
     realized_pnl: -56.02
-    unrealized_pnl_at_mid: -319.96
-    net_conservative: 455.39
-    net_per_day: 106.57
-    avg_capital: 493.36
+    unrealized_pnl_at_mid: -319.45
+    net_conservative: 455.91
+    net_per_day: 105.78
+    avg_capital: 493.34
     markets_quoted_now: 0
     open_positions: 21
     fills: 133
@@ -196,12 +196,12 @@ accounts:
       cost: 10.0
       yes_mid: 0.005
   $1,000:
-    rewards: 2079.57
+    rewards: 2085.1
     realized_pnl: -119.28
-    unrealized_pnl_at_mid: -457.88
-    net_conservative: 1502.41
-    net_per_day: 351.6
-    avg_capital: 989.04
+    unrealized_pnl_at_mid: -457.36
+    net_conservative: 1508.46
+    net_per_day: 350.0
+    avg_capital: 989.13
     markets_quoted_now: 3
     open_positions: 36
     fills: 293
@@ -330,4 +330,4 @@ best_markets_now:
   usd_day: 16.6667
   collateral: 10.0
   quote: YES 0.01 / NO none
-ranked_markets: 1167
+ranked_markets: 1159
