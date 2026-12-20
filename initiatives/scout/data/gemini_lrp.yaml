@@ -1,4 +1,4 @@
-generated: '2026-12-19T18:39:07+00:00'
+generated: '2026-12-20T18:41:24+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -7,30 +7,30 @@ config:
   min_spread_floor: '0.001'
   spread_penalty_exponent: '2'
 all:
-  events: 116
-  daily_pool_total: 6020.0
-  pool_with_0_makers: 3585.0
-  pool_with_1_maker: 450.0
+  events: 110
+  daily_pool_total: 5720.0
+  pool_with_0_makers: 3705.0
+  pool_with_1_maker: 330.0
   pool_with_2_or_3_makers: 460.0
-  pool_with_4_plus_makers: 1525.0
+  pool_with_4_plus_makers: 1225.0
 non_sports:
   events: 63
   daily_pool_total: 4275.0
-  pool_with_0_makers: 2435.0
-  pool_with_1_maker: 450.0
+  pool_with_0_makers: 2555.0
+  pool_with_1_maker: 330.0
   pool_with_2_or_3_makers: 460.0
   pool_with_4_plus_makers: 930.0
 sports:
-  events: 53
-  daily_pool_total: 1745.0
+  events: 47
+  daily_pool_total: 1445.0
   pool_with_0_makers: 1150.0
   pool_with_1_maker: 0
   pool_with_2_or_3_makers: 0
-  pool_with_4_plus_makers: 595.0
+  pool_with_4_plus_makers: 295.0
 by_category:
   Pro Football:
-    events: 50
-    daily_pool: 1700.0
+    events: 44
+    daily_pool: 1400.0
   Bitcoin:
     events: 3
     daily_pool: 1010.0
@@ -102,17 +102,17 @@ by_category:
     daily_pool: 10.0
 top_non_sports:
 - &id001
-  ticker: BTC05M2612191840
+  ticker: BTC05M2612201845
   series: BTC05M
   recurring_minutes: 5
-  title: BTC price today at 1:40pm EST
+  title: BTC price today at 1:45pm EST
   category: Bitcoin
   daily_pool: 500.0
   makers: 0
   source: event_override
-  ends: '2026-12-19T18:40:00Z'
+  ends: '2026-12-20T18:45:00Z'
 - &id002
-  ticker: BTC15M2612191845
+  ticker: BTC15M2612201845
   series: BTC15M
   recurring_minutes: 15
   title: BTC price today at 1:45pm EST
@@ -120,19 +120,19 @@ top_non_sports:
   daily_pool: 500.0
   makers: 0
   source: event_override
-  ends: '2026-12-19T18:45:00Z'
+  ends: '2026-12-20T18:45:00Z'
 - &id003
-  ticker: ETH05M2612191840
+  ticker: ETH05M2612201845
   series: ETH05M
   recurring_minutes: 5
-  title: ETH price today at 1:40pm EST
+  title: ETH price today at 1:45pm EST
   category: Ether
   daily_pool: 225.0
   makers: 0
   source: event_override
-  ends: '2026-12-19T18:40:00Z'
+  ends: '2026-12-20T18:45:00Z'
 - &id004
-  ticker: ETH15M2612191845
+  ticker: ETH15M2612201845
   series: ETH15M
   recurring_minutes: 15
   title: ETH price today at 1:45pm EST
@@ -140,19 +140,19 @@ top_non_sports:
   daily_pool: 225.0
   makers: 0
   source: event_override
-  ends: '2026-12-19T18:45:00Z'
+  ends: '2026-12-20T18:45:00Z'
 - &id005
-  ticker: ZEC05M2612191840
+  ticker: ZEC05M2612201845
   series: ZEC05M
   recurring_minutes: 5
-  title: ZEC price today at 1:40pm EST
+  title: ZEC price today at 1:45pm EST
   category: Zcash
   daily_pool: 150.0
   makers: 0
   source: event_override
-  ends: '2026-12-19T18:40:00Z'
+  ends: '2026-12-20T18:45:00Z'
 - &id006
-  ticker: ZEC15M2612191845
+  ticker: ZEC15M2612201845
   series: ZEC15M
   recurring_minutes: 15
   title: ZEC price today at 1:45pm EST
@@ -160,29 +160,19 @@ top_non_sports:
   daily_pool: 150.0
   makers: 0
   source: event_override
-  ends: '2026-12-19T18:45:00Z'
+  ends: '2026-12-20T18:45:00Z'
 - &id007
-  ticker: SOL05M2612191840
+  ticker: SOL05M2612201845
   series: SOL05M
   recurring_minutes: 5
-  title: SOL price today at 1:40pm EST
+  title: SOL price today at 1:45pm EST
   category: Solana
   daily_pool: 125.0
   makers: 0
   source: event_override
-  ends: '2026-12-19T18:40:00Z'
+  ends: '2026-12-20T18:45:00Z'
 - &id008
-  ticker: XRP05M2612191840
-  series: XRP05M
-  recurring_minutes: 5
-  title: XRP price today at 1:40pm EST
-  category: XRP
-  daily_pool: 125.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-19T18:40:00Z'
-- &id009
-  ticker: SOL15M2612191845
+  ticker: SOL15M2612201845
   series: SOL15M
   recurring_minutes: 15
   title: SOL price today at 1:45pm EST
@@ -190,9 +180,19 @@ top_non_sports:
   daily_pool: 125.0
   makers: 0
   source: event_override
-  ends: '2026-12-19T18:45:00Z'
+  ends: '2026-12-20T18:45:00Z'
+- &id009
+  ticker: XRP05M2612201845
+  series: XRP05M
+  recurring_minutes: 5
+  title: XRP price today at 1:45pm EST
+  category: XRP
+  daily_pool: 125.0
+  makers: 0
+  source: event_override
+  ends: '2026-12-20T18:45:00Z'
 - &id010
-  ticker: XRP15M2612191845
+  ticker: XRP15M2612201845
   series: XRP15M
   recurring_minutes: 15
   title: XRP price today at 1:45pm EST
@@ -200,9 +200,9 @@ top_non_sports:
   daily_pool: 125.0
   makers: 0
   source: event_override
-  ends: '2026-12-19T18:45:00Z'
+  ends: '2026-12-20T18:45:00Z'
 - &id011
-  ticker: SOL2612191900
+  ticker: SOL2612201900
   series: SOL1H
   recurring_minutes: 60
   title: SOL price today at 2pm EST
@@ -210,7 +210,7 @@ top_non_sports:
   daily_pool: 100.0
   makers: 0
   source: event_override
-  ends: '2026-12-19T19:00:00Z'
+  ends: '2026-12-20T19:00:00Z'
 - &id012
   ticker: AVENGERSDOOMSDAYRT
   series: null
@@ -515,51 +515,6 @@ events:
 - *id011
 - *id012
 - *id013
-- ticker: NFL-2612192200-SEA-PHI-PPRECY
-  series: null
-  recurring_minutes: null
-  title: 'Seattle vs Philadelphia: Player Receiving Yards'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 7
-  source: event_override
-  ends: '2026-12-21T10:00:00Z'
-- ticker: NFL-2612192200-SEA-PHI-PPYDS
-  series: null
-  recurring_minutes: null
-  title: 'Seattle vs Philadelphia: Quarterback Passing Yards'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 8
-  source: event_override
-  ends: '2026-12-21T10:00:00Z'
-- ticker: NFL-2612200120-CHI-BUF-PPPASSTD
-  series: null
-  recurring_minutes: null
-  title: 'Chicago vs Buffalo: Quarterback Passing Touchdowns'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 8
-  source: event_override
-  ends: '2026-12-21T13:20:00Z'
-- ticker: NFL-2612200120-CHI-BUF-PPRECY
-  series: null
-  recurring_minutes: null
-  title: 'Chicago vs Buffalo: Player Receiving Yards'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 7
-  source: event_override
-  ends: '2026-12-21T13:20:00Z'
-- ticker: NFL-2612200120-CHI-BUF-PPRYDS
-  series: null
-  recurring_minutes: null
-  title: 'Chicago vs Buffalo: Player Rushing Yards'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 6
-  source: event_override
-  ends: '2026-12-21T13:20:00Z'
 - ticker: NFL-2612200120-CHI-BUF-PPTD
   series: null
   recurring_minutes: null
@@ -567,15 +522,6 @@ events:
   category: Pro Football
   daily_pool: 50.0
   makers: 5
-  source: event_override
-  ends: '2026-12-21T13:20:00Z'
-- ticker: NFL-2612200120-CHI-BUF-PPYDS
-  series: null
-  recurring_minutes: null
-  title: 'Chicago vs Buffalo: Quarterback Passing Yards'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 9
   source: event_override
   ends: '2026-12-21T13:20:00Z'
 - ticker: NFL-2612201800-ATL-WAS-PPPASSTD
@@ -812,7 +758,7 @@ events:
 - *id038
 - *id039
 - *id040
-- ticker: ZEC2612191900
+- ticker: ZEC2612201900
   series: ZEC1H
   recurring_minutes: 60
   title: ZEC price today at 2pm EST
@@ -820,7 +766,7 @@ events:
   daily_pool: 35.0
   makers: 0
   source: event_override
-  ends: '2026-12-19T19:00:00Z'
+  ends: '2026-12-20T19:00:00Z'
 - ticker: ETHYEPRICE26
   series: null
   recurring_minutes: null
@@ -866,60 +812,60 @@ events:
   makers: 10
   source: event_override
   ends: '2027-04-07T08:00:00Z'
-- ticker: BRENT2612192200
+- ticker: BRENT2612202200
   series: BRENT
   recurring_minutes: 1440
-  title: Oil (Brent) price on December 19?
+  title: Oil (Brent) price on December 20?
   category: Oil (Brent)
   daily_pool: 20.0
-  makers: 1
+  makers: 0
   source: event_override
-  ends: '2026-12-19T22:00:00Z'
-- ticker: COPPER2612192200
+  ends: '2026-12-20T22:00:00Z'
+- ticker: COPPER2612202200
   series: COPPER
   recurring_minutes: 1440
-  title: Copper price on December 19?
+  title: Copper price on December 20?
   category: Copper
   daily_pool: 20.0
-  makers: 1
+  makers: 0
   source: event_override
-  ends: '2026-12-19T22:00:00Z'
-- ticker: NGAS2612192200
+  ends: '2026-12-20T22:00:00Z'
+- ticker: NGAS2612202200
   series: NGAS
   recurring_minutes: 1440
-  title: Natural Gas price on December 19?
+  title: Natural Gas price on December 20?
   category: Natural Gas
   daily_pool: 20.0
-  makers: 1
+  makers: 0
   source: event_override
-  ends: '2026-12-19T22:00:00Z'
-- ticker: WTI2612192200
+  ends: '2026-12-20T22:00:00Z'
+- ticker: WTI2612202200
   series: WTI
   recurring_minutes: 1440
-  title: Oil (WTI) price on December 19?
+  title: Oil (WTI) price on December 20?
   category: Oil (WTI)
   daily_pool: 20.0
-  makers: 1
+  makers: 0
   source: event_override
-  ends: '2026-12-19T22:00:00Z'
-- ticker: XAG2612192200
+  ends: '2026-12-20T22:00:00Z'
+- ticker: XAG2612202200
   series: XAG
   recurring_minutes: 1440
-  title: Silver price on December 19?
+  title: Silver price on December 20?
   category: Silver
   daily_pool: 20.0
-  makers: 1
+  makers: 0
   source: event_override
-  ends: '2026-12-19T22:00:00Z'
-- ticker: XAU2612192200
+  ends: '2026-12-20T22:00:00Z'
+- ticker: XAU2612202200
   series: XAU
   recurring_minutes: 1440
-  title: Gold price on December 19?
+  title: Gold price on December 20?
   category: Gold
   daily_pool: 20.0
-  makers: 1
+  makers: 0
   source: event_override
-  ends: '2026-12-19T22:00:00Z'
+  ends: '2026-12-20T22:00:00Z'
 - ticker: ETH2612252200
   series: ETH1H
   recurring_minutes: null
