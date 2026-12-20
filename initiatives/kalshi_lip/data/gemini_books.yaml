@@ -1,4 +1,4 @@
-generated: '2026-12-20T16:12:03+00:00'
+generated: '2026-12-20T16:16:38+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -26,10 +26,10 @@ by_capital:
   usd_per_day: 204.48
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 237.11
+  usd_per_day: 237.23
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 246.88
+  usd_per_day: 247.18
   capital_used: 9975
 events:
 - event: DIAZCANEL
@@ -112,16 +112,6 @@ events:
   first_contract_usd_day: 1.44
   first_contract_share: 0.0288
   contracts_through_our_quotes_per_day: 0.0
-- event: ZEC2612252200
-  title: ZEC price on December 25
-  category: Zcash
-  daily_pool: 10.0
-  makers: 1
-  volume24h: '0'
-  contracts_with_books: 7
-  first_contract_usd_day: 0.93
-  first_contract_share: 0.0926
-  contracts_through_our_quotes_per_day: 0.0
 - event: UKGEN2029
   title: Which party will win the next UK general election?
   category: International
@@ -132,25 +122,25 @@ events:
   first_contract_usd_day: 0.74
   first_contract_share: 0.0149
   contracts_through_our_quotes_per_day: 0.0
+- event: ZEC2612252200
+  title: ZEC price on December 25
+  category: Zcash
+  daily_pool: 10.0
+  makers: 1
+  volume24h: '0'
+  contracts_with_books: 7
+  first_contract_usd_day: 0.7
+  first_contract_share: 0.0696
+  contracts_through_our_quotes_per_day: 0.0
 - event: XRP2612252200
   title: XRP price on December 25
   category: XRP
   daily_pool: 10.0
   makers: 1
   volume24h: '4'
-  contracts_with_books: 6
-  first_contract_usd_day: 0.42
-  first_contract_share: 0.0417
-  contracts_through_our_quotes_per_day: 0.0
-- event: SOL2612252200
-  title: SOL price on December 25
-  category: Solana
-  daily_pool: 10.0
-  makers: 1
-  volume24h: '25'
-  contracts_with_books: 9
-  first_contract_usd_day: 0.1
-  first_contract_share: 0.01
+  contracts_with_books: 7
+  first_contract_usd_day: 0.59
+  first_contract_share: 0.0586
   contracts_through_our_quotes_per_day: 0.0
 - event: ETH2612252200
   title: ETH price on December 25
@@ -159,8 +149,18 @@ events:
   makers: 3
   volume24h: '31.47'
   contracts_with_books: 11
-  first_contract_usd_day: 0.05
-  first_contract_share: 0.005
+  first_contract_usd_day: 0.13
+  first_contract_share: 0.0133
+  contracts_through_our_quotes_per_day: 0.0
+- event: SOL2612252200
+  title: SOL price on December 25
+  category: Solana
+  daily_pool: 10.0
+  makers: 1
+  volume24h: '25'
+  contracts_with_books: 10
+  first_contract_usd_day: 0.09
+  first_contract_share: 0.0095
   contracts_through_our_quotes_per_day: 0.0
 - event: DEMVP28
   title: Who will be the Democratic VP nominee in 2028?
@@ -350,35 +350,17 @@ ws_sample:
     - - '0.0500'
       - '863.00'
 trade_sample:
-- E: 1797782887807872523
-  s: gemi-btc15m2612201615-up
-  t: 1893456015228063
-  p: '0.6400'
-  q: '1.00'
-  m: true
-- E: 1797782928876204088
-  s: gemi-btc05m2612201610-up
-  t: 1893456015228071
-  p: '0.5800'
+- E: 1797783254096395237
+  s: gemi-btc05m2612201615-up
+  t: 1893456015228191
+  p: '0.3600'
   q: '50.00'
   m: false
-- E: 1797782928876204088
-  s: gemi-btc05m2612201610-up
-  t: 1893456015228072
-  p: '0.5900'
+- E: 1797783254096395237
+  s: gemi-btc05m2612201615-up
+  t: 1893456015228192
+  p: '0.3700'
   q: '5.00'
-  m: false
-- E: 1797782928876204088
-  s: gemi-btc05m2612201610-up
-  t: 1893456015228073
-  p: '0.6300'
-  q: '10.00'
-  m: false
-- E: 1797782928876204088
-  s: gemi-btc05m2612201610-up
-  t: 1893456015228074
-  p: '0.6600'
-  q: '15.00'
   m: false
 tape_other_messages:
 - id: t0
@@ -394,7 +376,7 @@ tape_other_messages:
 - id: t250
   status: 200
 tape_seconds: 240.0
-tape_trades: 10
+tape_trades: 2
 tape_trades_crypto_check: 0
 method: 'Replaces the static guess in static_gemini.py ("others quote 300 contracts at our distance") with measured books. Each run pulls the
   reward events (daily pool, qualifying makers), each calm event''s contracts, and a top-20 depth snapshot per contract from the public WebSocket,
@@ -404,37 +386,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 47.37
-  runs: 112
+  usd_per_day: 47.3
+  runs: 113
   min: 34.83
   max: 107.79
 - capital_usd: 250
-  usd_per_day: 82.95
-  runs: 112
+  usd_per_day: 82.74
+  runs: 113
   min: 52.18
   max: 157.79
 - capital_usd: 500
-  usd_per_day: 149.81
-  runs: 112
+  usd_per_day: 149.39
+  runs: 113
   min: 75.96
   max: 289.78
 - capital_usd: 1000
-  usd_per_day: 198.46
-  runs: 112
+  usd_per_day: 197.98
+  runs: 113
   min: 104.72
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 266.41
-  runs: 112
+  usd_per_day: 265.86
+  runs: 113
   min: 153.83
   max: 458.1
 - capital_usd: 5000
-  usd_per_day: 301.18
-  runs: 112
+  usd_per_day: 300.61
+  runs: 113
   min: 180.04
   max: 527.83
 - capital_usd: 10000
-  usd_per_day: 313.92
-  runs: 112
+  usd_per_day: 313.33
+  runs: 113
   min: 189.77
   max: 580.88
