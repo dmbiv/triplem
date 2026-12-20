@@ -1,4 +1,4 @@
-generated: '2026-12-20T20:46:39+00:00'
+generated: '2026-12-20T20:51:19+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -29,7 +29,7 @@ by_capital:
   usd_per_day: 279.49
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 289.8
+  usd_per_day: 290.6
   capital_used: 9975
 events:
 - event: DIAZCANEL
@@ -168,9 +168,9 @@ events:
   daily_pool: 10.0
   makers: 1
   volume24h: '25'
-  contracts_with_books: 12
-  first_contract_usd_day: 0.21
-  first_contract_share: 0.0208
+  contracts_with_books: 10
+  first_contract_usd_day: 0.35
+  first_contract_share: 0.0353
   contracts_through_our_quotes_per_day: 0.0
 - event: BRENT2612252200
   title: Oil (Brent) price on December 25?
@@ -210,7 +210,7 @@ events:
   volume24h: '31.47'
   contracts_with_books: 11
   first_contract_usd_day: 0.08
-  first_contract_share: 0.0083
+  first_contract_share: 0.0084
   contracts_through_our_quotes_per_day: 0.0
 - event: DEMVP28
   title: Who will be the Democratic VP nominee in 2028?
@@ -298,7 +298,7 @@ events:
   daily_pool: 25.0
   makers: 8
   volume24h: '0'
-  contracts_with_books: 10
+  contracts_with_books: 11
   first_contract_usd_day: 0.0
   first_contract_share: 0.0001
   contracts_through_our_quotes_per_day: 0.0
@@ -378,24 +378,36 @@ ws_sample:
     - - '0.0500'
       - '863.00'
 trade_sample:
-- E: 1797799360720337616
-  s: gemi-btc05m2612202045-up
-  t: 1893456015242863
-  p: '0.2600'
-  q: '48.00'
+- E: 1797799759003192839
+  s: gemi-btc15m2612202100-up
+  t: 1893456015243143
+  p: '0.3800'
+  q: '4.00'
   m: false
-- E: 1797799385547156915
-  s: gemi-btc05m2612202045-up
-  t: 1893456015242879
-  p: '0.2800'
+- E: 1797799773236167338
+  s: gemi-btc15m2612202100-up
+  t: 1893456015243153
+  p: '0.4800'
   q: '50.00'
-  m: true
-- E: 1797799419958233321
-  s: gemi-eth05m2612202045-up
-  t: 1893456015242908
-  p: '0.4400'
+  m: false
+- E: 1797799773236167338
+  s: gemi-btc15m2612202100-up
+  t: 1893456015243154
+  p: '0.4800'
+  q: '300.00'
+  m: false
+- E: 1797799773236167338
+  s: gemi-btc15m2612202100-up
+  t: 1893456015243155
+  p: '0.4800'
+  q: '10.00'
+  m: false
+- E: 1797799773236167338
+  s: gemi-btc15m2612202100-up
+  t: 1893456015243156
+  p: '0.4900'
   q: '1.00'
-  m: true
+  m: false
 tape_other_messages:
 - id: t0
   status: 200
@@ -410,7 +422,7 @@ tape_other_messages:
 - id: t250
   status: 200
 tape_seconds: 240.0
-tape_trades: 3
+tape_trades: 38
 tape_trades_crypto_check: 0
 method: 'Replaces the static guess in static_gemini.py ("others quote 300 contracts at our distance") with measured books. Each run pulls the
   reward events (daily pool, qualifying makers), each calm event''s contracts, and a top-20 depth snapshot per contract from the public WebSocket,
@@ -420,37 +432,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 47.12
-  runs: 116
+  usd_per_day: 47.06
+  runs: 117
   min: 34.83
   max: 107.79
 - capital_usd: 250
-  usd_per_day: 82.28
-  runs: 116
+  usd_per_day: 82.14
+  runs: 117
   min: 52.18
   max: 157.79
 - capital_usd: 500
-  usd_per_day: 149.02
-  runs: 116
+  usd_per_day: 148.92
+  runs: 117
   min: 75.96
   max: 289.78
 - capital_usd: 1000
-  usd_per_day: 197.65
-  runs: 116
+  usd_per_day: 197.58
+  runs: 117
   min: 104.72
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 265.31
-  runs: 116
+  usd_per_day: 265.15
+  runs: 117
   min: 153.83
   max: 458.1
 - capital_usd: 5000
-  usd_per_day: 300.04
-  runs: 116
+  usd_per_day: 299.86
+  runs: 117
   min: 180.04
   max: 527.83
 - capital_usd: 10000
-  usd_per_day: 312.69
-  runs: 116
+  usd_per_day: 312.5
+  runs: 117
   min: 189.77
   max: 580.88
