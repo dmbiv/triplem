@@ -1,9 +1,9 @@
-generated: '2026-12-21T14:08:59+00:00'
+generated: '2026-12-21T15:00:38+00:00'
 mode: paper (public data, no orders)
 strategy: cheap10
 cycle_minutes: 5.0
-simulated_hours: 129.8
-cycles: 1625
+simulated_hours: 130.7
+cycles: 1636
 method: Exactly the live bot's market selection, chosen in advance each cycle (no hindsight). Quotes sit behind all existing
   size at their price, fill from real trade prints, settle at real results; rewards use Kalshi's LIP formula averaged over
   each cycle's start and end books. Net counts unrealized losses but not unrealized gains.
@@ -13,8 +13,8 @@ accounts:
     realized_pnl: -23.83
     unrealized_pnl_at_mid: -65.27
     net_conservative: 178.48
-    net_per_day: 33.0
-    avg_capital: 96.81
+    net_per_day: 32.78
+    avg_capital: 96.79
     markets_quoted_now: 0
     open_positions: 8
     fills: 34
@@ -67,8 +67,8 @@ accounts:
     realized_pnl: -25.77
     unrealized_pnl_at_mid: -172.55
     net_conservative: 234.38
-    net_per_day: 43.33
-    avg_capital: 245.03
+    net_per_day: 43.04
+    avg_capital: 245.04
     markets_quoted_now: 0
     open_positions: 10
     fills: 49
@@ -131,8 +131,8 @@ accounts:
     realized_pnl: -77.99
     unrealized_pnl_at_mid: 360.46
     net_conservative: 775.29
-    net_per_day: 143.33
-    avg_capital: 493.9
+    net_per_day: 142.38
+    avg_capital: 493.91
     markets_quoted_now: 0
     open_positions: 21
     fills: 137
@@ -201,12 +201,12 @@ accounts:
       cost: 10.0
       yes_mid: 0.5
   $1,000:
-    rewards: 2438.98
+    rewards: 2448.62
     realized_pnl: -257.52
     unrealized_pnl_at_mid: 266.07
-    net_conservative: 2181.45
-    net_per_day: 403.3
-    avg_capital: 990.3
+    net_conservative: 2191.09
+    net_per_day: 402.38
+    avg_capital: 990.34
     markets_quoted_now: 5
     open_positions: 34
     fills: 332
@@ -335,4 +335,4 @@ best_markets_now:
   usd_day: 50.0
   collateral: 20.0
   quote: YES 0.02 / NO none
-ranked_markets: 1012
+ranked_markets: 1061
