@@ -109,5 +109,7 @@ up to $1M lifetime), and run them with agents. Full pipeline: initiatives/connec
    initiatives/shopify_rescue/data/removed.yaml with their developer's public support contact.
 3. Offers through the Connect rescue send page, one batch a week while removals last.
 4. Migration playbooks for agents: expiring offline tokens, theme app extensions, Gadget re-platforming.
+   Drafted 2026-12-21 in initiatives/shopify_rescue/playbooks/ from Shopify's packages and repos; 27 items marked
+   UNVERIFIED (shopify.dev, Gadget and Render docs were blocked) get checked before the first real migration.
 5. Deals signed by Danny or a parent; Shopify Partner Support moves the app.
 
