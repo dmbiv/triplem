@@ -164,6 +164,8 @@ def main(argv: list[str] | None = None) -> int:
                     merged.append(o)
         merged.sort(key=lambda o: o.get("batch", 9))
         data = {**data, "date": files[0].parent.name, "offers": merged}
+    # An offer marked "withdrawn" (reason text) stays in offers.json for the record but leaves the page.
+    data = {**data, "offers": [o for o in data.get("offers", []) if not o.get("withdrawn")]}
     blob = json.dumps(data).replace("</", "<\\/")
     title, batches = LABELS[a.initiative]
     spec = json.dumps([{"n": i, "label": lab, "lead": lead} for i, (lab, lead) in enumerate(batches, 1)])

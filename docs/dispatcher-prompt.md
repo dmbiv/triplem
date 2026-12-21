@@ -108,7 +108,7 @@ scholarships, grants or Apify: those are out (the scout prompt enforces it).
 ### Connect rescue (initiatives/connect_rescue/README.md)
 
 Danny sends every offer himself; never send, register or sign anything. Each run:
-- If the Your Move task "Connect rescue: send the 34 offer emails" is Done and the registry notes don't yet say
+- If the Your Move task "Connect rescue: send the <N> offer emails" is Done and the registry notes don't yet say
   "offers sent", add "offers sent <date>" to the connect_rescue notes. Seven days after that date, fill
   outputs/connect_rescue/templates/follow-up.md per vendor into outputs/connect_rescue/<date>-follow-ups/, build
   its send page with `python -m initiatives.connect_rescue.send_page`, and create one Your Move task to send
