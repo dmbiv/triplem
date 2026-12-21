@@ -1,4 +1,4 @@
-generated: '2026-12-21T05:56:04+00:00'
+generated: '2026-12-21T06:00:49+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -26,10 +26,10 @@ by_capital:
   usd_per_day: 198.21
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 230.53
+  usd_per_day: 230.67
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 244.76
+  usd_per_day: 246.85
   capital_used: 9975
 events:
 - event: DIAZCANEL
@@ -99,8 +99,8 @@ events:
   makers: 5
   volume24h: '25'
   contracts_with_books: 12
-  first_contract_usd_day: 1.52
-  first_contract_share: 0.1518
+  first_contract_usd_day: 1.54
+  first_contract_share: 0.1536
   contracts_through_our_quotes_per_day: 0.0
 - event: PRES2028
   title: Presidential Election Winner 2028?
@@ -129,8 +129,8 @@ events:
   makers: 3
   volume24h: '25'
   contracts_with_books: 11
-  first_contract_usd_day: 1.2
-  first_contract_share: 0.1201
+  first_contract_usd_day: 1.21
+  first_contract_share: 0.1209
   contracts_through_our_quotes_per_day: 0.0
 - event: DUNEPART3RT
   title: 'Dune: Part Three: Rotten Tomatoes Score'
@@ -142,16 +142,6 @@ events:
   first_contract_usd_day: 1.09
   first_contract_share: 0.0109
   contracts_through_our_quotes_per_day: 0.0
-- event: ZEC2612252200
-  title: ZEC price on December 25
-  category: Zcash
-  daily_pool: 10.0
-  makers: 3
-  volume24h: '0'
-  contracts_with_books: 7
-  first_contract_usd_day: 0.59
-  first_contract_share: 0.0589
-  contracts_through_our_quotes_per_day: 0.0
 - event: DEMVP28
   title: Who will be the Democratic VP nominee in 2028?
   category: Presidential
@@ -162,6 +152,26 @@ events:
   first_contract_usd_day: 0.57
   first_contract_share: 0.0114
   contracts_through_our_quotes_per_day: 0.0
+- event: ZEC2612252200
+  title: ZEC price on December 25
+  category: Zcash
+  daily_pool: 10.0
+  makers: 3
+  volume24h: '0'
+  contracts_with_books: 8
+  first_contract_usd_day: 0.57
+  first_contract_share: 0.0573
+  contracts_through_our_quotes_per_day: 0.0
+- event: XRP2612252200
+  title: XRP price on December 25
+  category: XRP
+  daily_pool: 10.0
+  makers: 4
+  volume24h: '4'
+  contracts_with_books: 9
+  first_contract_usd_day: 0.44
+  first_contract_share: 0.044
+  contracts_through_our_quotes_per_day: 0.0
 - event: BRENT2612252200
   title: Oil (Brent) price on December 25?
   category: Oil (Brent)
@@ -171,16 +181,6 @@ events:
   contracts_with_books: 2
   first_contract_usd_day: 0.17
   first_contract_share: 0.0033
-  contracts_through_our_quotes_per_day: 0.0
-- event: XRP2612252200
-  title: XRP price on December 25
-  category: XRP
-  daily_pool: 10.0
-  makers: 4
-  volume24h: '4'
-  contracts_with_books: 7
-  first_contract_usd_day: 0.17
-  first_contract_share: 0.0172
   contracts_through_our_quotes_per_day: 0.0
 - event: SOLYEPRICE26
   title: Solana price at the end of 2026
@@ -280,7 +280,7 @@ events:
   volume24h: '0'
   contracts_with_books: 11
   first_contract_usd_day: 0.0
-  first_contract_share: 0.0001
+  first_contract_share: 0.0002
   contracts_through_our_quotes_per_day: 0.0
 - event: ZECYEPRICE26
   title: ZEC price at the end of 2026
@@ -288,7 +288,7 @@ events:
   daily_pool: 25.0
   makers: 6
   volume24h: '0'
-  contracts_with_books: 13
+  contracts_with_books: 12
   first_contract_usd_day: 0.0
   first_contract_share: 0.0001
   contracts_through_our_quotes_per_day: 0.0
@@ -358,36 +358,36 @@ ws_sample:
     - - '0.0500'
       - '960.00'
 trade_sample:
-- E: 1797832348935179563
-  s: gemi-btc15m2612210600-up
-  t: 1893456015270481
-  p: '0.9700'
-  q: '10.00'
-  m: true
-- E: 1797832348974732793
-  s: gemi-eth05m2612210555-up
-  t: 1893456015270483
-  p: '0.8300'
-  q: '10.00'
-  m: false
-- E: 1797832354977397528
-  s: gemi-btc15m2612210600-up
-  t: 1893456015270485
-  p: '0.9600'
-  q: '10.00'
-  m: true
-- E: 1797832355006168930
-  s: gemi-btc05m2612210555-up
-  t: 1893456015270487
-  p: '0.6600'
+- E: 1797832619619909017
+  s: gemi-btc05m2612210600-up
+  t: 1893456015270873
+  p: '0.1400'
   q: '100.00'
   m: false
-- E: 1797832355142215055
-  s: gemi-btc05m2612210555-up
-  t: 1893456015270491
-  p: '0.6600'
-  q: '2.00'
+- E: 1797832619826380306
+  s: gemi-btc05m2612210600-up
+  t: 1893456015270875
+  p: '0.1700'
+  q: '100.00'
   m: false
+- E: 1797832619993152458
+  s: gemi-btc05m2612210600-up
+  t: 1893456015270877
+  p: '0.1800'
+  q: '100.00'
+  m: false
+- E: 1797832635647438216
+  s: gemi-btc05m2612210600-up
+  t: 1893456015270901
+  p: '0.2100'
+  q: '100.00'
+  m: false
+- E: 1797832635743282880
+  s: gemi-eth05m2612210600-up
+  t: 1893456015270903
+  p: '0.3100'
+  q: '3.00'
+  m: true
 tape_other_messages:
 - id: t0
   status: 200
@@ -402,7 +402,7 @@ tape_other_messages:
 - id: t250
   status: 200
 tape_seconds: 240.0
-tape_trades: 15
+tape_trades: 10
 tape_trades_crypto_check: 0
 method: 'Replaces the static guess in static_gemini.py ("others quote 300 contracts at our distance") with measured books. Each run pulls the
   reward events (daily pool, qualifying makers), each calm event''s contracts, and a top-20 depth snapshot per contract from the public WebSocket,
@@ -412,37 +412,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 46.67
-  runs: 124
+  usd_per_day: 46.61
+  runs: 125
   min: 34.83
   max: 107.79
 - capital_usd: 250
-  usd_per_day: 81.28
-  runs: 124
+  usd_per_day: 81.16
+  runs: 125
   min: 52.18
   max: 157.79
 - capital_usd: 500
-  usd_per_day: 147.25
-  runs: 124
+  usd_per_day: 146.95
+  runs: 125
   min: 75.96
   max: 289.78
 - capital_usd: 1000
-  usd_per_day: 195.47
-  runs: 124
+  usd_per_day: 195.11
+  runs: 125
   min: 104.72
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 261.99
-  runs: 124
+  usd_per_day: 261.48
+  runs: 125
   min: 153.83
   max: 458.1
 - capital_usd: 5000
-  usd_per_day: 296.49
-  runs: 124
+  usd_per_day: 295.97
+  runs: 125
   min: 180.04
   max: 527.83
 - capital_usd: 10000
-  usd_per_day: 309.11
-  runs: 124
+  usd_per_day: 308.61
+  runs: 125
   min: 189.77
   max: 580.88
