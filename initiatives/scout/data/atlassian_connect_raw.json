@@ -84,8 +84,8 @@
     "distribution": {
      "bundled": false,
      "bundledCloud": false,
-     "downloads": 1306245,
-     "totalInstalls": 33777,
+     "downloads": 1309869,
+     "totalInstalls": 33600,
      "totalUsers": -1
     },
     "logo": {
@@ -168,7 +168,7 @@
       }
      }
     },
-    "lastModified": "2026-12-03T17:44:57.592Z"
+    "lastModified": "2026-12-16T15:03:36.427Z"
    },
    "id": "6820",
    "name": "ScriptRunner for Jira",
@@ -261,8 +261,8 @@
     "distribution": {
      "bundled": false,
      "bundledCloud": false,
-     "downloads": 702609,
-     "totalInstalls": 59086,
+     "downloads": 704406,
+     "totalInstalls": 58781,
      "totalUsers": -1
     },
     "logo": {
@@ -439,7 +439,7 @@
      "bundled": false,
      "bundledCloud": false,
      "downloads": 39,
-     "totalInstalls": 1276,
+     "totalInstalls": 1278,
      "totalUsers": -1
     },
     "logo": {
@@ -986,10 +986,10 @@
    "raw": {
     "_links": {
      "self": {
-      "href": "/rest/2/addons/com.mxgraph.confluence.plugins.diagramly/versions/build/17001001030"
+      "href": "/rest/2/addons/com.mxgraph.confluence.plugins.diagramly/versions/build/17001001040"
      },
      "alternate": {
-      "href": "/apps/1210933/draw-io-diagrams-uml-bpmn-aws-erd-flowcharts/version-history#b17001001030",
+      "href": "/apps/1210933/draw-io-diagrams-uml-bpmn-aws-erd-flowcharts/version-history#b17001001040",
       "type": "text/html"
      },
      "functionalCategories": [],
@@ -1958,12 +1958,12 @@
       "name": "Commercial"
      }
     },
-    "buildNumber": 17001001030,
-    "name": "7.15.0",
+    "buildNumber": 17001001040,
+    "name": "8.0.0",
     "status": "public",
     "paymentModel": "atlassian",
     "release": {
-     "date": "2026-12-13",
+     "date": "2026-12-19",
      "releasedBy": "SYSTEM",
      "beta": false,
      "supported": true
@@ -1983,9 +1983,9 @@
      }
     ],
     "text": {
-     "releaseSummary": "Minor version update",
+     "releaseSummary": "Required scopes changed",
      "moreDetails": "<p>You can use draw.io to <a class=\"external-link\" rel=\"nofollow\" href=\"https://drawio-app.com/examples/\">visualize everything</a>:</p><ul class=\"alternate\" type=\"disc\"><li data-parent=\"ul\">Process Modeling and Relationships (BPMN 2.0, ERD, Flowcharts, Swimlane diagrams\u2026)</li><li data-parent=\"ul\">Software Development and Networks (UML, UML 2.5, AWS, Azure, Cisco, GCP, IBM\u2026)</li><li data-parent=\"ul\">Administration (Org charts, Mindmaps, Floorplans, Infographics)</li><li data-parent=\"ul\">Ask Rovo to draw, edit, or fix diagrams with the <a class=\"external-link\" rel=\"nofollow\" href=\"https://drawio-app.com/blog/the-drawio-ai-agent-for-rovo/\">draw.io Diagrams agent</a></li><li data-parent=\"ul\">Create diagrams from Mermaid code</li><li data-parent=\"ul\">Meetings and Brainstormings (<a class=\"external-link\" rel=\"nofollow\" href=\"https://youtu.be/OfP764h1iUI\">with our whiteboard editor</a>)</li><li data-parent=\"ul\">And many more</li></ul><p>Versatility isn't the only reason why thousands of businesses and millions of users rely on draw.io. We offer <a class=\"external-link\" rel=\"nofollow\" href=\"https://drawio-app.com/security/\">enterprise-grade security</a> and privacy standards, including our&nbsp;<a class=\"external-link\" rel=\"nofollow\" href=\"https://drawio.link/datagovernance\">data governance program</a>, which exceeds Atlassian's security standards.</p><p>Switching from <a class=\"external-link\" rel=\"nofollow\" href=\"https://drawio-app.com/blog/a-comparison-of-draw-io-and-visio/\">Visio</a> or <a class=\"external-link\" rel=\"nofollow\" href=\"https://drawio-app.com/competitor-comparison/\">Gliffy</a> is easy. If you are running on Confluence Server or Data Center, there's also a smooth <a class=\"external-link\" rel=\"nofollow\" href=\"https://drawio-app.com/migration/\">migration path</a> to get your diagrams to Confluence Cloud.</p><p>Schedule a <a class=\"external-link\" rel=\"nofollow\" href=\"https://calendly.com/mydrawio\">free personal demo</a> now or <a class=\"external-link\" rel=\"nofollow\" href=\"https://linktr.ee/draw.io\">access our linktr.ee page to follow us on social media</a> and pick up some helpful tips and tricks.</p>",
-     "releaseNotes": "Minor version update"
+     "releaseNotes": "<p>Required scopes changed:</p><ul><li>Added: read:space.permission:confluence</li></ul>"
     },
     "static": false,
     "deployable": true,
@@ -2000,7 +2000,7 @@
     "cloud": {
      "appId": "ari:cloud:ecosystem::app/1afdce52-d22e-4d27-84db-5be989c3c83b",
      "appEnvironmentId": "92d899e8-452f-4c9b-9f60-823ab11c8253",
-     "appVersionId": "1d156395-1f64-4c44-88cf-2a73e963acbc",
+     "appVersionId": "acccf99d-0087-41be-9b4f-08d38d85a4ba",
      "appScopes": [
       {
        "_links": {
@@ -2174,6 +2174,17 @@
          "type": "text/html"
         }
        },
+       "key": "read:space.permission:confluence",
+       "name": "View space permissions",
+       "description": "View space permissions."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
        "key": "read:space:confluence",
        "name": "View spaces",
        "description": "View space details"
@@ -2278,17 +2289,14 @@
    "raw": {
     "_links": {
      "self": {
-      "href": "/rest/2/addons/com.figma.jira-add-on/versions/build/1000016"
+      "href": "/rest/2/addons/com.figma.jira-add-on/versions/build/1000026"
      },
      "alternate": {
-      "href": "/apps/1217865/figma-for-jira/version-history#b1000016",
+      "href": "/apps/1217865/figma-for-jira/version-history#b1000026",
       "type": "text/html"
      },
      "hero": {
       "href": "/rest/2/assets/5bf8ccf4-ff0b-4d01-a180-ec5d01e30b00"
-     },
-     "artifact": {
-      "href": "/rest/2/assets/2ec12a7f-0725-464c-93b5-25b972a0fa51"
      },
      "functionalCategories": [],
      "license": {
@@ -2297,17 +2305,7 @@
     },
     "_embedded": {
      "artifact": {
-      "_links": {
-       "self": {
-        "href": "/rest/2/assets/2ec12a7f-0725-464c-93b5-25b972a0fa51"
-       },
-       "binary": {
-        "href": "https://marketplace.atlassian.com/download/apps/1217865/version/1000016/descriptor"
-       },
-       "remote": {
-        "href": "https://figma-for-jira.figma.com/atlassian-connect.json"
-       }
-      }
+      "_links": {}
      },
      "functionalCategories": [],
      "hero": {
@@ -2501,13 +2499,13 @@
       "name": "Commercial - no charge"
      }
     },
-    "buildNumber": 1000016,
-    "name": "1.0.16-AC",
+    "buildNumber": 1000026,
+    "name": "2.0.0",
     "status": "public",
     "paymentModel": "free",
     "release": {
-     "date": "2025-08-19",
-     "releasedBy": "557057:a7694be8-4032-46e9-b890-6d41e77101b7",
+     "date": "2026-12-16",
+     "releasedBy": "SYSTEM",
      "beta": false,
      "supported": true
     },
@@ -2525,56 +2523,81 @@
      }
     ],
     "text": {
-     "releaseSummary": "Minor version update",
+     "releaseSummary": "Forge support for design linking and updates",
      "moreDetails": "<p>      <b>Create a shared source of truth across Figma and Jira.</b> </p> <p>      Whether you\u2019re working in Figma or Jira, we\u2019re making it easier to get all the context you need to turn designs into code. </p> <p>      With the <b>Figma for Jira</b> app, you can link design files to Jira issues, expand previews to view designs, and get notified of design changes and \u201cReady for Dev\u201d status updates from Figma\u2013all within Jira. </p> <p>      You can speed up workflows further by using JQL search to find issues with linked Figma designs or by creating design automations in Jira to receive notifications about design changes, adjust issue statuses, and add labels to issues. </p> <p>      In addition, any Figma files that are linked to a Jira issue using the Figma for Jira app will show up as a Dev resource in Dev Mode, a new workspace for developers in Figma. </p> <p>      When you\u2019re working in Figma, use the <b><a href=\"https://www.figma.com/community/plugin/1220802563996996107/jira?utm_source=atlassian&amp;utm_medium=partnerships&amp;utm_campaign=appmarketplace\">Jira plugin for Dev Mode</a></b> to break designs down into tasks and keep your project in sync. </p> <p>      <i>By installing this app, you agree to Figma\u2019s <a href=\"https://www.figma.com/tos/\">terms of service</a> and <a href=\"https://www.figma.com/privacy/\">privacy policy</a>.</i> </p>",
-     "releaseNotes": "Minor version update"
+     "releaseNotes": "<p>Figma for Jira now uses Atlassian Forge for design linking and updates. Existing linked designs and connected Figma teams are preserved when upgrading.</p>"
     },
     "static": false,
-    "deployable": false,
-    "legacy": {
-     "vendorLinks": {}
-    },
+    "deployable": true,
     "deployment": {
      "server": false,
      "cloud": true,
-     "connect": true,
-     "autoUpdateAllowed": true,
-     "permissions": [
-      {
-       "_links": {
-        "alternate": {
-         "href": "https://confluence.atlassian.com/x/uwGJGg",
-         "type": "text/html"
-        }
-       },
-       "key": "DELETE",
-       "name": "Delete",
-       "description": "Delete data from the host application"
-      },
-      {
-       "_links": {
-        "alternate": {
-         "href": "https://confluence.atlassian.com/x/uwGJGg",
-         "type": "text/html"
-        }
-       },
-       "key": "READ",
-       "name": "Read",
-       "description": "Read data from the host application"
-      },
-      {
-       "_links": {
-        "alternate": {
-         "href": "https://confluence.atlassian.com/x/uwGJGg",
-         "type": "text/html"
-        }
-       },
-       "key": "WRITE",
-       "name": "Write",
-       "description": "Write data to the host application"
-      }
-     ],
+     "connect": false,
+     "autoUpdateAllowed": false,
+     "permissions": [],
      "dataCenter": false
+    },
+    "cloud": {
+     "appId": "ari:cloud:ecosystem::app/cf197e0d-417a-416e-907b-368d9d6e5d68",
+     "appEnvironmentId": "750a059d-be37-452f-909a-5dea2ed51aa3",
+     "appVersionId": "0e81fb7a-4c5f-4c48-a721-53ae1fd45390",
+     "appScopes": [
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "delete:connect-jira",
+       "name": "DELETE",
+       "description": "Delete content in Jira."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "read:app-system-token",
+       "name": "Access and interact from outside of Atlassian",
+       "description": "Access and interact with your data from outside of Atlassian."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "read:connect-jira",
+       "name": "READ",
+       "description": "View, browse, and read information from Jira."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "write:connect-jira",
+       "name": "WRITE",
+       "description": "Create or edit content in Jira, but not delete content."
+      },
+      {
+       "_links": {
+        "alternate": {
+         "href": "https://confluence.atlassian.com/x/uwGJGg",
+         "type": "text/html"
+        }
+       },
+       "key": "write:design:jira",
+       "name": "Save designs",
+       "description": "Save designs."
+      }
+     ]
     },
     "cloudComplianceBoundaries": [
      "commercial"
