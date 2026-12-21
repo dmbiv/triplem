@@ -1512,12 +1512,68 @@ rejected:
     no new or updated script tags after 2026-10-01, and script tags stop running on stor'
   run_id: r-20261219T114357-781d5a
   at: '2026-12-19T11:44:20Z'
+- name: ProphetX Standard Market Maker Program and Pro Market Maker Program amendments (PROPHX, 2026-12-17)
+  reason: 'Only for participants that ProphetX designates as Market Makers under Chapter 8 of its rulebook. ProphetX''s
+    own filings say the full program terms are confidential (FOIA treatment requested), so quote sizes, spreads
+    and pools are not public. That fails the test of public parameters, the same reason '
+  run_id: r-20261221T174330-1ed40d
+  at: '2026-12-21T17:44:35Z'
+- name: Gemini Maker fee free incentive program (GMNI, 2026-12-17)
+  reason: This waives maker fees and pays nothing for resting orders. The current promo (2026-09-02 to 2026-12-31,
+    automatic, Titan affiliates excluded) appears to be renewed by this filing. Gemini is already covered by the
+    existing miner `gemini`.
+  run_id: r-20261221T174330-1ed40d
+  at: '2026-12-21T17:44:35Z'
+- name: Gemini Predictions Maker Rebate Program (daily USD rebates)
+  reason: It pays a share of taker fees (capped at 5% of fill notional) on filled maker orders, only inside a price
+    band and only on contracts listed from 2026-03-18. It pays for fills, not for resting quotes, and it's the same
+    exchange as the existing Gemini initiative. Fold it into the `gemini` miner's simu
+  run_id: r-20261221T174330-1ed40d
+  at: '2026-12-21T17:44:35Z'
+- name: Gemini January taker rewards incentive program (GMNI, 2026-12-17)
+  reason: Pays takers, not resting liquidity, and it's the same exchange that's already covered.
+  run_id: r-20261221T174330-1ed40d
+  at: '2026-12-21T17:44:35Z'
+- name: Kalshi Liquidity Incentive Program amendment (KEX, 2026-12-15)
+  reason: An amendment to the existing kalshi_lip initiative, so not new. Hand it to that initiative to update its
+    parameters.
+  run_id: r-20261221T174330-1ed40d
+  at: '2026-12-21T17:44:35Z'
+- name: Kalshi Temporary Perpetual Fee Rebate Program amendment (KEX, 2026-12-15)
+  reason: Refunds fees on executed perpetual-futures volume (started 2026-07-09 and amended in October). The FCM
+    version rebates up to 55% of net fees to FCM members. It's a volume fee rebate on leveraged crypto perps, not
+    a payment for resting orders.
+  run_id: r-20261221T174330-1ed40d
+  at: '2026-12-21T17:44:35Z'
+- name: Crypto.com Derivatives NA perpetual maker rebates (CDNA, 2026-12-16)
+  reason: Open only to eligible Market Makers that the exchange approves, the same structure closed on 2026-12-15.
+  run_id: r-20261221T174330-1ed40d
+  at: '2026-12-21T17:44:35Z'
+- name: Coinbase Derivatives Crypto Binary Market Maker Program modifications (COIN, 2026-12-18)
+  reason: Amends a program for signed market makers only, which was already closed on 2026-12-15.
+  run_id: r-20261221T174330-1ed40d
+  at: '2026-12-21T17:44:35Z'
+- name: Bitnomial Equity and Crypto Perpetual Futures Incentive Program updates (BTNL, 2026-12-17)
+  reason: The same participant program with confidential terms that was rejected on 2026-12-10 and 2026-12-15.
+  run_id: r-20261221T174330-1ed40d
+  at: '2026-12-21T17:44:35Z'
+- name: ElectronX Order Protection Liquidity Program and CLP Bridge (ETRON, 2026-12-16)
+  reason: Same closed exchange. ElectronX's liquidity programs choose or enroll their market makers (already rejected
+    2026-12-15/16).
+  run_id: r-20261221T174330-1ed40d
+  at: '2026-12-21T17:44:35Z'
+- name: CME/CBOT E-mini Equal Weight, ESG and TMAC market maker programs; CBOT Ag Options Block Discount; FMX SOFR
+    Butterfly MM and Non-Investor Volume; ICE US REC CRS and Environmental tiered discounts (2026-12-16 to 12-18)
+  reason: Institutional programs for exchange-approved firms, or fee discounts on volume. They need applications
+    or signed agreements, the same category as the CME/FMX/ICE programs rejected earlier.
+  run_id: r-20261221T174330-1ed40d
+  at: '2026-12-21T17:44:35Z'
 angles_last_used:
   615633d1fc: '2026-12-14T11:48:34Z'
   c443e6aa80: '2026-12-14T17:50:42Z'
   85c66fa43d: '2026-12-18T11:44:05Z'
   a7e19282fb: '2026-12-19T11:44:20Z'
-  1df41bc080: '2026-12-17T11:45:31Z'
+  1df41bc080: '2026-12-21T17:44:35Z'
 scans:
 - run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
@@ -1596,3 +1652,14 @@ scans:
     was already found. Connect end of support confirmed as 2027-01-31 (support.atlassian.com/organization-administration/docs/prepare-your-apps-for-connect-end-of-support/).
     (2) Confluence or Jira Connect apps offered for sale or looking for a buyer. Found none; found migration-shop
     posts on community.atlassian.com App Central (Moving-from-Connect-to-Forge td-p/3230518, The-Connect-Sunset-Is'
+- run_id: r-20261221T174330-1ed40d
+  at: '2026-12-21T17:44:35Z'
+  angle: Liquidity subsidies (Danny said Go 2026-12-14; simulate-only until there is capi
+  added: []
+  rejected: 11
+  checked: 'I covered all 21 incentive filings first seen since the last scan (2026-12-15 to 2026-12-18). The cftc.gov
+    filing pages and Gemini''s docs refused connections through the proxy, so terms come from search snippets of
+    the CFTC PDFs and from Gemini''s developer pages. Searches run: ProphetX Standard/Pro Market Maker Program filings
+    (the terms are confidential, Market Maker designation required); Gemini Predictions maker fee-free promo, Maker
+    Rebate Program and taker rewards; Kalshi Temporary and FCM Perpetual Fee Rebate filings (Jul to Oct 2026); and
+    a broad search for new DCM resting-order program'
