@@ -1,25 +1,25 @@
-generated: '2026-12-21T15:52:30+00:00'
+generated: '2026-12-21T16:45:31+00:00'
 mode: paper (public data, no orders)
 strategy: cheap10
 cycle_minutes: 5.0
-simulated_hours: 131.5
-cycles: 1647
+simulated_hours: 132.4
+cycles: 1658
 method: Exactly the live bot's market selection, chosen in advance each cycle (no hindsight). Quotes sit behind all existing
   size at their price, fill from real trade prints, settle at real results; rewards use Kalshi's LIP formula averaged over
   each cycle's start and end books. Net counts unrealized losses but not unrealized gains.
 accounts:
   $100:
-    rewards: 277.33
+    rewards: 294.16
     realized_pnl: -118.43
     unrealized_pnl_at_mid: 0.01
-    net_conservative: 158.9
-    net_per_day: 28.99
-    avg_capital: 96.76
+    net_conservative: 175.73
+    net_per_day: 31.85
+    avg_capital: 96.72
     markets_quoted_now: 9
     open_positions: 1
     fills: 34
     settled_markets: 11
-    est_usd_per_day_now: 467.65
+    est_usd_per_day_now: 464.71
     position_cost: 0.02
     positions:
     - ticker: KXHORMUZMAX-26DEC20-DEC16
@@ -28,17 +28,17 @@ accounts:
       cost: 0.02
       yes_mid: 0.025
   $250:
-    rewards: 447.71
+    rewards: 475.41
     realized_pnl: -200.8
     unrealized_pnl_at_mid: -40.69
-    net_conservative: 206.21
-    net_per_day: 37.62
-    avg_capital: 245.03
-    markets_quoted_now: 17
+    net_conservative: 233.91
+    net_per_day: 42.4
+    avg_capital: 245.0
+    markets_quoted_now: 16
     open_positions: 3
     fills: 49
     settled_markets: 13
-    est_usd_per_day_now: 789.3
+    est_usd_per_day_now: 741.36
     position_cost: 71.14
     positions:
     - ticker: KXBABELMANDEBWEEKLY-26DEC20-T230
@@ -57,29 +57,29 @@ accounts:
       cost: 0.02
       yes_mid: 0.025
   $500:
-    rewards: 877.23
-    realized_pnl: -464.92
-    unrealized_pnl_at_mid: 649.2
-    net_conservative: 412.31
-    net_per_day: 75.22
-    avg_capital: 493.94
-    markets_quoted_now: 29
-    open_positions: 11
-    fills: 140
-    settled_markets: 21
-    est_usd_per_day_now: 1245.36
-    position_cost: 109.63
+    rewards: 921.44
+    realized_pnl: -478.92
+    unrealized_pnl_at_mid: -41.36
+    net_conservative: 401.16
+    net_per_day: 72.71
+    avg_capital: 493.98
+    markets_quoted_now: 27
+    open_positions: 10
+    fills: 144
+    settled_markets: 23
+    est_usd_per_day_now: 1147.28
+    position_cost: 116.01
     positions:
     - ticker: KXBABELMANDEBWEEKLY-26DEC20-T230
       'yes': 2000
       'no': 0
       cost: 70.0
       yes_mid: 0.015
-    - ticker: KXTOKENUSE-26DEC21-T417
-      'yes': 1000
-      'no': 0
-      cost: 10.0
-      yes_mid: 0.5
+    - ticker: KXUST7AD-26DEC21-T4.83
+      'yes': 0
+      'no': 1000
+      cost: 20.0
+      yes_mid: 0.985
     - ticker: KXEOWEEK-26DEC19-3
       'yes': 1000
       'no': 0
@@ -95,11 +95,6 @@ accounts:
       'no': 0
       cost: 4.16
       yes_mid: 0.175
-    - ticker: KXTOKENUSE-26DEC21-T432
-      'yes': 400
-      'no': 0
-      cost: 4.0
-      yes_mid: 0.5
     - ticker: KXBABELMANDEBWEEKLY-26DEC20-T220
       'yes': 82
       'no': 0
@@ -115,29 +110,29 @@ accounts:
       'no': 0
       cost: 0.86
       yes_mid: 0.1
+    - ticker: KXUST2AD-26DEC21-T4.79
+      'yes': 0
+      'no': 20
+      cost: 0.4
+      yes_mid: 0.955
     - ticker: KXUST2AD-26DEC21-T4.77
       'yes': 0
       'no': 7
       cost: 0.14
-      yes_mid: 0.97
-    - ticker: KXUST2AD-26DEC21-T4.79
-      'yes': 0
-      'no': 1
-      cost: 0.02
-      yes_mid: 0.96
+      yes_mid: 0.975
   $1,000:
-    rewards: 2490.19
-    realized_pnl: -1004.54
-    unrealized_pnl_at_mid: 851.33
-    net_conservative: 1485.65
-    net_per_day: 271.04
-    avg_capital: 990.39
-    markets_quoted_now: 46
-    open_positions: 20
-    fills: 335
-    settled_markets: 37
-    est_usd_per_day_now: 1920.42
-    position_cost: 198.89
+    rewards: 2557.65
+    realized_pnl: -1018.54
+    unrealized_pnl_at_mid: 160.77
+    net_conservative: 1539.11
+    net_per_day: 278.97
+    avg_capital: 990.44
+    markets_quoted_now: 43
+    open_positions: 19
+    fills: 339
+    settled_markets: 39
+    est_usd_per_day_now: 1761.04
+    position_cost: 205.27
     positions:
     - ticker: KXBABELMANDEBWEEKLY-26DEC20-T230
       'yes': 2000
@@ -149,6 +144,11 @@ accounts:
       'no': 0
       cost: 20.0
       yes_mid: 0.005
+    - ticker: KXUST7AD-26DEC21-T4.83
+      'yes': 0
+      'no': 1000
+      cost: 20.0
+      yes_mid: 0.985
     - ticker: KXEOWEEK-26DEC19-3
       'yes': 1055
       'no': 0
@@ -174,11 +174,6 @@ accounts:
       'no': 0
       cost: 10.0
       yes_mid: 0.08
-    - ticker: KXTOKENUSE-26DEC21-T417
-      'yes': 1000
-      'no': 0
-      cost: 10.0
-      yes_mid: 0.5
     - ticker: KXHORMUZWEEKLY-26DEC20-T5
       'yes': 0
       'no': 1000
@@ -200,10 +195,6 @@ accounts:
       cost: 4.16
       yes_mid: 0.99
 best_markets_now:
-- ticker: KXHORMUZPEAK-26DEC20-T2
-  usd_day: 52.9412
-  collateral: 10.0
-  quote: YES none / NO 0.01
 - ticker: KXHORMUZWEEKLY-26DEC20-T10
   usd_day: 52.9412
   collateral: 10.0
@@ -240,10 +231,6 @@ best_markets_now:
   usd_day: 50.0
   collateral: 10.0
   quote: YES 0.01 / NO none
-- ticker: KXPANAMAWEEKLY-26DEC20-T220
-  usd_day: 45.0
-  collateral: 10.0
-  quote: YES 0.01 / NO none
 - ticker: KXUST5AD-26DEC21-T4.67
   usd_day: 37.7752
   collateral: 10.0
@@ -260,4 +247,12 @@ best_markets_now:
   usd_day: 37.7752
   collateral: 10.0
   quote: YES none / NO 0.01
-ranked_markets: 1065
+- ticker: KXUST7AD-26DEC21-T4.79
+  usd_day: 37.7752
+  collateral: 10.0
+  quote: YES none / NO 0.01
+- ticker: KXUST7AD-26DEC21-T4.83
+  usd_day: 37.7752
+  collateral: 10.0
+  quote: YES none / NO 0.01
+ranked_markets: 1068
