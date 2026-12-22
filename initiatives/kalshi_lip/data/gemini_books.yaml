@@ -1,4 +1,4 @@
-generated: '2026-12-22T10:59:07+00:00'
+generated: '2026-12-22T12:29:07+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -6,7 +6,7 @@ config:
   min_size_threshold: '100'
   min_spread_floor: '0.001'
   spread_penalty_exponent: '2'
-events_scored: 25
+events_scored: 26
 symbols_requested: 402
 books_received: 402
 by_capital:
@@ -17,19 +17,19 @@ by_capital:
   usd_per_day: 62.81
   capital_used: 190
 - capital_usd: 500
-  usd_per_day: 96.82
+  usd_per_day: 95.68
   capital_used: 475
 - capital_usd: 1000
-  usd_per_day: 125.99
+  usd_per_day: 123.76
   capital_used: 950
 - capital_usd: 2500
-  usd_per_day: 153.58
+  usd_per_day: 151.27
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 165.48
+  usd_per_day: 165.29
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 172.45
+  usd_per_day: 173.1
   capital_used: 9975
 events:
 - event: DIAZCANEL
@@ -62,16 +62,6 @@ events:
   first_contract_usd_day: 17.96
   first_contract_share: 0.3593
   contracts_through_our_quotes_per_day: 0.0
-- event: UKGEN2029
-  title: Which party will win the next UK general election?
-  category: International
-  daily_pool: 50.0
-  makers: 4
-  volume24h: '0'
-  contracts_with_books: 6
-  first_contract_usd_day: 8.48
-  first_contract_share: 0.1697
-  contracts_through_our_quotes_per_day: 0.0
 - event: CABINET-26
   title: Who will leave their current role in the Trump Administration in 2026?
   category: Presidential
@@ -89,8 +79,18 @@ events:
   makers: 1
   volume24h: '0'
   contracts_with_books: 23
-  first_contract_usd_day: 7.5
-  first_contract_share: 0.1499
+  first_contract_usd_day: 7.34
+  first_contract_share: 0.1468
+  contracts_through_our_quotes_per_day: 0.0
+- event: UKGEN2029
+  title: Which party will win the next UK general election?
+  category: International
+  daily_pool: 50.0
+  makers: 4
+  volume24h: '0'
+  contracts_with_books: 6
+  first_contract_usd_day: 7.25
+  first_contract_share: 0.1451
   contracts_through_our_quotes_per_day: 0.0
 - event: SAVEACT
   title: Will the SAVE Act become law?
@@ -119,8 +119,8 @@ events:
   makers: 3
   volume24h: '0'
   contracts_with_books: 9
-  first_contract_usd_day: 1.21
-  first_contract_share: 0.0242
+  first_contract_usd_day: 1.18
+  first_contract_share: 0.0236
   contracts_through_our_quotes_per_day: 0.0
 - event: DEMVP28
   title: Who will be the Democratic VP nominee in 2028?
@@ -129,8 +129,8 @@ events:
   makers: 4
   volume24h: '6'
   contracts_with_books: 14
-  first_contract_usd_day: 1.09
-  first_contract_share: 0.0218
+  first_contract_usd_day: 1.1
+  first_contract_share: 0.022
   contracts_through_our_quotes_per_day: 0.0
 - event: BRENT2612252200
   title: Oil (Brent) price on December 25?
@@ -138,9 +138,9 @@ events:
   daily_pool: 50.0
   makers: 7
   volume24h: '0'
-  contracts_with_books: 2
-  first_contract_usd_day: 0.27
-  first_contract_share: 0.0053
+  contracts_with_books: 1
+  first_contract_usd_day: 0.96
+  first_contract_share: 0.0192
   contracts_through_our_quotes_per_day: 0.0
 - event: ETHYEPRICE26
   title: Ethereum price at the end of 2026
@@ -149,18 +149,8 @@ events:
   makers: 8
   volume24h: '0'
   contracts_with_books: 5
-  first_contract_usd_day: 0.2
+  first_contract_usd_day: 0.21
   first_contract_share: 0.0082
-  contracts_through_our_quotes_per_day: 0.0
-- event: ZEC2612252200
-  title: ZEC price on December 25
-  category: Zcash
-  daily_pool: 10.0
-  makers: 3
-  volume24h: '0'
-  contracts_with_books: 10
-  first_contract_usd_day: 0.14
-  first_contract_share: 0.0139
   contracts_through_our_quotes_per_day: 0.0
 - event: REPNOM2028
   title: 2028 Republican Nominee for President?
@@ -172,6 +162,26 @@ events:
   first_contract_usd_day: 0.13
   first_contract_share: 0.0026
   contracts_through_our_quotes_per_day: 0.0
+- event: NGAS2612252200
+  title: Natural Gas price on December 25?
+  category: Natural Gas
+  daily_pool: 50.0
+  makers: 4
+  volume24h: '0'
+  contracts_with_books: 1
+  first_contract_usd_day: 0.12
+  first_contract_share: 0.0024
+  contracts_through_our_quotes_per_day: 0.0
+- event: ZEC2612252200
+  title: ZEC price on December 25
+  category: Zcash
+  daily_pool: 10.0
+  makers: 3
+  volume24h: '0'
+  contracts_with_books: 10
+  first_contract_usd_day: 0.12
+  first_contract_share: 0.0116
+  contracts_through_our_quotes_per_day: 0.0
 - event: UCL2627
   title: Champions League Winner
   category: Champions League
@@ -181,26 +191,6 @@ events:
   contracts_with_books: 12
   first_contract_usd_day: 0.12
   first_contract_share: 0.0124
-  contracts_through_our_quotes_per_day: 0.0
-- event: SOL2612252200
-  title: SOL price on December 25
-  category: Solana
-  daily_pool: 10.0
-  makers: 6
-  volume24h: '107'
-  contracts_with_books: 15
-  first_contract_usd_day: 0.05
-  first_contract_share: 0.0054
-  contracts_through_our_quotes_per_day: 0.0
-- event: ETH2612252200
-  title: ETH price on December 25
-  category: Ether
-  daily_pool: 10.0
-  makers: 4
-  volume24h: '698.64'
-  contracts_with_books: 10
-  first_contract_usd_day: 0.04
-  first_contract_share: 0.004
   contracts_through_our_quotes_per_day: 0.0
 - event: DEMNOM2028
   title: 2028 Democratic Nominee for President?
@@ -221,6 +211,16 @@ events:
   contracts_with_books: 2
   first_contract_usd_day: 0.03
   first_contract_share: 0.0014
+  contracts_through_our_quotes_per_day: 0.0
+- event: SOL2612252200
+  title: SOL price on December 25
+  category: Solana
+  daily_pool: 10.0
+  makers: 6
+  volume24h: '107'
+  contracts_with_books: 15
+  first_contract_usd_day: 0.03
+  first_contract_share: 0.0032
   contracts_through_our_quotes_per_day: 0.0
 - event: ALITORETIRE
   title: When will Justice Alito retire from the Supreme Court?
@@ -250,7 +250,7 @@ events:
   volume24h: '100'
   contracts_with_books: 11
   first_contract_usd_day: 0.02
-  first_contract_share: 0.0021
+  first_contract_share: 0.0016
   contracts_through_our_quotes_per_day: 0.0
 - event: LEAVE2026
   title: Which world leaders will leave office in 2026?
@@ -262,6 +262,26 @@ events:
   first_contract_usd_day: 0.01
   first_contract_share: 0.0002
   contracts_through_our_quotes_per_day: 0.0
+- event: ZECYEPRICE26
+  title: ZEC price at the end of 2026
+  category: Zcash
+  daily_pool: 25.0
+  makers: 6
+  volume24h: '0'
+  contracts_with_books: 9
+  first_contract_usd_day: 0.01
+  first_contract_share: 0.0003
+  contracts_through_our_quotes_per_day: 0.0
+- event: ETH2612252200
+  title: ETH price on December 25
+  category: Ether
+  daily_pool: 10.0
+  makers: 4
+  volume24h: '698.64'
+  contracts_with_books: 11
+  first_contract_usd_day: 0.01
+  first_contract_share: 0.0008
+  contracts_through_our_quotes_per_day: 0.0
 - event: HYPEYEPRICE26
   title: HYPE price at the end of 2026
   category: HYPE
@@ -272,45 +292,29 @@ events:
   first_contract_usd_day: 0.0
   first_contract_share: 0.0001
   contracts_through_our_quotes_per_day: 0.0
-- event: ZECYEPRICE26
-  title: ZEC price at the end of 2026
-  category: Zcash
-  daily_pool: 25.0
-  makers: 6
-  volume24h: '0'
-  contracts_with_books: 9
-  first_contract_usd_day: 0.0
-  first_contract_share: 0.0001
-  contracts_through_our_quotes_per_day: 0.0
 ws_sample:
 - id: '0'
   status: 200
   result:
-    lastUpdateId: 1794984200874080
+    lastUpdateId: 1794984207697078
     bids:
-    - - '0.9800'
-      - '101.00'
-    - - '0.9700'
-      - '100.00'
+    - - '0.0100'
+      - '10105.00'
     asks:
-    - - '0.9900'
-      - '9900.00'
+    - - '0.0200'
+      - '105.00'
+    - - '0.1000'
+      - '100.00'
 - id: '1'
   status: 200
   result:
-    lastUpdateId: 1794984200874189
-    bids:
-    - - '0.0100'
-      - '27205.00'
-    asks:
-    - - '0.0200'
-      - '205.00'
-    - - '0.1000'
-      - '100.00'
+    lastUpdateId: 1794984104498707
+    bids: []
+    asks: []
 - id: '2'
   status: 200
   result:
-    lastUpdateId: 1794984104498707
+    lastUpdateId: 1794984206174180
     bids: []
     asks: []
 - id: '3'
@@ -322,40 +326,40 @@ ws_sample:
 - id: '4'
   status: 200
   result:
-    lastUpdateId: 1794983965296439
+    lastUpdateId: 1794983965340570
     bids: []
     asks: []
 trade_sample:
-- E: 1797937004367262850
-  s: gemi-btc15m2612221100-up
-  t: 1893456015335524
-  p: '0.4200'
-  q: '1.00'
-  m: true
-- E: 1797937023210232242
-  s: gemi-btc15m2612221100-up
-  t: 1893456015335526
-  p: '0.3600'
-  q: '2.00'
+- E: 1797942327857980210
+  s: gemi-btc15m2612221230-up
+  t: 1893456015336987
+  p: '0.8200'
+  q: '20.00'
   m: false
-- E: 1797937052990935597
-  s: gemi-btc15m2612221100-up
-  t: 1893456015335528
-  p: '0.2200'
+- E: 1797942407891503067
+  s: gemi-eth15m2612221230-up
+  t: 1893456015337019
+  p: '0.3100'
   q: '1.00'
+  m: false
+- E: 1797942407939478153
+  s: gemi-eth15m2612221230-up
+  t: 1893456015337023
+  p: '0.3500'
+  q: '100.00'
   m: true
-- E: 1797937070469902762
-  s: gemi-btc15m2612221100-up
-  t: 1893456015335530
-  p: '0.2200'
+- E: 1797942407981530566
+  s: gemi-eth15m2612221230-up
+  t: 1893456015337025
+  p: '0.3200'
   q: '1.00'
-  m: true
-- E: 1797937076428973642
-  s: gemi-btc15m2612221100-up
-  t: 1893456015335534
-  p: '0.1800'
-  q: '50.00'
-  m: true
+  m: false
+- E: 1797942470533248464
+  s: gemi-eth15m2612221230-up
+  t: 1893456015337053
+  p: '0.3300'
+  q: '1.00'
+  m: false
 tape_other_messages:
 - id: t0
   status: 200
@@ -370,7 +374,7 @@ tape_other_messages:
 - id: t250
   status: 200
 tape_seconds: 240.0
-tape_trades: 11
+tape_trades: 6
 tape_trades_crypto_check: 0
 method: 'Replaces the static guess in static_gemini.py ("others quote 300 contracts at our distance") with measured books. Each run pulls the
   reward events (daily pool, qualifying makers), each calm event''s contracts, and a top-20 depth snapshot per contract from the public WebSocket,
@@ -380,37 +384,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 45.52
-  runs: 150
+  usd_per_day: 45.48
+  runs: 151
   min: 34.83
   max: 107.79
 - capital_usd: 250
-  usd_per_day: 78.57
-  runs: 150
+  usd_per_day: 78.46
+  runs: 151
   min: 52.18
   max: 157.79
 - capital_usd: 500
-  usd_per_day: 139.72
-  runs: 150
+  usd_per_day: 139.43
+  runs: 151
   min: 75.96
   max: 289.78
 - capital_usd: 1000
-  usd_per_day: 185.53
-  runs: 150
+  usd_per_day: 185.12
+  runs: 151
   min: 104.72
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 246.86
-  runs: 150
-  min: 153.58
+  usd_per_day: 246.23
+  runs: 151
+  min: 151.27
   max: 458.1
 - capital_usd: 5000
-  usd_per_day: 278.89
-  runs: 150
-  min: 165.48
+  usd_per_day: 278.14
+  runs: 151
+  min: 165.29
   max: 527.83
 - capital_usd: 10000
-  usd_per_day: 291.18
-  runs: 150
+  usd_per_day: 290.4
+  runs: 151
   min: 172.45
   max: 580.88
