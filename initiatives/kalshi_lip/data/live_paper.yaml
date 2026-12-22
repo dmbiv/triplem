@@ -1,19 +1,19 @@
-generated: '2026-12-22T10:11:06+00:00'
+generated: '2026-12-22T11:04:21+00:00'
 mode: paper (public data, no orders)
 strategy: cheap10
 cycle_minutes: 5.0
-simulated_hours: 149.8
-cycles: 1878
+simulated_hours: 150.7
+cycles: 1889
 method: Exactly the live bot's market selection, chosen in advance each cycle (no hindsight). Quotes sit behind all existing
   size at their price, fill from real trade prints, settle at real results; rewards use Kalshi's LIP formula averaged over
   each cycle's start and end books. Net counts unrealized losses but not unrealized gains.
 accounts:
   $100:
-    rewards: 571.02
+    rewards: 584.68
     realized_pnl: -118.43
-    unrealized_pnl_at_mid: 20.4
-    net_conservative: 452.59
-    net_per_day: 72.49
+    unrealized_pnl_at_mid: 22.06
+    net_conservative: 466.25
+    net_per_day: 74.24
     avg_capital: 96.44
     markets_quoted_now: 7
     open_positions: 6
@@ -36,12 +36,12 @@ accounts:
       'yes': 338
       'no': 0
       cost: 6.76
-      yes_mid: 0.08
+      yes_mid: 0.085
     - ticker: KXSUEZWEEKLY-26DEC20-T320
       'yes': 5
       'no': 0
       cost: 0.1
-      yes_mid: 0.02
+      yes_mid: 0.03
     - ticker: KXHORMUZMAX-26DEC20-DEC16
       'yes': 1
       'no': 0
@@ -51,26 +51,26 @@ accounts:
       'yes': 1
       'no': 0
       cost: 0.01
-      yes_mid: 0.135
+      yes_mid: 0.055
   $250:
-    rewards: 889.86
+    rewards: 911.62
     realized_pnl: -200.81
-    unrealized_pnl_at_mid: -43.02
-    net_conservative: 646.03
-    net_per_day: 103.47
+    unrealized_pnl_at_mid: -21.36
+    net_conservative: 689.45
+    net_per_day: 109.78
     avg_capital: 244.83
-    markets_quoted_now: 12
+    markets_quoted_now: 11
     open_positions: 11
     fills: 69
     settled_markets: 14
-    est_usd_per_day_now: 592.89
+    est_usd_per_day_now: 579.41
     position_cost: 103.39
     positions:
     - ticker: KXBABELMANDEBWEEKLY-26DEC20-T230
       'yes': 2000
       'no': 0
       cost: 70.0
-      yes_mid: 0.005
+      yes_mid: 0.015
     - ticker: KXHORMUZPEAK-26DEC20-T3
       'yes': 0
       'no': 1000
@@ -85,7 +85,7 @@ accounts:
       'yes': 338
       'no': 0
       cost: 6.76
-      yes_mid: 0.08
+      yes_mid: 0.085
     - ticker: KXRT-ANG-55
       'yes': 199
       'no': 0
@@ -110,7 +110,7 @@ accounts:
       'yes': 5
       'no': 0
       cost: 0.1
-      yes_mid: 0.02
+      yes_mid: 0.03
     - ticker: KXHORMUZMAX-26DEC20-DEC16
       'yes': 1
       'no': 0
@@ -120,26 +120,26 @@ accounts:
       'yes': 1
       'no': 0
       cost: 0.01
-      yes_mid: 0.135
+      yes_mid: 0.055
   $500:
-    rewards: 1578.09
+    rewards: 1613.19
     realized_pnl: -539.35
-    unrealized_pnl_at_mid: -51.08
-    net_conservative: 987.66
-    net_per_day: 158.19
+    unrealized_pnl_at_mid: -32.66
+    net_conservative: 1041.18
+    net_per_day: 165.79
     avg_capital: 494.22
-    markets_quoted_now: 19
-    open_positions: 20
-    fills: 182
+    markets_quoted_now: 20
+    open_positions: 21
+    fills: 183
     settled_markets: 27
-    est_usd_per_day_now: 975.49
-    position_cost: 164.03
+    est_usd_per_day_now: 955.28
+    position_cost: 164.18
     positions:
     - ticker: KXBABELMANDEBWEEKLY-26DEC20-T230
       'yes': 2000
       'no': 0
       cost: 70.0
-      yes_mid: 0.005
+      yes_mid: 0.015
     - ticker: KXRT-ANG-50
       'yes': 1000
       'no': 0
@@ -169,7 +169,7 @@ accounts:
       'yes': 338
       'no': 0
       cost: 6.76
-      yes_mid: 0.08
+      yes_mid: 0.085
     - ticker: KXHORMUZWEEKLY-26DEC20-T12
       'yes': 0
       'no': 104
@@ -179,7 +179,7 @@ accounts:
       'yes': 104
       'no': 0
       cost: 4.16
-      yes_mid: 0.125
+      yes_mid: 0.095
     - ticker: KXRT-ANG-55
       'yes': 199
       'no': 0
@@ -196,24 +196,24 @@ accounts:
       cost: 3.02
       yes_mid: 0.015
   $1,000:
-    rewards: 3558.9
+    rewards: 3613.02
     realized_pnl: -1079.02
-    unrealized_pnl_at_mid: 119.83
-    net_conservative: 2479.88
-    net_per_day: 397.2
-    avg_capital: 991.0
-    markets_quoted_now: 32
+    unrealized_pnl_at_mid: 139.44
+    net_conservative: 2534.01
+    net_per_day: 403.49
+    avg_capital: 990.99
+    markets_quoted_now: 30
     open_positions: 36
-    fills: 408
+    fills: 410
     settled_markets: 45
-    est_usd_per_day_now: 1476.38
-    position_cost: 280.01
+    est_usd_per_day_now: 1511.06
+    position_cost: 280.36
     positions:
     - ticker: KXBABELMANDEBWEEKLY-26DEC20-T230
       'yes': 2000
       'no': 0
       cost: 70.0
-      yes_mid: 0.005
+      yes_mid: 0.015
     - ticker: KXEOWEEK-26DEC19-4
       'yes': 1000
       'no': 0
@@ -243,7 +243,7 @@ accounts:
       'yes': 1000
       'no': 0
       cost: 10.0
-      yes_mid: 0.06
+      yes_mid: 0.055
     - ticker: KXBBSINGLE-27JAN02CHO-31T40
       'yes': 1000
       'no': 0
@@ -263,7 +263,7 @@ accounts:
       'yes': 0
       'no': 1000
       cost: 10.0
-      yes_mid: 0.99
+      yes_mid: 0.985
     - ticker: KXTRUMPACT-26DEC20-T8
       'yes': 1000
       'no': 0
@@ -274,6 +274,10 @@ best_markets_now:
   usd_day: 52.9412
   collateral: 10.0
   quote: YES none / NO 0.01
+- ticker: KXBABELMANDEBWEEKLY-26DEC20-T230
+  usd_day: 52.9412
+  collateral: 10.0
+  quote: YES 0.01 / NO none
 - ticker: KXHORMUZPEAK-26DEC20-T3
   usd_day: 52.9412
   collateral: 10.0
@@ -310,11 +314,15 @@ best_markets_now:
   usd_day: 52.9412
   collateral: 20.0
   quote: YES none / NO 0.02
-- ticker: KXHORMUZMAX-26DEC20-DEC18
+- ticker: KXBABELMANDEBWEEKLY-26DEC20-T180
+  usd_day: 52.9412
+  collateral: 20.0
+  quote: YES none / NO 0.02
+- ticker: KXBABELMANDEBWEEKLY-26DEC20-T210
   usd_day: 52.9412
   collateral: 20.0
   quote: YES 0.02 / NO none
-- ticker: KXSUEZWEEKLY-26DEC20-T320
+- ticker: KXHORMUZMAX-26DEC20-DEC18
   usd_day: 52.9412
   collateral: 20.0
   quote: YES 0.02 / NO none
@@ -322,12 +330,4 @@ best_markets_now:
   usd_day: 50.0
   collateral: 20.0
   quote: YES 0.02 / NO none
-- ticker: KXRT-MRI-65
-  usd_day: 48.5
-  collateral: 20.0
-  quote: YES none / NO 0.02
-- ticker: KXRT-JUM-70
-  usd_day: 38.756
-  collateral: 20.0
-  quote: YES 0.02 / NO none
-ranked_markets: 997
+ranked_markets: 1003
