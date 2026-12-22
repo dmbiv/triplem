@@ -1568,10 +1568,92 @@ rejected:
     or signed agreements, the same category as the CME/FMX/ICE programs rejected earlier.
   run_id: r-20261221T174330-1ed40d
   at: '2026-12-21T17:44:35Z'
+- name: SketchUp forum item 2026-12-21 (progress reporting in long-running plugins)
+  reason: A developer's how-to question, not a forced change. SketchUp extensions were already rejected.
+  run_id: r-20261222T114406-f002aa
+  at: '2026-12-22T11:48:00Z'
+- name: GitHub Copilot model deprecations (2026-12-18)
+  reason: Breaks no paid Marketplace apps. The same item type and GitHub Marketplace were already rejected.
+  run_id: r-20261222T114406-f002aa
+  at: '2026-12-22T11:48:00Z'
+- name: Zendesk Sell apps (Sell retires 2027-08-31)
+  reason: The host itself is shutting down (support.zendesk.com article 9591462550042) and Zendesk points customers
+    to Pipedrive, which does not bill for apps. A rewrite has nowhere to go and there is no revenue to transfer.
+  run_id: r-20261222T114406-f002aa
+  at: '2026-12-22T11:48:00Z'
+- name: Paid Zendesk help center themes on Templating API v1-v3 (removed 2027-07-31)
+  reason: Zendesk auto-upgrades the remaining legacy themes to v4 on 2027-07-31, blocks v1-v3 imports from 2027-03-01,
+    and ships a GUI upgrade tool. Themes are customer-owned, not platform-billed listings. Lotus Themes and ClonePartner
+    already sell v4 upgrades. Crowded and self-healing.
+  run_id: r-20261222T114406-f002aa
+  at: '2026-12-22T11:48:00Z'
+- name: Zendesk API-token deactivation (2027-04-30)
+  reason: Covered by the earlier Zendesk 2027 token rejection. Apps already on OAuth keep working.
+  run_id: r-20261222T114406-f002aa
+  at: '2026-12-22T11:48:00Z'
+- name: ArcGIS Marketplace back-end retirement (Q1 2027)
+  reason: The front end was retired in March 2026, so listings are already undiscoverable. Esri offers no successor
+    store and tells customers to deal with providers directly (Esri KB 000041842). No listing can be transferred.
+  run_id: r-20261222T114406-f002aa
+  at: '2026-12-22T11:48:00Z'
+- name: Garmin Connect IQ Store paid apps
+  reason: No forced code change dated in the window. The only stick is merchant-account renewal (lapsed paid apps
+    become free), which is an owner choice.
+  run_id: r-20261222T114406-f002aa
+  at: '2026-12-22T11:48:00Z'
+- name: Splunkbase apps and Splunk Cloud Python 3.7 to 3.9
+  reason: No 2027 removal date in Splunk's docs. Splunkbase vendors bill customers directly, so a takeover moves
+    no platform revenue.
+  run_id: r-20261222T114406-f002aa
+  at: '2026-12-22T11:48:00Z'
+- name: Elgato Marketplace Stream Deck plugins (DRM / SDK v3)
+  reason: The requirements took effect 2026-01-19 (new plugins) and 2026-02-19 (updates), both past. Nothing is
+    dated in 2027.
+  run_id: r-20261222T114406-f002aa
+  at: '2026-12-22T11:48:00Z'
+- name: Coda / Superhuman Docs paid Packs
+  reason: Superhuman says existing Packs run unchanged and Pack pricing will not change. No sunset.
+  run_id: r-20261222T114406-f002aa
+  at: '2026-12-22T11:48:00Z'
+- name: Bitrix24 Market apps
+  reason: The 2026-11-30 change is a customer plan limit (REST off on Essentials), not an app rewrite. Deprecated
+    REST methods have no removal date.
+  run_id: r-20261222T114406-f002aa
+  at: '2026-12-22T11:48:00Z'
+- name: Power BI AppSource custom visuals
+  reason: The only deprecation is the old API 1.1 one. Nothing is dated for 2027.
+  run_id: r-20261222T114406-f002aa
+  at: '2026-12-22T11:48:00Z'
+- name: Shift4Shop apps
+  reason: No shutdown announced.
+  run_id: r-20261222T114406-f002aa
+  at: '2026-12-22T11:48:00Z'
+- name: plentymarkets plentyShop LTS plugins
+  reason: plentyONE extended LTS support indefinitely and says no EOL has been set.
+  run_id: r-20261222T114406-f002aa
+  at: '2026-12-22T11:48:00Z'
+- name: Freshworks Node 24 support end (December 2027)
+  reason: Only a date in a support table, outside the window. Past Freshworks deprecations (v2.3, Node 18) left
+    existing apps running. Already rejected.
+  run_id: r-20261222T114406-f002aa
+  at: '2026-12-22T11:48:00Z'
+- name: Wix legacy custom authentication
+  reason: Wix docs say existing apps using it keep running. No dated cutoff.
+  run_id: r-20261222T114406-f002aa
+  at: '2026-12-22T11:48:00Z'
+- name: Rocket.Chat Marketplace premium apps
+  reason: No Apps-Engine deprecation found. It's a packaging change only.
+  run_id: r-20261222T114406-f002aa
+  at: '2026-12-22T11:48:00Z'
+- name: Microsoft Teams store apps (Bot Framework SDK archived, TeamsFx community-only)
+  reason: Existing bots keep running and publishing. The only 2027 item is Microsoft's own Copilot Studio Teams
+    app (February 2027).
+  run_id: r-20261222T114406-f002aa
+  at: '2026-12-22T11:48:00Z'
 angles_last_used:
   615633d1fc: '2026-12-14T11:48:34Z'
   c443e6aa80: '2026-12-14T17:50:42Z'
-  85c66fa43d: '2026-12-18T11:44:05Z'
+  85c66fa43d: '2026-12-22T11:48:00Z'
   a7e19282fb: '2026-12-19T11:44:20Z'
   1df41bc080: '2026-12-21T17:44:35Z'
 scans:
@@ -1663,3 +1745,14 @@ scans:
     (the terms are confidential, Market Maker designation required); Gemini Predictions maker fee-free promo, Maker
     Rebate Program and taker rewards; Kalshi Temporary and FCM Perpetual Fee Rebate filings (Jul to Oct 2026); and
     a broad search for new DCM resting-order program'
+- run_id: r-20261222T114406-f002aa
+  at: '2026-12-22T11:48:00Z'
+  angle: 'Rescue pools (start from initiatives/scout/data/changelog_watch.yaml: daily LLM-'
+  added: []
+  rejected: 18
+  checked: 'Read both changelog items first. The SketchUp forum question and the GitHub Copilot model deprecation
+    are both non-forced or already rejected. Ran 17 web searches (4 extended): generic 2027 marketplace deprecation
+    phrasings (must migrate, will stop working, end of life, OAuth sunset), plus targeted checks on Garmin Connect
+    IQ, Splunkbase, Elgato Marketplace, Coda/Superhuman Packs, Bitrix24 Market, Power BI AppSource visuals, Shift4Shop,
+    plentymarkets, Microsoft Teams store apps, Zendesk (Sell retirement, Apps Framework, help center templating
+    API v1-v3 removal), Freshworks, Wix, ArcGIS Marketp'
