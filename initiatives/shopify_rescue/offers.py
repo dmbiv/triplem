@@ -72,6 +72,20 @@ def targets() -> list[dict[str, Any]]:
     p = DATA / "delisted.yaml"
     d = (yaml.safe_load(p.read_text()) or {}) if p.exists() else {}
     rows += [r for r in d.get("paid", []) if r.get("handle") not in seen]
+    seen |= {r.get("handle") for r in rows}
+    # Paid apps the weekly sitemap diff caught leaving the store (data/removed.yaml). Their privacy URL comes from
+    # the pointers kept before the listings went away.
+    rm = DATA / "removed.yaml"
+    removed = [r for r in ((yaml.safe_load(rm.read_text()) or {}).get("removed") or [])
+               if r.get("paid") and r.get("handle") not in seen] if rm.exists() else []
+    if removed:
+        ptr = DATA / "pointers.json.gz"
+        pointers = {r.get("handle"): r for r in json.loads(gzip.decompress(ptr.read_bytes())).get("rows", [])} \
+            if ptr.exists() else {}
+        for r in removed:
+            pr = pointers.get(r["handle"]) or {}
+            rows.append({**r, "live_status": 404, "privacy_url": r.get("privacy_url") or pr.get("privacy_url"),
+                         "latest_review": r.get("latest_review") or pr.get("latest_review")})
     out = []
     for r in rows:
         if (r.get("pricing") or "").strip().lower() in ("", "free", "free to install"):
