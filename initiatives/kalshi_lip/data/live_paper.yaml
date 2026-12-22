@@ -1,19 +1,19 @@
-generated: '2026-12-22T07:33:46+00:00'
+generated: '2026-12-22T08:25:47+00:00'
 mode: paper (public data, no orders)
 strategy: cheap10
 cycle_minutes: 5.0
-simulated_hours: 147.2
-cycles: 1845
+simulated_hours: 148.1
+cycles: 1856
 method: Exactly the live bot's market selection, chosen in advance each cycle (no hindsight). Quotes sit behind all existing
   size at their price, fill from real trade prints, settle at real results; rewards use Kalshi's LIP formula averaged over
   each cycle's start and end books. Net counts unrealized losses but not unrealized gains.
 accounts:
   $100:
-    rewards: 530.82
+    rewards: 544.16
     realized_pnl: -118.43
     unrealized_pnl_at_mid: 13.56
-    net_conservative: 412.39
-    net_per_day: 67.22
+    net_conservative: 425.73
+    net_per_day: 68.99
     avg_capital: 96.43
     markets_quoted_now: 7
     open_positions: 6
@@ -53,17 +53,17 @@ accounts:
       cost: 0.01
       yes_mid: 0.03
   $250:
-    rewards: 826.01
+    rewards: 847.19
     realized_pnl: -200.81
-    unrealized_pnl_at_mid: -49.86
-    net_conservative: 575.34
-    net_per_day: 93.78
-    avg_capital: 244.86
+    unrealized_pnl_at_mid: -49.83
+    net_conservative: 596.54
+    net_per_day: 96.67
+    avg_capital: 244.85
     markets_quoted_now: 12
     open_positions: 11
     fills: 69
     settled_markets: 14
-    est_usd_per_day_now: 592.89
+    est_usd_per_day_now: 589.95
     position_cost: 103.39
     positions:
     - ticker: KXBABELMANDEBWEEKLY-26DEC20-T230
@@ -105,7 +105,7 @@ accounts:
       'yes': 0
       'no': 5
       cost: 0.15
-      yes_mid: 0.98
+      yes_mid: 0.975
     - ticker: KXSUEZWEEKLY-26DEC20-T320
       'yes': 5
       'no': 0
@@ -122,18 +122,18 @@ accounts:
       cost: 0.01
       yes_mid: 0.03
   $500:
-    rewards: 1476.08
+    rewards: 1509.55
     realized_pnl: -539.35
-    unrealized_pnl_at_mid: -53.36
-    net_conservative: 883.37
-    net_per_day: 143.99
-    avg_capital: 494.23
-    markets_quoted_now: 20
-    open_positions: 19
-    fills: 181
+    unrealized_pnl_at_mid: -53.71
+    net_conservative: 916.49
+    net_per_day: 148.52
+    avg_capital: 494.22
+    markets_quoted_now: 19
+    open_positions: 20
+    fills: 182
     settled_markets: 27
-    est_usd_per_day_now: 949.22
-    position_cost: 162.53
+    est_usd_per_day_now: 937.55
+    position_cost: 164.03
     positions:
     - ticker: KXBABELMANDEBWEEKLY-26DEC20-T230
       'yes': 2000
@@ -196,18 +196,18 @@ accounts:
       cost: 3.02
       yes_mid: 0.015
   $1,000:
-    rewards: 3403.45
+    rewards: 3454.99
     realized_pnl: -1079.02
-    unrealized_pnl_at_mid: 120.45
-    net_conservative: 2324.43
-    net_per_day: 378.89
-    avg_capital: 990.9
-    markets_quoted_now: 32
+    unrealized_pnl_at_mid: 108.07
+    net_conservative: 2375.97
+    net_per_day: 385.03
+    avg_capital: 990.95
+    markets_quoted_now: 29
     open_positions: 36
-    fills: 405
+    fills: 406
     settled_markets: 45
-    est_usd_per_day_now: 1471.66
-    position_cost: 278.35
+    est_usd_per_day_now: 1410.38
+    position_cost: 279.85
     positions:
     - ticker: KXBABELMANDEBWEEKLY-26DEC20-T230
       'yes': 2000
@@ -243,7 +243,7 @@ accounts:
       'yes': 1000
       'no': 0
       cost: 10.0
-      yes_mid: 0.06
+      yes_mid: 0.05
     - ticker: KXBBSINGLE-27JAN02CHO-31T40
       'yes': 1000
       'no': 0
@@ -306,10 +306,6 @@ best_markets_now:
   usd_day: 50.0
   collateral: 10.0
   quote: YES 0.01 / NO none
-- ticker: KXBABELMANDEBWEEKLY-26DEC20-T170
-  usd_day: 52.9412
-  collateral: 20.0
-  quote: YES none / NO 0.02
 - ticker: KXHORMUZMAX-26DEC20-DEC18
   usd_day: 52.9412
   collateral: 20.0
@@ -322,12 +318,16 @@ best_markets_now:
   usd_day: 50.0
   collateral: 20.0
   quote: YES none / NO 0.02
-- ticker: KXRT-MRI-90
-  usd_day: 47.4
+- ticker: KXBABELMANDEBWEEKLY-26DEC20-T170
+  usd_day: 47.5941
   collateral: 20.0
-  quote: YES 0.02 / NO none
+  quote: YES none / NO 0.02
 - ticker: KXHORMUZPEAK-26DEC27-T12
   usd_day: 50.0
   collateral: 30.0
   quote: YES 0.03 / NO none
-ranked_markets: 1030
+- ticker: KXPANAMAWEEKLY-26DEC27-T180
+  usd_day: 50.0
+  collateral: 30.0
+  quote: YES none / NO 0.03
+ranked_markets: 1014
