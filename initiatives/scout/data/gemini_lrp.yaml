@@ -1,4 +1,4 @@
-generated: '2026-12-21T22:10:27+00:00'
+generated: '2026-12-22T20:29:27+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -7,12 +7,12 @@ config:
   min_spread_floor: '0.001'
   spread_penalty_exponent: '2'
 all:
-  events: 90
-  daily_pool_total: 4620.0
-  pool_with_0_makers: 2755.0
+  events: 81
+  daily_pool_total: 4290.0
+  pool_with_0_makers: 2505.0
   pool_with_1_maker: 100.0
   pool_with_2_or_3_makers: 310.0
-  pool_with_4_plus_makers: 1455.0
+  pool_with_4_plus_makers: 1375.0
 non_sports:
   events: 61
   daily_pool_total: 4075.0
@@ -21,19 +21,16 @@ non_sports:
   pool_with_2_or_3_makers: 310.0
   pool_with_4_plus_makers: 1160.0
 sports:
-  events: 29
-  daily_pool_total: 545.0
-  pool_with_0_makers: 250.0
+  events: 20
+  daily_pool_total: 215.0
+  pool_with_0_makers: 0
   pool_with_1_maker: 0
   pool_with_2_or_3_makers: 0
-  pool_with_4_plus_makers: 295.0
+  pool_with_4_plus_makers: 215.0
 by_category:
   Bitcoin:
     events: 3
     daily_pool: 1010.0
-  Pro Football:
-    events: 26
-    daily_pool: 500.0
   Ether:
     events: 5
     daily_pool: 495.0
@@ -52,6 +49,9 @@ by_category:
   International:
     events: 5
     daily_pool: 250.0
+  Pro Football:
+    events: 17
+    daily_pool: 170.0
   Oil (Brent):
     events: 3
     daily_pool: 120.0
@@ -99,115 +99,115 @@ by_category:
     daily_pool: 10.0
 top_non_sports:
 - &id001
-  ticker: BTC05M2612212215
+  ticker: BTC05M2612222030
   series: BTC05M
   recurring_minutes: 5
-  title: BTC price today at 5:15pm EST
+  title: BTC price today at 3:30pm EST
   category: Bitcoin
   daily_pool: 500.0
   makers: 0
   source: event_override
-  ends: '2026-12-21T22:15:00Z'
+  ends: '2026-12-22T20:30:00Z'
 - &id002
-  ticker: BTC15M2612212215
+  ticker: BTC15M2612222030
   series: BTC15M
   recurring_minutes: 15
-  title: BTC price today at 5:15pm EST
+  title: BTC price today at 3:30pm EST
   category: Bitcoin
   daily_pool: 500.0
   makers: 0
   source: event_override
-  ends: '2026-12-21T22:15:00Z'
+  ends: '2026-12-22T20:30:00Z'
 - &id003
-  ticker: ETH05M2612212215
+  ticker: ETH05M2612222030
   series: ETH05M
   recurring_minutes: 5
-  title: ETH price today at 5:15pm EST
+  title: ETH price today at 3:30pm EST
   category: Ether
   daily_pool: 225.0
   makers: 0
   source: event_override
-  ends: '2026-12-21T22:15:00Z'
+  ends: '2026-12-22T20:30:00Z'
 - &id004
-  ticker: ETH15M2612212215
+  ticker: ETH15M2612222030
   series: ETH15M
   recurring_minutes: 15
-  title: ETH price today at 5:15pm EST
+  title: ETH price today at 3:30pm EST
   category: Ether
   daily_pool: 225.0
   makers: 0
   source: event_override
-  ends: '2026-12-21T22:15:00Z'
+  ends: '2026-12-22T20:30:00Z'
 - &id005
-  ticker: ZEC05M2612212215
+  ticker: ZEC05M2612222030
   series: ZEC05M
   recurring_minutes: 5
-  title: ZEC price today at 5:15pm EST
+  title: ZEC price today at 3:30pm EST
   category: Zcash
   daily_pool: 150.0
   makers: 0
   source: event_override
-  ends: '2026-12-21T22:15:00Z'
+  ends: '2026-12-22T20:30:00Z'
 - &id006
-  ticker: ZEC15M2612212215
+  ticker: ZEC15M2612222030
   series: ZEC15M
   recurring_minutes: 15
-  title: ZEC price today at 5:15pm EST
+  title: ZEC price today at 3:30pm EST
   category: Zcash
   daily_pool: 150.0
   makers: 0
   source: event_override
-  ends: '2026-12-21T22:15:00Z'
+  ends: '2026-12-22T20:30:00Z'
 - &id007
-  ticker: SOL05M2612212215
+  ticker: SOL05M2612222030
   series: SOL05M
   recurring_minutes: 5
-  title: SOL price today at 5:15pm EST
+  title: SOL price today at 3:30pm EST
   category: Solana
   daily_pool: 125.0
   makers: 0
   source: event_override
-  ends: '2026-12-21T22:15:00Z'
+  ends: '2026-12-22T20:30:00Z'
 - &id008
-  ticker: SOL15M2612212215
+  ticker: SOL15M2612222030
   series: SOL15M
   recurring_minutes: 15
-  title: SOL price today at 5:15pm EST
+  title: SOL price today at 3:30pm EST
   category: Solana
   daily_pool: 125.0
   makers: 0
   source: event_override
-  ends: '2026-12-21T22:15:00Z'
+  ends: '2026-12-22T20:30:00Z'
 - &id009
-  ticker: XRP05M2612212215
+  ticker: XRP05M2612222030
   series: XRP05M
   recurring_minutes: 5
-  title: XRP price today at 5:15pm EST
+  title: XRP price today at 3:30pm EST
   category: XRP
   daily_pool: 125.0
   makers: 0
   source: event_override
-  ends: '2026-12-21T22:15:00Z'
+  ends: '2026-12-22T20:30:00Z'
 - &id010
-  ticker: XRP15M2612212215
+  ticker: XRP15M2612222030
   series: XRP15M
   recurring_minutes: 15
-  title: XRP price today at 5:15pm EST
+  title: XRP price today at 3:30pm EST
   category: XRP
   daily_pool: 125.0
   makers: 0
   source: event_override
-  ends: '2026-12-21T22:15:00Z'
+  ends: '2026-12-22T20:30:00Z'
 - &id011
-  ticker: SOL2612212300
+  ticker: SOL2612222100
   series: SOL1H
   recurring_minutes: 60
-  title: SOL price today at 6pm EST
+  title: SOL price today at 4pm EST
   category: Solana
   daily_pool: 100.0
   makers: 0
   source: event_override
-  ends: '2026-12-21T23:00:00Z'
+  ends: '2026-12-22T21:00:00Z'
 - &id012
   ticker: BRENT2612252200
   series: BRENT
@@ -479,15 +479,15 @@ top_non_sports:
   source: category_default
   ends: '2031-01-01T00:00:00Z'
 - &id039
-  ticker: ZEC2612212300
+  ticker: ZEC2612222100
   series: ZEC1H
   recurring_minutes: 60
-  title: ZEC price today at 6pm EST
+  title: ZEC price today at 4pm EST
   category: Zcash
   daily_pool: 35.0
   makers: 0
   source: event_override
-  ends: '2026-12-21T23:00:00Z'
+  ends: '2026-12-22T21:00:00Z'
 - &id040
   ticker: ETHYEPRICE26
   series: null
@@ -510,60 +510,6 @@ events:
 - *id009
 - *id010
 - *id011
-- ticker: NFL-2612201800-NO-TB-PPTD
-  series: null
-  recurring_minutes: null
-  title: 'New Orleans vs Tampa Bay: Player Touchdowns'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 10
-  source: event_override
-  ends: '2026-12-22T06:00:00Z'
-- ticker: NFL-2612220115-NE-KC-PPPASSTD
-  series: null
-  recurring_minutes: null
-  title: 'New England vs Kansas City: Quarterback Passing Touchdowns'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-23T13:15:00Z'
-- ticker: NFL-2612220115-NE-KC-PPRECY
-  series: null
-  recurring_minutes: null
-  title: 'New England vs Kansas City: Player Receiving Yards'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-23T13:15:00Z'
-- ticker: NFL-2612220115-NE-KC-PPRYDS
-  series: null
-  recurring_minutes: null
-  title: 'New England vs Kansas City: Player Rushing Yards'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-23T13:15:00Z'
-- ticker: NFL-2612220115-NE-KC-PPTD
-  series: null
-  recurring_minutes: null
-  title: 'New England vs Kansas City: Player Touchdowns'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-23T13:15:00Z'
-- ticker: NFL-2612220115-NE-KC-PPYDS
-  series: null
-  recurring_minutes: null
-  title: 'New England vs Kansas City: Quarterback Passing Yards'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-23T13:15:00Z'
 - *id012
 - *id013
 - *id014
@@ -782,15 +728,6 @@ events:
   makers: 6
   source: event_override
   ends: '2027-01-11T05:00:00Z'
-- ticker: NFLAFCSOUTH26
-  series: null
-  recurring_minutes: null
-  title: AFC South Division Winner?
-  category: Pro Football
-  daily_pool: 10.0
-  makers: 5
-  source: event_override
-  ends: '2027-01-11T05:30:00Z'
 - ticker: NFLAFCWEST26
   series: null
   recurring_minutes: null
@@ -816,24 +753,6 @@ events:
   category: Pro Football
   daily_pool: 10.0
   makers: 8
-  source: event_override
-  ends: '2027-01-11T05:30:00Z'
-- ticker: NFLNFCSOUTH26
-  series: null
-  recurring_minutes: null
-  title: NFC South Division Winner?
-  category: Pro Football
-  daily_pool: 10.0
-  makers: 11
-  source: event_override
-  ends: '2027-01-11T05:30:00Z'
-- ticker: NFLNFCWEST26
-  series: null
-  recurring_minutes: null
-  title: NFC West Division Winner?
-  category: Pro Football
-  daily_pool: 10.0
-  makers: 4
   source: event_override
   ends: '2027-01-11T05:30:00Z'
 - ticker: FANTASYDST26

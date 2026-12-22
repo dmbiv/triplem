@@ -1,13 +1,13 @@
-generated: '2026-12-21T22:09:56+00:00'
+generated: '2026-12-22T20:28:56+00:00'
 sources:
   Shopify developers:
     page: 200
     feed: https://shopify.dev/changelog/feed.xml
-    entries: 835
+    entries: 838
   Atlassian developers:
     page: 200
     feed: null
-    headlines: 8
+    headlines: 1
     changed: true
   Atlassian Marketplace:
     page: 200
@@ -27,7 +27,7 @@ sources:
     page: 200
     feed: null
     headlines: 10
-    changed: false
+    changed: true
   Freshworks apps:
     page: 200
     feed: null
@@ -74,7 +74,7 @@ sources:
     page: 200
     feed: null
     headlines: 60
-    changed: true
+    changed: false
   Figma plugins:
     page: 200
     feed: https://www.figma.com/docs/plugins/updates/rss.xml
@@ -138,10 +138,10 @@ sources:
     entries: 25
 fingerprints:
   Shopify developers: f01b82ae0e58de1dd17e9e6eff320ce8cf2d1415
-  Atlassian developers: 1bf3be453bec9bb185f326bfbe9ea522a888ecdb
+  Atlassian developers: aa8d30ba9af8e11bf6bcc043768192342c1ebc9e
   Atlassian Marketplace: 83030f4c7f1644e6825bcbad6a7ba5a5214ea5d2
   Zendesk developers: 3f47bcfc38a25212f7e62c01ad1d330d1c4dddee
-  monday.com API: 003fa510a94026f746c34dd72528d6ee27464a61
+  monday.com API: a43b2bb41ccd832bcd06d12ae43a5e55a6987e05
   Freshworks apps: 8e3a58e7343a3091032110f9a6e422d0714a87ff
   Clover developers: 254eee4719011af59c7d29e2bc7e710b06588158
   Square developers: 401d68621d5b19edc47f9edd4942933f6754a656
@@ -154,8 +154,31 @@ fingerprints:
   CFTC press releases: 4287ec6a45facfaced695881e99e9c4bc96cceaa
   Gemini blog: b6a8abbaae3c1374c1de77f852847ad45c8ef157
   Gadget blog: f175c96119f37a07adf063748e687cde7813d50c
-new_today: 1
+new_today: 2
 items:
+- id: 47d39018a2cdc7c2
+  platform: Shopify developers
+  category: rescue
+  title: Inventory mutations reject document URIs longer than 255 characters
+  link: https://shopify.dev/changelog/inventory-mutations-reject-document-uris-longer-than-255-characters
+  date: Tue, 22 Dec 2026 17:00:00 +0000
+  summary: As of GraphQL Admin API version 2027-04 , inventory mutations return a user error and don't change any inventory when referenceDocumentUri
+    or ledgerDocumentUri is longer than 255 characters. This is a breaking change for apps that send longer URIs. If your app does, you need to
+    shorten them before you upgrade to 2027-04 . What changed From GraphQL Admin API version 2027-04 , inventoryAdjustQuantit
+  matched:
+  - breaking change
+  first_seen: '2026-12-22T20:28:56+00:00'
+- id: 4eafddc7a2c722bf
+  platform: Shutdowns tracker (flaviocopes)
+  category: shutdowns
+  title: A deep dive into Claude Sonnet 5.6
+  link: https://flaviocopes.com/claude-sonnet-5-6/
+  date: Tue, 22 Dec 2026 06:21:06 GMT
+  summary: Claude Sonnet 5.6 is now the Free plan default on Claude. See my four real API benchmark runs, the token cost surprise on short prompts,
+    and how to migrate.
+  matched:
+  - migrat
+  first_seen: '2026-12-22T20:28:56+00:00'
 - id: 3a91a2efd8b0a54b
   platform: SketchUp developers
   category: rescue
