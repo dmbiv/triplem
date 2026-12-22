@@ -1,4 +1,4 @@
-generated: '2026-12-22T00:14:59+00:00'
+generated: '2026-12-22T00:19:35+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -23,13 +23,13 @@ by_capital:
   usd_per_day: 124.09
   capital_used: 950
 - capital_usd: 2500
-  usd_per_day: 163.5
+  usd_per_day: 164.05
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 183.74
+  usd_per_day: 184.46
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 193.98
+  usd_per_day: 194.78
   capital_used: 9975
 events:
 - event: DIAZCANEL
@@ -77,7 +77,7 @@ events:
   category: Presidential
   daily_pool: 50.0
   makers: 4
-  volume24h: '0'
+  volume24h: '6'
   contracts_with_books: 13
   first_contract_usd_day: 4.46
   first_contract_share: 0.0891
@@ -99,8 +99,8 @@ events:
   makers: 3
   volume24h: '485'
   contracts_with_books: 9
-  first_contract_usd_day: 1.43
-  first_contract_share: 0.0286
+  first_contract_usd_day: 1.45
+  first_contract_share: 0.029
   contracts_through_our_quotes_per_day: 0.0
 - event: UKGEN2029
   title: Which party will win the next UK general election?
@@ -119,8 +119,8 @@ events:
   makers: 3
   volume24h: '0'
   contracts_with_books: 9
-  first_contract_usd_day: 0.71
-  first_contract_share: 0.0711
+  first_contract_usd_day: 0.53
+  first_contract_share: 0.0533
   contracts_through_our_quotes_per_day: 0.0
 - event: BRENT2612252200
   title: Oil (Brent) price on December 25?
@@ -138,9 +138,9 @@ events:
   daily_pool: 10.0
   makers: 5
   volume24h: '0'
-  contracts_with_books: 8
-  first_contract_usd_day: 0.22
-  first_contract_share: 0.0222
+  contracts_with_books: 9
+  first_contract_usd_day: 0.29
+  first_contract_share: 0.0294
   contracts_through_our_quotes_per_day: 0.0
 - event: REPNOM2028
   title: 2028 Republican Nominee for President?
@@ -162,16 +162,6 @@ events:
   first_contract_usd_day: 0.09
   first_contract_share: 0.0018
   contracts_through_our_quotes_per_day: 0.0
-- event: SOL2612252200
-  title: SOL price on December 25
-  category: Solana
-  daily_pool: 10.0
-  makers: 6
-  volume24h: '100'
-  contracts_with_books: 15
-  first_contract_usd_day: 0.03
-  first_contract_share: 0.0026
-  contracts_through_our_quotes_per_day: 0.0
 - event: ALITORETIRE
   title: When will Justice Alito retire from the Supreme Court?
   category: Courts
@@ -191,6 +181,16 @@ events:
   contracts_with_books: 11
   first_contract_usd_day: 0.02
   first_contract_share: 0.0004
+  contracts_through_our_quotes_per_day: 0.0
+- event: SOL2612252200
+  title: SOL price on December 25
+  category: Solana
+  daily_pool: 10.0
+  makers: 6
+  volume24h: '100'
+  contracts_with_books: 15
+  first_contract_usd_day: 0.02
+  first_contract_share: 0.002
   contracts_through_our_quotes_per_day: 0.0
 - event: LEAVE2026
   title: Which world leaders will leave office in 2026?
@@ -314,7 +314,7 @@ ws_sample:
 - id: '2'
   status: 200
   result:
-    lastUpdateId: 1794983965340570
+    lastUpdateId: 1794983965296439
     bids: []
     asks: []
 - id: '3'
@@ -326,39 +326,39 @@ ws_sample:
 - id: '4'
   status: 200
   result:
-    lastUpdateId: 1794983965340570
+    lastUpdateId: 1794983965296439
     bids: []
     asks: []
 trade_sample:
-- E: 1797898275390988874
-  s: gemi-btc05m2612220015-up
-  t: 1893456015315279
-  p: '0.3900'
+- E: 1797898623421634387
+  s: gemi-btc05m2612220020-up
+  t: 1893456015315394
+  p: '0.5700'
+  q: '8.50'
+  m: false
+- E: 1797898651437614687
+  s: gemi-btc05m2612220020-up
+  t: 1893456015315398
+  p: '0.5400'
   q: '10.00'
+  m: true
+- E: 1797898664754702364
+  s: gemi-btc05m2612220020-up
+  t: 1893456015315410
+  p: '0.6700'
+  q: '100.00'
   m: false
-- E: 1797898275390988874
-  s: gemi-btc05m2612220015-up
-  t: 1893456015315280
-  p: '0.4000'
-  q: '99.34'
-  m: false
-- E: 1797898308875606505
-  s: gemi-eth05m2612220015-up
-  t: 1893456015315296
-  p: '0.2700'
-  q: '3.00'
-  m: false
-- E: 1797898319213378689
-  s: gemi-eth05m2612220015-up
-  t: 1893456015315300
-  p: '0.2900'
-  q: '211.00'
-  m: false
-- E: 1797898320730998631
-  s: gemi-eth05m2612220015-up
-  t: 1893456015315302
-  p: '0.2400'
-  q: '3.00'
+- E: 1797898665616277291
+  s: gemi-btc15m2612220030-up
+  t: 1893456015315416
+  p: '0.5200'
+  q: '25.00'
+  m: true
+- E: 1797898665616277291
+  s: gemi-btc15m2612220030-up
+  t: 1893456015315417
+  p: '0.5000'
+  q: '5.00'
   m: true
 tape_other_messages:
 - id: t0
@@ -374,7 +374,7 @@ tape_other_messages:
 - id: t250
   status: 200
 tape_seconds: 240.0
-tape_trades: 8
+tape_trades: 73
 tape_trades_crypto_check: 0
 method: 'Replaces the static guess in static_gemini.py ("others quote 300 contracts at our distance") with measured books. Each run pulls the
   reward events (daily pool, qualifying makers), each calm event''s contracts, and a top-20 depth snapshot per contract from the public WebSocket,
@@ -384,37 +384,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 45.92
-  runs: 140
+  usd_per_day: 45.88
+  runs: 141
   min: 34.83
   max: 107.79
 - capital_usd: 250
-  usd_per_day: 79.66
-  runs: 140
+  usd_per_day: 79.57
+  runs: 141
   min: 52.18
   max: 157.79
 - capital_usd: 500
-  usd_per_day: 142.55
-  runs: 140
+  usd_per_day: 142.23
+  runs: 141
   min: 75.96
   max: 289.78
 - capital_usd: 1000
-  usd_per_day: 189.52
-  runs: 140
+  usd_per_day: 189.05
+  runs: 141
   min: 104.72
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 253.09
-  runs: 140
+  usd_per_day: 252.45
+  runs: 141
   min: 153.83
   max: 458.1
 - capital_usd: 5000
-  usd_per_day: 286.33
-  runs: 140
+  usd_per_day: 285.61
+  runs: 141
   min: 179.71
   max: 527.83
 - capital_usd: 10000
-  usd_per_day: 298.89
-  runs: 140
+  usd_per_day: 298.16
+  runs: 141
   min: 189.55
   max: 580.88
