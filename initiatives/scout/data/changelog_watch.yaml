@@ -1,4 +1,4 @@
-generated: '2026-12-22T20:28:56+00:00'
+generated: '2026-12-23T20:02:28+00:00'
 sources:
   Shopify developers:
     page: 200
@@ -7,7 +7,7 @@ sources:
   Atlassian developers:
     page: 200
     feed: null
-    headlines: 1
+    headlines: 2
     changed: true
   Atlassian Marketplace:
     page: 200
@@ -27,7 +27,7 @@ sources:
     page: 200
     feed: null
     headlines: 10
-    changed: true
+    changed: false
   Freshworks apps:
     page: 200
     feed: null
@@ -69,12 +69,12 @@ sources:
     page: 200
     feed: null
     headlines: 25
-    changed: false
+    changed: true
   Slack API:
     page: 200
     feed: null
     headlines: 60
-    changed: false
+    changed: true
   Figma plugins:
     page: 200
     feed: https://www.figma.com/docs/plugins/updates/rss.xml
@@ -138,7 +138,7 @@ sources:
     entries: 25
 fingerprints:
   Shopify developers: f01b82ae0e58de1dd17e9e6eff320ce8cf2d1415
-  Atlassian developers: aa8d30ba9af8e11bf6bcc043768192342c1ebc9e
+  Atlassian developers: d1672fcf8682210a04a1765494fb27160075342f
   Atlassian Marketplace: 83030f4c7f1644e6825bcbad6a7ba5a5214ea5d2
   Zendesk developers: 3f47bcfc38a25212f7e62c01ad1d330d1c4dddee
   monday.com API: a43b2bb41ccd832bcd06d12ae43a5e55a6987e05
@@ -147,8 +147,8 @@ fingerprints:
   Square developers: 401d68621d5b19edc47f9edd4942933f6754a656
   Wix developers: da39a3ee5e6b4b0d3255bfef95601890afd80709
   Microsoft Teams platform: 992fa05aeec3a68f6359c6ce61ac7382a4d7e288
-  Zoom developers: b8a38b3a13510db88e2c98a5da85341bbd32f671
-  Slack API: 3e4ace768398bdbce88080ccef7d773e213e8169
+  Zoom developers: 74504dbeb729f88bc6f71e18321498f2f1785955
+  Slack API: 6078119e35efbe4d478f8f48760a9736425107b3
   Stripe: 89e7d0c87b041822b46733e47360a71792a7a132
   Twilio: 9addf4ee9c70b2f1cdb4dbe6b1bb76dae3731df7
   CFTC press releases: 4287ec6a45facfaced695881e99e9c4bc96cceaa
@@ -156,6 +156,29 @@ fingerprints:
   Gadget blog: f175c96119f37a07adf063748e687cde7813d50c
 new_today: 2
 items:
+- id: 57f796915821c04f
+  platform: BigCommerce developers
+  category: rescue
+  title: Commonwealth Bank integration stops processing payments after March 31, 2027
+  link: https://docs.bigcommerce.com/changelog#2026-12-18
+  date: Wed, 23 Dec 2026 09:36:03 GMT
+  summary: The Commonwealth Bank payment integration will no longer be supported for payment processing after March 31, 2027. To keep taking payments
+    without interruption, migrate to another embedded partner as soon as possible.
+  matched:
+  - migrat
+  - no longer be supported
+  first_seen: '2026-12-23T20:02:28+00:00'
+- id: 95fe9e0b9276a25c
+  platform: Kalshi API
+  category: liquidity
+  title: Move all REST GET requests to the new read endpoints
+  link: https://docs.kalshi.com/changelog#december-24-2026
+  date: Wed, 23 Dec 2026 00:26:46 GMT
+  summary: Dedicated read endpoints are now available in production and Demo. Send all REST GET requests there, including private account reads.
+    Keep POST, PUT, and DELETE on the trading hosts. We’ll deprecate GET requests on the trading hosts in the coming weeks.
+  matched:
+  - deprecat
+  first_seen: '2026-12-23T20:02:28+00:00'
 - id: 47d39018a2cdc7c2
   platform: Shopify developers
   category: rescue
