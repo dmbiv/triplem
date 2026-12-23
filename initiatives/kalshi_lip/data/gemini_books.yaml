@@ -1,4 +1,4 @@
-generated: '2026-12-23T12:52:50+00:00'
+generated: '2026-12-23T12:57:25+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -23,13 +23,13 @@ by_capital:
   usd_per_day: 98.15
   capital_used: 950
 - capital_usd: 2500
-  usd_per_day: 133.87
+  usd_per_day: 133.22
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 149.07
+  usd_per_day: 148.4
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 155.53
+  usd_per_day: 155.09
   capital_used: 9975
 events:
 - event: DIAZCANEL
@@ -112,6 +112,16 @@ events:
   first_contract_usd_day: 1.15
   first_contract_share: 0.023
   contracts_through_our_quotes_per_day: 0.0
+- event: ZEC2612252200
+  title: ZEC price on December 25
+  category: Zcash
+  daily_pool: 10.0
+  makers: 5
+  volume24h: '0'
+  contracts_with_books: 12
+  first_contract_usd_day: 0.24
+  first_contract_share: 0.0243
+  contracts_through_our_quotes_per_day: 0.0
 - event: ETH2612252200
   title: ETH price on December 25
   category: Ether
@@ -119,8 +129,18 @@ events:
   makers: 7
   volume24h: '569.3'
   contracts_with_books: 8
+  first_contract_usd_day: 0.22
+  first_contract_share: 0.0221
+  contracts_through_our_quotes_per_day: 0.0
+- event: ETHYEPRICE26
+  title: Ethereum price at the end of 2026
+  category: Ether
+  daily_pool: 25.0
+  makers: 12
+  volume24h: '0'
+  contracts_with_books: 6
   first_contract_usd_day: 0.2
-  first_contract_share: 0.0203
+  first_contract_share: 0.0081
   contracts_through_our_quotes_per_day: 0.0
 - event: XRP2612252200
   title: XRP price on December 25
@@ -130,27 +150,7 @@ events:
   volume24h: '224.74'
   contracts_with_books: 13
   first_contract_usd_day: 0.19
-  first_contract_share: 0.0194
-  contracts_through_our_quotes_per_day: 0.0
-- event: ZEC2612252200
-  title: ZEC price on December 25
-  category: Zcash
-  daily_pool: 10.0
-  makers: 5
-  volume24h: '0'
-  contracts_with_books: 11
-  first_contract_usd_day: 0.19
-  first_contract_share: 0.0188
-  contracts_through_our_quotes_per_day: 0.0
-- event: ETHYEPRICE26
-  title: Ethereum price at the end of 2026
-  category: Ether
-  daily_pool: 25.0
-  makers: 12
-  volume24h: '0'
-  contracts_with_books: 6
-  first_contract_usd_day: 0.17
-  first_contract_share: 0.0069
+  first_contract_share: 0.0192
   contracts_through_our_quotes_per_day: 0.0
 - event: DEMVP28
   title: Who will be the Democratic VP nominee in 2028?
@@ -189,8 +189,8 @@ events:
   makers: 8
   volume24h: '50'
   contracts_with_books: 19
-  first_contract_usd_day: 0.07
-  first_contract_share: 0.0073
+  first_contract_usd_day: 0.04
+  first_contract_share: 0.004
   contracts_through_our_quotes_per_day: 0.0
 - event: DEMNOM2028
   title: 2028 Democratic Nominee for President?
@@ -238,7 +238,7 @@ events:
   daily_pool: 25.0
   makers: 7
   volume24h: '0'
-  contracts_with_books: 19
+  contracts_with_books: 18
   first_contract_usd_day: 0.02
   first_contract_share: 0.0006
   contracts_through_our_quotes_per_day: 0.0
@@ -270,7 +270,7 @@ events:
   volume24h: '0'
   contracts_with_books: 12
   first_contract_usd_day: 0.01
-  first_contract_share: 0.0006
+  first_contract_share: 0.0005
   contracts_through_our_quotes_per_day: 0.0
 ws_sample:
 - id: '0'
@@ -311,7 +311,37 @@ ws_sample:
     lastUpdateId: 1794984328888172
     bids: []
     asks: []
-trade_sample: []
+trade_sample:
+- E: 1798030468088672923
+  s: gemi-eth15m2612231300-up
+  t: 1893456015393386
+  p: '0.0400'
+  q: '1.00'
+  m: false
+- E: 1798030469589792872
+  s: gemi-eth15m2612231300-up
+  t: 1893456015393388
+  p: '0.0400'
+  q: '1.00'
+  m: false
+- E: 1798030471094378725
+  s: gemi-eth15m2612231300-up
+  t: 1893456015393390
+  p: '0.0400'
+  q: '1.00'
+  m: false
+- E: 1798030471278069945
+  s: gemi-eth15m2612231300-up
+  t: 1893456015393392
+  p: '0.0300'
+  q: '1.00'
+  m: false
+- E: 1798030471307969318
+  s: gemi-eth15m2612231300-up
+  t: 1893456015393394
+  p: '0.0300'
+  q: '1.00'
+  m: false
 tape_other_messages:
 - id: t0
   status: 200
@@ -326,7 +356,7 @@ tape_other_messages:
 - id: t250
   status: 200
 tape_seconds: 240.0
-tape_trades: 0
+tape_trades: 6
 tape_trades_crypto_check: 0
 method: 'Replaces the static guess in static_gemini.py ("others quote 300 contracts at our distance") with measured books. Each run pulls the
   reward events (daily pool, qualifying makers), each calm event''s contracts, and a top-20 depth snapshot per contract from the public WebSocket,
@@ -336,37 +366,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 44.79
-  runs: 172
+  usd_per_day: 44.76
+  runs: 173
   min: 34.83
   max: 107.79
 - capital_usd: 250
-  usd_per_day: 75.6
-  runs: 172
+  usd_per_day: 75.46
+  runs: 173
   min: 47.46
   max: 157.79
 - capital_usd: 500
-  usd_per_day: 132.05
-  runs: 172
+  usd_per_day: 131.71
+  runs: 173
   min: 68.89
   max: 289.78
 - capital_usd: 1000
-  usd_per_day: 175.41
-  runs: 172
+  usd_per_day: 174.96
+  runs: 173
   min: 94.56
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 233.67
-  runs: 172
+  usd_per_day: 233.09
+  runs: 173
   min: 126.11
   max: 458.1
 - capital_usd: 5000
-  usd_per_day: 263.64
-  runs: 172
+  usd_per_day: 262.97
+  runs: 173
   min: 137.22
   max: 527.83
 - capital_usd: 10000
-  usd_per_day: 275.33
-  runs: 172
+  usd_per_day: 274.63
+  runs: 173
   min: 143.1
   max: 580.88
