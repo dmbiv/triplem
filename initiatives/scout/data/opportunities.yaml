@@ -1650,11 +1650,57 @@ rejected:
     app (February 2027).
   run_id: r-20261222T114406-f002aa
   at: '2026-12-22T11:48:00Z'
+- name: Vendor 'end of life / retiring' notices for Connect apps (Jira, Confluence) as a target list
+  reason: Five differently worded searches for vendors retiring, sunsetting or selling Connect apps found no such
+    vendor notice. The only vendor case was one that had already moved to Forge and was deleting its old Connect
+    versions (community.developer.atlassian.com/t/98438). What the pool does attract is rep
+  run_id: r-20261223T114356-1165a9
+  at: '2026-12-23T11:46:46Z'
+- name: Atlassian's own and Atlassian Labs Connect listings left unmigrated
+  reason: 'A community audit (''Why hasn''t Atlassian migrated its own apps?'', community.developer.atlassian.com/t/102264,
+    about 4 months old) counted 157 Atlassian and Atlassian Labs listings: about 25% fully migrated and at least
+    55% still on Connect. Atlassian does not sell or transfer its own apps, most Labs'
+  run_id: r-20261223T114356-1165a9
+  at: '2026-12-23T11:46:46Z'
+- name: Atlassian app deals brokered by FE International, plus SideProjectors
+  reason: 'The FE International listings are already closed: a Jira commenting app at $6.4k MRR, 5 workflow-visualization
+    apps at $25k MRR (about $500k asking, $315k TTM revenue), and a 7-app portfolio at $3.2M gross a year. They
+    show priced professional buyers in the pool (Appfire, Tempo, Atlassian itself, pe'
+  run_id: r-20261223T114356-1165a9
+  at: '2026-12-23T11:46:46Z'
+- name: 'Shopify app owners selling to buyers and brokers (repeat angle: acquirer side)'
+  reason: 'Crowded with funded buyers: WeCommerce (holding company since 2019), AppHub ($60M from Silversmith),
+    Pantastic ($18M from B Capital), plus Array Capital and FE International running ''sell your Shopify app'' desks.
+    Also, shopify.dev''s transfer docs say the self-serve transfer excludes public apps and '
+  run_id: r-20261223T114356-1165a9
+  at: '2026-12-23T11:46:46Z'
+- name: Shopify App Store delisting trackers (Revenue Shield / HeyApps)
+  reason: A third-party tracker counted 563 delistings between 2026-10-14 and 10-27, but Shopify says the unpublished
+    apps came from a few high-volume submitters and had no merchant installs. Under the 2026-11-12 changelog, an
+    app removed from the store can only come back if it is resubmitted as a new app, so
+  run_id: r-20261223T114356-1165a9
+  at: '2026-12-23T11:46:46Z'
+- name: Shopify Theme Store forced theme updates (sister store)
+  reason: The last mandated update deadline was 2025-06-22 (Theme Store redesign, effective 2025-05-15). The shopify.dev
+    changelog dates no 2027 requirement that would remove existing themes.
+  run_id: r-20261223T114356-1165a9
+  at: '2026-12-23T11:46:46Z'
+- name: Compass, Jira Product Discovery and Statuspage Connect apps (sister stores)
+  reason: I found no separate deadline or separate app pool. These fall under the same 2027-01-31 Connect end of
+    support that the Connect rescue initiative already covers, and Bitbucket was already rejected.
+  run_id: r-20261223T114356-1165a9
+  at: '2026-12-23T11:46:46Z'
+- name: Atlassian Connect retirement phase (partner notices mid-late 2027, phased shutdown late 2027 to early 2028)
+  reason: This is a later stage of the same pool the Connect rescue is already building on, not a new set of apps.
+    It only tightens that initiative's timeline (Connect modules stop working at retirement, per atlassian.com/blog/add-ons/connect-retirement),
+    so it isn't a new example.
+  run_id: r-20261223T114356-1165a9
+  at: '2026-12-23T11:46:46Z'
 angles_last_used:
   615633d1fc: '2026-12-14T11:48:34Z'
   c443e6aa80: '2026-12-14T17:50:42Z'
   85c66fa43d: '2026-12-22T11:48:00Z'
-  a7e19282fb: '2026-12-19T11:44:20Z'
+  a7e19282fb: '2026-12-23T11:46:46Z'
   1df41bc080: '2026-12-21T17:44:35Z'
 scans:
 - run_id: r-20261214T114256-0a9023
@@ -1756,3 +1802,14 @@ scans:
     IQ, Splunkbase, Elgato Marketplace, Coda/Superhuman Packs, Bitrix24 Market, Power BI AppSource visuals, Shift4Shop,
     plentymarkets, Microsoft Teams store apps, Zendesk (Sell retirement, Apps Framework, help center templating
     API v1-v3 removal), Freshworks, Wix, ArcGIS Marketp'
+- run_id: r-20261223T114356-1165a9
+  at: '2026-12-23T11:46:46Z'
+  angle: 'Rescue-pool scale: for the live platforms (Atlassian Connect, Shopify) and any p'
+  added: []
+  rejected: 8
+  checked: 'I ran 22 web searches on 2026-12-23. The proxy refused every page fetch (community.shopify.dev, community.atlassian.com,
+    community.developer.atlassian.com, atlassian.com), so everything above comes from search results only. Searches
+    covered: vendor end-of-life, retire, sunset and ''looking for a buyer'' posts for Jira and Confluence Connect
+    apps; Atlassian app acquirers and FE International, SideProjectors, Microns, Tiny Acquisitions and Empire Flippers
+    listings; the app-transfer process (Atlassian KB ''transfering apps between vendors'', a support ticket where
+    the seller''s admin approves); counts'
