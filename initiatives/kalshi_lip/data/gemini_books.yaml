@@ -1,4 +1,4 @@
-generated: '2026-12-23T22:02:06+00:00'
+generated: '2026-12-23T22:06:50+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -23,13 +23,13 @@ by_capital:
   usd_per_day: 224.87
   capital_used: 950
 - capital_usd: 2500
-  usd_per_day: 283.23
+  usd_per_day: 283.46
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 301.64
+  usd_per_day: 303.66
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 309.52
+  usd_per_day: 311.41
   capital_used: 9975
 events:
 - event: DIAZCANEL
@@ -172,36 +172,6 @@ events:
   first_contract_usd_day: 1.19
   first_contract_share: 0.0237
   contracts_through_our_quotes_per_day: 0.0
-- event: XRP2612252200
-  title: XRP price on December 25
-  category: XRP
-  daily_pool: 10.0
-  makers: 7
-  volume24h: '224.74'
-  contracts_with_books: 12
-  first_contract_usd_day: 0.5
-  first_contract_share: 0.0503
-  contracts_through_our_quotes_per_day: 0.0
-- event: ZEC2612252200
-  title: ZEC price on December 25
-  category: Zcash
-  daily_pool: 10.0
-  makers: 5
-  volume24h: '0'
-  contracts_with_books: 13
-  first_contract_usd_day: 0.24
-  first_contract_share: 0.0242
-  contracts_through_our_quotes_per_day: 0.0
-- event: ETHYEPRICE26
-  title: Ethereum price at the end of 2026
-  category: Ether
-  daily_pool: 25.0
-  makers: 12
-  volume24h: '0'
-  contracts_with_books: 5
-  first_contract_usd_day: 0.2
-  first_contract_share: 0.0078
-  contracts_through_our_quotes_per_day: 0.0
 - event: SOL2612252200
   title: SOL price on December 25
   category: Solana
@@ -209,8 +179,38 @@ events:
   makers: 8
   volume24h: '303.6'
   contracts_with_books: 20
+  first_contract_usd_day: 0.39
+  first_contract_share: 0.0389
+  contracts_through_our_quotes_per_day: 0.0
+- event: XRP2612252200
+  title: XRP price on December 25
+  category: XRP
+  daily_pool: 10.0
+  makers: 7
+  volume24h: '224.74'
+  contracts_with_books: 13
+  first_contract_usd_day: 0.28
+  first_contract_share: 0.0279
+  contracts_through_our_quotes_per_day: 0.0
+- event: ETHYEPRICE26
+  title: Ethereum price at the end of 2026
+  category: Ether
+  daily_pool: 25.0
+  makers: 12
+  volume24h: '0'
+  contracts_with_books: 6
   first_contract_usd_day: 0.2
-  first_contract_share: 0.02
+  first_contract_share: 0.0078
+  contracts_through_our_quotes_per_day: 0.0
+- event: ZEC2612252200
+  title: ZEC price on December 25
+  category: Zcash
+  daily_pool: 10.0
+  makers: 5
+  volume24h: '0'
+  contracts_with_books: 12
+  first_contract_usd_day: 0.19
+  first_contract_share: 0.0188
   contracts_through_our_quotes_per_day: 0.0
 - event: ETH2612252200
   title: ETH price on December 25
@@ -219,8 +219,8 @@ events:
   makers: 7
   volume24h: '5'
   contracts_with_books: 7
-  first_contract_usd_day: 0.19
-  first_contract_share: 0.0194
+  first_contract_usd_day: 0.15
+  first_contract_share: 0.0152
   contracts_through_our_quotes_per_day: 0.0
 - event: DEMVP28
   title: Who will be the Democratic VP nominee in 2028?
@@ -326,7 +326,7 @@ ws_sample:
 - id: '0'
   status: 200
   result:
-    lastUpdateId: 1794984367107696
+    lastUpdateId: 1794984367658088
     bids:
     - - '0.6800'
       - '100.00'
@@ -340,7 +340,7 @@ ws_sample:
 - id: '1'
   status: 200
   result:
-    lastUpdateId: 1794984367093408
+    lastUpdateId: 1794984367634038
     bids:
     - - '0.0400'
       - '25.00'
@@ -374,36 +374,36 @@ ws_sample:
     - - '0.1400'
       - '25.00'
 trade_sample:
-- E: 1798063152791101643
-  s: gemi-btc15m2612232200-up
-  t: 1893456015405767
-  p: '0.4900'
-  q: '1.00'
-  m: true
-- E: 1798063152833317818
-  s: gemi-btc15m2612232200-up
-  t: 1893456015405769
-  p: '0.9800'
-  q: '1.00'
-  m: false
-- E: 1798063155650189571
-  s: gemi-eth05m2612232200-up
-  t: 1893456015405771
-  p: '0.0100'
-  q: '10.00'
-  m: true
-- E: 1798063158793433549
-  s: gemi-btc15m2612232200-up
-  t: 1893456015405773
-  p: '0.5700'
+- E: 1798063374772161566
+  s: gemi-btc15m2612232215-up
+  t: 1893456015405901
+  p: '0.9300'
   q: '5.00'
   m: true
-- E: 1798063158793433549
-  s: gemi-btc15m2612232200-up
-  t: 1893456015405774
-  p: '0.5500'
-  q: '1.40'
+- E: 1798063374772161566
+  s: gemi-btc15m2612232215-up
+  t: 1893456015405902
+  p: '0.9200'
+  q: '30.12'
   m: true
+- E: 1798063403982580241
+  s: gemi-btc15m2612232215-up
+  t: 1893456015405905
+  p: '0.9200'
+  q: '5.00'
+  m: true
+- E: 1798063403982580241
+  s: gemi-btc15m2612232215-up
+  t: 1893456015405906
+  p: '0.9000'
+  q: '23.20'
+  m: true
+- E: 1798063433859206288
+  s: gemi-eth2612252200-hi1480
+  t: 1893456015405911
+  p: '0.7600'
+  q: '5.00'
+  m: false
 tape_other_messages:
 - id: t0
   status: 200
@@ -418,7 +418,7 @@ tape_other_messages:
 - id: t250
   status: 200
 tape_seconds: 240.0
-tape_trades: 10
+tape_trades: 17
 tape_trades_crypto_check: 0
 method: 'Replaces the static guess in static_gemini.py ("others quote 300 contracts at our distance") with measured books. Each run pulls the
   reward events (daily pool, qualifying makers), each calm event''s contracts, and a top-20 depth snapshot per contract from the public WebSocket,
@@ -428,37 +428,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 44.57
-  runs: 180
+  usd_per_day: 44.54
+  runs: 181
   min: 34.83
   max: 107.79
 - capital_usd: 250
-  usd_per_day: 74.87
-  runs: 180
+  usd_per_day: 74.82
+  runs: 181
   min: 47.46
   max: 157.79
 - capital_usd: 500
-  usd_per_day: 130.92
-  runs: 180
+  usd_per_day: 130.97
+  runs: 181
   min: 68.89
   max: 289.78
 - capital_usd: 1000
-  usd_per_day: 174.49
-  runs: 180
+  usd_per_day: 174.77
+  runs: 181
   min: 94.56
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 232.08
-  runs: 180
+  usd_per_day: 232.36
+  runs: 181
   min: 126.11
   max: 458.1
 - capital_usd: 5000
-  usd_per_day: 261.42
-  runs: 180
+  usd_per_day: 261.65
+  runs: 181
   min: 137.22
   max: 527.83
 - capital_usd: 10000
-  usd_per_day: 272.9
-  runs: 180
+  usd_per_day: 273.11
+  runs: 181
   min: 143.1
   max: 580.88
