@@ -1,4 +1,4 @@
-generated: '2026-12-23T08:22:50+00:00'
+generated: '2026-12-23T09:52:50+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -14,22 +14,22 @@ by_capital:
   usd_per_day: 39.81
   capital_used: 95
 - capital_usd: 250
-  usd_per_day: 59.81
+  usd_per_day: 51.67
   capital_used: 190
 - capital_usd: 500
-  usd_per_day: 86.27
+  usd_per_day: 72.76
   capital_used: 475
 - capital_usd: 1000
-  usd_per_day: 113.63
+  usd_per_day: 98.1
   capital_used: 950
 - capital_usd: 2500
-  usd_per_day: 151.05
+  usd_per_day: 132.55
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 167.96
+  usd_per_day: 147.15
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 175.11
+  usd_per_day: 153.45
   capital_used: 9975
 events:
 - event: DIAZCANEL
@@ -41,16 +41,6 @@ events:
   contracts_with_books: 1
   first_contract_usd_day: 39.81
   first_contract_share: 0.7962
-  contracts_through_our_quotes_per_day: 0.0
-- event: NGAS2612252200
-  title: Natural Gas price on December 25?
-  category: Natural Gas
-  daily_pool: 50.0
-  makers: 7
-  volume24h: '0'
-  contracts_with_books: 1
-  first_contract_usd_day: 20.0
-  first_contract_share: 0.4
   contracts_through_our_quotes_per_day: 0.0
 - event: ALITORETIRE
   title: When will Justice Alito retire from the Supreme Court?
@@ -129,18 +119,8 @@ events:
   makers: 7
   volume24h: '569.3'
   contracts_with_books: 9
-  first_contract_usd_day: 0.2
-  first_contract_share: 0.0201
-  contracts_through_our_quotes_per_day: 0.0
-- event: ETHYEPRICE26
-  title: Ethereum price at the end of 2026
-  category: Ether
-  daily_pool: 25.0
-  makers: 12
-  volume24h: '0'
-  contracts_with_books: 6
-  first_contract_usd_day: 0.18
-  first_contract_share: 0.0072
+  first_contract_usd_day: 0.23
+  first_contract_share: 0.0227
   contracts_through_our_quotes_per_day: 0.0
 - event: XRP2612252200
   title: XRP price on December 25
@@ -149,8 +129,8 @@ events:
   makers: 7
   volume24h: '224.74'
   contracts_with_books: 14
-  first_contract_usd_day: 0.17
-  first_contract_share: 0.017
+  first_contract_usd_day: 0.19
+  first_contract_share: 0.0192
   contracts_through_our_quotes_per_day: 0.0
 - event: ZEC2612252200
   title: ZEC price on December 25
@@ -158,9 +138,39 @@ events:
   daily_pool: 10.0
   makers: 5
   volume24h: '0'
-  contracts_with_books: 12
+  contracts_with_books: 13
+  first_contract_usd_day: 0.19
+  first_contract_share: 0.0189
+  contracts_through_our_quotes_per_day: 0.0
+- event: ETHYEPRICE26
+  title: Ethereum price at the end of 2026
+  category: Ether
+  daily_pool: 25.0
+  makers: 12
+  volume24h: '0'
+  contracts_with_books: 6
   first_contract_usd_day: 0.17
-  first_contract_share: 0.0174
+  first_contract_share: 0.0069
+  contracts_through_our_quotes_per_day: 0.0
+- event: SOL2612252200
+  title: SOL price on December 25
+  category: Solana
+  daily_pool: 10.0
+  makers: 8
+  volume24h: '0'
+  contracts_with_books: 21
+  first_contract_usd_day: 0.15
+  first_contract_share: 0.0147
+  contracts_through_our_quotes_per_day: 0.0
+- event: DEMVP28
+  title: Who will be the Democratic VP nominee in 2028?
+  category: Presidential
+  daily_pool: 50.0
+  makers: 4
+  volume24h: '10'
+  contracts_with_books: 15
+  first_contract_usd_day: 0.14
+  first_contract_share: 0.0028
   contracts_through_our_quotes_per_day: 0.0
 - event: CABINET-26
   title: Who will leave their current role in the Trump Administration in 2026?
@@ -172,25 +182,15 @@ events:
   first_contract_usd_day: 0.13
   first_contract_share: 0.0025
   contracts_through_our_quotes_per_day: 0.0
-- event: DEMVP28
-  title: Who will be the Democratic VP nominee in 2028?
-  category: Presidential
+- event: NGAS2612252200
+  title: Natural Gas price on December 25?
+  category: Natural Gas
   daily_pool: 50.0
-  makers: 4
-  volume24h: '10'
-  contracts_with_books: 15
-  first_contract_usd_day: 0.09
-  first_contract_share: 0.0018
-  contracts_through_our_quotes_per_day: 0.0
-- event: SOL2612252200
-  title: SOL price on December 25
-  category: Solana
-  daily_pool: 10.0
-  makers: 8
+  makers: 7
   volume24h: '0'
-  contracts_with_books: 20
-  first_contract_usd_day: 0.05
-  first_contract_share: 0.0052
+  contracts_with_books: 1
+  first_contract_usd_day: 0.1
+  first_contract_share: 0.0019
   contracts_through_our_quotes_per_day: 0.0
 - event: DEMNOM2028
   title: 2028 Democratic Nominee for President?
@@ -276,32 +276,30 @@ ws_sample:
 - id: '0'
   status: 200
   result:
-    lastUpdateId: 1794984319686938
+    lastUpdateId: 1794984324742668
     bids:
-    - - '0.7800'
+    - - '0.6400'
       - '25.00'
     asks:
-    - - '0.9900'
+    - - '0.8900'
       - '25.00'
 - id: '1'
   status: 200
   result:
-    lastUpdateId: 1794984319688862
+    lastUpdateId: 1794984324728607
     bids:
-    - - '0.3000'
+    - - '0.0900'
       - '25.00'
     asks:
-    - - '0.5500'
+    - - '0.3400'
       - '25.00'
 - id: '2'
   status: 200
   result:
-    lastUpdateId: 1794984319587699
-    bids:
-    - - '0.0100'
-      - '25.00'
+    lastUpdateId: 1794984324089532
+    bids: []
     asks:
-    - - '0.1700'
+    - - '0.1300'
       - '25.00'
 - id: '3'
   status: 200
@@ -314,41 +312,43 @@ ws_sample:
 - id: '4'
   status: 200
   result:
-    lastUpdateId: 1794984306289939
+    lastUpdateId: 1794984321927606
     bids: []
     asks:
     - - '0.1200'
       - '25.00'
+    - - '0.1400'
+      - '25.00'
 trade_sample:
-- E: 1798013936423715912
-  s: gemi-btc15m2612230830-up
-  t: 1893456015389499
-  p: '0.4600'
+- E: 1798019348140372264
+  s: gemi-sol2612252200-hi62
+  t: 1893456015391346
+  p: '0.2000'
+  q: '50.00'
+  m: false
+- E: 1798019354754083145
+  s: gemi-eth05m2612230950-up
+  t: 1893456015391348
+  p: '0.5200'
+  q: '1.00'
+  m: false
+- E: 1798019385858120519
+  s: gemi-btc15m2612231000-up
+  t: 1893456015391350
+  p: '0.3600'
   q: '25.00'
   m: false
-- E: 1798013950744629299
-  s: gemi-btc05m2612230820-up
-  t: 1893456015389503
-  p: '0.1900'
-  q: '8.89'
-  m: true
-- E: 1798013954627162979
-  s: gemi-eth05m2612230820-up
-  t: 1893456015389505
-  p: '0.0100'
-  q: '10.00'
-  m: true
-- E: 1798013965345563755
-  s: gemi-btc15m2612230830-up
-  t: 1893456015389511
-  p: '0.4200'
-  q: '7.00'
+- E: 1798019385858120519
+  s: gemi-btc15m2612231000-up
+  t: 1893456015391351
+  p: '0.3900'
+  q: '100.00'
   m: false
-- E: 1798013965345563755
-  s: gemi-btc15m2612230830-up
-  t: 1893456015389512
-  p: '0.4400'
-  q: '10.00'
+- E: 1798019385858120519
+  s: gemi-btc15m2612231000-up
+  t: 1893456015391352
+  p: '0.3900'
+  q: '50.00'
   m: false
 tape_other_messages:
 - id: t0
@@ -364,7 +364,7 @@ tape_other_messages:
 - id: t250
   status: 200
 tape_seconds: 240.0
-tape_trades: 8
+tape_trades: 6
 tape_trades_crypto_check: 0
 method: 'Replaces the static guess in static_gemini.py ("others quote 300 contracts at our distance") with measured books. Each run pulls the
   reward events (daily pool, qualifying makers), each calm event''s contracts, and a top-20 depth snapshot per contract from the public WebSocket,
@@ -374,37 +374,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 44.88
-  runs: 169
+  usd_per_day: 44.85
+  runs: 170
   min: 34.83
   max: 107.79
 - capital_usd: 250
-  usd_per_day: 76.03
-  runs: 169
+  usd_per_day: 75.88
+  runs: 170
   min: 47.46
   max: 157.79
 - capital_usd: 500
-  usd_per_day: 133.1
-  runs: 169
+  usd_per_day: 132.75
+  runs: 170
   min: 68.89
   max: 289.78
 - capital_usd: 1000
-  usd_per_day: 176.78
-  runs: 169
+  usd_per_day: 176.32
+  runs: 170
   min: 94.56
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 235.49
-  runs: 169
-  min: 132.77
+  usd_per_day: 234.89
+  runs: 170
+  min: 132.55
   max: 458.1
 - capital_usd: 5000
-  usd_per_day: 265.76
-  runs: 169
-  min: 147.38
+  usd_per_day: 265.06
+  runs: 170
+  min: 147.15
   max: 527.83
 - capital_usd: 10000
-  usd_per_day: 277.54
-  runs: 169
-  min: 154.4
+  usd_per_day: 276.81
+  runs: 170
+  min: 153.45
   max: 580.88
