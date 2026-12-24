@@ -1,9 +1,9 @@
-generated: '2026-12-24T08:32:57+00:00'
+generated: '2026-12-24T09:26:36+00:00'
 mode: paper (public data, no orders)
 strategy: cheap10
 cycle_minutes: 5.0
-simulated_hours: 196.2
-cycles: 2461
+simulated_hours: 197.1
+cycles: 2472
 method: Exactly the live bot's market selection, chosen in advance each cycle (no hindsight). Quotes sit behind all existing
   size at their price, fill from real trade prints, settle at real results; rewards use Kalshi's LIP formula averaged over
   each cycle's start and end books. Net counts unrealized losses but not unrealized gains.
@@ -13,7 +13,7 @@ accounts:
     realized_pnl: -135.32
     unrealized_pnl_at_mid: -21.59
     net_conservative: 611.44
-    net_per_day: 74.79
+    net_per_day: 74.46
     avg_capital: 95.47
     markets_quoted_now: 0
     open_positions: 9
@@ -72,8 +72,8 @@ accounts:
     realized_pnl: -288.97
     unrealized_pnl_at_mid: -79.01
     net_conservative: 897.83
-    net_per_day: 109.82
-    avg_capital: 243.74
+    net_per_day: 109.33
+    avg_capital: 243.73
     markets_quoted_now: 0
     open_positions: 22
     fills: 143
@@ -142,11 +142,11 @@ accounts:
       cost: 3.12
       yes_mid: 0.015
   $500:
-    rewards: 2194.13
+    rewards: 2197.87
     realized_pnl: -661.99
     unrealized_pnl_at_mid: -98.3
-    net_conservative: 1433.84
-    net_per_day: 175.39
+    net_conservative: 1437.59
+    net_per_day: 175.06
     avg_capital: 493.17
     markets_quoted_now: 2
     open_positions: 32
@@ -216,12 +216,12 @@ accounts:
       cost: 12.21
       yes_mid: 0.025
   $1,000:
-    rewards: 4567.53
+    rewards: 4574.97
     realized_pnl: -1226.22
     unrealized_pnl_at_mid: -211.29
-    net_conservative: 3130.02
-    net_per_day: 382.87
-    avg_capital: 990.98
+    net_conservative: 3137.45
+    net_per_day: 382.06
+    avg_capital: 990.99
     markets_quoted_now: 4
     open_positions: 60
     fills: 654
@@ -350,4 +350,4 @@ best_markets_now:
   usd_day: 50.0
   collateral: 30.0
   quote: YES 0.03 / NO none
-ranked_markets: 1451
+ranked_markets: 1946
