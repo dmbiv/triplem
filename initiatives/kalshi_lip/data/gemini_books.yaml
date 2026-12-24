@@ -1,4 +1,4 @@
-generated: '2026-12-24T13:21:12+00:00'
+generated: '2026-12-24T14:51:12+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -6,32 +6,42 @@ config:
   min_size_threshold: '100'
   min_spread_floor: '0.001'
   spread_penalty_exponent: '2'
-events_scored: 29
+events_scored: 28
 symbols_requested: 417
 books_received: 417
 by_capital:
 - capital_usd: 100
-  usd_per_day: 34.5
+  usd_per_day: 50.0
   capital_used: 95
 - capital_usd: 250
-  usd_per_day: 59.85
+  usd_per_day: 84.62
   capital_used: 190
 - capital_usd: 500
-  usd_per_day: 133.69
+  usd_per_day: 173.26
   capital_used: 475
 - capital_usd: 1000
-  usd_per_day: 202.55
+  usd_per_day: 223.8
   capital_used: 950
 - capital_usd: 2500
-  usd_per_day: 290.4
+  usd_per_day: 296.58
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 325.69
+  usd_per_day: 326.04
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 336.73
+  usd_per_day: 335.82
   capital_used: 9975
 events:
+- event: WTI2612252200
+  title: Oil (WTI) price on December 25?
+  category: Oil (WTI)
+  daily_pool: 50.0
+  makers: 8
+  volume24h: '10'
+  contracts_with_books: 1
+  first_contract_usd_day: 50.0
+  first_contract_share: 1.0
+  contracts_through_our_quotes_per_day: 0.0
 - event: COPPER2612252200
   title: Copper price on December 25?
   category: Copper
@@ -39,8 +49,8 @@ events:
   makers: 7
   volume24h: '15'
   contracts_with_books: 3
-  first_contract_usd_day: 34.5
-  first_contract_share: 0.6899
+  first_contract_usd_day: 34.62
+  first_contract_share: 0.6923
   contracts_through_our_quotes_per_day: 0.0
 - event: XAU2612252200
   title: Gold price on December 25?
@@ -48,19 +58,9 @@ events:
   daily_pool: 50.0
   makers: 4
   volume24h: '18'
-  contracts_with_books: 3
-  first_contract_usd_day: 25.35
-  first_contract_share: 0.507
-  contracts_through_our_quotes_per_day: 0.0
-- event: NGAS2612252200
-  title: Natural Gas price on December 25?
-  category: Natural Gas
-  daily_pool: 50.0
-  makers: 11
-  volume24h: '0'
-  contracts_with_books: 1
-  first_contract_usd_day: 24.83
-  first_contract_share: 0.4966
+  contracts_with_books: 2
+  first_contract_usd_day: 32.21
+  first_contract_share: 0.6443
   contracts_through_our_quotes_per_day: 0.0
 - event: XAG2612252200
   title: Silver price on December 25?
@@ -69,18 +69,18 @@ events:
   makers: 5
   volume24h: '70'
   contracts_with_books: 2
-  first_contract_usd_day: 24.58
-  first_contract_share: 0.4917
+  first_contract_usd_day: 31.68
+  first_contract_share: 0.6335
   contracts_through_our_quotes_per_day: 0.0
-- event: WTI2612252200
-  title: Oil (WTI) price on December 25?
-  category: Oil (WTI)
+- event: BRENT2612252200
+  title: Oil (Brent) price on December 25?
+  category: Oil (Brent)
   daily_pool: 50.0
-  makers: 8
-  volume24h: '10'
+  makers: 10
+  volume24h: '36'
   contracts_with_books: 2
-  first_contract_usd_day: 24.43
-  first_contract_share: 0.4886
+  first_contract_usd_day: 24.75
+  first_contract_share: 0.495
   contracts_through_our_quotes_per_day: 0.0
 - event: FRA2027
   title: French Presidential Election Winner 2027?
@@ -91,16 +91,6 @@ events:
   contracts_with_books: 3
   first_contract_usd_day: 17.96
   first_contract_share: 0.3593
-  contracts_through_our_quotes_per_day: 0.0
-- event: BRENT2612252200
-  title: Oil (Brent) price on December 25?
-  category: Oil (Brent)
-  daily_pool: 50.0
-  makers: 10
-  volume24h: '36'
-  contracts_with_books: 2
-  first_contract_usd_day: 15.37
-  first_contract_share: 0.3074
   contracts_through_our_quotes_per_day: 0.0
 - event: FEDCRIME26
   title: Who will be charged with a federal crime in 2026?
@@ -179,8 +169,8 @@ events:
   makers: 5
   volume24h: '2'
   contracts_with_books: 13
-  first_contract_usd_day: 1.12
-  first_contract_share: 0.0225
+  first_contract_usd_day: 1.13
+  first_contract_share: 0.0227
   contracts_through_our_quotes_per_day: 0.0
 - event: ETH2612252200
   title: ETH price on December 25
@@ -189,8 +179,18 @@ events:
   makers: 8
   volume24h: '625'
   contracts_with_books: 9
-  first_contract_usd_day: 0.29
-  first_contract_share: 0.0288
+  first_contract_usd_day: 1.06
+  first_contract_share: 0.1057
+  contracts_through_our_quotes_per_day: 0.0
+- event: ZEC2612252200
+  title: ZEC price on December 25
+  category: Zcash
+  daily_pool: 10.0
+  makers: 5
+  volume24h: '0'
+  contracts_with_books: 3
+  first_contract_usd_day: 0.19
+  first_contract_share: 0.0192
   contracts_through_our_quotes_per_day: 0.0
 - event: CABINET-26
   title: Who will leave their current role in the Trump Administration in 2026?
@@ -202,15 +202,15 @@ events:
   first_contract_usd_day: 0.18
   first_contract_share: 0.0037
   contracts_through_our_quotes_per_day: 0.0
-- event: ZEC2612252200
-  title: ZEC price on December 25
-  category: Zcash
+- event: SOL2612252200
+  title: SOL price on December 25
+  category: Solana
   daily_pool: 10.0
-  makers: 5
-  volume24h: '0'
-  contracts_with_books: 7
-  first_contract_usd_day: 0.12
-  first_contract_share: 0.0123
+  makers: 8
+  volume24h: '351.6'
+  contracts_with_books: 15
+  first_contract_usd_day: 0.05
+  first_contract_share: 0.0053
   contracts_through_our_quotes_per_day: 0.0
 - event: XRP2612252200
   title: XRP price on December 25
@@ -218,19 +218,9 @@ events:
   daily_pool: 10.0
   makers: 7
   volume24h: '145.1'
-  contracts_with_books: 12
-  first_contract_usd_day: 0.08
-  first_contract_share: 0.0085
-  contracts_through_our_quotes_per_day: 0.0
-- event: SOL2612252200
-  title: SOL price on December 25
-  category: Solana
-  daily_pool: 10.0
-  makers: 8
-  volume24h: '341.6'
-  contracts_with_books: 15
-  first_contract_usd_day: 0.06
-  first_contract_share: 0.0061
+  contracts_with_books: 11
+  first_contract_usd_day: 0.04
+  first_contract_share: 0.004
   contracts_through_our_quotes_per_day: 0.0
 - event: DEMNOM2028
   title: 2028 Democratic Nominee for President?
@@ -260,7 +250,7 @@ events:
   volume24h: '100'
   contracts_with_books: 7
   first_contract_usd_day: 0.03
-  first_contract_share: 0.0013
+  first_contract_share: 0.0014
   contracts_through_our_quotes_per_day: 0.0
 - event: GOPVP28
   title: Who will be the Republican VP nominee in 2028?
@@ -278,7 +268,7 @@ events:
   daily_pool: 25.0
   makers: 8
   volume24h: '0'
-  contracts_with_books: 18
+  contracts_with_books: 19
   first_contract_usd_day: 0.02
   first_contract_share: 0.0006
   contracts_through_our_quotes_per_day: 0.0
@@ -326,30 +316,30 @@ ws_sample:
 - id: '0'
   status: 200
   result:
-    lastUpdateId: 1794984431251963
+    lastUpdateId: 1794984436499504
     bids:
-    - - '0.7300'
+    - - '0.6400'
       - '200.00'
-    - - '0.6000'
+    - - '0.5800'
       - '25.00'
     asks:
-    - - '0.7600'
-      - '25.00'
-    - - '0.7900'
+    - - '0.7000'
       - '200.00'
-    - - '0.8500'
+    - - '0.7700'
+      - '25.00'
+    - - '0.8300'
       - '25.00'
 - id: '1'
   status: 200
   result:
-    lastUpdateId: 1794984431152007
+    lastUpdateId: 1794984436450698
     bids:
-    - - '0.0400'
+    - - '0.0200'
       - '5.00'
     - - '0.0100'
       - '25.00'
     asks:
-    - - '0.1900'
+    - - '0.1800'
       - '25.00'
 - id: '2'
   status: 200
@@ -375,7 +365,37 @@ ws_sample:
     lastUpdateId: 1794984416741273
     bids: []
     asks: []
-trade_sample: []
+trade_sample:
+- E: 1798123668591845929
+  s: gemi-btc15m2612241500-up
+  t: 1893456015434207
+  p: '0.7300'
+  q: '35.22'
+  m: true
+- E: 1798123802898475998
+  s: gemi-sol2612252200-hi58
+  t: 1893456015434255
+  p: '0.8800'
+  q: '5.00'
+  m: false
+- E: 1798123813535430851
+  s: gemi-eth15m2612241500-up
+  t: 1893456015434281
+  p: '0.9700'
+  q: '1.00'
+  m: true
+- E: 1798123820305912779
+  s: gemi-eth15m2612241500-up
+  t: 1893456015434311
+  p: '0.9700'
+  q: '1.00'
+  m: true
+- E: 1798123820528399551
+  s: gemi-eth15m2612241500-up
+  t: 1893456015434317
+  p: '0.9700'
+  q: '1.00'
+  m: true
 tape_other_messages:
 - id: t0
   status: 200
@@ -390,7 +410,7 @@ tape_other_messages:
 - id: t250
   status: 200
 tape_seconds: 240.0
-tape_trades: 0
+tape_trades: 16
 tape_trades_crypto_check: 0
 method: 'Replaces the static guess in static_gemini.py ("others quote 300 contracts at our distance") with measured books. Each run pulls the
   reward events (daily pool, qualifying makers), each calm event''s contracts, and a top-20 depth snapshot per contract from the public WebSocket,
@@ -400,37 +420,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 43.9
-  runs: 194
+  usd_per_day: 43.94
+  runs: 195
   min: 25.0
   max: 107.79
 - capital_usd: 250
-  usd_per_day: 74.08
-  runs: 194
+  usd_per_day: 74.13
+  runs: 195
   min: 47.11
   max: 157.79
 - capital_usd: 500
-  usd_per_day: 130.97
-  runs: 194
+  usd_per_day: 131.19
+  runs: 195
   min: 68.89
   max: 289.78
 - capital_usd: 1000
-  usd_per_day: 175.91
-  runs: 194
+  usd_per_day: 176.16
+  runs: 195
   min: 94.56
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 235.0
-  runs: 194
+  usd_per_day: 235.32
+  runs: 195
   min: 126.11
   max: 458.1
 - capital_usd: 5000
-  usd_per_day: 264.43
-  runs: 194
+  usd_per_day: 264.75
+  runs: 195
   min: 137.22
   max: 527.83
 - capital_usd: 10000
-  usd_per_day: 275.84
-  runs: 194
+  usd_per_day: 276.15
+  runs: 195
   min: 143.1
   max: 580.88
