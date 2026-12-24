@@ -1696,12 +1696,55 @@ rejected:
     so it isn't a new example.
   run_id: r-20261223T114356-1165a9
   at: '2026-12-23T11:46:46Z'
+- name: OGEX (OG.com Markets) Macro Predictions Market Maker Rebate Program (December 2026, filing 69530)
+  reason: Only for Market Makers that have signed OG's Market Maker agreement and follow its Market Maker Terms
+    of Business. It pays a rebate on filled maker volume, not on resting quotes, and the December version ends 2026-12-31
+    (rules12072665679.pdf). This matches the signed-maker programs closed on 2026-12
+  run_id: r-20261224T114323-338815
+  at: '2026-12-24T11:44:30Z'
+- name: OGEX Market Maker Combo Incentive Program amendments (12-10 and 12-22, filings 69806/70771)
+  reason: Limited to Market Makers as defined in OG's rules and bound by the Market Maker Terms of Business (rules12102667760.pdf).
+    There is no open retail enrollment, and the exchange can drop participants at its discretion.
+  run_id: r-20261224T114323-338815
+  at: '2026-12-24T11:44:30Z'
+- name: OGEX Sports Event Contract Designated Market Maker Incentive Program amendments (12-22, filing 70772)
+  reason: Only for designated market makers. It's the same structure as Kalshi DLP and ProphetX, which were already
+    closed.
+  run_id: r-20261224T114323-338815
+  at: '2026-12-24T11:44:30Z'
+- name: OGEX perpetual futures maker rebates and institutional fee waiver (12-04, 12-16 and 12-22; filings 69148/70315/70775)
+  reason: Only for Entity Trading Members and Market Makers. The maker rebate is capped at 30% of taker fees on
+    filled volume (rules12162671089.pdf), and the fee waiver runs to 2027-01-31. Nothing pays for resting orders
+    from an open participant.
+  run_id: r-20261224T114323-338815
+  at: '2026-12-24T11:44:30Z'
+- name: OGEX Perpetual Futures Fee Rebate Program for retail users (12-23, filing 70862)
+  reason: A 14-day rebate of trading fees on executed volume for retail users. It pays for trading activity, not
+    resting liquidity, so it's a trading promo and excluded.
+  run_id: r-20261224T114323-338815
+  at: '2026-12-24T11:44:30Z'
+- name: OGEX retail promos (Weekly Trading Streak, Basketball Tipoff Leaderboard, Trade $25 Get $50, Basketball
+    Combo Run; 11-12)
+  reason: These are leaderboards, trading-volume streaks and new-user bonuses, so they count as betting and trading
+    promos and contests. Excluded.
+  run_id: r-20261224T114323-338815
+  at: '2026-12-24T11:44:30Z'
+- name: NYMEX GPU Compute Liquidity Provider Program (12-22, filing 70770; Submission 26-524, 2026-11-10 to 2027-10-31)
+  reason: A CME Group LP program for exchange-approved firms, which needs an application and has terms that aren't
+    public. It's the same class as the CME/NYMEX LP programs rejected on 2026-12-10 to 12-16.
+  run_id: r-20261224T114323-338815
+  at: '2026-12-24T11:44:30Z'
+- name: Nodal Exchange Environmental Incentive Program 13 extension (12-18, filing 70425)
+  reason: An institutional program for CCA, RGGI and WCA carbon futures. Nodal publishes only redacted versions,
+    so the payment terms are confidential (nodalexchange.com REDACTED Program 13 PDF).
+  run_id: r-20261224T114323-338815
+  at: '2026-12-24T11:44:30Z'
 angles_last_used:
   615633d1fc: '2026-12-14T11:48:34Z'
   c443e6aa80: '2026-12-14T17:50:42Z'
   85c66fa43d: '2026-12-22T11:48:00Z'
   a7e19282fb: '2026-12-23T11:46:46Z'
-  1df41bc080: '2026-12-21T17:44:35Z'
+  1df41bc080: '2026-12-24T11:44:30Z'
 scans:
 - run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
@@ -1813,3 +1856,14 @@ scans:
     apps; Atlassian app acquirers and FE International, SideProjectors, Microns, Tiny Acquisitions and Empire Flippers
     listings; the app-transfer process (Atlassian KB ''transfering apps between vendors'', a support ticket where
     the seller''s admin approves); counts'
+- run_id: r-20261224T114323-338815
+  at: '2026-12-24T11:44:30Z'
+  angle: Liquidity subsidies (Danny said Go 2026-12-14; simulate-only until there is capi
+  added: []
+  rejected: 8
+  checked: 'Nothing new met the bar this run. I went through all 14 CFTC incentive filings first seen since the
+    last scan: 12 from OGEX and one each from NYMEX and Nodal. cftc.gov refused the proxy for both the filing pages
+    and the PDFs, so I relied on search excerpts of the filing PDFs (rules12072665679, rules12102667760, rules12162671089,
+    rules12042662939), the Nodal redacted Program 13 PDF, and the NYMEX GPU LP snippet (Submission 26-524). I ran
+    7 searches: OGEX Macro Predictions MM rebate, OG.com MM eligibility, og.com MM definition and Terms of Business,
+    NYMEX GPU LP, Nodal EIP 13, OG.com retail perp'
