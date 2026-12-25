@@ -1,9 +1,9 @@
-generated: '2026-12-24T23:30:05+00:00'
+generated: '2026-12-25T00:22:04+00:00'
 mode: paper (public data, no orders)
 strategy: cheap10
 cycle_minutes: 5.0
-simulated_hours: 211.2
-cycles: 2648
+simulated_hours: 212.0
+cycles: 2659
 method: Exactly the live bot's market selection, chosen in advance each cycle (no hindsight). Quotes sit behind all existing
   size at their price, fill from real trade prints, settle at real results; rewards use Kalshi's LIP formula averaged over
   each cycle's start and end books. Net counts unrealized losses but not unrealized gains.
@@ -13,8 +13,8 @@ accounts:
     realized_pnl: -135.32
     unrealized_pnl_at_mid: -50.8
     net_conservative: 582.23
-    net_per_day: 66.17
-    avg_capital: 95.58
+    net_per_day: 65.9
+    avg_capital: 95.59
     markets_quoted_now: 0
     open_positions: 9
     fills: 77
@@ -68,12 +68,12 @@ accounts:
       cost: 0.1
       yes_mid: 0.995
   $250:
-    rewards: 1266.1
+    rewards: 1266.23
     realized_pnl: -288.97
-    unrealized_pnl_at_mid: -109.26
-    net_conservative: 867.88
-    net_per_day: 98.64
-    avg_capital: 243.6
+    unrealized_pnl_at_mid: -106.12
+    net_conservative: 871.14
+    net_per_day: 98.6
+    avg_capital: 243.61
     markets_quoted_now: 1
     open_positions: 22
     fills: 143
@@ -115,7 +115,7 @@ accounts:
       'yes': 0
       'no': 421
       cost: 12.64
-      yes_mid: 0.86
+      yes_mid: 0.85
     - ticker: KXAPRPOTUS-26DEC25-38.4
       'yes': 1053
       'no': 0
@@ -142,12 +142,12 @@ accounts:
       cost: 3.12
       yes_mid: 0.005
   $500:
-    rewards: 2233.11
+    rewards: 2234.34
     realized_pnl: -661.99
-    unrealized_pnl_at_mid: -83.54
-    net_conservative: 1487.59
-    net_per_day: 169.07
-    avg_capital: 493.37
+    unrealized_pnl_at_mid: -66.34
+    net_conservative: 1506.0
+    net_per_day: 170.46
+    avg_capital: 493.39
     markets_quoted_now: 1
     open_positions: 33
     fills: 360
@@ -159,7 +159,7 @@ accounts:
       'yes': 0
       'no': 1827
       cost: 64.81
-      yes_mid: 0.86
+      yes_mid: 0.85
     - ticker: KXACTBLUETOP-26DEC25-JOSS
       'yes': 3000
       'no': 0
@@ -216,12 +216,12 @@ accounts:
       cost: 12.21
       yes_mid: 0.015
   $1,000:
-    rewards: 4647.6
+    rewards: 4650.63
     realized_pnl: -1229.22
-    unrealized_pnl_at_mid: -208.21
-    net_conservative: 3210.16
-    net_per_day: 364.84
-    avg_capital: 991.26
+    unrealized_pnl_at_mid: -185.69
+    net_conservative: 3235.72
+    net_per_day: 366.24
+    avg_capital: 991.28
     markets_quoted_now: 2
     open_positions: 60
     fills: 692
@@ -238,12 +238,12 @@ accounts:
       'yes': 0
       'no': 1827
       cost: 64.81
-      yes_mid: 0.86
+      yes_mid: 0.85
     - ticker: KXRT-MRI-90
       'yes': 1065
       'no': 0
       cost: 63.21
-      yes_mid: 0.115
+      yes_mid: 0.12
     - ticker: KXACTBLUETOP-26DEC25-JOSS
       'yes': 3000
       'no': 0
@@ -302,30 +302,26 @@ best_markets_now:
   usd_day: 50.0
   collateral: 20.0
   quote: YES 0.02 / NO none
-- ticker: KXRT-ANG-35
-  usd_day: 46.032
+- ticker: KXRT-ART-92
+  usd_day: 50.0
   collateral: 20.0
   quote: YES 0.02 / NO none
 - ticker: KXACTBLUETOP-26DEC25-AOCA
   usd_day: 63.5606
   collateral: 30.0
   quote: YES 0.03 / NO none
-- ticker: KXAAAGASM-26DEC31-3.400
-  usd_day: 19.3403
-  collateral: 10.0
-  quote: YES 0.01 / NO none
+- ticker: KXHORMUZWEEKLY-26DEC27-T25
+  usd_day: 50.0
+  collateral: 30.0
+  quote: YES 0.03 / NO none
 - ticker: KXRT-ART-91
   usd_day: 50.0
   collateral: 30.0
   quote: YES 0.03 / NO none
-- ticker: KXRT-ART-92
+- ticker: KXRT-MRI-80
   usd_day: 50.0
   collateral: 30.0
-  quote: YES 0.03 / NO none
-- ticker: KXTRUTHSOCIAL-26DEC26-T160
-  usd_day: 50.0
-  collateral: 30.0
-  quote: YES 0.03 / NO none
+  quote: YES none / NO 0.03
 - ticker: KXTOKENUSE-26DEC28-T197
   usd_day: 15.9292
   collateral: 10.0
@@ -346,8 +342,12 @@ best_markets_now:
   usd_day: 50.0
   collateral: 40.0
   quote: YES 0.04 / NO none
+- ticker: KXTRUTHSOCIAL-26DEC26-T160
+  usd_day: 50.0
+  collateral: 40.0
+  quote: YES 0.04 / NO none
 - ticker: KXCHIPBILLOUTCOME-27-NOSIG
   usd_day: 23.6911
   collateral: 20.0
   quote: YES 0.02 / NO none
-ranked_markets: 1508
+ranked_markets: 1488
