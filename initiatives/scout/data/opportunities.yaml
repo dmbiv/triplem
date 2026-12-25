@@ -1739,10 +1739,78 @@ rejected:
     so the payment terms are confidential (nodalexchange.com REDACTED Program 13 PDF).
   run_id: r-20261224T114323-338815
   at: '2026-12-24T11:44:30Z'
+- name: BigCommerce Commonwealth Bank payment integration ends 2027-03-31 (changelog 2026-12-18)
+  reason: A payment-gateway change for merchants, who move to another embedded partner. No paid marketplace app
+    breaks and BigCommerce does not bill for apps. Same pattern as the rejected TD Online Mart move.
+  run_id: r-20261225T114313-e8388d
+  at: '2026-12-25T11:46:25Z'
+- name: 'flaviocopes item: Claude Sonnet 5.6 deep dive (2026-12-22)'
+  reason: A model review and benchmark post. It reports no forced change on any app marketplace.
+  run_id: r-20261225T114313-e8388d
+  at: '2026-12-25T11:46:25Z'
+- name: VTEX App Store IO builder decommissioning (Node 3.x/4.x, 2026-03-09)
+  reason: Already past. VTEX says apps on deprecated builders keep working and only new major releases are blocked.
+    No 2027 cutoff found.
+  run_id: r-20261225T114313-e8388d
+  at: '2026-12-25T11:46:25Z'
+- name: Invision Community v4 to v5 plugin rewrite
+  reason: Invision closed its Marketplace on 2023-10-30, so there is no platform-billed listing to take over. No
+    v4 end-of-life date has been announced.
+  run_id: r-20261225T114313-e8388d
+  at: '2026-12-25T11:46:25Z'
+- name: Logitech/Loupedeck Marketplace legacy plugin API
+  reason: The legacy 5.8 marketplace was cut off 2026-03-30 (past). No dated Logi Plugin Service cutoff in the window.
+  run_id: r-20261225T114313-e8388d
+  at: '2026-12-25T11:46:25Z'
+- name: Shopline App Store OpenAPI version retirements
+  reason: Legacy versions retired 2026-09-30 (past). The rest is a routine quarterly version cycle like Shopify's,
+    where each deprecation date is the earliest possible one and can be extended. No mandatory rewrite.
+  run_id: r-20261225T114313-e8388d
+  at: '2026-12-25T11:46:25Z'
+- name: Frappe Cloud Marketplace paid apps and the v15 end of life (end of 2027, planned)
+  reason: 'Frappe Cloud bills customers (80/20 after the first $500), but sites are not forced to upgrade at end
+    of life (v14 passed 2026-01-31 with manual upgrades only), and every app must be open source. The pool is tiny:
+    the biggest disclosed payout was $578 a month (India Compliance). It''s also a yearly p'
+  run_id: r-20261225T114313-e8388d
+  at: '2026-12-25T11:46:25Z'
+- name: Setapp apps and the Rosetta end (macOS 28)
+  reason: Setapp only labels Apple Silicon–only apps and has no removal policy. This is the same Rosetta event as
+    the rejected Mac App Store item.
+  run_id: r-20261225T114313-e8388d
+  at: '2026-12-25T11:46:25Z'
+- name: SAP Store partner apps on BTP Neo
+  reason: Neo reaches end of life on 2028-12-31, outside the 15-month window. It's also an enterprise ISV channel
+    with long sales cycles, like the rejected Salesforce idea.
+  run_id: r-20261225T114313-e8388d
+  at: '2026-12-25T11:46:25Z'
+- name: Duda App Store
+  reason: Duda bills agencies for apps and pays partners, but no deprecation or sunset is dated.
+  run_id: r-20261225T114313-e8388d
+  at: '2026-12-25T11:46:25Z'
+- name: Thinkific, Kajabi, Teachable app stores
+  reason: No developer deprecation dated in 2027. The only nearby date is Docebo's pricing-endpoint change (Feb/Apr
+    2027), and Docebo does not bill for apps.
+  run_id: r-20261225T114313-e8388d
+  at: '2026-12-25T11:46:25Z'
+- name: Walmart Marketplace Delegated Access keys (stop working 2027-04-30) and eBay Trading API retirements (2027-06-30)
+  reason: Real dates, but Walmart's Solution Provider directory and eBay apps bill sellers directly, with no platform
+    billing, so taking over a listing moves no revenue. These are seller integrations, not a rescue pool a script
+    can list.
+  run_id: r-20261225T114313-e8388d
+  at: '2026-12-25T11:46:25Z'
+- name: Lemon Squeezy stops processing payments 2027-03-31
+  reason: A merchant-of-record shutdown, not an app marketplace. Sellers move to Stripe themselves. It was already
+    covered under the rejected shutdown-takeover idea.
+  run_id: r-20261225T114313-e8388d
+  at: '2026-12-25T11:46:25Z'
+- name: Anything and Firebase Studio (seen again in searches)
+  reason: 'Already rejected: app-builder shutdowns with no platform-billed marketplace.'
+  run_id: r-20261225T114313-e8388d
+  at: '2026-12-25T11:46:25Z'
 angles_last_used:
   615633d1fc: '2026-12-14T11:48:34Z'
   c443e6aa80: '2026-12-14T17:50:42Z'
-  85c66fa43d: '2026-12-22T11:48:00Z'
+  85c66fa43d: '2026-12-25T11:46:25Z'
   a7e19282fb: '2026-12-23T11:46:46Z'
   1df41bc080: '2026-12-24T11:44:30Z'
 scans:
@@ -1867,3 +1935,14 @@ scans:
     rules12042662939), the Nodal redacted Program 13 PDF, and the NYMEX GPU LP snippet (Submission 26-524). I ran
     7 searches: OGEX Macro Predictions MM rebate, OG.com MM eligibility, og.com MM definition and Terms of Business,
     NYMEX GPU LP, Nodal EIP 13, OG.com retail perp'
+- run_id: r-20261225T114313-e8388d
+  at: '2026-12-25T11:46:25Z'
+  angle: 'Rescue pools (start from initiatives/scout/data/changelog_watch.yaml: daily LLM-'
+  added: []
+  rejected: 14
+  checked: 'Read the 2 changelog items first (BigCommerce Commonwealth Bank, flaviocopes Sonnet 5.6). Ran 15 web
+    searches: general 2027 marketplace sunsets (two phrasings, extended), ''apps/integrations will stop working
+    2027'', 2027 OAuth/legacy-auth sunsets, 2027 app-hosting shutdowns, VTEX IO builders, Invision Community v5,
+    Loupedeck/Logi marketplace, LiveChat/Text platform, Shopline API versions, Frappe Cloud versions and payouts
+    (2 searches), Setapp, SAP BTP Neo, Duda App Store, Thinkific/Kajabi/Teachable. Direct page fetches (VTEX release
+    note, frappe.io/support-versions, cloud.frappe.io/marketplace)'
