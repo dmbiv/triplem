@@ -1807,11 +1807,35 @@ rejected:
   reason: 'Already rejected: app-builder shutdowns with no platform-billed marketplace.'
   run_id: r-20261225T114313-e8388d
   at: '2026-12-25T11:46:25Z'
+- name: Shopify public apps without an IP allowlist (delisted 2026-11-20, uninstalled from every store 2027-01-15)
+  reason: 'The deadline is real and hard. Shopify''s IP-allowlist docs (shopify.dev/docs/apps/build/dev-dashboard/ip-allowlist)
+    give the steps: bulk operations blocked 2026-11-12, apps delisted 2026-11-20, merchant warnings from 2026-12-15,
+    then on 2027-01-15 API access is revoked and the app is uninstalled fro'
+  run_id: r-20261226T114336-48354f
+  at: '2026-12-26T11:45:58Z'
+- name: Shopify network-access declaration delisting (2027-01-01)
+  reason: Only blogs report it (ecommerceparadise.com), and I could not confirm it in Shopify's changelog this run.
+    Existing installs keep working and only new installs are blocked, so it adds no forced break beyond the expiring-token
+    delisting the Shopify rescue initiative already covers. Also 6 days away.
+  run_id: r-20261226T114336-48354f
+  at: '2026-12-26T11:45:58Z'
+- name: Atlassian and Shopify apps on Microns, Tiny Acquisitions and Indie Hackers
+  reason: Searches found no Jira, Confluence or Bitbucket app listed on these small-deal sites. The only Atlassian
+    deal found was an FE International 'Sold Apps' page for a five-app Agile workflow portfolio ($25K MRR, 119K
+    users). It's undated and already closed, and it repeats the FE International rejection.
+  run_id: r-20261226T114336-48354f
+  at: '2026-12-26T11:45:58Z'
+- name: Owners selling apps in developer forums (community.developer.atlassian.com, community.shopify.dev)
+  reason: 'Searches for ''looking for a buyer'', ''selling our app'', ''app for sale'' and ''take over'' turned
+    up no owner sale posts in either forum. The threads are all migration how-tos and shops advertising their services.
+    The only pool counts are existing ones: the ''100 days until Connect end of support'' audit ('
+  run_id: r-20261226T114336-48354f
+  at: '2026-12-26T11:45:58Z'
 angles_last_used:
   615633d1fc: '2026-12-14T11:48:34Z'
   c443e6aa80: '2026-12-14T17:50:42Z'
   85c66fa43d: '2026-12-25T11:46:25Z'
-  a7e19282fb: '2026-12-23T11:46:46Z'
+  a7e19282fb: '2026-12-26T11:45:58Z'
   1df41bc080: '2026-12-24T11:44:30Z'
 scans:
 - run_id: r-20261214T114256-0a9023
@@ -1946,3 +1970,14 @@ scans:
     Loupedeck/Logi marketplace, LiveChat/Text platform, Shopline API versions, Frappe Cloud versions and payouts
     (2 searches), Setapp, SAP BTP Neo, Duda App Store, Thinkific/Kajabi/Teachable. Direct page fetches (VTEX release
     note, frappe.io/support-versions, cloud.frappe.io/marketplace)'
+- run_id: r-20261226T114336-48354f
+  at: '2026-12-26T11:45:58Z'
+  angle: 'Rescue-pool scale: for the live platforms (Atlassian Connect, Shopify) and any p'
+  added: []
+  rejected: 4
+  checked: 'I ran 13 web searches (2 in extended mode). Every WebFetch was refused by the proxy (shopify.dev changelog,
+    the community.shopify.dev and community.atlassian.com threads, app-cutoff.vercel.app, netalico.com), so all
+    claims above rest on search snippets that quote primary pages. Searched for: Connect app owners seeking buyers
+    or takeovers on community.developer.atlassian.com; Atlassian Marketplace app transfers to new partners after
+    acquisitions; counts of Connect apps not migrated to Forge (found the 999/6,723 audit already in use); Shopify
+    script-tag apps for sale on Acquire, Flippa, Microns '
