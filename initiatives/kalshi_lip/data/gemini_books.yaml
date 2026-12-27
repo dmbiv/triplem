@@ -1,4 +1,4 @@
-generated: '2026-12-27T13:02:42+00:00'
+generated: '2026-12-27T13:07:21+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -26,10 +26,10 @@ by_capital:
   usd_per_day: 126.25
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 143.45
+  usd_per_day: 143.1
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 151.73
+  usd_per_day: 150.88
   capital_used: 9975
 events:
 - event: SOLYEPRICE26
@@ -122,16 +122,6 @@ events:
   first_contract_usd_day: 1.27
   first_contract_share: 0.0254
   contracts_through_our_quotes_per_day: 0.0
-- event: SOL2701012200
-  title: SOL price on January 1
-  category: Solana
-  daily_pool: 10.0
-  makers: 6
-  volume24h: '0'
-  contracts_with_books: 11
-  first_contract_usd_day: 0.68
-  first_contract_share: 0.0681
-  contracts_through_our_quotes_per_day: 0.0
 - event: REPNOM2028
   title: 2028 Republican Nominee for President?
   category: Presidential
@@ -169,8 +159,8 @@ events:
   makers: 6
   volume24h: '25.53'
   contracts_with_books: 9
-  first_contract_usd_day: 0.45
-  first_contract_share: 0.0448
+  first_contract_usd_day: 0.43
+  first_contract_share: 0.0431
   contracts_through_our_quotes_per_day: 0.0
 - event: CABINET-26
   title: Who will leave their current role in the Trump Administration in 2026?
@@ -181,6 +171,16 @@ events:
   contracts_with_books: 27
   first_contract_usd_day: 0.18
   first_contract_share: 0.0036
+  contracts_through_our_quotes_per_day: 0.0
+- event: SOL2701012200
+  title: SOL price on January 1
+  category: Solana
+  daily_pool: 10.0
+  makers: 6
+  volume24h: '0'
+  contracts_with_books: 9
+  first_contract_usd_day: 0.18
+  first_contract_share: 0.0184
   contracts_through_our_quotes_per_day: 0.0
 - event: ZECYEPRICE26
   title: ZEC price at the end of 2026
@@ -327,7 +327,13 @@ ws_sample:
     asks:
     - - '0.1700'
       - '25.00'
-trade_sample: []
+trade_sample:
+- E: 1798376662087987649
+  s: gemi-btc15m2612271315-up
+  t: 1893456015570555
+  p: '0.5200'
+  q: '10.00'
+  m: false
 tape_other_messages:
 - id: t0
   status: 200
@@ -342,7 +348,7 @@ tape_other_messages:
 - id: t250
   status: 200
 tape_seconds: 240.0
-tape_trades: 0
+tape_trades: 1
 tape_trades_crypto_check: 0
 method: 'Replaces the static guess in static_gemini.py ("others quote 300 contracts at our distance") with measured books. Each run pulls the
   reward events (daily pool, qualifying makers), each calm event''s contracts, and a top-20 depth snapshot per contract from the public WebSocket,
@@ -352,37 +358,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 40.3
-  runs: 256
+  usd_per_day: 40.19
+  runs: 257
   min: 10.84
   max: 107.79
 - capital_usd: 250
-  usd_per_day: 69.61
-  runs: 256
+  usd_per_day: 69.43
+  runs: 257
   min: 20.92
   max: 157.79
 - capital_usd: 500
-  usd_per_day: 127.36
-  runs: 256
+  usd_per_day: 127.06
+  runs: 257
   min: 38.53
   max: 289.78
 - capital_usd: 1000
-  usd_per_day: 172.59
-  runs: 256
+  usd_per_day: 172.24
+  runs: 257
   min: 55.62
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 229.45
-  runs: 256
+  usd_per_day: 229.05
+  runs: 257
   min: 79.07
   max: 458.1
 - capital_usd: 5000
-  usd_per_day: 257.19
-  runs: 256
+  usd_per_day: 256.74
+  runs: 257
   min: 91.44
   max: 527.83
 - capital_usd: 10000
-  usd_per_day: 268.2
-  runs: 256
+  usd_per_day: 267.74
+  runs: 257
   min: 99.86
   max: 580.88
