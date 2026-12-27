@@ -1831,12 +1831,53 @@ rejected:
     The only pool counts are existing ones: the ''100 days until Connect end of support'' audit ('
   run_id: r-20261226T114336-48354f
   at: '2026-12-26T11:45:58Z'
+- name: OKX Event Contract Liquidity Rewards Program (from 2026-10-01)
+  reason: 'Public terms on okx.com/en-us/help/event-contract-liquidity-rewards-program: up to 48,000 USDT a month
+    (80% for quoted liquidity, 20% for passive maker volume), orders within 3 cents of the adjusted midpoint, 20-contract
+    minimum size, and a 10 USDT minimum payout. But OKX''s own learn page says event'
+  run_id: r-20261227T114326-c11c36
+  at: '2026-12-27T11:44:58Z'
+- name: Polymarket US (QCX) Liquidity Provider Program (Dec 2026 filings rules12032662223/12072666003)
+  reason: Polymarket US approves participants at its sole discretion. Applicants need at least $1M in event-contract
+    notional in one of the prior three months, and a natural person must qualify as an eligible contract participant
+    (ECP, about $10M in discretionary investments). The incentive appendices are red
+  run_id: r-20261227T114326-c11c36
+  at: '2026-12-27T11:44:58Z'
+- name: Rothera Strategic Market Maker Incentive Program (rules10292637952/11272659981)
+  reason: Only for market makers that have signed a Market Maker Agreement. Exhibit B and parts of Exhibit A are
+    redacted, so the payment terms aren't public.
+  run_id: r-20261227T114326-c11c36
+  at: '2026-12-27T11:44:58Z'
+- name: 'Railbird/DKeX (DraftKings) Market Maker Programs (Aug-Dec 2026, Submission #26-36 filed 2026-12-16)'
+  reason: Only for market makers DKeX appoints under a signed Market Maker Agreement. The agreement exhibits are
+    confidential, and DKeX can amend terms or revoke a market maker's status at its sole discretion. It's the same
+    structure as Kalshi DLP and ProphetX, which were already closed.
+  run_id: r-20261227T114326-c11c36
+  at: '2026-12-27T11:44:58Z'
+- name: Novig market maker and points programs
+  reason: Novig runs on Ludlow Exchange, which was already closed. The market maker program is for approved, signed
+    participants only. The points program is opt-in and its specifics aren't published, and the gift-card program
+    pays for picking winners, which counts as betting.
+  run_id: r-20261227T114326-c11c36
+  at: '2026-12-27T11:44:58Z'
+- name: Polymarket international liquidity rewards (docs.polymarket.com)
+  reason: These are open, public parameters scored by distance from the midpoint and paid daily. But the international
+    venue blocks US persons, and the US entity's program is the signed and approved one above. Not available to
+    Danny or Waveletic LLC.
+  run_id: r-20261227T114326-c11c36
+  at: '2026-12-27T11:44:58Z'
+- name: Coinbase, Crypto.com, Fanatics Markets and Robinhood consumer prediction promos
+  reason: None of them pays individuals for resting orders. Their promos are welcome or referral bonuses, sweepstakes,
+    a $10k BTC pool for first event trades, and FanCash of up to 10% on trades. Those pay for trading activity,
+    which counts as betting.
+  run_id: r-20261227T114326-c11c36
+  at: '2026-12-27T11:44:58Z'
 angles_last_used:
   615633d1fc: '2026-12-14T11:48:34Z'
   c443e6aa80: '2026-12-14T17:50:42Z'
   85c66fa43d: '2026-12-25T11:46:25Z'
   a7e19282fb: '2026-12-26T11:45:58Z'
-  1df41bc080: '2026-12-24T11:44:30Z'
+  1df41bc080: '2026-12-27T11:44:58Z'
 scans:
 - run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
@@ -1981,3 +2022,14 @@ scans:
     or takeovers on community.developer.atlassian.com; Atlassian Marketplace app transfers to new partners after
     acquisitions; counts of Connect apps not migrated to Forge (found the 999/6,723 audit already in use); Shopify
     script-tag apps for sale on Acquire, Flippa, Microns '
+- run_id: r-20261227T114326-c11c36
+  at: '2026-12-27T11:44:58Z'
+  angle: Liquidity subsidies (Danny said Go 2026-12-14; simulate-only until there is capi
+  added: []
+  rejected: 7
+  checked: Nothing new this run. cftc_incentives.yaml had no filings first seen since the last scan, and I couldn't
+    read local files in this session, so I used web search instead. I ran 13 searches and read the OKX US help-page
+    terms through search results; direct fetches of okx.com, bitcoinist and a Substack were blocked by the proxy.
+    I read CFTC filing snippets for Polymarket US/QCX LP (Dec 2026), Rothera SMM, Railbird/DKeX MM (Jul-Dec 2026)
+    and Kalshi LIP (Feb and Jul 2026). I also checked Gemini LRP docs (amended 2026-11-10, $10-1,000 a day per pool),
+    Polymarket international docs, Novig/Ludlow press
