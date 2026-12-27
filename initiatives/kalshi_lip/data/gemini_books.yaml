@@ -1,4 +1,4 @@
-generated: '2026-12-27T22:12:02+00:00'
+generated: '2026-12-27T22:16:43+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -23,13 +23,13 @@ by_capital:
   usd_per_day: 61.88
   capital_used: 950
 - capital_usd: 2500
-  usd_per_day: 100.67
+  usd_per_day: 100.65
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 121.77
+  usd_per_day: 121.57
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 132.25
+  usd_per_day: 131.8
   capital_used: 9975
 events:
 - event: ALITORETIRE
@@ -109,8 +109,8 @@ events:
   makers: 6
   volume24h: '25.53'
   contracts_with_books: 8
-  first_contract_usd_day: 1.18
-  first_contract_share: 0.1184
+  first_contract_usd_day: 1.27
+  first_contract_share: 0.1267
   contracts_through_our_quotes_per_day: 0.0
 - event: PRES2028
   title: Presidential Election Winner 2028?
@@ -122,16 +122,6 @@ events:
   first_contract_usd_day: 1.13
   first_contract_share: 0.0226
   contracts_through_our_quotes_per_day: 0.0
-- event: ZEC2701012200
-  title: ZEC price on January 1
-  category: Zcash
-  daily_pool: 10.0
-  makers: 4
-  volume24h: '0'
-  contracts_with_books: 8
-  first_contract_usd_day: 1.1
-  first_contract_share: 0.11
-  contracts_through_our_quotes_per_day: 0.0
 - event: BUYGREEN
   title: Will the US buy at least part of Greenland?
   category: International
@@ -142,15 +132,15 @@ events:
   first_contract_usd_day: 0.98
   first_contract_share: 0.0195
   contracts_through_our_quotes_per_day: 0.0
-- event: SOL2701012200
-  title: SOL price on January 1
-  category: Solana
+- event: ZEC2701012200
+  title: ZEC price on January 1
+  category: Zcash
   daily_pool: 10.0
-  makers: 6
+  makers: 4
   volume24h: '0'
-  contracts_with_books: 11
-  first_contract_usd_day: 0.52
-  first_contract_share: 0.0522
+  contracts_with_books: 8
+  first_contract_usd_day: 0.83
+  first_contract_share: 0.0835
   contracts_through_our_quotes_per_day: 0.0
 - event: REPNOM2028
   title: 2028 Republican Nominee for President?
@@ -161,6 +151,16 @@ events:
   contracts_with_books: 10
   first_contract_usd_day: 0.5
   first_contract_share: 0.0099
+  contracts_through_our_quotes_per_day: 0.0
+- event: SOL2701012200
+  title: SOL price on January 1
+  category: Solana
+  daily_pool: 10.0
+  makers: 6
+  volume24h: '0'
+  contracts_with_books: 11
+  first_contract_usd_day: 0.48
+  first_contract_share: 0.0478
   contracts_through_our_quotes_per_day: 0.0
 - event: BRENT2701012200
   title: Oil (Brent) price on January 1?
@@ -330,11 +330,11 @@ ws_sample:
     - - '0.1600'
       - '25.00'
 trade_sample:
-- E: 1798409454478713968
-  s: gemi-btc15m2612272215-up
-  t: 1893456015589645
-  p: '0.9900'
-  q: '30.27'
+- E: 1798409588158693683
+  s: gemi-btc05m2612272215-up
+  t: 1893456015589684
+  p: '0.8700'
+  q: '5.00'
   m: false
 tape_other_messages:
 - id: t0
@@ -360,37 +360,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 39.42
-  runs: 264
+  usd_per_day: 39.31
+  runs: 265
   min: 10.84
   max: 107.79
 - capital_usd: 250
-  usd_per_day: 68.15
-  runs: 264
+  usd_per_day: 67.97
+  runs: 265
   min: 19.09
   max: 157.79
 - capital_usd: 500
-  usd_per_day: 124.78
-  runs: 264
+  usd_per_day: 124.46
+  runs: 265
   min: 38.53
   max: 289.78
 - capital_usd: 1000
-  usd_per_day: 169.33
-  runs: 264
+  usd_per_day: 168.93
+  runs: 265
   min: 55.62
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 225.57
-  runs: 264
+  usd_per_day: 225.1
+  runs: 265
   min: 79.07
   max: 458.1
 - capital_usd: 5000
-  usd_per_day: 253.0
-  runs: 264
+  usd_per_day: 252.5
+  runs: 265
   min: 91.44
   max: 527.83
 - capital_usd: 10000
-  usd_per_day: 263.94
-  runs: 264
+  usd_per_day: 263.44
+  runs: 265
   min: 99.86
   max: 580.88
