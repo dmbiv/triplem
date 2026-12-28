@@ -1,4 +1,4 @@
-generated: '2026-12-27T18:59:33+00:00'
+generated: '2026-12-28T23:53:05+00:00'
 sources:
   Shopify developers:
     page: 200
@@ -7,8 +7,8 @@ sources:
   Atlassian developers:
     page: 200
     feed: null
-    headlines: 2
-    changed: false
+    headlines: 3
+    changed: true
   Atlassian Marketplace:
     page: 200
     feed: null
@@ -138,7 +138,7 @@ sources:
     entries: 25
 fingerprints:
   Shopify developers: f01b82ae0e58de1dd17e9e6eff320ce8cf2d1415
-  Atlassian developers: d1672fcf8682210a04a1765494fb27160075342f
+  Atlassian developers: d28c151ce4376718118ded41d27c00b711579b60
   Atlassian Marketplace: 83030f4c7f1644e6825bcbad6a7ba5a5214ea5d2
   Zendesk developers: 3f47bcfc38a25212f7e62c01ad1d330d1c4dddee
   monday.com API: a43b2bb41ccd832bcd06d12ae43a5e55a6987e05
@@ -154,8 +154,32 @@ fingerprints:
   CFTC press releases: 4287ec6a45facfaced695881e99e9c4bc96cceaa
   Gemini blog: b6a8abbaae3c1374c1de77f852847ad45c8ef157
   Gadget blog: f175c96119f37a07adf063748e687cde7813d50c
-new_today: 0
+new_today: 2
 items:
+- id: 039f22257a286e0e
+  platform: Kalshi API
+  category: liquidity
+  title: Breaking change on January 14 for REST GET requests to external-api.kalshi.com
+  link: https://docs.kalshi.com/changelog#january-14-2027
+  date: Mon, 28 Dec 2026 03:13:40 GMT
+  summary: Starting Thursday, January 14, 2027 at 3:00 AM ET, external-api.kalshi.com will reject REST GET requests. Move those requests to external-api-read.kalshi.com.
+    Keep POST, PUT, and DELETE on external-api.kalshi.com. The shared host api.elections.kalshi.com still supports both reads and writes. Demo
+    changes first, on December 28, 2026.
+  matched:
+  - breaking change
+  first_seen: '2026-12-28T23:53:05+00:00'
+- id: 800983b50154cd15
+  platform: Kalshi API
+  category: liquidity
+  title: Breaking change on December 28 for Demo REST GET requests to external-api.demo.kalshi.co
+  link: https://docs.kalshi.com/changelog#demo-rest-reads
+  date: Mon, 28 Dec 2026 03:13:40 GMT
+  summary: Starting December 28, 2026, external-api.demo.kalshi.co will reject REST GET requests. Move those requests to external-api-read.demo.kalshi.co.
+    Keep POST, PUT, and DELETE on external-api.demo.kalshi.co. The shared host demo-api.kalshi.co still supports both reads and writes. Production
+    follows on January 14, 2027.
+  matched:
+  - breaking change
+  first_seen: '2026-12-28T23:53:05+00:00'
 - id: 36038e4d8136711b
   platform: Shutdowns tracker (flaviocopes)
   category: shutdowns

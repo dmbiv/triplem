@@ -1,4 +1,4 @@
-generated: '2026-12-27T18:59:59+00:00'
+generated: '2026-12-28T23:53:37+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -7,30 +7,27 @@ config:
   min_spread_floor: '0.001'
   spread_penalty_exponent: '2'
 all:
-  events: 105
-  daily_pool_total: 5490.0
-  pool_with_0_makers: 3705.0
-  pool_with_1_maker: 120.0
-  pool_with_2_or_3_makers: 190.0
-  pool_with_4_plus_makers: 1475.0
+  events: 85
+  daily_pool_total: 4490.0
+  pool_with_0_makers: 2435.0
+  pool_with_1_maker: 150.0
+  pool_with_2_or_3_makers: 290.0
+  pool_with_4_plus_makers: 1615.0
 non_sports:
   events: 61
   daily_pool_total: 4075.0
-  pool_with_0_makers: 2605.0
-  pool_with_1_maker: 120.0
-  pool_with_2_or_3_makers: 190.0
-  pool_with_4_plus_makers: 1160.0
+  pool_with_0_makers: 2435.0
+  pool_with_1_maker: 150.0
+  pool_with_2_or_3_makers: 290.0
+  pool_with_4_plus_makers: 1200.0
 sports:
-  events: 44
-  daily_pool_total: 1415.0
-  pool_with_0_makers: 1100.0
+  events: 24
+  daily_pool_total: 415.0
+  pool_with_0_makers: 0
   pool_with_1_maker: 0
   pool_with_2_or_3_makers: 0
-  pool_with_4_plus_makers: 315.0
+  pool_with_4_plus_makers: 415.0
 by_category:
-  Pro Football:
-    events: 41
-    daily_pool: 1370.0
   Bitcoin:
     events: 3
     daily_pool: 1010.0
@@ -43,6 +40,9 @@ by_category:
   Zcash:
     events: 6
     daily_pool: 380.0
+  Pro Football:
+    events: 21
+    daily_pool: 370.0
   Presidential:
     events: 6
     daily_pool: 300.0
@@ -99,115 +99,115 @@ by_category:
     daily_pool: 10.0
 top_non_sports:
 - &id001
-  ticker: BTC05M2612271900
+  ticker: BTC05M2612282355
   series: BTC05M
   recurring_minutes: 5
-  title: BTC price today at 2pm EST
+  title: BTC price today at 6:55pm EST
   category: Bitcoin
   daily_pool: 500.0
   makers: 0
   source: event_override
-  ends: '2026-12-27T19:00:00Z'
+  ends: '2026-12-28T23:55:00Z'
 - &id002
-  ticker: BTC15M2612271900
+  ticker: BTC15M2612290000
   series: BTC15M
   recurring_minutes: 15
-  title: BTC price today at 2pm EST
+  title: BTC price today at 7pm EST
   category: Bitcoin
   daily_pool: 500.0
   makers: 0
   source: event_override
-  ends: '2026-12-27T19:00:00Z'
+  ends: '2026-12-29T00:00:00Z'
 - &id003
-  ticker: ETH05M2612271900
+  ticker: ETH05M2612282355
   series: ETH05M
   recurring_minutes: 5
-  title: ETH price today at 2pm EST
+  title: ETH price today at 6:55pm EST
   category: Ether
   daily_pool: 225.0
   makers: 0
   source: event_override
-  ends: '2026-12-27T19:00:00Z'
+  ends: '2026-12-28T23:55:00Z'
 - &id004
-  ticker: ETH15M2612271900
+  ticker: ETH15M2612290000
   series: ETH15M
   recurring_minutes: 15
-  title: ETH price today at 2pm EST
+  title: ETH price today at 7pm EST
   category: Ether
   daily_pool: 225.0
   makers: 0
   source: event_override
-  ends: '2026-12-27T19:00:00Z'
+  ends: '2026-12-29T00:00:00Z'
 - &id005
-  ticker: ZEC05M2612271900
+  ticker: ZEC05M2612282355
   series: ZEC05M
   recurring_minutes: 5
-  title: ZEC price today at 2pm EST
+  title: ZEC price today at 6:55pm EST
   category: Zcash
   daily_pool: 150.0
   makers: 0
   source: event_override
-  ends: '2026-12-27T19:00:00Z'
+  ends: '2026-12-28T23:55:00Z'
 - &id006
-  ticker: ZEC15M2612271900
+  ticker: ZEC15M2612290000
   series: ZEC15M
   recurring_minutes: 15
-  title: ZEC price today at 2pm EST
+  title: ZEC price today at 7pm EST
   category: Zcash
   daily_pool: 150.0
   makers: 0
   source: event_override
-  ends: '2026-12-27T19:00:00Z'
+  ends: '2026-12-29T00:00:00Z'
 - &id007
-  ticker: SOL05M2612271900
+  ticker: SOL05M2612282355
   series: SOL05M
   recurring_minutes: 5
-  title: SOL price today at 2pm EST
+  title: SOL price today at 6:55pm EST
   category: Solana
   daily_pool: 125.0
   makers: 0
   source: event_override
-  ends: '2026-12-27T19:00:00Z'
+  ends: '2026-12-28T23:55:00Z'
 - &id008
-  ticker: SOL15M2612271900
-  series: SOL15M
-  recurring_minutes: 15
-  title: SOL price today at 2pm EST
-  category: Solana
-  daily_pool: 125.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-27T19:00:00Z'
-- &id009
-  ticker: XRP05M2612271900
+  ticker: XRP05M2612282355
   series: XRP05M
   recurring_minutes: 5
-  title: XRP price today at 2pm EST
+  title: XRP price today at 6:55pm EST
   category: XRP
   daily_pool: 125.0
   makers: 0
   source: event_override
-  ends: '2026-12-27T19:00:00Z'
+  ends: '2026-12-28T23:55:00Z'
+- &id009
+  ticker: SOL15M2612290000
+  series: SOL15M
+  recurring_minutes: 15
+  title: SOL price today at 7pm EST
+  category: Solana
+  daily_pool: 125.0
+  makers: 0
+  source: event_override
+  ends: '2026-12-29T00:00:00Z'
 - &id010
-  ticker: XRP15M2612271900
+  ticker: XRP15M2612290000
   series: XRP15M
   recurring_minutes: 15
-  title: XRP price today at 2pm EST
+  title: XRP price today at 7pm EST
   category: XRP
   daily_pool: 125.0
   makers: 0
   source: event_override
-  ends: '2026-12-27T19:00:00Z'
+  ends: '2026-12-29T00:00:00Z'
 - &id011
-  ticker: SOL2612271900
+  ticker: SOL2612290000
   series: SOL1H
   recurring_minutes: 60
-  title: SOL price today at 2pm EST
+  title: SOL price today at 7pm EST
   category: Solana
   daily_pool: 100.0
   makers: 0
   source: event_override
-  ends: '2026-12-27T19:00:00Z'
+  ends: '2026-12-29T00:00:00Z'
 - &id012
   ticker: BRENT2612312200
   series: BRENT
@@ -215,7 +215,7 @@ top_non_sports:
   title: Oil (Brent) price on December 31?
   category: Oil (Brent)
   daily_pool: 50.0
-  makers: 10
+  makers: 11
   source: category_default
   ends: '2026-12-31T22:00:00Z'
 - &id013
@@ -235,7 +235,7 @@ top_non_sports:
   title: Natural Gas price on December 31?
   category: Natural Gas
   daily_pool: 50.0
-  makers: 10
+  makers: 11
   source: category_default
   ends: '2026-12-31T22:00:00Z'
 - &id015
@@ -245,7 +245,7 @@ top_non_sports:
   title: Oil (WTI) price on December 31?
   category: Oil (WTI)
   daily_pool: 50.0
-  makers: 10
+  makers: 7
   source: category_default
   ends: '2026-12-31T22:00:00Z'
 - &id016
@@ -255,7 +255,7 @@ top_non_sports:
   title: Silver price on December 31?
   category: Silver
   daily_pool: 50.0
-  makers: 7
+  makers: 9
   source: category_default
   ends: '2026-12-31T22:00:00Z'
 - &id017
@@ -275,7 +275,7 @@ top_non_sports:
   title: Oil (Brent) price on January 1?
   category: Oil (Brent)
   daily_pool: 50.0
-  makers: 2
+  makers: 3
   source: category_default
   ends: '2027-01-01T22:00:00Z'
 - &id019
@@ -295,7 +295,7 @@ top_non_sports:
   title: Natural Gas price on January 1?
   category: Natural Gas
   daily_pool: 50.0
-  makers: 0
+  makers: 3
   source: category_default
   ends: '2027-01-01T22:00:00Z'
 - &id021
@@ -305,7 +305,7 @@ top_non_sports:
   title: Oil (WTI) price on January 1?
   category: Oil (WTI)
   daily_pool: 50.0
-  makers: 0
+  makers: 4
   source: category_default
   ends: '2027-01-01T22:00:00Z'
 - &id022
@@ -325,7 +325,7 @@ top_non_sports:
   title: Gold price on January 1?
   category: Gold
   daily_pool: 50.0
-  makers: 0
+  makers: 1
   source: category_default
   ends: '2027-01-01T22:00:00Z'
 - &id024
@@ -335,7 +335,7 @@ top_non_sports:
   title: Who will be charged with a federal crime in 2026?
   category: Courts
   daily_pool: 50.0
-  makers: 4
+  makers: 3
   source: category_default
   ends: '2027-01-01T00:00:00Z'
 - &id025
@@ -345,7 +345,7 @@ top_non_sports:
   title: Which world leaders will leave office in 2026?
   category: International
   daily_pool: 50.0
-  makers: 5
+  makers: 4
   source: category_default
   ends: '2027-01-01T00:00:00Z'
 - &id026
@@ -355,7 +355,7 @@ top_non_sports:
   title: Who will leave their current role in the Trump Administration in 2026?
   category: Presidential
   daily_pool: 50.0
-  makers: 4
+  makers: 3
   source: category_default
   ends: '2027-01-01T00:01:00Z'
 - &id027
@@ -365,7 +365,7 @@ top_non_sports:
   title: French Presidential Election Winner 2027?
   category: International
   daily_pool: 50.0
-  makers: 6
+  makers: 5
   source: category_default
   ends: '2027-01-01T05:00:00Z'
 - &id028
@@ -375,7 +375,7 @@ top_non_sports:
   title: Will the SAVE Act become law?
   category: Congressional
   daily_pool: 50.0
-  makers: 6
+  makers: 4
   source: category_default
   ends: '2027-01-04T23:59:00Z'
 - &id029
@@ -395,7 +395,7 @@ top_non_sports:
   title: Will crypto market structure legislation become law?
   category: Congressional
   daily_pool: 50.0
-  makers: 7
+  makers: 6
   source: category_default
   ends: '2028-01-01T05:00:00Z'
 - &id031
@@ -405,7 +405,7 @@ top_non_sports:
   title: When will Justice Alito retire from the Supreme Court?
   category: Courts
   daily_pool: 50.0
-  makers: 8
+  makers: 7
   source: category_default
   ends: '2028-01-02T05:01:00Z'
 - &id032
@@ -415,7 +415,7 @@ top_non_sports:
   title: Who will be the Democratic VP nominee in 2028?
   category: Presidential
   daily_pool: 50.0
-  makers: 6
+  makers: 7
   source: category_default
   ends: '2028-11-04T12:00:00Z'
 - &id033
@@ -425,7 +425,7 @@ top_non_sports:
   title: Who will be the Republican VP nominee in 2028?
   category: Presidential
   daily_pool: 50.0
-  makers: 9
+  makers: 8
   source: category_default
   ends: '2028-11-04T12:00:00Z'
 - &id034
@@ -435,7 +435,7 @@ top_non_sports:
   title: 2028 Democratic Nominee for President?
   category: Presidential
   daily_pool: 50.0
-  makers: 7
+  makers: 6
   source: category_default
   ends: '2028-11-10T00:00:00Z'
 - &id035
@@ -445,7 +445,7 @@ top_non_sports:
   title: Presidential Election Winner 2028?
   category: Presidential
   daily_pool: 50.0
-  makers: 7
+  makers: 6
   source: category_default
   ends: '2028-11-10T00:00:00Z'
 - &id036
@@ -465,7 +465,7 @@ top_non_sports:
   title: Will the US buy at least part of Greenland?
   category: International
   daily_pool: 50.0
-  makers: 3
+  makers: 2
   source: category_default
   ends: '2029-01-21T04:00:00Z'
 - &id038
@@ -475,19 +475,19 @@ top_non_sports:
   title: Which party will win the next UK general election?
   category: International
   daily_pool: 50.0
-  makers: 7
+  makers: 6
   source: category_default
   ends: '2031-01-01T00:00:00Z'
 - &id039
-  ticker: ZEC2612271900
+  ticker: ZEC2612290000
   series: ZEC1H
   recurring_minutes: 60
-  title: ZEC price today at 2pm EST
+  title: ZEC price today at 7pm EST
   category: Zcash
   daily_pool: 35.0
   makers: 0
   source: event_override
-  ends: '2026-12-27T19:00:00Z'
+  ends: '2026-12-29T00:00:00Z'
 - &id040
   ticker: ETHYEPRICE26
   series: null
@@ -510,193 +510,13 @@ events:
 - *id009
 - *id010
 - *id011
-- ticker: NFL-2612262130-CIN-IND-PPRECY
-  series: null
-  recurring_minutes: null
-  title: 'Cincinnati vs Indianapolis: Player Receiving Yards'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 16
-  source: event_override
-  ends: '2026-12-28T09:30:00Z'
-- ticker: NFL-2612262130-CIN-IND-PPTD
-  series: null
-  recurring_minutes: null
-  title: 'Cincinnati vs Indianapolis: Player Touchdowns'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 12
-  source: event_override
-  ends: '2026-12-28T09:30:00Z'
-- ticker: NFL-2612271800-CAR-PIT-PPPASSTD
-  series: null
-  recurring_minutes: null
-  title: 'Carolina vs Pittsburgh: Quarterback Passing Touchdowns'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-29T06:00:00Z'
-- ticker: NFL-2612271800-CAR-PIT-PPRYDS
-  series: null
-  recurring_minutes: null
-  title: 'Carolina vs Pittsburgh: Player Rushing Yards'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-29T06:00:00Z'
-- ticker: NFL-2612271800-CAR-PIT-PPYDS
-  series: null
-  recurring_minutes: null
-  title: 'Carolina vs Pittsburgh: Quarterback Passing Yards'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-29T06:00:00Z'
-- ticker: NFL-2612271800-NE-NYJ-PPPASSTD
-  series: null
-  recurring_minutes: null
-  title: 'New England vs New York J: Quarterback Passing Touchdowns'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-29T06:00:00Z'
-- ticker: NFL-2612271800-NE-NYJ-PPYDS
-  series: null
-  recurring_minutes: null
-  title: 'New England vs New York J: Quarterback Passing Yards'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-29T06:00:00Z'
-- ticker: NFL-2612271800-TB-ATL-PPRYDS
-  series: null
-  recurring_minutes: null
-  title: 'Tampa Bay vs Atlanta: Player Rushing Yards'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-29T06:00:00Z'
-- ticker: NFL-2612271800-TB-ATL-PPTD
-  series: null
-  recurring_minutes: null
-  title: 'Tampa Bay vs Atlanta: Player Touchdowns'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-29T06:00:00Z'
-- ticker: NFL-2612271800-TB-ATL-PPYDS
-  series: null
-  recurring_minutes: null
-  title: 'Tampa Bay vs Atlanta: Quarterback Passing Yards'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-29T06:00:00Z'
-- ticker: NFL-2612272105-TEN-LV-PPPASSTD
-  series: null
-  recurring_minutes: null
-  title: 'Tennessee vs Las Vegas: Quarterback Passing Touchdowns'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-29T09:05:00Z'
-- ticker: NFL-2612272105-TEN-LV-PPYDS
-  series: null
-  recurring_minutes: null
-  title: 'Tennessee vs Las Vegas: Quarterback Passing Yards'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-29T09:05:00Z'
-- ticker: NFL-2612272125-SF-KC-PPPASSTD
-  series: null
-  recurring_minutes: null
-  title: 'San Francisco vs Kansas City: Quarterback Passing Touchdowns'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-29T09:25:00Z'
-- ticker: NFL-2612272125-SF-KC-PPRECY
-  series: null
-  recurring_minutes: null
-  title: 'San Francisco vs Kansas City: Player Receiving Yards'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-29T09:25:00Z'
-- ticker: NFL-2612272125-SF-KC-PPRYDS
-  series: null
-  recurring_minutes: null
-  title: 'San Francisco vs Kansas City: Player Rushing Yards'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-29T09:25:00Z'
-- ticker: NFL-2612272125-SF-KC-PPTD
-  series: null
-  recurring_minutes: null
-  title: 'San Francisco vs Kansas City: Player Touchdowns'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-29T09:25:00Z'
-- ticker: NFL-2612272125-SF-KC-PPYDS
-  series: null
-  recurring_minutes: null
-  title: 'San Francisco vs Kansas City: Quarterback Passing Yards'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-29T09:25:00Z'
-- ticker: NFL-2612280120-JAX-DAL-PPPASSTD
-  series: null
-  recurring_minutes: null
-  title: 'Jacksonville vs Dallas: Quarterback Passing Touchdowns'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-29T13:20:00Z'
-- ticker: NFL-2612280120-JAX-DAL-PPRECY
-  series: null
-  recurring_minutes: null
-  title: 'Jacksonville vs Dallas: Player Receiving Yards'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-29T13:20:00Z'
-- ticker: NFL-2612280120-JAX-DAL-PPYDS
-  series: null
-  recurring_minutes: null
-  title: 'Jacksonville vs Dallas: Quarterback Passing Yards'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-29T13:20:00Z'
 - ticker: NFL-2612290115-NYG-DET-PPRECY
   series: null
   recurring_minutes: null
   title: 'New York G vs Detroit: Player Receiving Yards'
   category: Pro Football
   daily_pool: 50.0
-  makers: 0
+  makers: 14
   source: event_override
   ends: '2026-12-30T13:15:00Z'
 - ticker: NFL-2612290115-NYG-DET-PPRYDS
@@ -705,7 +525,7 @@ events:
   title: 'New York G vs Detroit: Player Rushing Yards'
   category: Pro Football
   daily_pool: 50.0
-  makers: 0
+  makers: 15
   source: event_override
   ends: '2026-12-30T13:15:00Z'
 - ticker: NFL-2612290115-NYG-DET-PPTD
@@ -714,7 +534,7 @@ events:
   title: 'New York G vs Detroit: Player Touchdowns'
   category: Pro Football
   daily_pool: 50.0
-  makers: 0
+  makers: 11
   source: event_override
   ends: '2026-12-30T13:15:00Z'
 - ticker: NFL-2612290115-NYG-DET-PPYDS
@@ -723,7 +543,7 @@ events:
   title: 'New York G vs Detroit: Quarterback Passing Yards'
   category: Pro Football
   daily_pool: 50.0
-  makers: 0
+  makers: 16
   source: event_override
   ends: '2026-12-30T13:15:00Z'
 - *id012
@@ -761,7 +581,7 @@ events:
   title: HYPE price at the end of 2026
   category: HYPE
   daily_pool: 25.0
-  makers: 10
+  makers: 11
   source: event_override
   ends: '2027-01-01T05:00:00Z'
 - ticker: SOLYEPRICE26
@@ -779,7 +599,7 @@ events:
   title: ZEC price at the end of 2026
   category: Zcash
   daily_pool: 25.0
-  makers: 10
+  makers: 11
   source: event_override
   ends: '2027-01-01T05:00:00Z'
 - ticker: NCAAMCHAMP27
@@ -788,70 +608,70 @@ events:
   title: Men's College Basketball Champion (2026-27)
   category: College Basketball
   daily_pool: 25.0
-  makers: 11
+  makers: 10
   source: event_override
   ends: '2027-04-07T08:00:00Z'
-- ticker: BRENT2612272200
+- ticker: BRENT2612292200
   series: BRENT
   recurring_minutes: 1440
-  title: Oil (Brent) price on December 27?
+  title: Oil (Brent) price on December 29?
   category: Oil (Brent)
   daily_pool: 20.0
-  makers: 3
+  makers: 6
   source: event_override
-  ends: '2026-12-27T22:00:00Z'
-- ticker: COPPER2612272200
+  ends: '2026-12-29T22:00:00Z'
+- ticker: COPPER2612292200
   series: COPPER
   recurring_minutes: 1440
-  title: Copper price on December 27?
+  title: Copper price on December 29?
   category: Copper
-  daily_pool: 20.0
-  makers: 3
-  source: event_override
-  ends: '2026-12-27T22:00:00Z'
-- ticker: NGAS2612272200
-  series: NGAS
-  recurring_minutes: 1440
-  title: Natural Gas price on December 27?
-  category: Natural Gas
-  daily_pool: 20.0
-  makers: 3
-  source: event_override
-  ends: '2026-12-27T22:00:00Z'
-- ticker: WTI2612272200
-  series: WTI
-  recurring_minutes: 1440
-  title: Oil (WTI) price on December 27?
-  category: Oil (WTI)
-  daily_pool: 20.0
-  makers: 1
-  source: event_override
-  ends: '2026-12-27T22:00:00Z'
-- ticker: XAG2612272200
-  series: XAG
-  recurring_minutes: 1440
-  title: Silver price on December 27?
-  category: Silver
   daily_pool: 20.0
   makers: 2
   source: event_override
-  ends: '2026-12-27T22:00:00Z'
-- ticker: XAU2612272200
+  ends: '2026-12-29T22:00:00Z'
+- ticker: NGAS2612292200
+  series: NGAS
+  recurring_minutes: 1440
+  title: Natural Gas price on December 29?
+  category: Natural Gas
+  daily_pool: 20.0
+  makers: 5
+  source: event_override
+  ends: '2026-12-29T22:00:00Z'
+- ticker: WTI2612292200
+  series: WTI
+  recurring_minutes: 1440
+  title: Oil (WTI) price on December 29?
+  category: Oil (WTI)
+  daily_pool: 20.0
+  makers: 5
+  source: event_override
+  ends: '2026-12-29T22:00:00Z'
+- ticker: XAG2612292200
+  series: XAG
+  recurring_minutes: 1440
+  title: Silver price on December 29?
+  category: Silver
+  daily_pool: 20.0
+  makers: 7
+  source: event_override
+  ends: '2026-12-29T22:00:00Z'
+- ticker: XAU2612292200
   series: XAU
   recurring_minutes: 1440
-  title: Gold price on December 27?
+  title: Gold price on December 29?
   category: Gold
   daily_pool: 20.0
-  makers: 0
+  makers: 3
   source: event_override
-  ends: '2026-12-27T22:00:00Z'
+  ends: '2026-12-29T22:00:00Z'
 - ticker: BTC2612312200
   series: BTC
   recurring_minutes: null
   title: BTC price on December 31
   category: Bitcoin
   daily_pool: 10.0
-  makers: 4
+  makers: 5
   source: event_override
   ends: '2026-12-31T22:00:00Z'
 - ticker: ETH2612312200
@@ -860,7 +680,7 @@ events:
   title: ETH price on December 31
   category: Ether
   daily_pool: 10.0
-  makers: 9
+  makers: 10
   source: event_override
   ends: '2026-12-31T22:00:00Z'
 - ticker: SOL2612312200
@@ -869,7 +689,7 @@ events:
   title: SOL price on December 31
   category: Solana
   daily_pool: 10.0
-  makers: 8
+  makers: 9
   source: event_override
   ends: '2026-12-31T22:00:00Z'
 - ticker: XRP2612312200
@@ -878,7 +698,7 @@ events:
   title: XRP price on December 31
   category: XRP
   daily_pool: 10.0
-  makers: 6
+  makers: 7
   source: event_override
   ends: '2026-12-31T22:00:00Z'
 - ticker: ZEC2612312200
@@ -896,7 +716,7 @@ events:
   title: ETH price on January 1
   category: Ether
   daily_pool: 10.0
-  makers: 3
+  makers: 4
   source: event_override
   ends: '2027-01-01T22:00:00Z'
 - ticker: SOL2701012200
@@ -914,7 +734,7 @@ events:
   title: XRP price on January 1
   category: XRP
   daily_pool: 10.0
-  makers: 6
+  makers: 7
   source: event_override
   ends: '2027-01-01T22:00:00Z'
 - ticker: ZEC2701012200
@@ -932,7 +752,7 @@ events:
   title: 'Fantasy Football: 2026-27 Season Top QB'
   category: Pro Football
   daily_pool: 10.0
-  makers: 8
+  makers: 9
   source: event_override
   ends: '2027-01-11T05:00:00Z'
 - ticker: FFWR2026
@@ -977,7 +797,7 @@ events:
   title: 'Fantasy Football: 2026-27 Season Top D/ST'
   category: Pro Football
   daily_pool: 10.0
-  makers: 5
+  makers: 6
   source: event_override
   ends: '2027-01-11T06:00:00Z'
 - ticker: FANTASYTE26
@@ -995,7 +815,7 @@ events:
   title: Pro Football Best Regular Season Record
   category: Pro Football
   daily_pool: 10.0
-  makers: 11
+  makers: 9
   source: event_override
   ends: '2027-01-11T06:00:00Z'
 - ticker: NFLMINWINS26
@@ -1004,7 +824,7 @@ events:
   title: Minnesota Total Wins
   category: Pro Football
   daily_pool: 10.0
-  makers: 9
+  makers: 7
   source: event_override
   ends: '2027-01-11T06:00:00Z'
 - ticker: NFLWORSTRECORD26-27
@@ -1013,7 +833,7 @@ events:
   title: Pro Football Worst Regular Season Record
   category: Pro Football
   daily_pool: 10.0
-  makers: 9
+  makers: 8
   source: event_override
   ends: '2027-01-11T06:00:00Z'
 - ticker: FFTOPRB2627
@@ -1031,7 +851,7 @@ events:
   title: Coach of the Year Winner
   category: Pro Football
   daily_pool: 10.0
-  makers: 9
+  makers: 8
   source: event_override
   ends: '2027-02-15T05:00:00Z'
 - ticker: NFLDPOY2026
@@ -1040,7 +860,7 @@ events:
   title: Defensive Player of the Year Winner
   category: Pro Football
   daily_pool: 10.0
-  makers: 8
+  makers: 7
   source: event_override
   ends: '2027-02-15T05:00:00Z'
 - ticker: NFLDROY26
@@ -1049,7 +869,7 @@ events:
   title: Defensive Rookie of the Year Winner?
   category: Pro Football
   daily_pool: 10.0
-  makers: 8
+  makers: 7
   source: event_override
   ends: '2027-02-15T05:00:00Z'
 - ticker: NFLMVP2026
@@ -1058,7 +878,7 @@ events:
   title: Pro Football MVP Winner
   category: Pro Football
   daily_pool: 10.0
-  makers: 10
+  makers: 11
   source: event_override
   ends: '2027-02-15T05:00:00Z'
 - ticker: NFLOPOY2026
@@ -1067,7 +887,7 @@ events:
   title: Offensive Player of the Year Winner
   category: Pro Football
   daily_pool: 10.0
-  makers: 8
+  makers: 7
   source: event_override
   ends: '2027-02-15T05:00:00Z'
 - ticker: NFLOROY2026
@@ -1076,7 +896,7 @@ events:
   title: Offensive Rookie of the Year Winner?
   category: Pro Football
   daily_pool: 10.0
-  makers: 9
+  makers: 8
   source: event_override
   ends: '2027-02-15T05:00:00Z'
 - ticker: LALIGA2627
@@ -1085,7 +905,7 @@ events:
   title: La Liga Champion
   category: La Liga
   daily_pool: 10.0
-  makers: 11
+  makers: 10
   source: event_override
   ends: '2027-05-31T00:00:00Z'
 - ticker: SERIEA2627
@@ -1094,7 +914,7 @@ events:
   title: Serie A Champion
   category: Serie A
   daily_pool: 10.0
-  makers: 9
+  makers: 8
   source: event_override
   ends: '2027-05-31T00:00:00Z'
 - ticker: LIGAMXCL27
@@ -1103,7 +923,7 @@ events:
   title: Liga MX Clausura Champion
   category: Liga MX
   daily_pool: 10.0
-  makers: 8
+  makers: 7
   source: event_override
   ends: '2027-06-01T00:00:00Z'
 - ticker: NHLECF27
@@ -1112,7 +932,7 @@ events:
   title: Pro Hockey Eastern Conference Finals Winner
   category: Pro Hockey
   daily_pool: 10.0
-  makers: 10
+  makers: 9
   source: event_override
   ends: '2027-06-02T03:00:00Z'
 - ticker: UCL2627
