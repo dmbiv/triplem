@@ -1872,10 +1872,49 @@ rejected:
     which counts as betting.
   run_id: r-20261227T114326-c11c36
   at: '2026-12-27T11:44:58Z'
+- name: 'flaviocopes changelog item: ''Databases for web apps'' guide (2026-12-26)'
+  reason: It's a tutorial on PostgreSQL, SQLite, Drizzle and Supabase. It reports no forced change on any app marketplace.
+  run_id: r-20261228T114412-2a11ed
+  at: '2026-12-28T11:45:24Z'
+- name: Firebase Extensions service shutdown (2027-03-31)
+  reason: 'Dated and official (firebase.google.com/docs/extensions/faq-and-troubleshooting), but nothing stops working:
+    installed extensions keep running and only the install and uninstall tools go away. Extensions are free and
+    open source, Google doesn''t bill for them, and there''s no paid listing to take over'
+  run_id: r-20261228T114412-2a11ed
+  at: '2026-12-28T11:45:24Z'
+- name: Dynatrace EF1 JMX/PMI extensions end of support (2027-07-01)
+  reason: Real date (docs.dynatrace.com jmx-pmi-ef1-deprecation), but it mostly hits customers' own custom JMX configurations.
+    Dynatrace maps its official extensions to EF2 itself. I found no Hub billing for paid partner extensions, so
+    a takeover moves no revenue.
+  run_id: r-20261228T114412-2a11ed
+  at: '2026-12-28T11:45:24Z'
+- name: Google App Engine Node.js 20 decommission (2027-04-30)
+  reason: A runtime retirement for developers' own apps, not a marketplace with paid listings.
+  run_id: r-20261228T114412-2a11ed
+  at: '2026-12-28T11:45:24Z'
+- name: SharePoint remote event receivers (working until 2027-07-01)
+  reason: Public marketplace installs of SharePoint Add-Ins ended 2024-07-01 and add-ins stopped working for existing
+    tenants 2026-04-02, so no platform-billed pool is left. Office and Outlook add-ins have no 2027 deadline.
+  run_id: r-20261228T114412-2a11ed
+  at: '2026-12-28T11:45:24Z'
+- name: Miro Marketplace
+  reason: The only change is a submission gate (Partner Interest Form) for new listings. Published apps aren't affected
+    and nothing is dated.
+  run_id: r-20261228T114412-2a11ed
+  at: '2026-12-28T11:45:24Z'
+- name: PlayStation Store for PS3 and PS Vita (closes July 2027)
+  reason: A consumer game storefront, which is an excluded category.
+  run_id: r-20261228T114412-2a11ed
+  at: '2026-12-28T11:45:24Z'
+- name: Intercom, Klaviyo, Gorgias, Asana, ClickUp, Joomla, WHMCS, Grafana, Mattermost (searched together)
+  reason: Searches found no forced change dated in the 3-15 month window for any of them. Most also don't bill customers
+    for marketplace apps.
+  run_id: r-20261228T114412-2a11ed
+  at: '2026-12-28T11:45:24Z'
 angles_last_used:
   615633d1fc: '2026-12-14T11:48:34Z'
   c443e6aa80: '2026-12-14T17:50:42Z'
-  85c66fa43d: '2026-12-25T11:46:25Z'
+  85c66fa43d: '2026-12-28T11:45:24Z'
   a7e19282fb: '2026-12-26T11:45:58Z'
   1df41bc080: '2026-12-27T11:44:58Z'
 scans:
@@ -2033,3 +2072,14 @@ scans:
     I read CFTC filing snippets for Polymarket US/QCX LP (Dec 2026), Rothera SMM, Railbird/DKeX MM (Jul-Dec 2026)
     and Kalshi LIP (Feb and Jul 2026). I also checked Gemini LRP docs (amended 2026-11-10, $10-1,000 a day per pool),
     Polymarket international docs, Novig/Ludlow press
+- run_id: r-20261228T114412-2a11ed
+  at: '2026-12-28T11:45:24Z'
+  angle: 'Rescue pools (start from initiatives/scout/data/changelog_watch.yaml: daily LLM-'
+  added: []
+  rejected: 8
+  checked: 'I read the one new changelog item (flaviocopes, 2026-12-26): a database tutorial, not relevant. I ran
+    10 standard searches: forced migrations of paid marketplace apps in 2027, SDK sunsets and end of life, Intercom/Miro/Asana/ClickUp,
+    Miro/Intercom/Klaviyo/Gorgias API removals, legacy frameworks where paid apps stop working, Joomla/WHMCS/Grafana/Mattermost
+    end of support, app stores shutting down in 2027, Dynatrace Hub EF1 billing, Node 20 runtime deprecations on
+    hosted app platforms, Firebase Extensions publishers, and AppSource Office/Outlook add-in retirements. From
+    results and snippets I ch'
