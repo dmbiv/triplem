@@ -1,19 +1,19 @@
-generated: '2026-12-28T07:23:19+00:00'
+generated: '2026-12-28T08:15:18+00:00'
 mode: paper (public data, no orders)
 strategy: cheap10
 cycle_minutes: 5.0
-simulated_hours: 291.0
-cycles: 3649
+simulated_hours: 291.9
+cycles: 3660
 method: Exactly the live bot's market selection, chosen in advance each cycle (no hindsight). Quotes sit behind all existing
   size at their price, fill from real trade prints, settle at real results; rewards use Kalshi's LIP formula averaged over
   each cycle's start and end books. Net counts unrealized losses but not unrealized gains.
 accounts:
   $100:
-    rewards: 1075.4
+    rewards: 1078.46
     realized_pnl: -219.32
-    unrealized_pnl_at_mid: 5.95
-    net_conservative: 856.08
-    net_per_day: 70.59
+    unrealized_pnl_at_mid: -4.72
+    net_conservative: 854.42
+    net_per_day: 70.24
     avg_capital: 94.91
     markets_quoted_now: 2
     open_positions: 11
@@ -31,7 +31,7 @@ accounts:
       'yes': 1079
       'no': 0
       cost: 10.79
-      yes_mid: 0.015
+      yes_mid: 0.005
     - ticker: KXRT-ANG-35
       'yes': 835
       'no': 0
@@ -66,7 +66,7 @@ accounts:
       'yes': 0
       'no': 25
       cost: 0.25
-      yes_mid: 0.975
+      yes_mid: 0.97
     - ticker: KXRT-JUM-30
       'yes': 0
       'no': 5
@@ -78,17 +78,17 @@ accounts:
       cost: 0.0
       yes_mid: 0.005
   $250:
-    rewards: 1891.39
+    rewards: 1899.88
     realized_pnl: -519.71
-    unrealized_pnl_at_mid: -42.65
-    net_conservative: 1329.04
-    net_per_day: 109.6
+    unrealized_pnl_at_mid: -53.28
+    net_conservative: 1326.9
+    net_per_day: 109.09
     avg_capital: 243.02
-    markets_quoted_now: 6
+    markets_quoted_now: 7
     open_positions: 29
     fills: 204
     settled_markets: 34
-    est_usd_per_day_now: 246.32
+    est_usd_per_day_now: 217.84
     position_cost: 164.3
     positions:
     - ticker: KXTRUMPPHOTO-26DEC27-6
@@ -115,7 +115,7 @@ accounts:
       'yes': 1092
       'no': 0
       cost: 11.05
-      yes_mid: 0.015
+      yes_mid: 0.005
     - ticker: KXRT-ANG-35
       'yes': 835
       'no': 0
@@ -152,17 +152,17 @@ accounts:
       cost: 3.98
       yes_mid: 0.005
   $500:
-    rewards: 2982.42
+    rewards: 2990.26
     realized_pnl: -1019.11
-    unrealized_pnl_at_mid: -105.22
-    net_conservative: 1858.09
-    net_per_day: 153.22
-    avg_capital: 493.89
-    markets_quoted_now: 5
+    unrealized_pnl_at_mid: -114.9
+    net_conservative: 1856.25
+    net_per_day: 152.61
+    avg_capital: 493.88
+    markets_quoted_now: 6
     open_positions: 41
     fills: 449
     settled_markets: 56
-    est_usd_per_day_now: 223.36
+    est_usd_per_day_now: 204.26
     position_cost: 420.41
     positions:
     - ticker: KXHORMUZWEEKLY-26DEC27-T12
@@ -224,19 +224,19 @@ accounts:
       'yes': 1092
       'no': 0
       cost: 11.05
-      yes_mid: 0.015
+      yes_mid: 0.005
   $1,000:
-    rewards: 5556.38
+    rewards: 5565.77
     realized_pnl: -1641.81
-    unrealized_pnl_at_mid: 1282.73
-    net_conservative: 3914.57
-    net_per_day: 322.8
+    unrealized_pnl_at_mid: 1267.78
+    net_conservative: 3923.96
+    net_per_day: 322.6
     avg_capital: 991.9
-    markets_quoted_now: 7
+    markets_quoted_now: 6
     open_positions: 66
     fills: 795
     settled_markets: 81
-    est_usd_per_day_now: 260.66
+    est_usd_per_day_now: 249.92
     position_cost: 902.01
     positions:
     - ticker: KXRT-WER-82
@@ -253,7 +253,7 @@ accounts:
       'yes': 1065
       'no': 0
       cost: 63.21
-      yes_mid: 0.895
+      yes_mid: 0.89
     - ticker: KXRT-JUM-35
       'yes': 0
       'no': 1157
@@ -312,10 +312,6 @@ best_markets_now:
   usd_day: 32.893
   collateral: 10.0
   quote: YES none / NO 0.01
-- ticker: KXRT-JUM-42
-  usd_day: 56.4
-  collateral: 20.0
-  quote: YES none / NO 0.02
 - ticker: KXSUEZWEEKLY-26DEC27-T290
   usd_day: 51.1765
   collateral: 20.0
@@ -324,12 +320,20 @@ best_markets_now:
   usd_day: 22.9562
   collateral: 10.0
   quote: YES none / NO 0.01
+- ticker: KXRT-JUM-42
+  usd_day: 60.0
+  collateral: 30.0
+  quote: YES none / NO 0.03
 - ticker: KXBABELMANDEBWEEKLY-26DEC27-T180
   usd_day: 51.1765
   collateral: 30.0
   quote: YES none / NO 0.03
 - ticker: KXHORMUZMAX-26DEC27-DEC23
   usd_day: 51.1765
+  collateral: 30.0
+  quote: YES 0.03 / NO none
+- ticker: KXACTBLUETOP-27JAN01-BBOW
+  usd_day: 50.0
   collateral: 30.0
   quote: YES 0.03 / NO none
 - ticker: KXRT-ART-91
@@ -356,8 +360,4 @@ best_markets_now:
   usd_day: 13.5208
   collateral: 10.0
   quote: YES none / NO 0.01
-- ticker: KXYTVIEWSW-JUS26DEC27-22.0M
-  usd_day: 13.5208
-  collateral: 10.0
-  quote: YES none / NO 0.01
-ranked_markets: 1396
+ranked_markets: 1377
