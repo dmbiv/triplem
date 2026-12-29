@@ -1,4 +1,4 @@
-generated: '2026-12-29T06:15:17+00:00'
+generated: '2026-12-29T06:20:16+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -26,10 +26,10 @@ by_capital:
   usd_per_day: 101.17
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 121.93
+  usd_per_day: 122.41
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 132.66
+  usd_per_day: 133.18
   capital_used: 9975
 events:
 - event: ALITORETIRE
@@ -112,6 +112,16 @@ events:
   first_contract_usd_day: 1.2
   first_contract_share: 0.024
   contracts_through_our_quotes_per_day: 0.0
+- event: ZEC2701012200
+  title: ZEC price on January 1
+  category: Zcash
+  daily_pool: 10.0
+  makers: 4
+  volume24h: '0'
+  contracts_with_books: 8
+  first_contract_usd_day: 0.71
+  first_contract_share: 0.0712
+  contracts_through_our_quotes_per_day: 0.0
 - event: REPNOM2028
   title: 2028 Republican Nominee for President?
   category: Presidential
@@ -121,16 +131,6 @@ events:
   contracts_with_books: 10
   first_contract_usd_day: 0.56
   first_contract_share: 0.0111
-  contracts_through_our_quotes_per_day: 0.0
-- event: ZEC2701012200
-  title: ZEC price on January 1
-  category: Zcash
-  daily_pool: 10.0
-  makers: 4
-  volume24h: '0'
-  contracts_with_books: 9
-  first_contract_usd_day: 0.5
-  first_contract_share: 0.0498
   contracts_through_our_quotes_per_day: 0.0
 - event: WTI2701012200
   title: Oil (WTI) price on January 1?
@@ -148,9 +148,19 @@ events:
   daily_pool: 10.0
   makers: 6
   volume24h: '0'
-  contracts_with_books: 14
-  first_contract_usd_day: 0.22
-  first_contract_share: 0.0219
+  contracts_with_books: 11
+  first_contract_usd_day: 0.27
+  first_contract_share: 0.0271
+  contracts_through_our_quotes_per_day: 0.0
+- event: XRP2701012200
+  title: XRP price on January 1
+  category: XRP
+  daily_pool: 10.0
+  makers: 7
+  volume24h: '0'
+  contracts_with_books: 13
+  first_contract_usd_day: 0.14
+  first_contract_share: 0.0139
   contracts_through_our_quotes_per_day: 0.0
 - event: ETH2701012200
   title: ETH price on January 1
@@ -159,8 +169,8 @@ events:
   makers: 4
   volume24h: '0'
   contracts_with_books: 8
-  first_contract_usd_day: 0.14
-  first_contract_share: 0.0139
+  first_contract_usd_day: 0.13
+  first_contract_share: 0.0133
   contracts_through_our_quotes_per_day: 0.0
 - event: DEMNOM2028
   title: 2028 Democratic Nominee for President?
@@ -191,16 +201,6 @@ events:
   contracts_with_books: 14
   first_contract_usd_day: 0.09
   first_contract_share: 0.0018
-  contracts_through_our_quotes_per_day: 0.0
-- event: XRP2701012200
-  title: XRP price on January 1
-  category: XRP
-  daily_pool: 10.0
-  makers: 7
-  volume24h: '0'
-  contracts_with_books: 13
-  first_contract_usd_day: 0.09
-  first_contract_share: 0.0087
   contracts_through_our_quotes_per_day: 0.0
 - event: ZECYEPRICE26
   title: ZEC price at the end of 2026
@@ -276,22 +276,22 @@ ws_sample:
 - id: '0'
   status: 200
   result:
-    lastUpdateId: 1794984829152410
+    lastUpdateId: 1794984829331848
     bids:
-    - - '0.6800'
+    - - '0.6600'
       - '25.00'
     asks:
-    - - '0.9300'
+    - - '0.9100'
       - '25.00'
 - id: '1'
   status: 200
   result:
-    lastUpdateId: 1794984829160476
+    lastUpdateId: 1794984829340720
     bids:
-    - - '0.2000'
+    - - '0.1800'
       - '25.00'
     asks:
-    - - '0.4500'
+    - - '0.4300'
       - '25.00'
 - id: '2'
   status: 200
@@ -322,36 +322,24 @@ ws_sample:
       - '25.00'
     asks: []
 trade_sample:
-- E: 1798524683205636909
-  s: gemi-btc15m2612290615-up
-  t: 1893456015641543
-  p: '0.5100'
-  q: '4.00'
-  m: true
-- E: 1798524683210141507
-  s: gemi-btc15m2612290615-up
-  t: 1893456015641545
-  p: '0.5100'
-  q: '10.00'
-  m: true
-- E: 1798524683212368830
-  s: gemi-btc05m2612290615-up
-  t: 1893456015641547
-  p: '0.5800'
-  q: '6.00'
-  m: true
-- E: 1798524683260133581
-  s: gemi-eth05m2612290615-up
-  t: 1893456015641549
-  p: '0.2300'
-  q: '10.00'
+- E: 1798525045119654296
+  s: gemi-btc15m2612290630-up
+  t: 1893456015641711
+  p: '0.3000'
+  q: '27.67'
   m: false
-- E: 1798524690971159885
-  s: gemi-btc05m2612290615-up
-  t: 1893456015641557
-  p: '0.5800'
-  q: '100.00'
-  m: true
+- E: 1798525161533080361
+  s: gemi-btc15m2612290630-up
+  t: 1893456015641724
+  p: '0.3600'
+  q: '3.00'
+  m: false
+- E: 1798525161533080361
+  s: gemi-btc15m2612290630-up
+  t: 1893456015641725
+  p: '0.3800'
+  q: '9.60'
+  m: false
 tape_other_messages:
 - id: t0
   status: 200
@@ -366,7 +354,7 @@ tape_other_messages:
 - id: t250
   status: 200
 tape_seconds: 240.0
-tape_trades: 35
+tape_trades: 3
 tape_trades_crypto_check: 0
 method: 'Replaces the static guess in static_gemini.py ("others quote 300 contracts at our distance") with measured books. Each run pulls the
   reward events (daily pool, qualifying makers), each calm event''s contracts, and a top-20 depth snapshot per contract from the public WebSocket,
@@ -376,37 +364,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 37.15
-  runs: 292
+  usd_per_day: 37.06
+  runs: 293
   min: 10.84
   max: 107.79
 - capital_usd: 250
-  usd_per_day: 64.0
-  runs: 292
+  usd_per_day: 63.86
+  runs: 293
   min: 16.36
   max: 157.79
 - capital_usd: 500
-  usd_per_day: 116.87
-  runs: 292
+  usd_per_day: 116.6
+  runs: 293
   min: 26.91
   max: 289.78
 - capital_usd: 1000
-  usd_per_day: 159.17
-  runs: 292
+  usd_per_day: 158.83
+  runs: 293
   min: 41.72
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 213.77
-  runs: 292
+  usd_per_day: 213.38
+  runs: 293
   min: 65.61
   max: 458.1
 - capital_usd: 5000
-  usd_per_day: 240.75
-  runs: 292
+  usd_per_day: 240.34
+  runs: 293
   min: 81.04
   max: 527.83
 - capital_usd: 10000
-  usd_per_day: 251.7
-  runs: 292
+  usd_per_day: 251.29
+  runs: 293
   min: 90.62
   max: 580.88
