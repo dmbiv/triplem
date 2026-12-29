@@ -35,7 +35,8 @@ DATA = HERE / "data"
 STATE = DATA / "state.json.gz"
 SUMMARY = DATA / "summary.yaml"
 RUNS = DATA / "runs.jsonl"
-BASES = ["https://external-api.kalshi.com/trade-api/v2", "https://api.elections.kalshi.com/trade-api/v2"]
+# external-api.kalshi.com rejects REST GETs from 2027-01-14 (Kalshi changelog); reads go to the -read host.
+BASES = ["https://external-api-read.kalshi.com/trade-api/v2", "https://api.elections.kalshi.com/trade-api/v2"]
 UA = "triplem-sim/1.0 (read-only research on public market data)"
 DELAY = 0.08
 MAX_BOOKS = 6000          # every live program (about 5,500); books ~0.1s each

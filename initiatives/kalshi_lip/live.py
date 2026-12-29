@@ -54,6 +54,9 @@ LIVE_STATE = DATA / "live_state.json.gz"           # gitignored; private account
 PREFIX = "tmlip"
 ET = ZoneInfo("America/New_York")
 HOSTS = {"prod": "https://external-api.kalshi.com", "demo": "https://external-api.demo.kalshi.co"}
+# Kalshi changelog (Jan 14, 2027 03:00 ET): external-api.kalshi.com rejects REST GETs; reads move to
+# external-api-read.kalshi.com, writes stay. api.elections.kalshi.com still serves both, so it is the fallback.
+READ_HOSTS = {"prod": ["https://external-api-read.kalshi.com", "https://api.elections.kalshi.com"]}
 API = "/trade-api/v2"
 UA = "triplem-lip/1.0"
 CREATE_CHUNK = 9    # create costs 10 write tokens per order; Basic tier refills 100 tokens a second
@@ -170,6 +173,7 @@ class ApiError(Exception):
 class Client:
     def __init__(self, key_id: str, key, env: str = "prod"):
         self.host = HOSTS[env]
+        self.read_hosts = READ_HOSTS.get(env, [self.host])
         self.key_id = key_id
         self.key = key
 
@@ -184,7 +188,8 @@ class Client:
                        "Accept": "application/json", "User-Agent": UA}
             if data is not None:
                 headers["Content-Type"] = "application/json"
-            req = urllib.request.Request(self.host + full + q, data=data, headers=headers, method=method)
+            host = self.read_hosts[attempt % len(self.read_hosts)] if method == "GET" else self.host
+            req = urllib.request.Request(host + full + q, data=data, headers=headers, method=method)
             try:
                 with urllib.request.urlopen(req, timeout=30) as r:
                     raw = r.read()
