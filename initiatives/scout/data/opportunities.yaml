@@ -1911,11 +1911,43 @@ rejected:
     for marketplace apps.
   run_id: r-20261228T114412-2a11ed
   at: '2026-12-28T11:45:24Z'
+- name: 'Shopify apps for sale on Flippa/Acquire (new listings found 2026-12-29: B2B wholesale app $420k ask via
+    Evernomic, Mergify $12.9k MRR at $750k, Upsell Wizard $670 MRR cut to $29k, Built for Shopify age-verification
+    $3k MRR at $100k, BFS translation app)'
+  reason: These are the same owner-sale pool that was already rejected as crowded with funded buyers (WeCommerce,
+    AppHub, FE International at 4-7x earnings). They're priced healthy-app sales, not script-tag or token orphans,
+    and none of the listings mentions the 2027-01-01 token or 2027-03-01 script-tag deadl
+  run_id: r-20261229T114256-ba5f31
+  at: '2026-12-29T11:43:46Z'
+- name: Atlassian community readiness audit ('How Are Marketplace Partners Progressing Toward Forge', App Central)
+    as a list of apps that haven't migrated
+  reason: 'It reports only percentages: 17% of apps have a Forge version, 12% have announced a migration, and about
+    31% of vendors share no migration information. It publishes no per-app list, and the page refused fetching.
+    Atlassian also says more than 95% of paid app seats are already on Forge, so the paid s'
+  run_id: r-20261229T114256-ba5f31
+  at: '2026-12-29T11:43:46Z'
+- name: Wix apps for sale on Acquire.com/Flippa
+  reason: A search found no Wix App Market app listed for sale. The results were only Wix's own 'Apps on Sale' discount
+    collection, which is pricing for customers.
+  run_id: r-20261229T114256-ba5f31
+  at: '2026-12-29T11:43:46Z'
+- name: Shopify sister deadlines (POS UI extensions, Product API, customer-account metafield owner_type 2027-01)
+  reason: The changelog shows no forced 2027 cutoff for POS or the Product API. The owner_type metafield field is
+    a version-pinned API change, not a breakage. The only hard dates are still the token deadline (2027-01-01) and
+    the script-tag deadline (2027-03-01), which the Shopify rescue already covers.
+  run_id: r-20261229T114256-ba5f31
+  at: '2026-12-29T11:43:46Z'
+- name: Connect apps acquired or changing owner ahead of Forge (Atlassian acquisition news)
+  reason: A search found no published acquisition or sale of a Connect app in Dec 2026. Atlassian docs say Forge
+    successor listings keep their reviews and installs through app.connect.key, so there's no new pool here, just
+    the existing Connect rescue mechanics.
+  run_id: r-20261229T114256-ba5f31
+  at: '2026-12-29T11:43:46Z'
 angles_last_used:
   615633d1fc: '2026-12-14T11:48:34Z'
   c443e6aa80: '2026-12-14T17:50:42Z'
   85c66fa43d: '2026-12-28T11:45:24Z'
-  a7e19282fb: '2026-12-26T11:45:58Z'
+  a7e19282fb: '2026-12-29T11:43:46Z'
   1df41bc080: '2026-12-27T11:44:58Z'
 scans:
 - run_id: r-20261214T114256-0a9023
@@ -2083,3 +2115,14 @@ scans:
     end of support, app stores shutting down in 2027, Dynatrace Hub EF1 billing, Node 20 runtime deprecations on
     hosted app platforms, Firebase Extensions publishers, and AppSource Office/Outlook add-in retirements. From
     results and snippets I ch'
+- run_id: r-20261229T114256-ba5f31
+  at: '2026-12-29T11:43:46Z'
+  angle: 'Rescue-pool scale: for the live platforms (Atlassian Connect, Shopify) and any p'
+  added: []
+  rejected: 5
+  checked: '6 web searches and 1 fetch (the fetch was refused by the proxy), cut short by a USD budget of about
+    $0.92: (1) Atlassian Connect app acquisitions or ownership changes in Dec 2026; (2) Wix apps for sale on Acquire/Flippa;
+    (3) Shopify ''Built for Shopify'' apps for sale on brokers and marketplaces (found 5 current listings, all priced
+    healthy apps, the same pool already rejected); (4) the Shopify changelog for other 2027 forced deprecations
+    (POS UI, Product API, customer accounts), which found only the known token and script-tag deadlines; (5) Atlassian
+    vendor ''end of life / will not be migrated'' '
