@@ -1,4 +1,4 @@
-generated: '2026-12-29T19:59:52+00:00'
+generated: '2026-12-29T20:04:45+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -23,13 +23,13 @@ by_capital:
   usd_per_day: 58.6
   capital_used: 950
 - capital_usd: 2500
-  usd_per_day: 97.51
+  usd_per_day: 98.07
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 119.26
+  usd_per_day: 120.11
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 129.06
+  usd_per_day: 129.09
   capital_used: 9975
 events:
 - event: ALITORETIRE
@@ -82,6 +82,16 @@ events:
   first_contract_usd_day: 4.55
   first_contract_share: 0.0909
   contracts_through_our_quotes_per_day: 0.0
+- event: SOL2701012200
+  title: SOL price on January 1
+  category: Solana
+  daily_pool: 10.0
+  makers: 6
+  volume24h: '1'
+  contracts_with_books: 14
+  first_contract_usd_day: 2.13
+  first_contract_share: 0.2126
+  contracts_through_our_quotes_per_day: 0.0
 - event: DIAZCANEL
   title: Miguel Díaz-Canel leaves office?
   category: International
@@ -112,25 +122,15 @@ events:
   first_contract_usd_day: 1.31
   first_contract_share: 0.0262
   contracts_through_our_quotes_per_day: 0.0
-- event: SOL2701012200
-  title: SOL price on January 1
-  category: Solana
-  daily_pool: 10.0
-  makers: 6
-  volume24h: '1'
-  contracts_with_books: 14
-  first_contract_usd_day: 1.12
-  first_contract_share: 0.1122
-  contracts_through_our_quotes_per_day: 0.0
 - event: ZEC2701012200
   title: ZEC price on January 1
   category: Zcash
   daily_pool: 10.0
   makers: 4
   volume24h: '0'
-  contracts_with_books: 10
-  first_contract_usd_day: 0.86
-  first_contract_share: 0.0864
+  contracts_with_books: 9
+  first_contract_usd_day: 0.65
+  first_contract_share: 0.0652
   contracts_through_our_quotes_per_day: 0.0
 - event: REPNOM2028
   title: 2028 Republican Nominee for President?
@@ -141,16 +141,6 @@ events:
   contracts_with_books: 10
   first_contract_usd_day: 0.56
   first_contract_share: 0.0111
-  contracts_through_our_quotes_per_day: 0.0
-- event: ETH2701012200
-  title: ETH price on January 1
-  category: Ether
-  daily_pool: 10.0
-  makers: 4
-  volume24h: '2'
-  contracts_with_books: 8
-  first_contract_usd_day: 0.37
-  first_contract_share: 0.0374
   contracts_through_our_quotes_per_day: 0.0
 - event: ZECYEPRICE26
   title: ZEC price at the end of 2026
@@ -171,6 +161,16 @@ events:
   contracts_with_books: 10
   first_contract_usd_day: 0.11
   first_contract_share: 0.0021
+  contracts_through_our_quotes_per_day: 0.0
+- event: ETH2701012200
+  title: ETH price on January 1
+  category: Ether
+  daily_pool: 10.0
+  makers: 4
+  volume24h: '2'
+  contracts_with_books: 8
+  first_contract_usd_day: 0.1
+  first_contract_share: 0.0096
   contracts_through_our_quotes_per_day: 0.0
 - event: CABINET-26
   title: Who will leave their current role in the Trump Administration in 2026?
@@ -200,7 +200,7 @@ events:
   volume24h: '0'
   contracts_with_books: 3
   first_contract_usd_day: 0.03
-  first_contract_share: 0.0013
+  first_contract_share: 0.0012
   contracts_through_our_quotes_per_day: 0.0
 - event: SOLYEPRICE26
   title: Solana price at the end of 2026
@@ -238,7 +238,7 @@ events:
   daily_pool: 25.0
   makers: 11
   volume24h: '0'
-  contracts_with_books: 16
+  contracts_with_books: 19
   first_contract_usd_day: 0.01
   first_contract_share: 0.0004
   contracts_through_our_quotes_per_day: 0.0
@@ -258,9 +258,9 @@ events:
   daily_pool: 10.0
   makers: 7
   volume24h: '0'
-  contracts_with_books: 13
+  contracts_with_books: 12
   first_contract_usd_day: 0.0
-  first_contract_share: 0.0002
+  first_contract_share: 0.0004
   contracts_through_our_quotes_per_day: 0.0
 - event: UCL2627
   title: Champions League Winner
@@ -276,9 +276,9 @@ ws_sample:
 - id: '0'
   status: 200
   result:
-    lastUpdateId: 1794984868724770
+    lastUpdateId: 1794984869902481
     bids:
-    - - '0.8300'
+    - - '0.8200'
       - '25.00'
     asks:
     - - '0.9900'
@@ -286,18 +286,18 @@ ws_sample:
 - id: '1'
   status: 200
   result:
-    lastUpdateId: 1794984869611004
+    lastUpdateId: 1794984869902482
     bids:
     - - '0.4900'
       - '150.00'
-    - - '0.4000'
+    - - '0.3800'
       - '25.00'
     - - '0.3700'
       - '35.13'
     asks:
     - - '0.5600'
       - '150.00'
-    - - '0.6500'
+    - - '0.6300'
       - '25.00'
 - id: '2'
   status: 200
@@ -356,37 +356,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 36.41
-  runs: 304
+  usd_per_day: 36.32
+  runs: 305
   min: 9.88
   max: 107.79
 - capital_usd: 250
-  usd_per_day: 62.6
-  runs: 304
+  usd_per_day: 62.46
+  runs: 305
   min: 16.36
   max: 157.79
 - capital_usd: 500
-  usd_per_day: 114.21
-  runs: 304
+  usd_per_day: 113.96
+  runs: 305
   min: 26.91
   max: 289.78
 - capital_usd: 1000
-  usd_per_day: 155.71
-  runs: 304
+  usd_per_day: 155.39
+  runs: 305
   min: 41.72
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 209.82
-  runs: 304
+  usd_per_day: 209.46
+  runs: 305
   min: 65.61
   max: 458.1
 - capital_usd: 5000
-  usd_per_day: 236.64
-  runs: 304
+  usd_per_day: 236.26
+  runs: 305
   min: 81.04
   max: 527.83
 - capital_usd: 10000
-  usd_per_day: 247.59
-  runs: 304
+  usd_per_day: 247.2
+  runs: 305
   min: 90.62
   max: 580.88
