@@ -1,4 +1,4 @@
-generated: '2026-12-30T17:24:05+00:00'
+generated: '2026-12-30T18:54:05+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -6,7 +6,7 @@ config:
   min_size_threshold: '100'
   min_spread_floor: '0.001'
   spread_penalty_exponent: '2'
-events_scored: 26
+events_scored: 25
 symbols_requested: 411
 books_received: 411
 by_capital:
@@ -14,22 +14,22 @@ by_capital:
   usd_per_day: 41.72
   capital_used: 95
 - capital_usd: 250
-  usd_per_day: 61.72
+  usd_per_day: 51.26
   capital_used: 190
 - capital_usd: 500
-  usd_per_day: 85.6
+  usd_per_day: 70.19
   capital_used: 475
 - capital_usd: 1000
-  usd_per_day: 107.64
+  usd_per_day: 91.45
   capital_used: 950
 - capital_usd: 2500
-  usd_per_day: 157.06
+  usd_per_day: 139.01
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 181.07
+  usd_per_day: 159.06
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 187.83
+  usd_per_day: 166.28
   capital_used: 9975
 events:
 - event: BRENT2701012200
@@ -41,16 +41,6 @@ events:
   contracts_with_books: 1
   first_contract_usd_day: 41.72
   first_contract_share: 0.8343
-  contracts_through_our_quotes_per_day: 0.0
-- event: XAG2701012200
-  title: Silver price on January 1?
-  category: Silver
-  daily_pool: 50.0
-  makers: 1
-  volume24h: '0'
-  contracts_with_books: 1
-  first_contract_usd_day: 20.0
-  first_contract_share: 0.4
   contracts_through_our_quotes_per_day: 0.0
 - event: FRA2027
   title: French Presidential Election Winner 2027?
@@ -82,6 +72,16 @@ events:
   first_contract_usd_day: 4.55
   first_contract_share: 0.0909
   contracts_through_our_quotes_per_day: 0.0
+- event: FEDCRIME26
+  title: Who will be charged with a federal crime in 2026?
+  category: Courts
+  daily_pool: 50.0
+  makers: 3
+  volume24h: '1904'
+  contracts_with_books: 19
+  first_contract_usd_day: 4.08
+  first_contract_share: 0.0816
+  contracts_through_our_quotes_per_day: 0.0
 - event: DIAZCANEL
   title: Miguel Díaz-Canel leaves office?
   category: International
@@ -91,16 +91,6 @@ events:
   contracts_with_books: 6
   first_contract_usd_day: 3.13
   first_contract_share: 0.0626
-  contracts_through_our_quotes_per_day: 0.0
-- event: SOL2701012200
-  title: SOL price on January 1
-  category: Solana
-  daily_pool: 10.0
-  makers: 6
-  volume24h: '147.98'
-  contracts_with_books: 14
-  first_contract_usd_day: 2.55
-  first_contract_share: 0.2553
   contracts_through_our_quotes_per_day: 0.0
 - event: ALITORETIRE
   title: When will Justice Alito retire from the Supreme Court?
@@ -119,7 +109,7 @@ events:
   makers: 2
   volume24h: '0'
   contracts_with_books: 2
-  first_contract_usd_day: 1.6
+  first_contract_usd_day: 1.59
   first_contract_share: 0.0319
   contracts_through_our_quotes_per_day: 0.0
 - event: PRES2028
@@ -132,6 +122,16 @@ events:
   first_contract_usd_day: 1.28
   first_contract_share: 0.0256
   contracts_through_our_quotes_per_day: 0.0
+- event: ETH2701012200
+  title: ETH price on January 1
+  category: Ether
+  daily_pool: 10.0
+  makers: 4
+  volume24h: '4'
+  contracts_with_books: 8
+  first_contract_usd_day: 0.74
+  first_contract_share: 0.0739
+  contracts_through_our_quotes_per_day: 0.0
 - event: SOLYEPRICE26
   title: Solana price at the end of 2026
   category: Solana
@@ -142,15 +142,25 @@ events:
   first_contract_usd_day: 0.7
   first_contract_share: 0.0278
   contracts_through_our_quotes_per_day: 0.0
-- event: NGAS2701012200
-  title: Natural Gas price on January 1?
-  category: Natural Gas
-  daily_pool: 50.0
-  makers: 4
-  volume24h: '0'
-  contracts_with_books: 1
-  first_contract_usd_day: 0.21
-  first_contract_share: 0.0041
+- event: SOL2701012200
+  title: SOL price on January 1
+  category: Solana
+  daily_pool: 10.0
+  makers: 6
+  volume24h: '146.98'
+  contracts_with_books: 14
+  first_contract_usd_day: 0.6
+  first_contract_share: 0.0604
+  contracts_through_our_quotes_per_day: 0.0
+- event: ZEC2701012200
+  title: ZEC price on January 1
+  category: Zcash
+  daily_pool: 10.0
+  makers: 5
+  volume24h: '75'
+  contracts_with_books: 11
+  first_contract_usd_day: 0.56
+  first_contract_share: 0.0557
   contracts_through_our_quotes_per_day: 0.0
 - event: REPNOM2028
   title: 2028 Republican Nominee for President?
@@ -162,22 +172,12 @@ events:
   first_contract_usd_day: 0.2
   first_contract_share: 0.0039
   contracts_through_our_quotes_per_day: 0.0
-- event: FEDCRIME26
-  title: Who will be charged with a federal crime in 2026?
-  category: Courts
-  daily_pool: 50.0
-  makers: 3
-  volume24h: '2372'
-  contracts_with_books: 19
-  first_contract_usd_day: 0.18
-  first_contract_share: 0.0036
-  contracts_through_our_quotes_per_day: 0.0
 - event: DEMNOM2028
   title: 2028 Democratic Nominee for President?
   category: Presidential
   daily_pool: 50.0
   makers: 6
-  volume24h: '297'
+  volume24h: '0'
   contracts_with_books: 10
   first_contract_usd_day: 0.11
   first_contract_share: 0.0021
@@ -192,45 +192,15 @@ events:
   first_contract_usd_day: 0.09
   first_contract_share: 0.0018
   contracts_through_our_quotes_per_day: 0.0
-- event: ETH2701012200
-  title: ETH price on January 1
-  category: Ether
-  daily_pool: 10.0
+- event: NGAS2701012200
+  title: Natural Gas price on January 1?
+  category: Natural Gas
+  daily_pool: 50.0
   makers: 4
-  volume24h: '4'
-  contracts_with_books: 8
-  first_contract_usd_day: 0.09
-  first_contract_share: 0.0091
-  contracts_through_our_quotes_per_day: 0.0
-- event: ZEC2701012200
-  title: ZEC price on January 1
-  category: Zcash
-  daily_pool: 10.0
-  makers: 5
-  volume24h: '75'
-  contracts_with_books: 12
-  first_contract_usd_day: 0.09
-  first_contract_share: 0.0094
-  contracts_through_our_quotes_per_day: 0.0
-- event: ETHYEPRICE26
-  title: Ethereum price at the end of 2026
-  category: Ether
-  daily_pool: 25.0
-  makers: 13
   volume24h: '0'
-  contracts_with_books: 3
-  first_contract_usd_day: 0.03
-  first_contract_share: 0.0012
-  contracts_through_our_quotes_per_day: 0.0
-- event: HYPEYEPRICE26
-  title: HYPE price at the end of 2026
-  category: HYPE
-  daily_pool: 25.0
-  makers: 9
-  volume24h: '151'
-  contracts_with_books: 12
-  first_contract_usd_day: 0.03
-  first_contract_share: 0.0011
+  contracts_with_books: 1
+  first_contract_usd_day: 0.08
+  first_contract_share: 0.0015
   contracts_through_our_quotes_per_day: 0.0
 - event: LEAVE2026
   title: Which world leaders will leave office in 2026?
@@ -247,10 +217,30 @@ events:
   category: Presidential
   daily_pool: 50.0
   makers: 3
-  volume24h: '1207'
+  volume24h: '1172'
   contracts_with_books: 27
   first_contract_usd_day: 0.02
   first_contract_share: 0.0004
+  contracts_through_our_quotes_per_day: 0.0
+- event: ETHYEPRICE26
+  title: Ethereum price at the end of 2026
+  category: Ether
+  daily_pool: 25.0
+  makers: 13
+  volume24h: '0'
+  contracts_with_books: 3
+  first_contract_usd_day: 0.02
+  first_contract_share: 0.0009
+  contracts_through_our_quotes_per_day: 0.0
+- event: HYPEYEPRICE26
+  title: HYPE price at the end of 2026
+  category: HYPE
+  daily_pool: 25.0
+  makers: 9
+  volume24h: '151'
+  contracts_with_books: 12
+  first_contract_usd_day: 0.02
+  first_contract_share: 0.0009
   contracts_through_our_quotes_per_day: 0.0
 - event: XRP2701012200
   title: XRP price on January 1
@@ -267,7 +257,7 @@ events:
   category: Presidential
   daily_pool: 50.0
   makers: 7
-  volume24h: '2'
+  volume24h: '0'
   contracts_with_books: 18
   first_contract_usd_day: 0.0
   first_contract_share: 0.0001
@@ -328,35 +318,35 @@ ws_sample:
     bids: []
     asks: []
 trade_sample:
-- E: 1798651283430801752
-  s: gemi-btc15m2612301730-up
-  t: 1893456015718674
-  p: '0.1900'
-  q: '24.35'
-  m: false
-- E: 1798651292650626620
-  s: gemi-btc15m2612301730-up
-  t: 1893456015718680
-  p: '0.1600'
-  q: '1.00'
+- E: 1798656630776551748
+  s: gemi-eth15m2612301900-up
+  t: 1893456015721842
+  p: '0.1200'
+  q: '10.00'
   m: true
-- E: 1798651292650626620
-  s: gemi-btc15m2612301730-up
-  t: 1893456015718681
-  p: '0.1500'
-  q: '5.00'
+- E: 1798656638988736197
+  s: gemi-eth15m2612301900-up
+  t: 1893456015721846
+  p: '0.1200'
+  q: '1.12'
   m: true
-- E: 1798651332003936870
-  s: gemi-eth15m2612301730-up
-  t: 1893456015718694
-  p: '0.3000'
-  q: '9.00'
+- E: 1798656641920235431
+  s: gemi-eth15m2612301900-up
+  t: 1893456015721854
+  p: '0.1200'
+  q: '70.00'
   m: true
-- E: 1798651333748609296
-  s: gemi-eth15m2612301730-up
-  t: 1893456015718696
-  p: '0.2500'
-  q: '9.00'
+- E: 1798656641939778227
+  s: gemi-eth15m2612301900-up
+  t: 1893456015721856
+  p: '0.1200'
+  q: '36.57'
+  m: true
+- E: 1798656693904140779
+  s: gemi-btc15m2612301900-up
+  t: 1893456015721897
+  p: '0.1400'
+  q: '6.00'
   m: true
 tape_other_messages:
 - id: t0
@@ -372,7 +362,7 @@ tape_other_messages:
 - id: t250
   status: 200
 tape_seconds: 240.0
-tape_trades: 13
+tape_trades: 5
 tape_trades_crypto_check: 0
 method: 'Replaces the static guess in static_gemini.py ("others quote 300 contracts at our distance") with measured books. Each run pulls the
   reward events (daily pool, qualifying makers), each calm event''s contracts, and a top-20 depth snapshot per contract from the public WebSocket,
@@ -382,37 +372,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 35.49
-  runs: 323
+  usd_per_day: 35.51
+  runs: 324
   min: 9.88
   max: 107.79
 - capital_usd: 250
-  usd_per_day: 60.81
-  runs: 323
+  usd_per_day: 60.78
+  runs: 324
   min: 16.36
   max: 157.79
 - capital_usd: 500
-  usd_per_day: 110.64
-  runs: 323
+  usd_per_day: 110.52
+  runs: 324
   min: 26.91
   max: 289.78
 - capital_usd: 1000
-  usd_per_day: 151.05
-  runs: 323
+  usd_per_day: 150.86
+  runs: 324
   min: 41.72
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 204.64
-  runs: 323
+  usd_per_day: 204.43
+  runs: 324
   min: 65.61
   max: 458.1
 - capital_usd: 5000
-  usd_per_day: 231.11
-  runs: 323
+  usd_per_day: 230.89
+  runs: 324
   min: 81.04
   max: 527.83
 - capital_usd: 10000
-  usd_per_day: 241.88
-  runs: 323
+  usd_per_day: 241.64
+  runs: 324
   min: 90.62
   max: 580.88
