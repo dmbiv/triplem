@@ -1943,12 +1943,46 @@ rejected:
     the existing Connect rescue mechanics.
   run_id: r-20261229T114256-ba5f31
   at: '2026-12-29T11:43:46Z'
+- name: ElectronX Network Liquidity Program (ETRON, received 2026-12-21, filing 70651)
+  reason: 'Same closed exchange. Every ElectronX liquidity program found (CLP, CLP Bridge, PLP, SLP, FLP, Gateway)
+    needs algorithmic API quoting by participants that ElectronX selects or enrolls. FLP also needs a 5-year power-trading
+    or market-making track record (rules08172617718.pdf), and exhibits are filed '
+  run_id: r-20261230T114404-7f6c7d
+  at: '2026-12-30T11:46:26Z'
+- name: CME/CBOT Interest Rate Options Give Up Incentive Program modifications (CME 70956 / CBOT 70957, received
+    2026-12-29)
+  reason: 'Not a resting-order payment. It cuts give-up surcharges for executing brokers that exchange staff select,
+    with thresholds of about 750,000 IR-option give-ups in 2 of 3 months and at least 55% of give-up volume (earlier
+    versions: rules1219239830.pdf, filing 54619). Institutional only.'
+  run_id: r-20261230T114404-7f6c7d
+  at: '2026-12-30T11:46:26Z'
+- name: FanDuel Predicts 'Liquidity Incentive Program' (Action Network promo page)
+  reason: No such program could be confirmed. Covers (Dec 2026) and an October 2026 roundup list only a welcome
+    bonus and a referral bonus for FanDuel Predicts. Flutter's 8-K mentions 'deeper liquidity provision' in general
+    terms only. The promo page probably mixed it up with Kalshi's or Novig's LIP.
+  run_id: r-20261230T114404-7f6c7d
+  at: '2026-12-30T11:46:26Z'
+- name: TLD Markets (Backpack US, DCM designated 2026-11-16) maker and liquidity rewards
+  reason: US perps have not launched. The only filing found is a one-month taker rewards program (rules12042662926/30,
+    odds 10-90%, $10k volume threshold) that refers to maker rebates and liquidity rewards 'under other programs'
+    without publishing them. Backpack's global market maker program is by application
+  run_id: r-20261230T114404-7f6c7d
+  at: '2026-12-30T11:46:26Z'
+- name: Cboe Predicts (XSP prediction contracts, June 2026)
+  reason: These are security options under SEC rules. The only liquidity programs are Cboe's LMM and LMP programs
+    for appointed market makers. No retail resting-order program found.
+  run_id: r-20261230T114404-7f6c7d
+  at: '2026-12-30T11:46:26Z'
+- name: PredictIt (PredictIt Exchange DCM, pending since 2026-10-05) and Sporttrade (DCM approved)
+  reason: No resting-order rewards program found for either. PredictIt's September 2026 change only touched fees.
+  run_id: r-20261230T114404-7f6c7d
+  at: '2026-12-30T11:46:26Z'
 angles_last_used:
   615633d1fc: '2026-12-14T11:48:34Z'
   c443e6aa80: '2026-12-14T17:50:42Z'
   85c66fa43d: '2026-12-28T11:45:24Z'
   a7e19282fb: '2026-12-29T11:43:46Z'
-  1df41bc080: '2026-12-27T11:44:58Z'
+  1df41bc080: '2026-12-30T11:46:26Z'
 scans:
 - run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
@@ -2126,3 +2160,14 @@ scans:
     healthy apps, the same pool already rejected); (4) the Shopify changelog for other 2027 forced deprecations
     (POS UI, Product API, customer accounts), which found only the known token and script-tag deadlines; (5) Atlassian
     vendor ''end of life / will not be migrated'' '
+- run_id: r-20261230T114404-7f6c7d
+  at: '2026-12-30T11:46:26Z'
+  angle: Liquidity subsidies (Danny said Go 2026-12-14; simulate-only until there is capi
+  added: []
+  rejected: 6
+  checked: 'Read all three filings in the brief: ETRON 70651, plus CME 70956 and CBOT 70957. cftc.gov returned ''proxy
+    refused'' on every WebFetch, so I worked from search snippets of the same filings and earlier versions of each
+    program. Ran 12 searches on: ElectronX Network Liquidity and its CLP/PLP/FLP family; the CME IR options give-up
+    program; open prediction-market liquidity rewards for Dec 2026 and Jan 2027; Cboe Predicts; PredictIt; Sporttrade;
+    FanDuel Predicts; Trueline; newly designated DCMs (TLD Markets/Backpack, plus pending Prediction Co, BAM Derivatives,
+    Basis Market and PredictIt); and the CF'
