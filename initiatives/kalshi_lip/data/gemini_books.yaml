@@ -1,4 +1,4 @@
-generated: '2026-12-31T17:47:40+00:00'
+generated: '2026-12-31T17:52:10+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -14,22 +14,22 @@ by_capital:
   usd_per_day: 50.0
   capital_used: 95
 - capital_usd: 250
-  usd_per_day: 90.32
+  usd_per_day: 100.0
   capital_used: 190
 - capital_usd: 500
-  usd_per_day: 144.78
+  usd_per_day: 154.46
   capital_used: 475
 - capital_usd: 1000
-  usd_per_day: 180.32
+  usd_per_day: 190.0
   capital_used: 950
 - capital_usd: 2500
-  usd_per_day: 238.76
+  usd_per_day: 249.35
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 272.3
+  usd_per_day: 277.8
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 280.12
+  usd_per_day: 284.44
   capital_used: 9975
 events:
 - event: BRENT2701012200
@@ -48,9 +48,9 @@ events:
   daily_pool: 50.0
   makers: 1
   volume24h: '0.68'
-  contracts_with_books: 5
-  first_contract_usd_day: 40.32
-  first_contract_share: 0.8065
+  contracts_with_books: 4
+  first_contract_usd_day: 50.0
+  first_contract_share: 1.0
   contracts_through_our_quotes_per_day: 0.0
 - event: SOLYEPRICE26
   title: Solana price at the end of 2026
@@ -102,6 +102,16 @@ events:
   first_contract_usd_day: 5.67
   first_contract_share: 0.1134
   contracts_through_our_quotes_per_day: 0.0
+- event: SOL2701012200
+  title: SOL price on January 1
+  category: Solana
+  daily_pool: 10.0
+  makers: 8
+  volume24h: '654.39'
+  contracts_with_books: 10
+  first_contract_usd_day: 5.23
+  first_contract_share: 0.5234
+  contracts_through_our_quotes_per_day: 0.0
 - event: CRYPTOSTRUCT26
   title: Will crypto market structure legislation become law?
   category: Congressional
@@ -132,16 +142,6 @@ events:
   first_contract_usd_day: 2.49
   first_contract_share: 0.0498
   contracts_through_our_quotes_per_day: 0.0
-- event: SOL2701012200
-  title: SOL price on January 1
-  category: Solana
-  daily_pool: 10.0
-  makers: 8
-  volume24h: '654.39'
-  contracts_with_books: 10
-  first_contract_usd_day: 2.15
-  first_contract_share: 0.2155
-  contracts_through_our_quotes_per_day: 0.0
 - event: PRES2028
   title: Presidential Election Winner 2028?
   category: Presidential
@@ -171,6 +171,16 @@ events:
   contracts_with_books: 14
   first_contract_usd_day: 0.09
   first_contract_share: 0.0018
+  contracts_through_our_quotes_per_day: 0.0
+- event: ETH2701012200
+  title: ETH price on January 1
+  category: Ether
+  daily_pool: 10.0
+  makers: 5
+  volume24h: '1100'
+  contracts_with_books: 7
+  first_contract_usd_day: 0.08
+  first_contract_share: 0.0077
   contracts_through_our_quotes_per_day: 0.0
 - event: DEMNOM2028
   title: 2028 Democratic Nominee for President?
@@ -232,15 +242,15 @@ events:
   first_contract_usd_day: 0.02
   first_contract_share: 0.001
   contracts_through_our_quotes_per_day: 0.0
-- event: ETH2701012200
-  title: ETH price on January 1
-  category: Ether
+- event: XRP2701012200
+  title: XRP price on January 1
+  category: XRP
   daily_pool: 10.0
-  makers: 5
-  volume24h: '1100'
-  contracts_with_books: 7
-  first_contract_usd_day: 0.02
-  first_contract_share: 0.0019
+  makers: 9
+  volume24h: '36.49'
+  contracts_with_books: 8
+  first_contract_usd_day: 0.01
+  first_contract_share: 0.0006
   contracts_through_our_quotes_per_day: 0.0
 - event: ZEC2701012200
   title: ZEC price on January 1
@@ -261,16 +271,6 @@ events:
   contracts_with_books: 18
   first_contract_usd_day: 0.0
   first_contract_share: 0.0001
-  contracts_through_our_quotes_per_day: 0.0
-- event: XRP2701012200
-  title: XRP price on January 1
-  category: XRP
-  daily_pool: 10.0
-  makers: 9
-  volume24h: '36.49'
-  contracts_with_books: 8
-  first_contract_usd_day: 0.0
-  first_contract_share: 0.0004
   contracts_through_our_quotes_per_day: 0.0
 - event: UCL2627
   title: Champions League Winner
@@ -316,36 +316,24 @@ ws_sample:
     bids: []
     asks: []
 trade_sample:
-- E: 1798739025253662076
-  s: gemi-btc05m2612311745-up
-  t: 1893456015759937
-  p: '0.3300'
-  q: '50.00'
+- E: 1798739382593229459
+  s: gemi-eth2701012200-hi1600
+  t: 1893456015760141
+  p: '0.3200'
+  q: '1.00'
   m: true
-- E: 1798739029465471185
-  s: gemi-btc15m2612311745-up
-  t: 1893456015759941
-  p: '0.3900'
-  q: '10.00'
-  m: true
-- E: 1798739029465471185
-  s: gemi-btc15m2612311745-up
-  t: 1893456015759942
-  p: '0.3900'
-  q: '28.09'
-  m: true
-- E: 1798739041193944912
-  s: gemi-btc15m2612311745-up
-  t: 1893456015759944
-  p: '0.4700'
+- E: 1798739419812026527
+  s: gemi-btc15m2612311800-up
+  t: 1893456015760154
+  p: '0.1300'
   q: '1.00'
   m: false
-- E: 1798739041205696888
-  s: gemi-btc15m2612311745-up
-  t: 1893456015759946
-  p: '0.4700'
-  q: '0.81'
-  m: false
+- E: 1798739419821228325
+  s: gemi-btc15m2612311800-up
+  t: 1893456015760156
+  p: '0.1300'
+  q: '71.46'
+  m: true
 tape_other_messages:
 - id: t0
   status: 200
@@ -360,7 +348,7 @@ tape_other_messages:
 - id: t250
   status: 200
 tape_seconds: 240.0
-tape_trades: 9
+tape_trades: 3
 tape_trades_crypto_check: 0
 method: 'Replaces the static guess in static_gemini.py ("others quote 300 contracts at our distance") with measured books. Each run pulls the
   reward events (daily pool, qualifying makers), each calm event''s contracts, and a top-20 depth snapshot per contract from the public WebSocket,
@@ -370,37 +358,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 36.16
-  runs: 344
+  usd_per_day: 36.2
+  runs: 345
   min: 9.88
   max: 107.79
 - capital_usd: 250
-  usd_per_day: 61.92
-  runs: 344
+  usd_per_day: 62.03
+  runs: 345
   min: 16.36
   max: 157.79
 - capital_usd: 500
-  usd_per_day: 111.32
-  runs: 344
+  usd_per_day: 111.45
+  runs: 345
   min: 26.91
   max: 289.78
 - capital_usd: 1000
-  usd_per_day: 151.2
-  runs: 344
+  usd_per_day: 151.31
+  runs: 345
   min: 41.72
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 204.96
-  runs: 344
+  usd_per_day: 205.08
+  runs: 345
   min: 65.61
   max: 458.1
 - capital_usd: 5000
-  usd_per_day: 231.62
-  runs: 344
+  usd_per_day: 231.75
+  runs: 345
   min: 81.04
   max: 527.83
 - capital_usd: 10000
-  usd_per_day: 242.17
-  runs: 344
+  usd_per_day: 242.29
+  runs: 345
   min: 90.62
   max: 580.88
