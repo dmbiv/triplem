@@ -1,19 +1,19 @@
-generated: '2026-12-31T10:29:59+00:00'
+generated: '2026-12-31T11:22:49+00:00'
 mode: paper (public data, no orders)
 strategy: cheap10
 cycle_minutes: 5.0
-simulated_hours: 366.2
-cycles: 4584
+simulated_hours: 367.0
+cycles: 4595
 method: Exactly the live bot's market selection, chosen in advance each cycle (no hindsight). Quotes sit behind all existing
   size at their price, fill from real trade prints, settle at real results; rewards use Kalshi's LIP formula averaged over
   each cycle's start and end books. Net counts unrealized losses but not unrealized gains.
 accounts:
   $100:
-    rewards: 1403.53
+    rewards: 1404.29
     realized_pnl: -302.14
     unrealized_pnl_at_mid: 83.33
-    net_conservative: 1101.39
-    net_per_day: 72.19
+    net_conservative: 1102.15
+    net_per_day: 72.07
     avg_capital: 94.97
     markets_quoted_now: 1
     open_positions: 10
@@ -73,12 +73,12 @@ accounts:
       cost: 0.0
       yes_mid: 0.0015
   $250:
-    rewards: 2539.83
+    rewards: 2542.44
     realized_pnl: -720.61
     unrealized_pnl_at_mid: 84.77
-    net_conservative: 1819.22
-    net_per_day: 119.24
-    avg_capital: 243.68
+    net_conservative: 1821.83
+    net_per_day: 119.13
+    avg_capital: 243.69
     markets_quoted_now: 2
     open_positions: 22
     fills: 275
@@ -147,12 +147,12 @@ accounts:
       cost: 6.31
       yes_mid: 0.005
   $500:
-    rewards: 4080.48
+    rewards: 4088.65
     realized_pnl: -1487.08
-    unrealized_pnl_at_mid: 794.63
-    net_conservative: 2593.41
-    net_per_day: 169.99
-    avg_capital: 494.31
+    unrealized_pnl_at_mid: 809.59
+    net_conservative: 2601.57
+    net_per_day: 170.11
+    avg_capital: 494.32
     markets_quoted_now: 5
     open_positions: 30
     fills: 561
@@ -189,7 +189,7 @@ accounts:
       'yes': 1000
       'no': 0
       cost: 30.0
-      yes_mid: 0.2
+      yes_mid: 0.215
     - ticker: KXAAAGASMINM-26DEC31-3.30
       'yes': 1491
       'no': 0
@@ -221,24 +221,24 @@ accounts:
       cost: 10.1
       yes_mid: 0.03
   $1,000:
-    rewards: 7437.46
+    rewards: 7455.73
     realized_pnl: -1408.27
-    unrealized_pnl_at_mid: 1056.38
-    net_conservative: 6029.19
-    net_per_day: 395.19
-    avg_capital: 992.54
+    unrealized_pnl_at_mid: 1071.91
+    net_conservative: 6047.46
+    net_per_day: 395.43
+    avg_capital: 992.55
     markets_quoted_now: 16
-    open_positions: 48
-    fills: 949
+    open_positions: 49
+    fills: 952
     settled_markets: 138
-    est_usd_per_day_now: 491.93
-    position_cost: 674.13
+    est_usd_per_day_now: 496.81
+    position_cost: 675.25
     positions:
     - ticker: KXACTBLUETOP-27JAN01-JTAL
       'yes': 1080
       'no': 0
       cost: 52.39
-      yes_mid: 0.009
+      yes_mid: 0.0085
     - ticker: KXRT-REMA-35
       'yes': 0
       'no': 1000
@@ -273,7 +273,7 @@ accounts:
       'yes': 1057
       'no': 0
       cost: 32.28
-      yes_mid: 0.2
+      yes_mid: 0.215
     - ticker: KXTRUMPVH-27JAN01-T37.0
       'yes': 1051
       'no': 0
@@ -315,6 +315,14 @@ best_markets_now:
   usd_day: 50.0
   collateral: 30.0
   quote: YES 0.03 / NO none
+- ticker: KXOAIPERSONALAGENT-27JAN01-27JAN01
+  usd_day: 28.7312
+  collateral: 20.0
+  quote: YES 0.02 / NO none
+- ticker: KXDEEPSHARE-27JAN04-44.3
+  usd_day: 13.9277
+  collateral: 10.0
+  quote: YES 0.01 / NO none
 - ticker: KXAALEARN-Q42026-05FEB27
   usd_day: 25.9631
   collateral: 20.0
@@ -323,19 +331,7 @@ best_markets_now:
   usd_day: 25.9631
   collateral: 20.0
   quote: YES 0.02 / NO none
-- ticker: KXDKSEARN-Q42026-05MAR27
-  usd_day: 25.9631
-  collateral: 20.0
-  quote: YES 0.02 / NO none
-- ticker: KXDKSEARN-Q42026-19MAR27
-  usd_day: 25.9631
-  collateral: 20.0
-  quote: YES 0.02 / NO none
 - ticker: KXFEARN-Q42026-19FEB27
-  usd_day: 25.9631
-  collateral: 20.0
-  quote: YES 0.02 / NO none
-- ticker: KXHIMSEARN-Q42026-19FEB27
   usd_day: 25.9631
   collateral: 20.0
   quote: YES 0.02 / NO none
@@ -355,4 +351,8 @@ best_markets_now:
   usd_day: 25.9631
   collateral: 20.0
   quote: YES 0.02 / NO none
-ranked_markets: 2277
+- ticker: KXMEARN-Q42026-02APR27
+  usd_day: 25.9631
+  collateral: 20.0
+  quote: YES 0.02 / NO none
+ranked_markets: 2017
