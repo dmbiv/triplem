@@ -1977,10 +1977,71 @@ rejected:
   reason: No resting-order rewards program found for either. PredictIt's September 2026 change only touched fees.
   run_id: r-20261230T114404-7f6c7d
   at: '2026-12-30T11:46:26Z'
+- name: NetSuite SuiteApps on SOAP web services (SuiteTalk SOAP removal)
+  reason: 'Outside the window: Oracle''s SOAP Removal Plans FAQ (docs.oracle.com article_2104046421) says new SOAP
+    integrations are blocked from 2027.1, but existing endpoints keep running until removal in 2028.2. NetSuite
+    also doesn''t bill for SuiteApps (vendors bill customers directly), so a takeover moves no'
+  run_id: r-20261231T114338-a0b522
+  at: '2026-12-31T11:45:52Z'
+- name: Salesforce OAuth username-password flow retirement (2027-02-20)
+  reason: Real hard date (channelinsider, Oracle Integration notice), but it falls in the same Salesforce AppExchange
+    pool already rejected with the SOAP login() retirement. It's also 7 weeks away, under the 3-month floor.
+  run_id: r-20261231T114338-a0b522
+  at: '2026-12-31T11:45:52Z'
+- name: Zendesk Incremental APIs closed to third-party apps (2027-01-19)
+  reason: 19 days away, outside the 3-15 month window. The Zendesk Marketplace was already rejected (2027 token
+    changes).
+  run_id: r-20261231T114338-a0b522
+  at: '2026-12-31T11:45:52Z'
+- name: Adobe Workfront legacy OAuth2 client IDs (stop 2027-02-01)
+  reason: Workfront doesn't bill for integrations, and Adobe migrates its own global apps itself (experienceleague.adobe.com).
+    The date is also under 3 months away.
+  run_id: r-20261231T114338-a0b522
+  at: '2026-12-31T11:45:52Z'
+- name: Klaviyo integration directory OAuth requirement
+  reason: Klaviyo delists non-OAuth apps but publishes no date in the results, and it doesn't bill customers for
+    directory apps.
+  run_id: r-20261231T114338-a0b522
+  at: '2026-12-31T11:45:52Z'
+- name: HighLevel Marketplace apps on API v1
+  reason: V1 reached end of support on 2025-12-31 (past). HighLevel's post says existing integrations may keep working,
+    and no 2027 cutoff is published. Only an unverified agency blog claims v1 goes offline on 2026-12-01.
+  run_id: r-20261231T114338-a0b522
+  at: '2026-12-31T11:45:52Z'
+- name: Google Ads API v24 (May 2027) and Meta Graph API v22.0 (about May 2027) sunsets
+  reason: Routine API version cycles for developers' own integrations. No platform-billed app marketplace is involved.
+  run_id: r-20261231T114338-a0b522
+  at: '2026-12-31T11:45:52Z'
+- name: SharePoint Server Subscription Edition low-trust add-ins (support ends 2027-01-12)
+  reason: 'On-premises, with no marketplace: public SharePoint Add-in installs from AppSource already ended. It''s
+    also under 3 months away.'
+  run_id: r-20261231T114338-a0b522
+  at: '2026-12-31T11:45:52Z'
+- name: Tableau Exchange connectors and extensions
+  reason: The only forced changes (WDC 2.x retired 2025, WDC 3.0 repository removed with 26.3) are past or not dated
+    in the window. No 2027 change was found.
+  run_id: r-20261231T114338-a0b522
+  at: '2026-12-31T11:45:52Z'
+- name: Smartsheet desktop app retirement (on or after 2027-01-06)
+  reason: Retires Smartsheet's own desktop wrapper. Marketplace extensions aren't affected, and Smartsheet doesn't
+    bill for third-party apps.
+  run_id: r-20261231T114338-a0b522
+  at: '2026-12-31T11:45:52Z'
+- name: Contentful legacy UI extensions
+  reason: Contentful's App Framework FAQ says UI extensions stay supported 'into the foreseeable future'. No sunset
+    date is published.
+  run_id: r-20261231T114338-a0b522
+  at: '2026-12-31T11:45:52Z'
+- name: Airtable Extensions, Notion integrations, Twitch Extensions, Lightspeed eCom (C-Series) apps, Mailchimp/Constant
+    Contact, ADP Marketplace
+  reason: Searches found no forced change dated in the 3-15 month window for any of them. Lightspeed says C-Series
+    is still supported, Twitch's changelog shows no Extensions deprecation, and ADP's partner docs show none either.
+  run_id: r-20261231T114338-a0b522
+  at: '2026-12-31T11:45:52Z'
 angles_last_used:
   615633d1fc: '2026-12-14T11:48:34Z'
   c443e6aa80: '2026-12-14T17:50:42Z'
-  85c66fa43d: '2026-12-28T11:45:24Z'
+  85c66fa43d: '2026-12-31T11:45:52Z'
   a7e19282fb: '2026-12-29T11:43:46Z'
   1df41bc080: '2026-12-30T11:46:26Z'
 scans:
@@ -2171,3 +2232,14 @@ scans:
     program; open prediction-market liquidity rewards for Dec 2026 and Jan 2027; Cboe Predicts; PredictIt; Sporttrade;
     FanDuel Predicts; Trueline; newly designated DCMs (TLD Markets/Backpack, plus pending Prediction Co, BAM Derivatives,
     Basis Market and PredictIt); and the CF'
+- run_id: r-20261231T114338-a0b522
+  at: '2026-12-31T11:45:52Z'
+  angle: 'Rescue pools (start from initiatives/scout/data/changelog_watch.yaml: daily LLM-'
+  added: []
+  rejected: 12
+  checked: '2026-12-31, 15 searches and 2 page fetches (both refused by the proxy: uvik.net 2027 API deprecation
+    calendar, tray.ai deprecation tracker). Generic searches for forced marketplace changes in 2027 (stop working,
+    sunset, listings removed, OAuth migration deadlines, 2027 API deprecation calendars) only turned up the live
+    Atlassian and Shopify examples, plus HubSpot and Freshworks, which were already rejected. Targeted searches
+    covered NetSuite SOAP removal (docs.oracle.com FAQ), ADP Marketplace partner docs, Tableau Exchange, Office/AppSource
+    add-ins and SharePoint, Salesforce OAuth ROPC, Zendes'
