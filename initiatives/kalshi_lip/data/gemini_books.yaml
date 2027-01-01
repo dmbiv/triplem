@@ -1,4 +1,4 @@
-generated: '2027-01-01T07:31:18+00:00'
+generated: '2027-01-01T07:35:48+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -23,14 +23,14 @@ by_capital:
   usd_per_day: 264.81
   capital_used: 950
 - capital_usd: 2500
-  usd_per_day: 316.12
+  usd_per_day: 315.92
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 323.71
+  usd_per_day: 322.71
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 324.98
-  capital_used: 9690
+  usd_per_day: 324.28
+  capital_used: 9785
 events:
 - event: COPPER2701012200
   title: Copper price on January 1?
@@ -142,16 +142,6 @@ events:
   first_contract_usd_day: 2.81
   first_contract_share: 0.0562
   contracts_through_our_quotes_per_day: 0.0
-- event: ZEC2701012200
-  title: ZEC price on January 1
-  category: Zcash
-  daily_pool: 10.0
-  makers: 8
-  volume24h: '356.32'
-  contracts_with_books: 10
-  first_contract_usd_day: 0.95
-  first_contract_share: 0.0948
-  contracts_through_our_quotes_per_day: 0.0
 - event: BUYGREEN
   title: Will the US buy at least part of Greenland?
   category: International
@@ -161,6 +151,16 @@ events:
   contracts_with_books: 2
   first_contract_usd_day: 0.7
   first_contract_share: 0.0141
+  contracts_through_our_quotes_per_day: 0.0
+- event: ZEC2701012200
+  title: ZEC price on January 1
+  category: Zcash
+  daily_pool: 10.0
+  makers: 8
+  volume24h: '356.32'
+  contracts_with_books: 10
+  first_contract_usd_day: 0.07
+  first_contract_share: 0.0068
   contracts_through_our_quotes_per_day: 0.0
 - event: REPNOM2028
   title: 2028 Republican Nominee for President?
@@ -192,6 +192,16 @@ events:
   first_contract_usd_day: 0.02
   first_contract_share: 0.0005
   contracts_through_our_quotes_per_day: 0.0
+- event: XRP2701012200
+  title: XRP price on January 1
+  category: XRP
+  daily_pool: 10.0
+  makers: 11
+  volume24h: '1489.18'
+  contracts_with_books: 9
+  first_contract_usd_day: 0.02
+  first_contract_share: 0.0024
+  contracts_through_our_quotes_per_day: 0.0
 - event: GOPVP28
   title: Who will be the Republican VP nominee in 2028?
   category: Presidential
@@ -222,16 +232,6 @@ events:
   first_contract_usd_day: 0.0
   first_contract_share: 0.0003
   contracts_through_our_quotes_per_day: 0.0
-- event: XRP2701012200
-  title: XRP price on January 1
-  category: XRP
-  daily_pool: 10.0
-  makers: 11
-  volume24h: '1488.1'
-  contracts_with_books: 9
-  first_contract_usd_day: 0.0
-  first_contract_share: 0.0001
-  contracts_through_our_quotes_per_day: 0.0
 - event: UCL2627
   title: Champions League Winner
   category: Champions League
@@ -246,14 +246,14 @@ ws_sample:
 - id: '0'
   status: 200
   result:
-    lastUpdateId: 1794985037118710
+    lastUpdateId: 1794985037395548
     bids:
-    - - '0.6000'
+    - - '0.5800'
       - '100.00'
     - - '0.1600'
       - '2.83'
     asks:
-    - - '0.6500'
+    - - '0.6300'
       - '100.00'
 - id: '1'
   status: 200
@@ -280,35 +280,35 @@ ws_sample:
     bids: []
     asks: []
 trade_sample:
-- E: 1798788438615978500
-  s: gemi-btc05m2701010730-up
-  t: 1893456015785806
-  p: '0.2700'
-  q: '18.00'
-  m: false
-- E: 1798788438616840534
-  s: gemi-btc05m2701010730-up
-  t: 1893456015785808
-  p: '0.2700'
-  q: '16.00'
-  m: false
-- E: 1798788438641782277
-  s: gemi-btc05m2701010730-up
-  t: 1893456015785810
-  p: '0.3500'
-  q: '13.00'
-  m: false
-- E: 1798788523512830950
-  s: gemi-btc05m2701010730-up
-  t: 1893456015785815
-  p: '0.2200'
-  q: '13.00'
-  m: false
-- E: 1798788523530365788
-  s: gemi-btc05m2701010730-up
-  t: 1893456015785817
-  p: '0.3500'
+- E: 1798788718837269411
+  s: gemi-btc05m2701010735-up
+  t: 1893456015785837
+  p: '0.8600'
   q: '20.00'
+  m: true
+- E: 1798788718837269411
+  s: gemi-btc05m2701010735-up
+  t: 1893456015785838
+  p: '0.8300'
+  q: '2.23'
+  m: true
+- E: 1798788772711975761
+  s: gemi-btc05m2701010735-up
+  t: 1893456015785843
+  p: '0.8900'
+  q: '25.00'
+  m: true
+- E: 1798788772736059531
+  s: gemi-btc05m2701010735-up
+  t: 1893456015785845
+  p: '0.8800'
+  q: '5.00'
+  m: true
+- E: 1798788773531411195
+  s: gemi-btc05m2701010735-up
+  t: 1893456015785847
+  p: '0.8700'
+  q: '10.80'
   m: false
 tape_other_messages:
 - id: t0
@@ -324,7 +324,7 @@ tape_other_messages:
 - id: t250
   status: 200
 tape_seconds: 240.0
-tape_trades: 6
+tape_trades: 7
 tape_trades_crypto_check: 0
 method: 'Replaces the static guess in static_gemini.py ("others quote 300 contracts at our distance") with measured books. Each run pulls the
   reward events (daily pool, qualifying makers), each calm event''s contracts, and a top-20 depth snapshot per contract from the public WebSocket,
@@ -334,37 +334,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 36.63
-  runs: 356
+  usd_per_day: 36.67
+  runs: 357
   min: 9.88
   max: 107.79
 - capital_usd: 250
-  usd_per_day: 63.15
-  runs: 356
+  usd_per_day: 63.25
+  runs: 357
   min: 16.36
   max: 157.79
 - capital_usd: 500
-  usd_per_day: 113.77
-  runs: 356
+  usd_per_day: 114.03
+  runs: 357
   min: 26.91
   max: 289.78
 - capital_usd: 1000
-  usd_per_day: 153.94
-  runs: 356
+  usd_per_day: 154.25
+  runs: 357
   min: 41.72
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 208.01
-  runs: 356
+  usd_per_day: 208.32
+  runs: 357
   min: 65.61
   max: 458.1
 - capital_usd: 5000
-  usd_per_day: 234.77
-  runs: 356
+  usd_per_day: 235.02
+  runs: 357
   min: 81.04
   max: 527.83
 - capital_usd: 10000
-  usd_per_day: 245.18
-  runs: 356
+  usd_per_day: 245.41
+  runs: 357
   min: 90.62
   max: 580.88
