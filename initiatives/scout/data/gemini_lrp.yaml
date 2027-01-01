@@ -1,4 +1,4 @@
-generated: '2026-12-31T20:59:17+00:00'
+generated: '2027-01-01T21:25:04+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -7,23 +7,23 @@ config:
   min_spread_floor: '0.001'
   spread_penalty_exponent: '2'
 all:
-  events: 75
-  daily_pool_total: 4170.0
-  pool_with_0_makers: 2435.0
-  pool_with_1_maker: 150.0
+  events: 87
+  daily_pool_total: 4495.0
+  pool_with_0_makers: 3410.0
+  pool_with_1_maker: 50.0
   pool_with_2_or_3_makers: 350.0
-  pool_with_4_plus_makers: 1235.0
+  pool_with_4_plus_makers: 685.0
 non_sports:
-  events: 55
-  daily_pool_total: 3955.0
-  pool_with_0_makers: 2435.0
-  pool_with_1_maker: 150.0
+  events: 61
+  daily_pool_total: 3980.0
+  pool_with_0_makers: 3110.0
+  pool_with_1_maker: 50.0
   pool_with_2_or_3_makers: 350.0
-  pool_with_4_plus_makers: 1020.0
+  pool_with_4_plus_makers: 470.0
 sports:
-  events: 20
-  daily_pool_total: 215.0
-  pool_with_0_makers: 0
+  events: 26
+  daily_pool_total: 515.0
+  pool_with_0_makers: 300.0
   pool_with_1_maker: 0
   pool_with_2_or_3_makers: 0
   pool_with_4_plus_makers: 215.0
@@ -33,52 +33,49 @@ by_category:
     daily_pool: 1010.0
   Ether:
     events: 5
-    daily_pool: 495.0
-  Solana:
-    events: 6
-    daily_pool: 395.0
+    daily_pool: 480.0
+  Pro Football:
+    events: 23
+    daily_pool: 470.0
   Zcash:
-    events: 6
-    daily_pool: 380.0
-  Presidential:
-    events: 6
-    daily_pool: 300.0
+    events: 5
+    daily_pool: 330.0
+  Solana:
+    events: 5
+    daily_pool: 280.0
   XRP:
-    events: 4
-    daily_pool: 270.0
-  International:
+    events: 5
+    daily_pool: 280.0
+  Presidential:
     events: 5
     daily_pool: 250.0
-  Pro Football:
-    events: 17
-    daily_pool: 170.0
   Oil (Brent):
-    events: 2
-    daily_pool: 100.0
+    events: 4
+    daily_pool: 170.0
   Copper:
-    events: 2
-    daily_pool: 100.0
+    events: 4
+    daily_pool: 170.0
   Natural Gas:
-    events: 2
-    daily_pool: 100.0
+    events: 4
+    daily_pool: 170.0
   Oil (WTI):
-    events: 2
-    daily_pool: 100.0
+    events: 4
+    daily_pool: 170.0
   Silver:
-    events: 2
-    daily_pool: 100.0
+    events: 4
+    daily_pool: 170.0
   Gold:
-    events: 2
-    daily_pool: 100.0
-  Courts:
-    events: 2
-    daily_pool: 100.0
+    events: 4
+    daily_pool: 170.0
+  International:
+    events: 3
+    daily_pool: 150.0
   Congressional:
     events: 2
     daily_pool: 100.0
-  HYPE:
+  Courts:
     events: 1
-    daily_pool: 25.0
+    daily_pool: 50.0
   College Basketball:
     events: 1
     daily_pool: 25.0
@@ -99,176 +96,106 @@ by_category:
     daily_pool: 10.0
 top_non_sports:
 - &id001
-  ticker: BTC05M2612312100
+  ticker: BTC05M2701012125
   series: BTC05M
   recurring_minutes: 5
-  title: BTC price today at 4pm EST
+  title: BTC price today at 4:25pm EST
   category: Bitcoin
   daily_pool: 500.0
   makers: 0
   source: event_override
-  ends: '2026-12-31T21:00:00Z'
+  ends: '2027-01-01T21:25:00Z'
 - &id002
-  ticker: BTC15M2612312100
+  ticker: BTC15M2701012130
   series: BTC15M
   recurring_minutes: 15
-  title: BTC price today at 4pm EST
+  title: BTC price today at 4:30pm EST
   category: Bitcoin
   daily_pool: 500.0
   makers: 0
   source: event_override
-  ends: '2026-12-31T21:00:00Z'
+  ends: '2027-01-01T21:30:00Z'
 - &id003
-  ticker: ETH05M2612312100
+  ticker: ETH05M2701012125
   series: ETH05M
   recurring_minutes: 5
-  title: ETH price today at 4pm EST
+  title: ETH price today at 4:25pm EST
   category: Ether
   daily_pool: 225.0
   makers: 0
   source: event_override
-  ends: '2026-12-31T21:00:00Z'
+  ends: '2027-01-01T21:25:00Z'
 - &id004
-  ticker: ETH15M2612312100
+  ticker: ETH15M2701012130
   series: ETH15M
   recurring_minutes: 15
-  title: ETH price today at 4pm EST
+  title: ETH price today at 4:30pm EST
   category: Ether
   daily_pool: 225.0
   makers: 0
   source: event_override
-  ends: '2026-12-31T21:00:00Z'
+  ends: '2027-01-01T21:30:00Z'
 - &id005
-  ticker: ZEC05M2612312100
+  ticker: ZEC05M2701012125
   series: ZEC05M
   recurring_minutes: 5
-  title: ZEC price today at 4pm EST
+  title: ZEC price today at 4:25pm EST
   category: Zcash
   daily_pool: 150.0
   makers: 0
   source: event_override
-  ends: '2026-12-31T21:00:00Z'
+  ends: '2027-01-01T21:25:00Z'
 - &id006
-  ticker: ZEC15M2612312100
+  ticker: ZEC15M2701012130
   series: ZEC15M
   recurring_minutes: 15
-  title: ZEC price today at 4pm EST
+  title: ZEC price today at 4:30pm EST
   category: Zcash
   daily_pool: 150.0
   makers: 0
   source: event_override
-  ends: '2026-12-31T21:00:00Z'
+  ends: '2027-01-01T21:30:00Z'
 - &id007
-  ticker: SOL05M2612312100
+  ticker: SOL05M2701012125
   series: SOL05M
   recurring_minutes: 5
-  title: SOL price today at 4pm EST
+  title: SOL price today at 4:25pm EST
   category: Solana
   daily_pool: 125.0
   makers: 0
   source: event_override
-  ends: '2026-12-31T21:00:00Z'
+  ends: '2027-01-01T21:25:00Z'
 - &id008
-  ticker: SOL15M2612312100
-  series: SOL15M
-  recurring_minutes: 15
-  title: SOL price today at 4pm EST
-  category: Solana
-  daily_pool: 125.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-31T21:00:00Z'
-- &id009
-  ticker: XRP05M2612312100
+  ticker: XRP05M2701012125
   series: XRP05M
   recurring_minutes: 5
-  title: XRP price today at 4pm EST
+  title: XRP price today at 4:25pm EST
   category: XRP
   daily_pool: 125.0
   makers: 0
   source: event_override
-  ends: '2026-12-31T21:00:00Z'
+  ends: '2027-01-01T21:25:00Z'
+- &id009
+  ticker: SOL15M2701012130
+  series: SOL15M
+  recurring_minutes: 15
+  title: SOL price today at 4:30pm EST
+  category: Solana
+  daily_pool: 125.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-01T21:30:00Z'
 - &id010
-  ticker: XRP15M2612312100
+  ticker: XRP15M2701012130
   series: XRP15M
   recurring_minutes: 15
-  title: XRP price today at 4pm EST
+  title: XRP price today at 4:30pm EST
   category: XRP
   daily_pool: 125.0
   makers: 0
   source: event_override
-  ends: '2026-12-31T21:00:00Z'
+  ends: '2027-01-01T21:30:00Z'
 - &id011
-  ticker: SOL2612312100
-  series: SOL1H
-  recurring_minutes: 60
-  title: SOL price today at 4pm EST
-  category: Solana
-  daily_pool: 100.0
-  makers: 0
-  source: event_override
-  ends: '2026-12-31T21:00:00Z'
-- &id012
-  ticker: BRENT2612312200
-  series: BRENT
-  recurring_minutes: null
-  title: Oil (Brent) price on December 31?
-  category: Oil (Brent)
-  daily_pool: 50.0
-  makers: 10
-  source: category_default
-  ends: '2026-12-31T22:00:00Z'
-- &id013
-  ticker: COPPER2612312200
-  series: COPPER
-  recurring_minutes: null
-  title: Copper price on December 31?
-  category: Copper
-  daily_pool: 50.0
-  makers: 8
-  source: category_default
-  ends: '2026-12-31T22:00:00Z'
-- &id014
-  ticker: NGAS2612312200
-  series: NGAS
-  recurring_minutes: null
-  title: Natural Gas price on December 31?
-  category: Natural Gas
-  daily_pool: 50.0
-  makers: 11
-  source: category_default
-  ends: '2026-12-31T22:00:00Z'
-- &id015
-  ticker: WTI2612312200
-  series: WTI
-  recurring_minutes: null
-  title: Oil (WTI) price on December 31?
-  category: Oil (WTI)
-  daily_pool: 50.0
-  makers: 9
-  source: category_default
-  ends: '2026-12-31T22:00:00Z'
-- &id016
-  ticker: XAG2612312200
-  series: XAG
-  recurring_minutes: null
-  title: Silver price on December 31?
-  category: Silver
-  daily_pool: 50.0
-  makers: 9
-  source: category_default
-  ends: '2026-12-31T22:00:00Z'
-- &id017
-  ticker: XAU2612312200
-  series: XAU
-  recurring_minutes: null
-  title: Gold price on December 31?
-  category: Gold
-  daily_pool: 50.0
-  makers: 6
-  source: category_default
-  ends: '2026-12-31T22:00:00Z'
-- &id018
   ticker: BRENT2701012200
   series: BRENT
   recurring_minutes: null
@@ -278,47 +205,47 @@ top_non_sports:
   makers: 4
   source: category_default
   ends: '2027-01-01T22:00:00Z'
-- &id019
+- &id012
   ticker: COPPER2701012200
   series: COPPER
   recurring_minutes: null
   title: Copper price on January 1?
   category: Copper
   daily_pool: 50.0
-  makers: 1
+  makers: 2
   source: category_default
   ends: '2027-01-01T22:00:00Z'
-- &id020
+- &id013
   ticker: NGAS2701012200
   series: NGAS
   recurring_minutes: null
   title: Natural Gas price on January 1?
   category: Natural Gas
   daily_pool: 50.0
-  makers: 6
+  makers: 8
   source: category_default
   ends: '2027-01-01T22:00:00Z'
-- &id021
+- &id014
   ticker: WTI2701012200
   series: WTI
   recurring_minutes: null
   title: Oil (WTI) price on January 1?
   category: Oil (WTI)
   daily_pool: 50.0
-  makers: 5
+  makers: 6
   source: category_default
   ends: '2027-01-01T22:00:00Z'
-- &id022
+- &id015
   ticker: XAG2701012200
   series: XAG
   recurring_minutes: null
   title: Silver price on January 1?
   category: Silver
   daily_pool: 50.0
-  makers: 1
+  makers: 3
   source: category_default
   ends: '2027-01-01T22:00:00Z'
-- &id023
+- &id016
   ticker: XAU2701012200
   series: XAU
   recurring_minutes: null
@@ -328,47 +255,127 @@ top_non_sports:
   makers: 1
   source: category_default
   ends: '2027-01-01T22:00:00Z'
+- &id017
+  ticker: BRENT2701082200
+  series: BRENT
+  recurring_minutes: null
+  title: Oil (Brent) price on January 8?
+  category: Oil (Brent)
+  daily_pool: 50.0
+  makers: 0
+  source: category_default
+  ends: '2027-01-08T22:00:00Z'
+- &id018
+  ticker: COPPER2701082200
+  series: COPPER
+  recurring_minutes: null
+  title: Copper price on January 8?
+  category: Copper
+  daily_pool: 50.0
+  makers: 0
+  source: category_default
+  ends: '2027-01-08T22:00:00Z'
+- &id019
+  ticker: NGAS2701082200
+  series: NGAS
+  recurring_minutes: null
+  title: Natural Gas price on January 8?
+  category: Natural Gas
+  daily_pool: 50.0
+  makers: 0
+  source: category_default
+  ends: '2027-01-08T22:00:00Z'
+- &id020
+  ticker: WTI2701082200
+  series: WTI
+  recurring_minutes: null
+  title: Oil (WTI) price on January 8?
+  category: Oil (WTI)
+  daily_pool: 50.0
+  makers: 0
+  source: category_default
+  ends: '2027-01-08T22:00:00Z'
+- &id021
+  ticker: XAG2701082200
+  series: XAG
+  recurring_minutes: null
+  title: Silver price on January 8?
+  category: Silver
+  daily_pool: 50.0
+  makers: 0
+  source: category_default
+  ends: '2027-01-08T22:00:00Z'
+- &id022
+  ticker: XAU2701082200
+  series: XAU
+  recurring_minutes: null
+  title: Gold price on January 8?
+  category: Gold
+  daily_pool: 50.0
+  makers: 0
+  source: category_default
+  ends: '2027-01-08T22:00:00Z'
+- &id023
+  ticker: BRENT2701312200
+  series: BRENT
+  recurring_minutes: null
+  title: Oil (Brent) price on January 31?
+  category: Oil (Brent)
+  daily_pool: 50.0
+  makers: 0
+  source: category_default
+  ends: '2027-01-31T22:00:00Z'
 - &id024
-  ticker: FEDCRIME26
-  series: null
+  ticker: COPPER2701312200
+  series: COPPER
   recurring_minutes: null
-  title: Who will be charged with a federal crime in 2026?
-  category: Courts
+  title: Copper price on January 31?
+  category: Copper
   daily_pool: 50.0
-  makers: 2
+  makers: 0
   source: category_default
-  ends: '2027-01-01T00:00:00Z'
+  ends: '2027-01-31T22:00:00Z'
 - &id025
-  ticker: LEAVE2026
-  series: null
+  ticker: NGAS2701312200
+  series: NGAS
   recurring_minutes: null
-  title: Which world leaders will leave office in 2026?
-  category: International
+  title: Natural Gas price on January 31?
+  category: Natural Gas
   daily_pool: 50.0
-  makers: 3
+  makers: 0
   source: category_default
-  ends: '2027-01-01T00:00:00Z'
+  ends: '2027-01-31T22:00:00Z'
 - &id026
-  ticker: CABINET-26
-  series: null
+  ticker: WTI2701312200
+  series: WTI
   recurring_minutes: null
-  title: Who will leave their current role in the Trump Administration in 2026?
-  category: Presidential
+  title: Oil (WTI) price on January 31?
+  category: Oil (WTI)
   daily_pool: 50.0
-  makers: 3
+  makers: 0
   source: category_default
-  ends: '2027-01-01T00:01:00Z'
+  ends: '2027-01-31T22:00:00Z'
 - &id027
-  ticker: FRA2027
-  series: null
+  ticker: XAG2701312200
+  series: XAG
   recurring_minutes: null
-  title: French Presidential Election Winner 2027?
-  category: International
+  title: Silver price on January 31?
+  category: Silver
   daily_pool: 50.0
-  makers: 3
+  makers: 0
   source: category_default
-  ends: '2027-01-01T05:00:00Z'
+  ends: '2027-01-31T22:00:00Z'
 - &id028
+  ticker: XAU2701312200
+  series: XAU
+  recurring_minutes: null
+  title: Gold price on January 31?
+  category: Gold
+  daily_pool: 50.0
+  makers: 0
+  source: category_default
+  ends: '2027-01-31T22:00:00Z'
+- &id029
   ticker: SAVEACT
   series: null
   recurring_minutes: null
@@ -378,7 +385,7 @@ top_non_sports:
   makers: 3
   source: category_default
   ends: '2027-01-04T23:59:00Z'
-- &id029
+- &id030
   ticker: DIAZCANEL
   series: null
   recurring_minutes: null
@@ -388,17 +395,17 @@ top_non_sports:
   makers: 0
   source: category_default
   ends: '2027-11-01T05:00:00Z'
-- &id030
+- &id031
   ticker: CRYPTOSTRUCT26
   series: null
   recurring_minutes: null
   title: Will crypto market structure legislation become law?
   category: Congressional
   daily_pool: 50.0
-  makers: 4
+  makers: 3
   source: category_default
   ends: '2028-01-01T05:00:00Z'
-- &id031
+- &id032
   ticker: ALITORETIRE
   series: null
   recurring_minutes: null
@@ -408,7 +415,7 @@ top_non_sports:
   makers: 6
   source: category_default
   ends: '2028-01-02T05:01:00Z'
-- &id032
+- &id033
   ticker: DEMVP28
   series: null
   recurring_minutes: null
@@ -418,17 +425,17 @@ top_non_sports:
   makers: 6
   source: category_default
   ends: '2028-11-04T12:00:00Z'
-- &id033
+- &id034
   ticker: GOPVP28
   series: null
   recurring_minutes: null
   title: Who will be the Republican VP nominee in 2028?
   category: Presidential
   daily_pool: 50.0
-  makers: 7
+  makers: 6
   source: category_default
   ends: '2028-11-04T12:00:00Z'
-- &id034
+- &id035
   ticker: DEMNOM2028
   series: null
   recurring_minutes: null
@@ -438,17 +445,17 @@ top_non_sports:
   makers: 5
   source: category_default
   ends: '2028-11-10T00:00:00Z'
-- &id035
+- &id036
   ticker: PRES2028
   series: null
   recurring_minutes: null
   title: Presidential Election Winner 2028?
   category: Presidential
   daily_pool: 50.0
-  makers: 3
+  makers: 2
   source: category_default
   ends: '2028-11-10T00:00:00Z'
-- &id036
+- &id037
   ticker: REPNOM2028
   series: null
   recurring_minutes: null
@@ -458,7 +465,7 @@ top_non_sports:
   makers: 5
   source: category_default
   ends: '2028-11-10T00:00:00Z'
-- &id037
+- &id038
   ticker: BUYGREEN
   series: null
   recurring_minutes: null
@@ -468,36 +475,26 @@ top_non_sports:
   makers: 2
   source: category_default
   ends: '2029-01-21T04:00:00Z'
-- &id038
+- &id039
   ticker: UKGEN2029
   series: null
   recurring_minutes: null
   title: Which party will win the next UK general election?
   category: International
   daily_pool: 50.0
-  makers: 4
+  makers: 2
   source: category_default
   ends: '2031-01-01T00:00:00Z'
-- &id039
-  ticker: ZEC2612312100
-  series: ZEC1H
-  recurring_minutes: 60
-  title: ZEC price today at 4pm EST
-  category: Zcash
-  daily_pool: 35.0
+- &id040
+  ticker: BRENT2701022200
+  series: BRENT
+  recurring_minutes: 1440
+  title: Oil (Brent) price on January 2?
+  category: Oil (Brent)
+  daily_pool: 20.0
   makers: 0
   source: event_override
-  ends: '2026-12-31T21:00:00Z'
-- &id040
-  ticker: ETHYEPRICE26
-  series: null
-  recurring_minutes: null
-  title: Ethereum price at the end of 2026
-  category: Ether
-  daily_pool: 25.0
-  makers: 14
-  source: event_override
-  ends: '2027-01-01T05:00:00Z'
+  ends: '2027-01-02T22:00:00Z'
 events:
 - *id001
 - *id002
@@ -527,6 +524,60 @@ events:
 - *id026
 - *id027
 - *id028
+- ticker: NFL-2701010115-BAL-CIN-PPTD
+  series: null
+  recurring_minutes: null
+  title: 'Baltimore vs Cincinnati: Player Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-02T13:15:00Z'
+- ticker: NFL-2701030100-KC-LAC-PPPASSTD
+  series: null
+  recurring_minutes: null
+  title: 'Kansas City vs Los Angeles C: Quarterback Passing Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-04T13:00:00Z'
+- ticker: NFL-2701030100-KC-LAC-PPRECY
+  series: null
+  recurring_minutes: null
+  title: 'Kansas City vs Los Angeles C: Player Receiving Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-04T13:00:00Z'
+- ticker: NFL-2701030100-KC-LAC-PPRYDS
+  series: null
+  recurring_minutes: null
+  title: 'Kansas City vs Los Angeles C: Player Rushing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-04T13:00:00Z'
+- ticker: NFL-2701030100-KC-LAC-PPTD
+  series: null
+  recurring_minutes: null
+  title: 'Kansas City vs Los Angeles C: Player Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-04T13:00:00Z'
+- ticker: NFL-2701030100-KC-LAC-PPYDS
+  series: null
+  recurring_minutes: null
+  title: 'Kansas City vs Los Angeles C: Quarterback Passing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-04T13:00:00Z'
 - *id029
 - *id030
 - *id031
@@ -538,124 +589,133 @@ events:
 - *id037
 - *id038
 - *id039
-- *id040
-- ticker: HYPEYEPRICE26
-  series: null
-  recurring_minutes: null
-  title: HYPE price at the end of 2026
-  category: HYPE
-  daily_pool: 25.0
-  makers: 8
-  source: event_override
-  ends: '2027-01-01T05:00:00Z'
-- ticker: SOLYEPRICE26
-  series: null
-  recurring_minutes: null
-  title: Solana price at the end of 2026
-  category: Solana
-  daily_pool: 25.0
-  makers: 8
-  source: event_override
-  ends: '2027-01-01T05:00:00Z'
-- ticker: ZECYEPRICE26
-  series: null
-  recurring_minutes: null
-  title: ZEC price at the end of 2026
-  category: Zcash
-  daily_pool: 25.0
-  makers: 11
-  source: event_override
-  ends: '2027-01-01T05:00:00Z'
 - ticker: NCAAMCHAMP27
   series: null
   recurring_minutes: null
   title: Men's College Basketball Champion (2026-27)
   category: College Basketball
   daily_pool: 25.0
-  makers: 11
-  source: event_override
-  ends: '2027-04-07T08:00:00Z'
-- ticker: BTC2612312200
-  series: BTC
-  recurring_minutes: null
-  title: BTC price on December 31
-  category: Bitcoin
-  daily_pool: 10.0
-  makers: 9
-  source: event_override
-  ends: '2026-12-31T22:00:00Z'
-- ticker: ETH2612312200
-  series: ETH
-  recurring_minutes: null
-  title: ETH price on December 31
-  category: Ether
-  daily_pool: 10.0
   makers: 10
   source: event_override
-  ends: '2026-12-31T22:00:00Z'
-- ticker: SOL2612312200
-  series: SOL
-  recurring_minutes: null
-  title: SOL price on December 31
-  category: Solana
-  daily_pool: 10.0
-  makers: 11
+  ends: '2027-04-07T08:00:00Z'
+- *id040
+- ticker: COPPER2701022200
+  series: COPPER
+  recurring_minutes: 1440
+  title: Copper price on January 2?
+  category: Copper
+  daily_pool: 20.0
+  makers: 0
   source: event_override
-  ends: '2026-12-31T22:00:00Z'
-- ticker: XRP2612312200
-  series: XRP
-  recurring_minutes: null
-  title: XRP price on December 31
-  category: XRP
-  daily_pool: 10.0
-  makers: 8
+  ends: '2027-01-02T22:00:00Z'
+- ticker: NGAS2701022200
+  series: NGAS
+  recurring_minutes: 1440
+  title: Natural Gas price on January 2?
+  category: Natural Gas
+  daily_pool: 20.0
+  makers: 0
   source: event_override
-  ends: '2026-12-31T22:00:00Z'
-- ticker: ZEC2612312200
-  series: ZEC
-  recurring_minutes: null
-  title: ZEC price on December 31
-  category: Zcash
-  daily_pool: 10.0
-  makers: 7
+  ends: '2027-01-02T22:00:00Z'
+- ticker: WTI2701022200
+  series: WTI
+  recurring_minutes: 1440
+  title: Oil (WTI) price on January 2?
+  category: Oil (WTI)
+  daily_pool: 20.0
+  makers: 0
   source: event_override
-  ends: '2026-12-31T22:00:00Z'
+  ends: '2027-01-02T22:00:00Z'
+- ticker: XAG2701022200
+  series: XAG
+  recurring_minutes: 1440
+  title: Silver price on January 2?
+  category: Silver
+  daily_pool: 20.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-02T22:00:00Z'
+- ticker: XAU2701022200
+  series: XAU
+  recurring_minutes: 1440
+  title: Gold price on January 2?
+  category: Gold
+  daily_pool: 20.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-02T22:00:00Z'
 - ticker: ETH2701012200
   series: ETH1H
   recurring_minutes: null
   title: ETH price on January 1
   category: Ether
   daily_pool: 10.0
-  makers: 5
+  makers: 8
   source: event_override
   ends: '2027-01-01T22:00:00Z'
+- ticker: ETH2701082200
+  series: ETH1H
+  recurring_minutes: null
+  title: ETH price on January 8
+  category: Ether
+  daily_pool: 10.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-08T22:00:00Z'
 - ticker: SOL2701012200
   series: SOL1H
   recurring_minutes: null
   title: SOL price on January 1
   category: Solana
   daily_pool: 10.0
-  makers: 8
+  makers: 9
   source: event_override
   ends: '2027-01-01T22:00:00Z'
+- ticker: SOL2701082200
+  series: SOL1H
+  recurring_minutes: null
+  title: SOL price on January 8
+  category: Solana
+  daily_pool: 10.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-08T22:00:00Z'
 - ticker: XRP2701012200
   series: XRP1H
   recurring_minutes: null
   title: XRP price on January 1
   category: XRP
   daily_pool: 10.0
-  makers: 9
+  makers: 11
   source: event_override
   ends: '2027-01-01T22:00:00Z'
+- ticker: XRP2701082200
+  series: XRP1H
+  recurring_minutes: null
+  title: XRP price on January 8
+  category: XRP
+  daily_pool: 10.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-08T22:00:00Z'
 - ticker: ZEC2701012200
   series: ZEC1H
   recurring_minutes: null
   title: ZEC price on January 1
   category: Zcash
   daily_pool: 10.0
-  makers: 7
+  makers: 8
   source: event_override
   ends: '2027-01-01T22:00:00Z'
+- ticker: ZEC2701082200
+  series: ZEC1H
+  recurring_minutes: null
+  title: ZEC price on January 8
+  category: Zcash
+  daily_pool: 10.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-08T22:00:00Z'
 - ticker: FFQB2026
   series: null
   recurring_minutes: null
@@ -689,7 +749,7 @@ events:
   title: NFC East Division Winner?
   category: Pro Football
   daily_pool: 10.0
-  makers: 8
+  makers: 9
   source: event_override
   ends: '2027-01-11T05:30:00Z'
 - ticker: NFLNFCNORTH26
@@ -698,7 +758,7 @@ events:
   title: NFC North Division Winner?
   category: Pro Football
   daily_pool: 10.0
-  makers: 10
+  makers: 9
   source: event_override
   ends: '2027-01-11T05:30:00Z'
 - ticker: FANTASYDST26
@@ -716,7 +776,7 @@ events:
   title: 'Fantasy Football: 2026-27 Season Top TE'
   category: Pro Football
   daily_pool: 10.0
-  makers: 8
+  makers: 7
   source: event_override
   ends: '2027-01-11T06:00:00Z'
 - ticker: NFLBESTRECORD26-27
@@ -743,7 +803,7 @@ events:
   title: Pro Football Worst Regular Season Record
   category: Pro Football
   daily_pool: 10.0
-  makers: 6
+  makers: 4
   source: event_override
   ends: '2027-01-11T06:00:00Z'
 - ticker: FFTOPRB2627
@@ -752,9 +812,54 @@ events:
   title: 'Fantasy Football: 2026-27 Season Top RB'
   category: Pro Football
   daily_pool: 10.0
-  makers: 6
+  makers: 5
   source: event_override
   ends: '2027-01-11T08:00:00Z'
+- ticker: BTC2701312200
+  series: BTC
+  recurring_minutes: null
+  title: BTC price on January 31
+  category: Bitcoin
+  daily_pool: 10.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-31T22:00:00Z'
+- ticker: ETH2701312200
+  series: ETH
+  recurring_minutes: null
+  title: ETH price on January 31
+  category: Ether
+  daily_pool: 10.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-31T22:00:00Z'
+- ticker: SOL2701312200
+  series: SOL
+  recurring_minutes: null
+  title: SOL price on January 31
+  category: Solana
+  daily_pool: 10.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-31T22:00:00Z'
+- ticker: XRP2701312200
+  series: XRP
+  recurring_minutes: null
+  title: XRP price on January 31
+  category: XRP
+  daily_pool: 10.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-31T22:00:00Z'
+- ticker: ZEC2701312200
+  series: ZEC
+  recurring_minutes: null
+  title: ZEC price on January 31
+  category: Zcash
+  daily_pool: 10.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-31T22:00:00Z'
 - ticker: NFLCOY26
   series: null
   recurring_minutes: null

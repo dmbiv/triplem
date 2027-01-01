@@ -1,14 +1,14 @@
-generated: '2026-12-31T20:58:48+00:00'
+generated: '2027-01-01T21:24:37+00:00'
 sources:
   Shopify developers:
     page: 200
     feed: https://shopify.dev/changelog/feed.xml
-    entries: 834
+    entries: 812
   Atlassian developers:
     page: 200
     feed: null
     headlines: 4
-    changed: true
+    changed: false
   Atlassian Marketplace:
     page: 200
     feed: null
@@ -154,8 +154,21 @@ fingerprints:
   CFTC press releases: 4287ec6a45facfaced695881e99e9c4bc96cceaa
   Gemini blog: b6a8abbaae3c1374c1de77f852847ad45c8ef157
   Gadget blog: f175c96119f37a07adf063748e687cde7813d50c
-new_today: 2
+new_today: 1
 items:
+- id: f4de7b305d3dd4d2
+  platform: Shopify developers
+  category: rescue
+  title: Mutations can't remove products from Shopify-managed publications
+  link: https://shopify.dev/changelog/mutations-cant-remove-products-from-shopify-managed-publications
+  date: Fri, 01 Jan 2027 17:00:00 +0000
+  summary: As of GraphQL Admin API version 2027-01 , the publishableUnpublish , productUnpublish , and collectionUnpublish mutations return a
+    userError when every publication they target is managed by Shopify, and publicationUpdate returns a userError for any update to a publication
+    that's managed by Shopify. Shopify decides which products and collections these publications list, so apps can't change them. W
+  matched:
+  - breaking change
+  - unpublish
+  first_seen: '2027-01-01T21:24:37+00:00'
 - id: a653507fb53ba577
   platform: HubSpot developers
   category: rescue
