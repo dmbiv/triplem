@@ -2038,11 +2038,47 @@ rejected:
     is still supported, Twitch's changelog shows no Extensions deprecation, and ADP's partner docs show none either.
   run_id: r-20261231T114338-a0b522
   at: '2026-12-31T11:45:52Z'
+- name: Buying Atlassian Marketplace apps from owners ahead of Connect end of support (acquirer side)
+  reason: Crowded with funded buyers. Appfire, backed by growth equity, has rolled up nearly 200 apps, per Aventis
+    Advisors' Atlassian Marketplace M&A report (aventis-advisors.com/atlassian-marketplace-ma). Tempo runs the same
+    roll-up playbook. Elevatic bought Elements in July 2026 and agreed to buy HeroCoder
+  run_id: r-20270101T114326-82073e
+  at: '2027-01-01T11:45:03Z'
+- name: Atlassian Solution Partner intake for orphaned private/custom Connect apps
+  reason: Atlassian tells customers who can't reach the owner of a private Connect app to hire a Solution Partner
+    from its Partner Directory (developer.atlassian.com/platform/adopting-forge-from-connect/connect-end-of-support-private-apps).
+    That means enrolling as a Solution Partner and selling to each custom
+  run_id: r-20270101T114326-82073e
+  at: '2027-01-01T11:45:03Z'
+- name: Shopify apps being sunset by their owners as a takeover pool
+  reason: Shopify's sunset flow (shopify.dev/docs/apps/launch/distribution/sunsetting-your-app) removes the listing
+    immediately and can't be reversed. The developer must cancel charges and uninstall before the sunset date, and
+    the process has no transfer path. A sunset app's revenue ends rather than moving to
+  run_id: r-20270101T114326-82073e
+  at: '2027-01-01T11:45:03Z'
+- name: 'Atlassian community catalog audit ''100 days until Connect end of support: what the whole Marketplace catalog
+    shows'''
+  reason: I couldn't read the post (the proxy refused it), so I have no count from it. Atlassian's own page says
+    more than 95% of paid app seats have already moved to Forge (support.atlassian.com prepare-your-apps-for-connect-end-of-support).
+    With about 30 days left before 2027-01-31, the remaining pool is th
+  run_id: r-20270101T114326-82073e
+  at: '2027-01-01T11:45:03Z'
+- name: Atlassian app-continuity or adoption program for abandoned Connect apps
+  reason: No such program exists. Atlassian will not migrate third-party apps, and it directs customers to the vendor
+    to migrate, replace or retire. It transfers listings between vendors only through a support ticket with proof
+    of purchase and approval from the current admin contact (developer.atlassian.com/p
+  run_id: r-20270101T114326-82073e
+  at: '2027-01-01T11:45:03Z'
+- name: Wix App Market apps sold by owners
+  reason: A repeat search found no Wix app listed for sale or transferred. The only results were Wix billing docs
+    (Wix bills; the launch-era split was 70/30).
+  run_id: r-20270101T114326-82073e
+  at: '2027-01-01T11:45:03Z'
 angles_last_used:
   615633d1fc: '2026-12-14T11:48:34Z'
   c443e6aa80: '2026-12-14T17:50:42Z'
   85c66fa43d: '2026-12-31T11:45:52Z'
-  a7e19282fb: '2026-12-29T11:43:46Z'
+  a7e19282fb: '2027-01-01T11:45:03Z'
   1df41bc080: '2026-12-30T11:46:26Z'
 scans:
 - run_id: r-20261214T114256-0a9023
@@ -2243,3 +2279,14 @@ scans:
     Atlassian and Shopify examples, plus HubSpot and Freshworks, which were already rejected. Targeted searches
     covered NetSuite SOAP removal (docs.oracle.com FAQ), ADP Marketplace partner docs, Tableau Exchange, Office/AppSource
     add-ins and SharePoint, Salesforce OAuth ROPC, Zendes'
+- run_id: r-20270101T114326-82073e
+  at: '2027-01-01T11:45:03Z'
+  angle: 'Rescue-pool scale: for the live platforms (Atlassian Connect, Shopify) and any p'
+  added: []
+  rejected: 6
+  checked: '2027-01-01, 14 searches and 2 page reads (the Aventis report and the Atlassian community catalog post
+    both failed because the proxy refused them). Searched: Jira apps for sale or looking for buyers before Forge;
+    Empire Flippers and Quiet Light Atlassian listings; Atlassian vendor-to-vendor transfers and acquisitions in
+    Dec 2026; trackers of unmigrated Connect apps; vendors retiring or handing off Connect apps; 2026 Atlassian
+    Marketplace acquisitions (Elevatic/HeroCoders, Appfire/ServiceRocket, Code Barrel); Bitbucket Connect migration
+    responsibilities (already rejected); Atlassian apps on BizB'
