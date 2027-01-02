@@ -1,4 +1,4 @@
-generated: '2027-01-02T15:32:53+00:00'
+generated: '2027-01-02T15:37:24+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -7,29 +7,29 @@ config:
   min_spread_floor: '0.001'
   spread_penalty_exponent: '2'
 events_scored: 18
-symbols_requested: 223
-books_received: 223
+symbols_requested: 224
+books_received: 224
 by_capital:
 - capital_usd: 100
   usd_per_day: 25.0
   capital_used: 95
 - capital_usd: 250
-  usd_per_day: 48.0
+  usd_per_day: 47.54
   capital_used: 190
 - capital_usd: 500
-  usd_per_day: 77.01
+  usd_per_day: 76.55
   capital_used: 475
 - capital_usd: 1000
-  usd_per_day: 100.05
+  usd_per_day: 99.58
   capital_used: 950
 - capital_usd: 2500
-  usd_per_day: 139.51
+  usd_per_day: 137.22
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 155.8
+  usd_per_day: 146.48
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 161.49
+  usd_per_day: 150.1
   capital_used: 9975
 events:
 - event: XAG2701082200
@@ -49,8 +49,8 @@ events:
   makers: 3
   volume24h: '0'
   contracts_with_books: 2
-  first_contract_usd_day: 23.0
-  first_contract_share: 0.46
+  first_contract_usd_day: 22.54
+  first_contract_share: 0.4509
   contracts_through_our_quotes_per_day: 0.0
 - event: ALITORETIRE
   title: When will Justice Alito retire from the Supreme Court?
@@ -67,10 +67,10 @@ events:
   category: XRP
   daily_pool: 10.0
   makers: 3
-  volume24h: '2.57'
+  volume24h: '5.16'
   contracts_with_books: 10
-  first_contract_usd_day: 5.63
-  first_contract_share: 0.5625
+  first_contract_usd_day: 5.62
+  first_contract_share: 0.5619
   contracts_through_our_quotes_per_day: 0.0
 - event: CRYPTOSTRUCT26
   title: Will crypto market structure legislation become law?
@@ -118,19 +118,9 @@ events:
   daily_pool: 10.0
   makers: 3
   volume24h: '14.88'
-  contracts_with_books: 11
-  first_contract_usd_day: 2.67
-  first_contract_share: 0.2667
-  contracts_through_our_quotes_per_day: 0.0
-- event: SOL2701082200
-  title: SOL price on January 8
-  category: Solana
-  daily_pool: 10.0
-  makers: 3
-  volume24h: '0'
-  contracts_with_books: 12
-  first_contract_usd_day: 1.76
-  first_contract_share: 0.1763
+  contracts_with_books: 10
+  first_contract_usd_day: 2.04
+  first_contract_share: 0.2043
   contracts_through_our_quotes_per_day: 0.0
 - event: UKGEN2029
   title: Which party will win the next UK general election?
@@ -142,15 +132,15 @@ events:
   first_contract_usd_day: 1.53
   first_contract_share: 0.0306
   contracts_through_our_quotes_per_day: 0.0
-- event: ETH2701082200
-  title: ETH price on January 8
-  category: Ether
+- event: SOL2701082200
+  title: SOL price on January 8
+  category: Solana
   daily_pool: 10.0
-  makers: 4
-  volume24h: '199.2'
-  contracts_with_books: 9
-  first_contract_usd_day: 1.37
-  first_contract_share: 0.1367
+  makers: 3
+  volume24h: '0'
+  contracts_with_books: 12
+  first_contract_usd_day: 0.29
+  first_contract_share: 0.0291
   contracts_through_our_quotes_per_day: 0.0
 - event: WTI2701082200
   title: Oil (WTI) price on January 8?
@@ -161,6 +151,16 @@ events:
   contracts_with_books: 1
   first_contract_usd_day: 0.14
   first_contract_share: 0.0027
+  contracts_through_our_quotes_per_day: 0.0
+- event: ETH2701082200
+  title: ETH price on January 8
+  category: Ether
+  daily_pool: 10.0
+  makers: 4
+  volume24h: '199.2'
+  contracts_with_books: 9
+  first_contract_usd_day: 0.08
+  first_contract_share: 0.0076
   contracts_through_our_quotes_per_day: 0.0
 - event: REPNOM2028
   title: 2028 Republican Nominee for President?
@@ -262,12 +262,30 @@ ws_sample:
       - '25.00'
     asks: []
 trade_sample:
-- E: 1798903733606148394
-  s: gemi-xrp2701082200-hi0d75
-  t: 1893456015809842
-  p: '0.2000'
-  q: '2.59'
+- E: 1798904054811987518
+  s: gemi-btc05m2701021535-up
+  t: 1893456015809910
+  p: '0.9800'
+  q: '0.50'
   m: false
+- E: 1798904072345962391
+  s: gemi-btc15m2701021545-up
+  t: 1893456015809917
+  p: '0.5300'
+  q: '4.16'
+  m: true
+- E: 1798904107299308960
+  s: gemi-eth15m2701021545-up
+  t: 1893456015809921
+  p: '0.2900'
+  q: '1.00'
+  m: true
+- E: 1798904160764084110
+  s: gemi-eth15m2701021545-up
+  t: 1893456015809941
+  p: '0.1100'
+  q: '1.00'
+  m: true
 tape_other_messages:
 - id: t0
   status: 200
@@ -280,7 +298,7 @@ tape_other_messages:
 - id: t200
   status: 200
 tape_seconds: 240.0
-tape_trades: 1
+tape_trades: 4
 tape_trades_crypto_check: 0
 method: 'Replaces the static guess in static_gemini.py ("others quote 300 contracts at our distance") with measured books. Each run pulls the
   reward events (daily pool, qualifying makers), each calm event''s contracts, and a top-20 depth snapshot per contract from the public WebSocket,
@@ -290,37 +308,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 36.63
-  runs: 384
+  usd_per_day: 36.6
+  runs: 385
   min: 9.88
   max: 107.79
 - capital_usd: 250
-  usd_per_day: 63.79
-  runs: 384
+  usd_per_day: 63.75
+  runs: 385
   min: 16.36
   max: 157.79
 - capital_usd: 500
-  usd_per_day: 116.48
-  runs: 384
+  usd_per_day: 116.38
+  runs: 385
   min: 26.91
   max: 289.78
 - capital_usd: 1000
-  usd_per_day: 156.88
-  runs: 384
+  usd_per_day: 156.73
+  runs: 385
   min: 41.72
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 210.15
-  runs: 384
+  usd_per_day: 209.96
+  runs: 385
   min: 65.61
   max: 458.1
 - capital_usd: 5000
-  usd_per_day: 235.91
-  runs: 384
+  usd_per_day: 235.67
+  runs: 385
   min: 81.04
   max: 527.83
 - capital_usd: 10000
-  usd_per_day: 245.87
-  runs: 384
+  usd_per_day: 245.62
+  runs: 385
   min: 90.62
   max: 580.88
