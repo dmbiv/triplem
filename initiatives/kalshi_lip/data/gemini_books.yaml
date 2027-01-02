@@ -1,4 +1,4 @@
-generated: '2027-01-02T06:23:56+00:00'
+generated: '2027-01-02T06:28:27+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -23,13 +23,13 @@ by_capital:
   usd_per_day: 98.16
   capital_used: 950
 - capital_usd: 2500
-  usd_per_day: 133.46
+  usd_per_day: 131.48
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 140.57
+  usd_per_day: 139.06
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 144.09
+  usd_per_day: 142.85
   capital_used: 9975
 events:
 - event: XAU2701082200
@@ -82,16 +82,6 @@ events:
   first_contract_usd_day: 3.78
   first_contract_share: 0.0756
   contracts_through_our_quotes_per_day: 0.0
-- event: ZEC2701082200
-  title: ZEC price on January 8
-  category: Zcash
-  daily_pool: 10.0
-  makers: 3
-  volume24h: '14.88'
-  contracts_with_books: 9
-  first_contract_usd_day: 3.08
-  first_contract_share: 0.3077
-  contracts_through_our_quotes_per_day: 0.0
 - event: PRES2028
   title: Presidential Election Winner 2028?
   category: Presidential
@@ -112,6 +102,16 @@ events:
   first_contract_usd_day: 2.69
   first_contract_share: 0.0538
   contracts_through_our_quotes_per_day: 0.0
+- event: ZEC2701082200
+  title: ZEC price on January 8
+  category: Zcash
+  daily_pool: 10.0
+  makers: 3
+  volume24h: '14.88'
+  contracts_with_books: 10
+  first_contract_usd_day: 1.66
+  first_contract_share: 0.1663
+  contracts_through_our_quotes_per_day: 0.0
 - event: UKGEN2029
   title: Which party will win the next UK general election?
   category: International
@@ -128,9 +128,9 @@ events:
   daily_pool: 10.0
   makers: 3
   volume24h: '0'
-  contracts_with_books: 8
-  first_contract_usd_day: 0.41
-  first_contract_share: 0.0406
+  contracts_with_books: 9
+  first_contract_usd_day: 0.39
+  first_contract_share: 0.0386
   contracts_through_our_quotes_per_day: 0.0
 - event: SOL2701082200
   title: SOL price on January 8
@@ -139,8 +139,8 @@ events:
   makers: 3
   volume24h: '0'
   contracts_with_books: 13
-  first_contract_usd_day: 0.2
-  first_contract_share: 0.0199
+  first_contract_usd_day: 0.21
+  first_contract_share: 0.0209
   contracts_through_our_quotes_per_day: 0.0
 - event: WTI2701082200
   title: Oil (WTI) price on January 8?
@@ -160,7 +160,7 @@ events:
   volume24h: '199.2'
   contracts_with_books: 8
   first_contract_usd_day: 0.09
-  first_contract_share: 0.0093
+  first_contract_share: 0.0091
   contracts_through_our_quotes_per_day: 0.0
 - event: REPNOM2028
   title: 2028 Republican Nominee for President?
@@ -261,7 +261,13 @@ ws_sample:
     - - '0.2200'
       - '25.00'
     asks: []
-trade_sample: []
+trade_sample:
+- E: 1798871264409376657
+  s: gemi-btc15m2701020630-up
+  t: 1893456015805466
+  p: '0.0500'
+  q: '0.41'
+  m: false
 tape_other_messages:
 - id: t0
   status: 200
@@ -274,7 +280,7 @@ tape_other_messages:
 - id: t200
   status: 200
 tape_seconds: 240.0
-tape_trades: 0
+tape_trades: 1
 tape_trades_crypto_check: 0
 method: 'Replaces the static guess in static_gemini.py ("others quote 300 contracts at our distance") with measured books. Each run pulls the
   reward events (daily pool, qualifying makers), each calm event''s contracts, and a top-20 depth snapshot per contract from the public WebSocket,
@@ -284,37 +290,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 36.87
-  runs: 376
+  usd_per_day: 36.84
+  runs: 377
   min: 9.88
   max: 107.79
 - capital_usd: 250
-  usd_per_day: 64.12
-  runs: 376
+  usd_per_day: 64.08
+  runs: 377
   min: 16.36
   max: 157.79
 - capital_usd: 500
-  usd_per_day: 117.32
-  runs: 376
+  usd_per_day: 117.21
+  runs: 377
   min: 26.91
   max: 289.78
 - capital_usd: 1000
-  usd_per_day: 158.12
-  runs: 376
+  usd_per_day: 157.96
+  runs: 377
   min: 41.72
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 211.82
-  runs: 376
+  usd_per_day: 211.61
+  runs: 377
   min: 65.61
   max: 458.1
 - capital_usd: 5000
-  usd_per_day: 237.93
-  runs: 376
+  usd_per_day: 237.67
+  runs: 377
   min: 81.04
   max: 527.83
 - capital_usd: 10000
-  usd_per_day: 248.02
-  runs: 376
+  usd_per_day: 247.74
+  runs: 377
   min: 90.62
   max: 580.88
