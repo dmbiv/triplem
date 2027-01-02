@@ -1,4 +1,4 @@
-generated: '2027-01-02T01:49:20+00:00'
+generated: '2027-01-02T01:53:56+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -20,16 +20,16 @@ by_capital:
   usd_per_day: 82.83
   capital_used: 475
 - capital_usd: 1000
-  usd_per_day: 103.98
+  usd_per_day: 104.02
   capital_used: 950
 - capital_usd: 2500
-  usd_per_day: 137.09
+  usd_per_day: 138.68
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 144.96
+  usd_per_day: 146.36
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 148.11
+  usd_per_day: 149.95
   capital_used: 9975
 events:
 - event: XAU2701082200
@@ -77,10 +77,10 @@ events:
   category: International
   daily_pool: 50.0
   makers: 0
-  volume24h: '5'
+  volume24h: '8'
   contracts_with_books: 5
-  first_contract_usd_day: 3.76
-  first_contract_share: 0.0753
+  first_contract_usd_day: 3.78
+  first_contract_share: 0.0756
   contracts_through_our_quotes_per_day: 0.0
 - event: PRES2028
   title: Presidential Election Winner 2028?
@@ -102,6 +102,16 @@ events:
   first_contract_usd_day: 2.69
   first_contract_share: 0.0538
   contracts_through_our_quotes_per_day: 0.0
+- event: ZEC2701082200
+  title: ZEC price on January 8
+  category: Zcash
+  daily_pool: 10.0
+  makers: 3
+  volume24h: '14.88'
+  contracts_with_books: 7
+  first_contract_usd_day: 2.67
+  first_contract_share: 0.2667
+  contracts_through_our_quotes_per_day: 0.0
 - event: UKGEN2029
   title: Which party will win the next UK general election?
   category: International
@@ -112,15 +122,15 @@ events:
   first_contract_usd_day: 1.53
   first_contract_share: 0.0306
   contracts_through_our_quotes_per_day: 0.0
-- event: ZEC2701082200
-  title: ZEC price on January 8
-  category: Zcash
+- event: XRP2701082200
+  title: XRP price on January 8
+  category: XRP
   daily_pool: 10.0
   makers: 3
-  volume24h: '14.88'
-  contracts_with_books: 8
-  first_contract_usd_day: 0.46
-  first_contract_share: 0.0458
+  volume24h: '0'
+  contracts_with_books: 9
+  first_contract_usd_day: 0.4
+  first_contract_share: 0.0403
   contracts_through_our_quotes_per_day: 0.0
 - event: SOL2701082200
   title: SOL price on January 8
@@ -128,9 +138,9 @@ events:
   daily_pool: 10.0
   makers: 3
   volume24h: '0'
-  contracts_with_books: 11
-  first_contract_usd_day: 0.25
-  first_contract_share: 0.0253
+  contracts_with_books: 12
+  first_contract_usd_day: 0.33
+  first_contract_share: 0.0333
   contracts_through_our_quotes_per_day: 0.0
 - event: ETH2701082200
   title: ETH price on January 8
@@ -139,18 +149,8 @@ events:
   makers: 4
   volume24h: '199.2'
   contracts_with_books: 8
-  first_contract_usd_day: 0.23
-  first_contract_share: 0.0227
-  contracts_through_our_quotes_per_day: 0.0
-- event: XRP2701082200
-  title: XRP price on January 8
-  category: XRP
-  daily_pool: 10.0
-  makers: 3
-  volume24h: '0'
-  contracts_with_books: 9
-  first_contract_usd_day: 0.16
-  first_contract_share: 0.0157
+  first_contract_usd_day: 0.2
+  first_contract_share: 0.0202
   contracts_through_our_quotes_per_day: 0.0
 - event: BRENT2701082200
   title: Oil (Brent) price on January 8?
@@ -246,10 +246,10 @@ ws_sample:
 - id: '3'
   status: 200
   result:
-    lastUpdateId: 1794984882005043
+    lastUpdateId: 1794985076920031
     bids:
     - - '0.4600'
-      - '190.42'
+      - '187.42'
     - - '0.2600'
       - '25.00'
     asks: []
@@ -262,36 +262,12 @@ ws_sample:
       - '25.00'
     asks: []
 trade_sample:
-- E: 1798854326313068414
+- E: 1798854832753452987
   s: gemi-btc15m2701020200-up
-  t: 1893456015801465
-  p: '0.4900'
-  q: '100.00'
-  m: false
-- E: 1798854326313068414
-  s: gemi-btc15m2701020200-up
-  t: 1893456015801466
-  p: '0.4900'
-  q: '200.00'
-  m: false
-- E: 1798854326313068414
-  s: gemi-btc15m2701020200-up
-  t: 1893456015801467
-  p: '0.4900'
-  q: '78.74'
-  m: false
-- E: 1798854342433662697
-  s: gemi-diazcanel-jul27
-  t: 1893456015801472
-  p: '0.4600'
-  q: '3.00'
+  t: 1893456015801561
+  p: '0.2000'
+  q: '12.32'
   m: true
-- E: 1798854386530555932
-  s: gemi-btc05m2701020150-up
-  t: 1893456015801478
-  p: '0.4300'
-  q: '10.00'
-  m: false
 tape_other_messages:
 - id: t0
   status: 200
@@ -304,7 +280,7 @@ tape_other_messages:
 - id: t200
   status: 200
 tape_seconds: 240.0
-tape_trades: 14
+tape_trades: 1
 tape_trades_crypto_check: 0
 method: 'Replaces the static guess in static_gemini.py ("others quote 300 contracts at our distance") with measured books. Each run pulls the
   reward events (daily pool, qualifying makers), each calm event''s contracts, and a top-20 depth snapshot per contract from the public WebSocket,
@@ -314,37 +290,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 37.0
-  runs: 372
+  usd_per_day: 36.97
+  runs: 373
   min: 9.88
   max: 107.79
 - capital_usd: 250
-  usd_per_day: 64.33
-  runs: 372
+  usd_per_day: 64.28
+  runs: 373
   min: 16.36
   max: 157.79
 - capital_usd: 500
-  usd_per_day: 117.72
-  runs: 372
+  usd_per_day: 117.63
+  runs: 373
   min: 26.91
   max: 289.78
 - capital_usd: 1000
-  usd_per_day: 158.71
-  runs: 372
+  usd_per_day: 158.56
+  runs: 373
   min: 41.72
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 212.6
-  runs: 372
+  usd_per_day: 212.4
+  runs: 373
   min: 65.61
   max: 458.1
 - capital_usd: 5000
-  usd_per_day: 238.91
-  runs: 372
+  usd_per_day: 238.66
+  runs: 373
   min: 81.04
   max: 527.83
 - capital_usd: 10000
-  usd_per_day: 249.06
-  runs: 372
+  usd_per_day: 248.8
+  runs: 373
   min: 90.62
   max: 580.88
