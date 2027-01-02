@@ -2074,12 +2074,55 @@ rejected:
     (Wix bills; the launch-era split was 70/30).
   run_id: r-20270101T114326-82073e
   at: '2027-01-01T11:45:03Z'
+- name: NYMEX Oil LP, Crude Liquidity, Crude and Refined Futures VIP, Refined Products LP and Natural Gas Futures
+    VIP modifications (filings 70986/70977/70978/70981/70982, received 2026-12-30)
+  reason: 'CME Group institutional programs, the same class closed on 2026-12-10 to 12-16: they need an application
+    and use a participant agreement. Related NYMEX filings in search snippets (Micro WTI LP, Submissions 26-576/26-609)
+    say participants may be members or non-members, but the options version is limi'
+  run_id: r-20270102T114422-6ba1b2
+  at: '2027-01-02T11:45:29Z'
+- name: CBOT Eris Swap Futures Market Maker Program modifications (filing 70983, 2026-12-30)
+  reason: A market maker program for exchange-approved firms, the same class already closed. Needs a signed agreement
+    and is institutional rates futures.
+  run_id: r-20270102T114422-6ba1b2
+  at: '2027-01-02T11:45:29Z'
+- name: CME STIR Futures Pack/Bundle MM, STIR Options MM and E-mini Nasdaq-100 Options MM modifications (filings
+    70961/70960/70959, 2026-12-29)
+  reason: Market maker programs for CME-approved firms, the same class already closed.
+  run_id: r-20270102T114422-6ba1b2
+  at: '2027-01-02T11:45:29Z'
+- name: CME Globex Give Up Fee Waiver extension for STIR Options (filing 70213, 2026-12-15)
+  reason: A fee waiver for give-ups by executing brokers. It doesn't pay for resting orders and isn't open to individuals,
+    like the give-up program rejected on 2026-12-29.
+  run_id: r-20270102T114422-6ba1b2
+  at: '2027-01-02T11:45:29Z'
+- name: 'Kalshi changelog: liquidity rewards pay by the day from 2027-01-01'
+  reason: This changes the existing kalshi_lip initiative, so it isn't new. Search snippets of Kalshi's 2026-12-15
+    filing (rules12152670719) show the minimum daily reward per market cut from $10 to $1, a daily payout run around
+    6:00 AM ET, and market-maker-agreement holders excluded in their own markets. Hand
+  run_id: r-20270102T114422-6ba1b2
+  at: '2027-01-02T11:45:29Z'
+- name: Polymarket perps liquidity rewards (docs.polymarket.com/perps/liquidity-rewards)
+  reason: The international Polymarket venue, already rejected. Eligibility also needs a firm to hold at least 1%
+    of a tier's trailing 7-day maker volume, which is a volume threshold for institutional market makers.
+  run_id: r-20270102T114422-6ba1b2
+  at: '2027-01-02T11:45:29Z'
+- name: Kraken Pro prediction markets and Kraken liquidity provider program
+  reason: Kraken's US prediction markets are Kalshi contracts routed through NinjaTrader as the FCM, so they're
+    covered by kalshi_lip. Kraken's LP program is a maker-fee tier scheme for spot and futures with no resting-order
+    pool for event contracts.
+  run_id: r-20270102T114422-6ba1b2
+  at: '2027-01-02T11:45:29Z'
+- name: Novig resting-order credits
+  reason: Runs on Ludlow, which is already closed. The deposit program (from 2026-10-01) is a welcome offer.
+  run_id: r-20270102T114422-6ba1b2
+  at: '2027-01-02T11:45:29Z'
 angles_last_used:
   615633d1fc: '2026-12-14T11:48:34Z'
   c443e6aa80: '2026-12-14T17:50:42Z'
   85c66fa43d: '2026-12-31T11:45:52Z'
   a7e19282fb: '2027-01-01T11:45:03Z'
-  1df41bc080: '2026-12-30T11:46:26Z'
+  1df41bc080: '2027-01-02T11:45:29Z'
 scans:
 - run_id: r-20261214T114256-0a9023
   at: '2026-12-14T11:48:34Z'
@@ -2290,3 +2333,14 @@ scans:
     Dec 2026; trackers of unmigrated Connect apps; vendors retiring or handing off Connect apps; 2026 Atlassian
     Marketplace acquisitions (Elevatic/HeroCoders, Appfire/ServiceRocket, Code Barrel); Bitbucket Connect migration
     responsibilities (already rejected); Atlassian apps on BizB'
+- run_id: r-20270102T114422-6ba1b2
+  at: '2027-01-02T11:45:29Z'
+  angle: Liquidity subsidies (Danny said Go 2026-12-14; simulate-only until there is capi
+  added: []
+  rejected: 8
+  checked: 'Tried to read the CFTC filings 70986, 70977, 70978, 70981, 70982, 70983, 70961, 70960, 70959 and 70213,
+    four cftc.gov PDFs turned up by searches, and docs.kalshi.com/changelog. The agent proxy refused every one of
+    those connections, so filing contents come from search snippets only. I didn''t see the local cftc_docs text
+    (no file-read tool this run). Ran 9 web searches: prediction-market resting-order rewards in CFTC filings for
+    Dec 2026; NYMEX Oil LP eligibility; Kalshi daily liquidity rewards from Jan 2027; event-contract LIPs open to
+    all members in 2027; new-exchange liquidity rewards with p'
