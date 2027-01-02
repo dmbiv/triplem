@@ -1,4 +1,4 @@
-generated: '2027-01-01T21:25:04+00:00'
+generated: '2027-01-02T19:33:34+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -7,69 +7,69 @@ config:
   min_spread_floor: '0.001'
   spread_penalty_exponent: '2'
 all:
-  events: 87
-  daily_pool_total: 4495.0
-  pool_with_0_makers: 3410.0
-  pool_with_1_maker: 50.0
-  pool_with_2_or_3_makers: 350.0
-  pool_with_4_plus_makers: 685.0
+  events: 136
+  daily_pool_total: 7140.0
+  pool_with_0_makers: 5805.0
+  pool_with_1_maker: 0
+  pool_with_2_or_3_makers: 440.0
+  pool_with_4_plus_makers: 895.0
 non_sports:
-  events: 61
-  daily_pool_total: 3980.0
-  pool_with_0_makers: 3110.0
-  pool_with_1_maker: 50.0
-  pool_with_2_or_3_makers: 350.0
-  pool_with_4_plus_makers: 470.0
+  events: 53
+  daily_pool_total: 3775.0
+  pool_with_0_makers: 2905.0
+  pool_with_1_maker: 0
+  pool_with_2_or_3_makers: 440.0
+  pool_with_4_plus_makers: 430.0
 sports:
-  events: 26
-  daily_pool_total: 515.0
-  pool_with_0_makers: 300.0
+  events: 83
+  daily_pool_total: 3365.0
+  pool_with_0_makers: 2900.0
   pool_with_1_maker: 0
   pool_with_2_or_3_makers: 0
-  pool_with_4_plus_makers: 215.0
+  pool_with_4_plus_makers: 465.0
 by_category:
+  Pro Football:
+    events: 80
+    daily_pool: 3320.0
   Bitcoin:
     events: 3
     daily_pool: 1010.0
   Ether:
-    events: 5
-    daily_pool: 480.0
-  Pro Football:
-    events: 23
+    events: 4
     daily_pool: 470.0
-  Zcash:
-    events: 5
-    daily_pool: 330.0
   Solana:
     events: 5
-    daily_pool: 280.0
-  XRP:
+    daily_pool: 370.0
+  Zcash:
     events: 5
-    daily_pool: 280.0
+    daily_pool: 355.0
+  XRP:
+    events: 4
+    daily_pool: 270.0
   Presidential:
     events: 5
     daily_pool: 250.0
-  Oil (Brent):
-    events: 4
-    daily_pool: 170.0
-  Copper:
-    events: 4
-    daily_pool: 170.0
-  Natural Gas:
-    events: 4
-    daily_pool: 170.0
-  Oil (WTI):
-    events: 4
-    daily_pool: 170.0
-  Silver:
-    events: 4
-    daily_pool: 170.0
-  Gold:
-    events: 4
-    daily_pool: 170.0
   International:
     events: 3
     daily_pool: 150.0
+  Oil (Brent):
+    events: 3
+    daily_pool: 120.0
+  Copper:
+    events: 3
+    daily_pool: 120.0
+  Natural Gas:
+    events: 3
+    daily_pool: 120.0
+  Oil (WTI):
+    events: 3
+    daily_pool: 120.0
+  Silver:
+    events: 3
+    daily_pool: 120.0
+  Gold:
+    events: 3
+    daily_pool: 120.0
   Congressional:
     events: 2
     daily_pool: 100.0
@@ -96,296 +96,126 @@ by_category:
     daily_pool: 10.0
 top_non_sports:
 - &id001
-  ticker: BTC05M2701012125
+  ticker: BTC05M2701021935
   series: BTC05M
   recurring_minutes: 5
-  title: BTC price today at 4:25pm EST
+  title: BTC price today at 2:35pm EST
   category: Bitcoin
   daily_pool: 500.0
   makers: 0
   source: event_override
-  ends: '2027-01-01T21:25:00Z'
+  ends: '2027-01-02T19:35:00Z'
 - &id002
-  ticker: BTC15M2701012130
+  ticker: BTC15M2701021945
   series: BTC15M
   recurring_minutes: 15
-  title: BTC price today at 4:30pm EST
+  title: BTC price today at 2:45pm EST
   category: Bitcoin
   daily_pool: 500.0
   makers: 0
   source: event_override
-  ends: '2027-01-01T21:30:00Z'
+  ends: '2027-01-02T19:45:00Z'
 - &id003
-  ticker: ETH05M2701012125
+  ticker: ETH05M2701021935
   series: ETH05M
   recurring_minutes: 5
-  title: ETH price today at 4:25pm EST
+  title: ETH price today at 2:35pm EST
   category: Ether
   daily_pool: 225.0
   makers: 0
   source: event_override
-  ends: '2027-01-01T21:25:00Z'
+  ends: '2027-01-02T19:35:00Z'
 - &id004
-  ticker: ETH15M2701012130
+  ticker: ETH15M2701021945
   series: ETH15M
   recurring_minutes: 15
-  title: ETH price today at 4:30pm EST
+  title: ETH price today at 2:45pm EST
   category: Ether
   daily_pool: 225.0
   makers: 0
   source: event_override
-  ends: '2027-01-01T21:30:00Z'
+  ends: '2027-01-02T19:45:00Z'
 - &id005
-  ticker: ZEC05M2701012125
+  ticker: ZEC05M2701021935
   series: ZEC05M
   recurring_minutes: 5
-  title: ZEC price today at 4:25pm EST
+  title: ZEC price today at 2:35pm EST
   category: Zcash
   daily_pool: 150.0
   makers: 0
   source: event_override
-  ends: '2027-01-01T21:25:00Z'
+  ends: '2027-01-02T19:35:00Z'
 - &id006
-  ticker: ZEC15M2701012130
+  ticker: ZEC15M2701021945
   series: ZEC15M
   recurring_minutes: 15
-  title: ZEC price today at 4:30pm EST
+  title: ZEC price today at 2:45pm EST
   category: Zcash
   daily_pool: 150.0
   makers: 0
   source: event_override
-  ends: '2027-01-01T21:30:00Z'
+  ends: '2027-01-02T19:45:00Z'
 - &id007
-  ticker: SOL05M2701012125
+  ticker: SOL05M2701021935
   series: SOL05M
   recurring_minutes: 5
-  title: SOL price today at 4:25pm EST
+  title: SOL price today at 2:35pm EST
   category: Solana
   daily_pool: 125.0
   makers: 0
   source: event_override
-  ends: '2027-01-01T21:25:00Z'
+  ends: '2027-01-02T19:35:00Z'
 - &id008
-  ticker: XRP05M2701012125
+  ticker: XRP05M2701021935
   series: XRP05M
   recurring_minutes: 5
-  title: XRP price today at 4:25pm EST
+  title: XRP price today at 2:35pm EST
   category: XRP
   daily_pool: 125.0
   makers: 0
   source: event_override
-  ends: '2027-01-01T21:25:00Z'
+  ends: '2027-01-02T19:35:00Z'
 - &id009
-  ticker: SOL15M2701012130
+  ticker: SOL15M2701021945
   series: SOL15M
   recurring_minutes: 15
-  title: SOL price today at 4:30pm EST
+  title: SOL price today at 2:45pm EST
   category: Solana
   daily_pool: 125.0
   makers: 0
   source: event_override
-  ends: '2027-01-01T21:30:00Z'
+  ends: '2027-01-02T19:45:00Z'
 - &id010
-  ticker: XRP15M2701012130
+  ticker: XRP15M2701021945
   series: XRP15M
   recurring_minutes: 15
-  title: XRP price today at 4:30pm EST
+  title: XRP price today at 2:45pm EST
   category: XRP
   daily_pool: 125.0
   makers: 0
   source: event_override
-  ends: '2027-01-01T21:30:00Z'
+  ends: '2027-01-02T19:45:00Z'
 - &id011
-  ticker: BRENT2701012200
-  series: BRENT
-  recurring_minutes: null
-  title: Oil (Brent) price on January 1?
-  category: Oil (Brent)
-  daily_pool: 50.0
-  makers: 4
-  source: category_default
-  ends: '2027-01-01T22:00:00Z'
+  ticker: SOL2701022000
+  series: SOL1H
+  recurring_minutes: 60
+  title: SOL price today at 3pm EST
+  category: Solana
+  daily_pool: 100.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-02T20:00:00Z'
 - &id012
-  ticker: COPPER2701012200
-  series: COPPER
-  recurring_minutes: null
-  title: Copper price on January 1?
-  category: Copper
-  daily_pool: 50.0
-  makers: 2
-  source: category_default
-  ends: '2027-01-01T22:00:00Z'
-- &id013
-  ticker: NGAS2701012200
-  series: NGAS
-  recurring_minutes: null
-  title: Natural Gas price on January 1?
-  category: Natural Gas
-  daily_pool: 50.0
-  makers: 8
-  source: category_default
-  ends: '2027-01-01T22:00:00Z'
-- &id014
-  ticker: WTI2701012200
-  series: WTI
-  recurring_minutes: null
-  title: Oil (WTI) price on January 1?
-  category: Oil (WTI)
-  daily_pool: 50.0
-  makers: 6
-  source: category_default
-  ends: '2027-01-01T22:00:00Z'
-- &id015
-  ticker: XAG2701012200
-  series: XAG
-  recurring_minutes: null
-  title: Silver price on January 1?
-  category: Silver
-  daily_pool: 50.0
-  makers: 3
-  source: category_default
-  ends: '2027-01-01T22:00:00Z'
-- &id016
-  ticker: XAU2701012200
-  series: XAU
-  recurring_minutes: null
-  title: Gold price on January 1?
-  category: Gold
-  daily_pool: 50.0
-  makers: 1
-  source: category_default
-  ends: '2027-01-01T22:00:00Z'
-- &id017
-  ticker: BRENT2701082200
-  series: BRENT
-  recurring_minutes: null
-  title: Oil (Brent) price on January 8?
-  category: Oil (Brent)
-  daily_pool: 50.0
-  makers: 0
-  source: category_default
-  ends: '2027-01-08T22:00:00Z'
-- &id018
-  ticker: COPPER2701082200
-  series: COPPER
-  recurring_minutes: null
-  title: Copper price on January 8?
-  category: Copper
-  daily_pool: 50.0
-  makers: 0
-  source: category_default
-  ends: '2027-01-08T22:00:00Z'
-- &id019
-  ticker: NGAS2701082200
-  series: NGAS
-  recurring_minutes: null
-  title: Natural Gas price on January 8?
-  category: Natural Gas
-  daily_pool: 50.0
-  makers: 0
-  source: category_default
-  ends: '2027-01-08T22:00:00Z'
-- &id020
-  ticker: WTI2701082200
-  series: WTI
-  recurring_minutes: null
-  title: Oil (WTI) price on January 8?
-  category: Oil (WTI)
-  daily_pool: 50.0
-  makers: 0
-  source: category_default
-  ends: '2027-01-08T22:00:00Z'
-- &id021
-  ticker: XAG2701082200
-  series: XAG
-  recurring_minutes: null
-  title: Silver price on January 8?
-  category: Silver
-  daily_pool: 50.0
-  makers: 0
-  source: category_default
-  ends: '2027-01-08T22:00:00Z'
-- &id022
-  ticker: XAU2701082200
-  series: XAU
-  recurring_minutes: null
-  title: Gold price on January 8?
-  category: Gold
-  daily_pool: 50.0
-  makers: 0
-  source: category_default
-  ends: '2027-01-08T22:00:00Z'
-- &id023
-  ticker: BRENT2701312200
-  series: BRENT
-  recurring_minutes: null
-  title: Oil (Brent) price on January 31?
-  category: Oil (Brent)
-  daily_pool: 50.0
-  makers: 0
-  source: category_default
-  ends: '2027-01-31T22:00:00Z'
-- &id024
-  ticker: COPPER2701312200
-  series: COPPER
-  recurring_minutes: null
-  title: Copper price on January 31?
-  category: Copper
-  daily_pool: 50.0
-  makers: 0
-  source: category_default
-  ends: '2027-01-31T22:00:00Z'
-- &id025
-  ticker: NGAS2701312200
-  series: NGAS
-  recurring_minutes: null
-  title: Natural Gas price on January 31?
-  category: Natural Gas
-  daily_pool: 50.0
-  makers: 0
-  source: category_default
-  ends: '2027-01-31T22:00:00Z'
-- &id026
-  ticker: WTI2701312200
-  series: WTI
-  recurring_minutes: null
-  title: Oil (WTI) price on January 31?
-  category: Oil (WTI)
-  daily_pool: 50.0
-  makers: 0
-  source: category_default
-  ends: '2027-01-31T22:00:00Z'
-- &id027
-  ticker: XAG2701312200
-  series: XAG
-  recurring_minutes: null
-  title: Silver price on January 31?
-  category: Silver
-  daily_pool: 50.0
-  makers: 0
-  source: category_default
-  ends: '2027-01-31T22:00:00Z'
-- &id028
-  ticker: XAU2701312200
-  series: XAU
-  recurring_minutes: null
-  title: Gold price on January 31?
-  category: Gold
-  daily_pool: 50.0
-  makers: 0
-  source: category_default
-  ends: '2027-01-31T22:00:00Z'
-- &id029
   ticker: SAVEACT
   series: null
   recurring_minutes: null
   title: Will the SAVE Act become law?
   category: Congressional
   daily_pool: 50.0
-  makers: 3
+  makers: 2
   source: category_default
   ends: '2027-01-04T23:59:00Z'
-- &id030
+- &id013
   ticker: DIAZCANEL
   series: null
   recurring_minutes: null
@@ -395,7 +225,7 @@ top_non_sports:
   makers: 0
   source: category_default
   ends: '2027-11-01T05:00:00Z'
-- &id031
+- &id014
   ticker: CRYPTOSTRUCT26
   series: null
   recurring_minutes: null
@@ -405,17 +235,17 @@ top_non_sports:
   makers: 3
   source: category_default
   ends: '2028-01-01T05:00:00Z'
-- &id032
+- &id015
   ticker: ALITORETIRE
   series: null
   recurring_minutes: null
   title: When will Justice Alito retire from the Supreme Court?
   category: Courts
   daily_pool: 50.0
-  makers: 6
+  makers: 5
   source: category_default
   ends: '2028-01-02T05:01:00Z'
-- &id033
+- &id016
   ticker: DEMVP28
   series: null
   recurring_minutes: null
@@ -425,17 +255,17 @@ top_non_sports:
   makers: 6
   source: category_default
   ends: '2028-11-04T12:00:00Z'
-- &id034
+- &id017
   ticker: GOPVP28
   series: null
   recurring_minutes: null
   title: Who will be the Republican VP nominee in 2028?
   category: Presidential
   daily_pool: 50.0
-  makers: 6
+  makers: 5
   source: category_default
   ends: '2028-11-04T12:00:00Z'
-- &id035
+- &id018
   ticker: DEMNOM2028
   series: null
   recurring_minutes: null
@@ -445,7 +275,7 @@ top_non_sports:
   makers: 5
   source: category_default
   ends: '2028-11-10T00:00:00Z'
-- &id036
+- &id019
   ticker: PRES2028
   series: null
   recurring_minutes: null
@@ -455,17 +285,17 @@ top_non_sports:
   makers: 2
   source: category_default
   ends: '2028-11-10T00:00:00Z'
-- &id037
+- &id020
   ticker: REPNOM2028
   series: null
   recurring_minutes: null
   title: 2028 Republican Nominee for President?
   category: Presidential
   daily_pool: 50.0
-  makers: 5
+  makers: 4
   source: category_default
   ends: '2028-11-10T00:00:00Z'
-- &id038
+- &id021
   ticker: BUYGREEN
   series: null
   recurring_minutes: null
@@ -475,24 +305,194 @@ top_non_sports:
   makers: 2
   source: category_default
   ends: '2029-01-21T04:00:00Z'
-- &id039
+- &id022
   ticker: UKGEN2029
   series: null
   recurring_minutes: null
   title: Which party will win the next UK general election?
   category: International
   daily_pool: 50.0
-  makers: 2
+  makers: 3
   source: category_default
   ends: '2031-01-01T00:00:00Z'
-- &id040
+- &id023
+  ticker: BRENT2701082200
+  series: BRENT
+  recurring_minutes: null
+  title: Oil (Brent) price on January 8?
+  category: Oil (Brent)
+  daily_pool: 50.0
+  makers: 4
+  source: category_default
+  ends: '2027-01-08T22:00:00Z'
+- &id024
+  ticker: COPPER2701082200
+  series: COPPER
+  recurring_minutes: null
+  title: Copper price on January 8?
+  category: Copper
+  daily_pool: 50.0
+  makers: 3
+  source: category_default
+  ends: '2027-01-08T22:00:00Z'
+- &id025
+  ticker: NGAS2701082200
+  series: NGAS
+  recurring_minutes: null
+  title: Natural Gas price on January 8?
+  category: Natural Gas
+  daily_pool: 50.0
+  makers: 0
+  source: category_default
+  ends: '2027-01-08T22:00:00Z'
+- &id026
+  ticker: WTI2701082200
+  series: WTI
+  recurring_minutes: null
+  title: Oil (WTI) price on January 8?
+  category: Oil (WTI)
+  daily_pool: 50.0
+  makers: 0
+  source: category_default
+  ends: '2027-01-08T22:00:00Z'
+- &id027
+  ticker: XAG2701082200
+  series: XAG
+  recurring_minutes: null
+  title: Silver price on January 8?
+  category: Silver
+  daily_pool: 50.0
+  makers: 0
+  source: category_default
+  ends: '2027-01-08T22:00:00Z'
+- &id028
+  ticker: XAU2701082200
+  series: XAU
+  recurring_minutes: null
+  title: Gold price on January 8?
+  category: Gold
+  daily_pool: 50.0
+  makers: 3
+  source: category_default
+  ends: '2027-01-08T22:00:00Z'
+- &id029
+  ticker: BRENT2701312200
+  series: BRENT
+  recurring_minutes: null
+  title: Oil (Brent) price on January 31?
+  category: Oil (Brent)
+  daily_pool: 50.0
+  makers: 0
+  source: category_default
+  ends: '2027-01-31T22:00:00Z'
+- &id030
+  ticker: COPPER2701312200
+  series: COPPER
+  recurring_minutes: null
+  title: Copper price on January 31?
+  category: Copper
+  daily_pool: 50.0
+  makers: 0
+  source: category_default
+  ends: '2027-01-31T22:00:00Z'
+- &id031
+  ticker: NGAS2701312200
+  series: NGAS
+  recurring_minutes: null
+  title: Natural Gas price on January 31?
+  category: Natural Gas
+  daily_pool: 50.0
+  makers: 0
+  source: category_default
+  ends: '2027-01-31T22:00:00Z'
+- &id032
+  ticker: WTI2701312200
+  series: WTI
+  recurring_minutes: null
+  title: Oil (WTI) price on January 31?
+  category: Oil (WTI)
+  daily_pool: 50.0
+  makers: 0
+  source: category_default
+  ends: '2027-01-31T22:00:00Z'
+- &id033
+  ticker: XAG2701312200
+  series: XAG
+  recurring_minutes: null
+  title: Silver price on January 31?
+  category: Silver
+  daily_pool: 50.0
+  makers: 0
+  source: category_default
+  ends: '2027-01-31T22:00:00Z'
+- &id034
+  ticker: XAU2701312200
+  series: XAU
+  recurring_minutes: null
+  title: Gold price on January 31?
+  category: Gold
+  daily_pool: 50.0
+  makers: 0
+  source: category_default
+  ends: '2027-01-31T22:00:00Z'
+- &id035
+  ticker: ZEC2701022000
+  series: ZEC1H
+  recurring_minutes: 60
+  title: ZEC price today at 3pm EST
+  category: Zcash
+  daily_pool: 35.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-02T20:00:00Z'
+- &id036
   ticker: BRENT2701022200
   series: BRENT
   recurring_minutes: 1440
   title: Oil (Brent) price on January 2?
   category: Oil (Brent)
   daily_pool: 20.0
+  makers: 4
+  source: event_override
+  ends: '2027-01-02T22:00:00Z'
+- &id037
+  ticker: COPPER2701022200
+  series: COPPER
+  recurring_minutes: 1440
+  title: Copper price on January 2?
+  category: Copper
+  daily_pool: 20.0
   makers: 0
+  source: event_override
+  ends: '2027-01-02T22:00:00Z'
+- &id038
+  ticker: NGAS2701022200
+  series: NGAS
+  recurring_minutes: 1440
+  title: Natural Gas price on January 2?
+  category: Natural Gas
+  daily_pool: 20.0
+  makers: 3
+  source: event_override
+  ends: '2027-01-02T22:00:00Z'
+- &id039
+  ticker: WTI2701022200
+  series: WTI
+  recurring_minutes: 1440
+  title: Oil (WTI) price on January 2?
+  category: Oil (WTI)
+  daily_pool: 20.0
+  makers: 4
+  source: event_override
+  ends: '2027-01-02T22:00:00Z'
+- &id040
+  ticker: XAG2701022200
+  series: XAG
+  recurring_minutes: 1440
+  title: Silver price on January 2?
+  category: Silver
+  daily_pool: 20.0
+  makers: 3
   source: event_override
   ends: '2027-01-02T22:00:00Z'
 events:
@@ -507,6 +507,51 @@ events:
 - *id009
 - *id010
 - *id011
+- ticker: NFL-2701030100-KC-LAC-PPPASSTD
+  series: null
+  recurring_minutes: null
+  title: 'Kansas City vs Los Angeles C: Quarterback Passing Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 12
+  source: event_override
+  ends: '2027-01-04T13:00:00Z'
+- ticker: NFL-2701030100-KC-LAC-PPRECY
+  series: null
+  recurring_minutes: null
+  title: 'Kansas City vs Los Angeles C: Player Receiving Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 7
+  source: event_override
+  ends: '2027-01-04T13:00:00Z'
+- ticker: NFL-2701030100-KC-LAC-PPRYDS
+  series: null
+  recurring_minutes: null
+  title: 'Kansas City vs Los Angeles C: Player Rushing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 10
+  source: event_override
+  ends: '2027-01-04T13:00:00Z'
+- ticker: NFL-2701030100-KC-LAC-PPTD
+  series: null
+  recurring_minutes: null
+  title: 'Kansas City vs Los Angeles C: Player Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 6
+  source: event_override
+  ends: '2027-01-04T13:00:00Z'
+- ticker: NFL-2701030100-KC-LAC-PPYDS
+  series: null
+  recurring_minutes: null
+  title: 'Kansas City vs Los Angeles C: Quarterback Passing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 8
+  source: event_override
+  ends: '2027-01-04T13:00:00Z'
 - *id012
 - *id013
 - *id014
@@ -518,66 +563,534 @@ events:
 - *id020
 - *id021
 - *id022
+- ticker: NFL-2701031800-BUF-MIA-PPPASSTD
+  series: null
+  recurring_minutes: null
+  title: 'Buffalo vs Miami: Quarterback Passing Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-BUF-MIA-PPRECY
+  series: null
+  recurring_minutes: null
+  title: 'Buffalo vs Miami: Player Receiving Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-BUF-MIA-PPRYDS
+  series: null
+  recurring_minutes: null
+  title: 'Buffalo vs Miami: Player Rushing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-BUF-MIA-PPTD
+  series: null
+  recurring_minutes: null
+  title: 'Buffalo vs Miami: Player Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-IND-CLE-PPPASSTD
+  series: null
+  recurring_minutes: null
+  title: 'Indianapolis vs Cleveland: Quarterback Passing Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-IND-CLE-PPRECY
+  series: null
+  recurring_minutes: null
+  title: 'Indianapolis vs Cleveland: Player Receiving Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-IND-CLE-PPRYDS
+  series: null
+  recurring_minutes: null
+  title: 'Indianapolis vs Cleveland: Player Rushing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-IND-CLE-PPTD
+  series: null
+  recurring_minutes: null
+  title: 'Indianapolis vs Cleveland: Player Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-IND-CLE-PPYDS
+  series: null
+  recurring_minutes: null
+  title: 'Indianapolis vs Cleveland: Quarterback Passing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-LAR-TB-PPPASSTD
+  series: null
+  recurring_minutes: null
+  title: 'Los Angeles R vs Tampa Bay: Quarterback Passing Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-LAR-TB-PPRECY
+  series: null
+  recurring_minutes: null
+  title: 'Los Angeles R vs Tampa Bay: Player Receiving Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-LAR-TB-PPRYDS
+  series: null
+  recurring_minutes: null
+  title: 'Los Angeles R vs Tampa Bay: Player Rushing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-LAR-TB-PPTD
+  series: null
+  recurring_minutes: null
+  title: 'Los Angeles R vs Tampa Bay: Player Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-LAR-TB-PPYDS
+  series: null
+  recurring_minutes: null
+  title: 'Los Angeles R vs Tampa Bay: Quarterback Passing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-MIN-NYJ-PPPASSTD
+  series: null
+  recurring_minutes: null
+  title: 'Minnesota vs New York J: Quarterback Passing Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-MIN-NYJ-PPRECY
+  series: null
+  recurring_minutes: null
+  title: 'Minnesota vs New York J: Player Receiving Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-MIN-NYJ-PPRYDS
+  series: null
+  recurring_minutes: null
+  title: 'Minnesota vs New York J: Player Rushing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-MIN-NYJ-PPTD
+  series: null
+  recurring_minutes: null
+  title: 'Minnesota vs New York J: Player Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-MIN-NYJ-PPYDS
+  series: null
+  recurring_minutes: null
+  title: 'Minnesota vs New York J: Quarterback Passing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-NO-ATL-PPPASSTD
+  series: null
+  recurring_minutes: null
+  title: 'New Orleans vs Atlanta: Quarterback Passing Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-NO-ATL-PPRECY
+  series: null
+  recurring_minutes: null
+  title: 'New Orleans vs Atlanta: Player Receiving Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-NO-ATL-PPRYDS
+  series: null
+  recurring_minutes: null
+  title: 'New Orleans vs Atlanta: Player Rushing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-NO-ATL-PPTD
+  series: null
+  recurring_minutes: null
+  title: 'New Orleans vs Atlanta: Player Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-NYG-DAL-PPPASSTD
+  series: null
+  recurring_minutes: null
+  title: 'New York G vs Dallas: Quarterback Passing Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-NYG-DAL-PPRECY
+  series: null
+  recurring_minutes: null
+  title: 'New York G vs Dallas: Player Receiving Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-NYG-DAL-PPRYDS
+  series: null
+  recurring_minutes: null
+  title: 'New York G vs Dallas: Player Rushing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-NYG-DAL-PPTD
+  series: null
+  recurring_minutes: null
+  title: 'New York G vs Dallas: Player Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-NYG-DAL-PPYDS
+  series: null
+  recurring_minutes: null
+  title: 'New York G vs Dallas: Quarterback Passing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-PIT-TEN-PPPASSTD
+  series: null
+  recurring_minutes: null
+  title: 'Pittsburgh vs Tennessee: Quarterback Passing Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-PIT-TEN-PPRECY
+  series: null
+  recurring_minutes: null
+  title: 'Pittsburgh vs Tennessee: Player Receiving Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-PIT-TEN-PPRYDS
+  series: null
+  recurring_minutes: null
+  title: 'Pittsburgh vs Tennessee: Player Rushing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-PIT-TEN-PPTD
+  series: null
+  recurring_minutes: null
+  title: 'Pittsburgh vs Tennessee: Player Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-PIT-TEN-PPYDS
+  series: null
+  recurring_minutes: null
+  title: 'Pittsburgh vs Tennessee: Quarterback Passing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-SEA-CAR-PPPASSTD
+  series: null
+  recurring_minutes: null
+  title: 'Seattle vs Carolina: Quarterback Passing Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-SEA-CAR-PPRECY
+  series: null
+  recurring_minutes: null
+  title: 'Seattle vs Carolina: Player Receiving Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-SEA-CAR-PPRYDS
+  series: null
+  recurring_minutes: null
+  title: 'Seattle vs Carolina: Player Rushing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-SEA-CAR-PPTD
+  series: null
+  recurring_minutes: null
+  title: 'Seattle vs Carolina: Player Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701031800-SEA-CAR-PPYDS
+  series: null
+  recurring_minutes: null
+  title: 'Seattle vs Carolina: Quarterback Passing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T06:00:00Z'
+- ticker: NFL-2701032105-LV-ARI-PPPASSTD
+  series: null
+  recurring_minutes: null
+  title: 'Las Vegas vs Arizona: Quarterback Passing Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T09:05:00Z'
+- ticker: NFL-2701032105-LV-ARI-PPRECY
+  series: null
+  recurring_minutes: null
+  title: 'Las Vegas vs Arizona: Player Receiving Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T09:05:00Z'
+- ticker: NFL-2701032105-LV-ARI-PPRYDS
+  series: null
+  recurring_minutes: null
+  title: 'Las Vegas vs Arizona: Player Rushing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T09:05:00Z'
+- ticker: NFL-2701032105-LV-ARI-PPTD
+  series: null
+  recurring_minutes: null
+  title: 'Las Vegas vs Arizona: Player Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T09:05:00Z'
+- ticker: NFL-2701032105-LV-ARI-PPYDS
+  series: null
+  recurring_minutes: null
+  title: 'Las Vegas vs Arizona: Quarterback Passing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T09:05:00Z'
+- ticker: NFL-2701032125-DET-CHI-PPPASSTD
+  series: null
+  recurring_minutes: null
+  title: 'Detroit vs Chicago: Quarterback Passing Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T09:25:00Z'
+- ticker: NFL-2701032125-DET-CHI-PPRECY
+  series: null
+  recurring_minutes: null
+  title: 'Detroit vs Chicago: Player Receiving Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T09:25:00Z'
+- ticker: NFL-2701032125-DET-CHI-PPRYDS
+  series: null
+  recurring_minutes: null
+  title: 'Detroit vs Chicago: Player Rushing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T09:25:00Z'
+- ticker: NFL-2701032125-DET-CHI-PPTD
+  series: null
+  recurring_minutes: null
+  title: 'Detroit vs Chicago: Player Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T09:25:00Z'
+- ticker: NFL-2701032125-DET-CHI-PPYDS
+  series: null
+  recurring_minutes: null
+  title: 'Detroit vs Chicago: Quarterback Passing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T09:25:00Z'
+- ticker: NFL-2701032125-PHI-SF-PPPASSTD
+  series: null
+  recurring_minutes: null
+  title: 'Philadelphia vs San Francisco: Quarterback Passing Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T09:25:00Z'
+- ticker: NFL-2701032125-PHI-SF-PPRECY
+  series: null
+  recurring_minutes: null
+  title: 'Philadelphia vs San Francisco: Player Receiving Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T09:25:00Z'
+- ticker: NFL-2701032125-PHI-SF-PPRYDS
+  series: null
+  recurring_minutes: null
+  title: 'Philadelphia vs San Francisco: Player Rushing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T09:25:00Z'
+- ticker: NFL-2701032125-PHI-SF-PPTD
+  series: null
+  recurring_minutes: null
+  title: 'Philadelphia vs San Francisco: Player Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T09:25:00Z'
+- ticker: NFL-2701032125-PHI-SF-PPYDS
+  series: null
+  recurring_minutes: null
+  title: 'Philadelphia vs San Francisco: Quarterback Passing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T09:25:00Z'
+- ticker: NFL-2701040120-DEN-NE-PPPASSTD
+  series: null
+  recurring_minutes: null
+  title: 'Denver vs New England: Quarterback Passing Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T13:20:00Z'
+- ticker: NFL-2701040120-DEN-NE-PPRECY
+  series: null
+  recurring_minutes: null
+  title: 'Denver vs New England: Player Receiving Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T13:20:00Z'
+- ticker: NFL-2701040120-DEN-NE-PPRYDS
+  series: null
+  recurring_minutes: null
+  title: 'Denver vs New England: Player Rushing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T13:20:00Z'
+- ticker: NFL-2701040120-DEN-NE-PPTD
+  series: null
+  recurring_minutes: null
+  title: 'Denver vs New England: Player Touchdowns'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T13:20:00Z'
+- ticker: NFL-2701040120-DEN-NE-PPYDS
+  series: null
+  recurring_minutes: null
+  title: 'Denver vs New England: Quarterback Passing Yards'
+  category: Pro Football
+  daily_pool: 50.0
+  makers: 0
+  source: event_override
+  ends: '2027-01-05T13:20:00Z'
 - *id023
 - *id024
 - *id025
 - *id026
 - *id027
 - *id028
-- ticker: NFL-2701010115-BAL-CIN-PPTD
-  series: null
-  recurring_minutes: null
-  title: 'Baltimore vs Cincinnati: Player Touchdowns'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2027-01-02T13:15:00Z'
-- ticker: NFL-2701030100-KC-LAC-PPPASSTD
-  series: null
-  recurring_minutes: null
-  title: 'Kansas City vs Los Angeles C: Quarterback Passing Touchdowns'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2027-01-04T13:00:00Z'
-- ticker: NFL-2701030100-KC-LAC-PPRECY
-  series: null
-  recurring_minutes: null
-  title: 'Kansas City vs Los Angeles C: Player Receiving Yards'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2027-01-04T13:00:00Z'
-- ticker: NFL-2701030100-KC-LAC-PPRYDS
-  series: null
-  recurring_minutes: null
-  title: 'Kansas City vs Los Angeles C: Player Rushing Yards'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2027-01-04T13:00:00Z'
-- ticker: NFL-2701030100-KC-LAC-PPTD
-  series: null
-  recurring_minutes: null
-  title: 'Kansas City vs Los Angeles C: Player Touchdowns'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2027-01-04T13:00:00Z'
-- ticker: NFL-2701030100-KC-LAC-PPYDS
-  series: null
-  recurring_minutes: null
-  title: 'Kansas City vs Los Angeles C: Quarterback Passing Yards'
-  category: Pro Football
-  daily_pool: 50.0
-  makers: 0
-  source: event_override
-  ends: '2027-01-04T13:00:00Z'
 - *id029
 - *id030
 - *id031
@@ -585,10 +1098,6 @@ events:
 - *id033
 - *id034
 - *id035
-- *id036
-- *id037
-- *id038
-- *id039
 - ticker: NCAAMCHAMP27
   series: null
   recurring_minutes: null
@@ -598,122 +1107,54 @@ events:
   makers: 10
   source: event_override
   ends: '2027-04-07T08:00:00Z'
+- *id036
+- *id037
+- *id038
+- *id039
 - *id040
-- ticker: COPPER2701022200
-  series: COPPER
-  recurring_minutes: 1440
-  title: Copper price on January 2?
-  category: Copper
-  daily_pool: 20.0
-  makers: 0
-  source: event_override
-  ends: '2027-01-02T22:00:00Z'
-- ticker: NGAS2701022200
-  series: NGAS
-  recurring_minutes: 1440
-  title: Natural Gas price on January 2?
-  category: Natural Gas
-  daily_pool: 20.0
-  makers: 0
-  source: event_override
-  ends: '2027-01-02T22:00:00Z'
-- ticker: WTI2701022200
-  series: WTI
-  recurring_minutes: 1440
-  title: Oil (WTI) price on January 2?
-  category: Oil (WTI)
-  daily_pool: 20.0
-  makers: 0
-  source: event_override
-  ends: '2027-01-02T22:00:00Z'
-- ticker: XAG2701022200
-  series: XAG
-  recurring_minutes: 1440
-  title: Silver price on January 2?
-  category: Silver
-  daily_pool: 20.0
-  makers: 0
-  source: event_override
-  ends: '2027-01-02T22:00:00Z'
 - ticker: XAU2701022200
   series: XAU
   recurring_minutes: 1440
   title: Gold price on January 2?
   category: Gold
   daily_pool: 20.0
-  makers: 0
+  makers: 3
   source: event_override
   ends: '2027-01-02T22:00:00Z'
-- ticker: ETH2701012200
-  series: ETH1H
-  recurring_minutes: null
-  title: ETH price on January 1
-  category: Ether
-  daily_pool: 10.0
-  makers: 8
-  source: event_override
-  ends: '2027-01-01T22:00:00Z'
 - ticker: ETH2701082200
   series: ETH1H
   recurring_minutes: null
   title: ETH price on January 8
   category: Ether
   daily_pool: 10.0
-  makers: 0
+  makers: 4
   source: event_override
   ends: '2027-01-08T22:00:00Z'
-- ticker: SOL2701012200
-  series: SOL1H
-  recurring_minutes: null
-  title: SOL price on January 1
-  category: Solana
-  daily_pool: 10.0
-  makers: 9
-  source: event_override
-  ends: '2027-01-01T22:00:00Z'
 - ticker: SOL2701082200
   series: SOL1H
   recurring_minutes: null
   title: SOL price on January 8
   category: Solana
   daily_pool: 10.0
-  makers: 0
+  makers: 3
   source: event_override
   ends: '2027-01-08T22:00:00Z'
-- ticker: XRP2701012200
-  series: XRP1H
-  recurring_minutes: null
-  title: XRP price on January 1
-  category: XRP
-  daily_pool: 10.0
-  makers: 11
-  source: event_override
-  ends: '2027-01-01T22:00:00Z'
 - ticker: XRP2701082200
   series: XRP1H
   recurring_minutes: null
   title: XRP price on January 8
   category: XRP
   daily_pool: 10.0
-  makers: 0
+  makers: 3
   source: event_override
   ends: '2027-01-08T22:00:00Z'
-- ticker: ZEC2701012200
-  series: ZEC1H
-  recurring_minutes: null
-  title: ZEC price on January 1
-  category: Zcash
-  daily_pool: 10.0
-  makers: 8
-  source: event_override
-  ends: '2027-01-01T22:00:00Z'
 - ticker: ZEC2701082200
   series: ZEC1H
   recurring_minutes: null
   title: ZEC price on January 8
   category: Zcash
   daily_pool: 10.0
-  makers: 0
+  makers: 3
   source: event_override
   ends: '2027-01-08T22:00:00Z'
 - ticker: FFQB2026
@@ -722,7 +1163,7 @@ events:
   title: 'Fantasy Football: 2026-27 Season Top QB'
   category: Pro Football
   daily_pool: 10.0
-  makers: 8
+  makers: 7
   source: event_override
   ends: '2027-01-11T05:00:00Z'
 - ticker: FFWR2026
@@ -767,7 +1208,7 @@ events:
   title: 'Fantasy Football: 2026-27 Season Top D/ST'
   category: Pro Football
   daily_pool: 10.0
-  makers: 7
+  makers: 6
   source: event_override
   ends: '2027-01-11T06:00:00Z'
 - ticker: FANTASYTE26
@@ -794,7 +1235,7 @@ events:
   title: Minnesota Total Wins
   category: Pro Football
   daily_pool: 10.0
-  makers: 9
+  makers: 10
   source: event_override
   ends: '2027-01-11T06:00:00Z'
 - ticker: NFLWORSTRECORD26-27
@@ -821,7 +1262,7 @@ events:
   title: BTC price on January 31
   category: Bitcoin
   daily_pool: 10.0
-  makers: 0
+  makers: 4
   source: event_override
   ends: '2027-01-31T22:00:00Z'
 - ticker: ETH2701312200
@@ -830,7 +1271,7 @@ events:
   title: ETH price on January 31
   category: Ether
   daily_pool: 10.0
-  makers: 0
+  makers: 6
   source: event_override
   ends: '2027-01-31T22:00:00Z'
 - ticker: SOL2701312200
@@ -839,7 +1280,7 @@ events:
   title: SOL price on January 31
   category: Solana
   daily_pool: 10.0
-  makers: 0
+  makers: 6
   source: event_override
   ends: '2027-01-31T22:00:00Z'
 - ticker: XRP2701312200
@@ -848,7 +1289,7 @@ events:
   title: XRP price on January 31
   category: XRP
   daily_pool: 10.0
-  makers: 0
+  makers: 6
   source: event_override
   ends: '2027-01-31T22:00:00Z'
 - ticker: ZEC2701312200
@@ -857,7 +1298,7 @@ events:
   title: ZEC price on January 31
   category: Zcash
   daily_pool: 10.0
-  makers: 0
+  makers: 5
   source: event_override
   ends: '2027-01-31T22:00:00Z'
 - ticker: NFLCOY26
@@ -866,7 +1307,7 @@ events:
   title: Coach of the Year Winner
   category: Pro Football
   daily_pool: 10.0
-  makers: 8
+  makers: 7
   source: event_override
   ends: '2027-02-15T05:00:00Z'
 - ticker: NFLDPOY2026
@@ -875,7 +1316,7 @@ events:
   title: Defensive Player of the Year Winner
   category: Pro Football
   daily_pool: 10.0
-  makers: 8
+  makers: 7
   source: event_override
   ends: '2027-02-15T05:00:00Z'
 - ticker: NFLDROY26
@@ -893,7 +1334,7 @@ events:
   title: Pro Football MVP Winner
   category: Pro Football
   daily_pool: 10.0
-  makers: 11
+  makers: 9
   source: event_override
   ends: '2027-02-15T05:00:00Z'
 - ticker: NFLOPOY2026
@@ -902,7 +1343,7 @@ events:
   title: Offensive Player of the Year Winner
   category: Pro Football
   daily_pool: 10.0
-  makers: 8
+  makers: 7
   source: event_override
   ends: '2027-02-15T05:00:00Z'
 - ticker: NFLOROY2026
@@ -911,7 +1352,7 @@ events:
   title: Offensive Rookie of the Year Winner?
   category: Pro Football
   daily_pool: 10.0
-  makers: 7
+  makers: 6
   source: event_override
   ends: '2027-02-15T05:00:00Z'
 - ticker: LALIGA2627
@@ -947,7 +1388,7 @@ events:
   title: Pro Hockey Eastern Conference Finals Winner
   category: Pro Hockey
   daily_pool: 10.0
-  makers: 8
+  makers: 7
   source: event_override
   ends: '2027-06-02T03:00:00Z'
 - ticker: UCL2627
