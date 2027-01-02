@@ -1,4 +1,4 @@
-generated: '2027-01-02T06:28:27+00:00'
+generated: '2027-01-02T07:58:27+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -7,29 +7,29 @@ config:
   min_spread_floor: '0.001'
   spread_penalty_exponent: '2'
 events_scored: 18
-symbols_requested: 215
-books_received: 215
+symbols_requested: 217
+books_received: 217
 by_capital:
 - capital_usd: 100
   usd_per_day: 25.0
   capital_used: 95
 - capital_usd: 250
-  usd_per_day: 47.98
+  usd_per_day: 48.49
   capital_used: 190
 - capital_usd: 500
-  usd_per_day: 76.97
+  usd_per_day: 77.48
   capital_used: 475
 - capital_usd: 1000
-  usd_per_day: 98.16
+  usd_per_day: 98.67
   capital_used: 950
 - capital_usd: 2500
-  usd_per_day: 131.48
+  usd_per_day: 131.59
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 139.06
+  usd_per_day: 139.12
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 142.85
+  usd_per_day: 143.21
   capital_used: 9975
 events:
 - event: XAU2701082200
@@ -49,8 +49,8 @@ events:
   makers: 0
   volume24h: '0'
   contracts_with_books: 1
-  first_contract_usd_day: 22.98
-  first_contract_share: 0.4597
+  first_contract_usd_day: 23.49
+  first_contract_share: 0.4699
   contracts_through_our_quotes_per_day: 0.0
 - event: ALITORETIRE
   title: When will Justice Alito retire from the Supreme Court?
@@ -102,16 +102,6 @@ events:
   first_contract_usd_day: 2.69
   first_contract_share: 0.0538
   contracts_through_our_quotes_per_day: 0.0
-- event: ZEC2701082200
-  title: ZEC price on January 8
-  category: Zcash
-  daily_pool: 10.0
-  makers: 3
-  volume24h: '14.88'
-  contracts_with_books: 10
-  first_contract_usd_day: 1.66
-  first_contract_share: 0.1663
-  contracts_through_our_quotes_per_day: 0.0
 - event: UKGEN2029
   title: Which party will win the next UK general election?
   category: International
@@ -122,15 +112,25 @@ events:
   first_contract_usd_day: 1.52
   first_contract_share: 0.0305
   contracts_through_our_quotes_per_day: 0.0
+- event: ZEC2701082200
+  title: ZEC price on January 8
+  category: Zcash
+  daily_pool: 10.0
+  makers: 3
+  volume24h: '14.88'
+  contracts_with_books: 12
+  first_contract_usd_day: 1.44
+  first_contract_share: 0.144
+  contracts_through_our_quotes_per_day: 0.0
 - event: XRP2701082200
   title: XRP price on January 8
   category: XRP
   daily_pool: 10.0
   makers: 3
   volume24h: '0'
-  contracts_with_books: 9
-  first_contract_usd_day: 0.39
-  first_contract_share: 0.0386
+  contracts_with_books: 10
+  first_contract_usd_day: 0.38
+  first_contract_share: 0.0379
   contracts_through_our_quotes_per_day: 0.0
 - event: SOL2701082200
   title: SOL price on January 8
@@ -139,8 +139,8 @@ events:
   makers: 3
   volume24h: '0'
   contracts_with_books: 13
-  first_contract_usd_day: 0.21
-  first_contract_share: 0.0209
+  first_contract_usd_day: 0.2
+  first_contract_share: 0.0203
   contracts_through_our_quotes_per_day: 0.0
 - event: WTI2701082200
   title: Oil (WTI) price on January 8?
@@ -152,16 +152,6 @@ events:
   first_contract_usd_day: 0.14
   first_contract_share: 0.0027
   contracts_through_our_quotes_per_day: 0.0
-- event: ETH2701082200
-  title: ETH price on January 8
-  category: Ether
-  daily_pool: 10.0
-  makers: 4
-  volume24h: '199.2'
-  contracts_with_books: 8
-  first_contract_usd_day: 0.09
-  first_contract_share: 0.0091
-  contracts_through_our_quotes_per_day: 0.0
 - event: REPNOM2028
   title: 2028 Republican Nominee for President?
   category: Presidential
@@ -172,15 +162,15 @@ events:
   first_contract_usd_day: 0.04
   first_contract_share: 0.0008
   contracts_through_our_quotes_per_day: 0.0
-- event: DEMVP28
-  title: Who will be the Democratic VP nominee in 2028?
-  category: Presidential
-  daily_pool: 50.0
-  makers: 6
-  volume24h: '0'
-  contracts_with_books: 14
-  first_contract_usd_day: 0.02
-  first_contract_share: 0.0005
+- event: ETH2701082200
+  title: ETH price on January 8
+  category: Ether
+  daily_pool: 10.0
+  makers: 4
+  volume24h: '199.2'
+  contracts_with_books: 8
+  first_contract_usd_day: 0.04
+  first_contract_share: 0.0042
   contracts_through_our_quotes_per_day: 0.0
 - event: DEMNOM2028
   title: 2028 Democratic Nominee for President?
@@ -191,6 +181,16 @@ events:
   contracts_with_books: 10
   first_contract_usd_day: 0.02
   first_contract_share: 0.0005
+  contracts_through_our_quotes_per_day: 0.0
+- event: DEMVP28
+  title: Who will be the Democratic VP nominee in 2028?
+  category: Presidential
+  daily_pool: 50.0
+  makers: 6
+  volume24h: '56'
+  contracts_with_books: 14
+  first_contract_usd_day: 0.01
+  first_contract_share: 0.0001
   contracts_through_our_quotes_per_day: 0.0
 - event: GOPVP28
   title: Who will be the Republican VP nominee in 2028?
@@ -262,12 +262,12 @@ ws_sample:
       - '25.00'
     asks: []
 trade_sample:
-- E: 1798871264409376657
-  s: gemi-btc15m2701020630-up
-  t: 1893456015805466
-  p: '0.0500'
-  q: '0.41'
-  m: false
+- E: 1798876607252141264
+  s: gemi-btc15m2701020800-up
+  t: 1893456015806253
+  p: '0.0100'
+  q: '0.27'
+  m: true
 tape_other_messages:
 - id: t0
   status: 200
@@ -290,37 +290,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 36.84
-  runs: 377
+  usd_per_day: 36.81
+  runs: 378
   min: 9.88
   max: 107.79
 - capital_usd: 250
-  usd_per_day: 64.08
-  runs: 377
+  usd_per_day: 64.04
+  runs: 378
   min: 16.36
   max: 157.79
 - capital_usd: 500
-  usd_per_day: 117.21
-  runs: 377
+  usd_per_day: 117.1
+  runs: 378
   min: 26.91
   max: 289.78
 - capital_usd: 1000
-  usd_per_day: 157.96
-  runs: 377
+  usd_per_day: 157.8
+  runs: 378
   min: 41.72
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 211.61
-  runs: 377
+  usd_per_day: 211.39
+  runs: 378
   min: 65.61
   max: 458.1
 - capital_usd: 5000
-  usd_per_day: 237.67
-  runs: 377
+  usd_per_day: 237.41
+  runs: 378
   min: 81.04
   max: 527.83
 - capital_usd: 10000
-  usd_per_day: 247.74
-  runs: 377
+  usd_per_day: 247.46
+  runs: 378
   min: 90.62
   max: 580.88
