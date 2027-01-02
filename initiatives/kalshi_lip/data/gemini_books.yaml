@@ -1,4 +1,4 @@
-generated: '2027-01-02T10:58:27+00:00'
+generated: '2027-01-02T11:02:51+00:00'
 config:
   max_spread_cents: 10
   min_payout_threshold_usd: '1.00'
@@ -23,13 +23,13 @@ by_capital:
   usd_per_day: 98.51
   capital_used: 950
 - capital_usd: 2500
-  usd_per_day: 130.23
+  usd_per_day: 130.52
   capital_used: 2470
 - capital_usd: 5000
-  usd_per_day: 137.91
+  usd_per_day: 138.67
   capital_used: 4940
 - capital_usd: 10000
-  usd_per_day: 142.15
+  usd_per_day: 142.62
   capital_used: 9975
 events:
 - event: XAU2701082200
@@ -119,8 +119,8 @@ events:
   makers: 3
   volume24h: '14.88'
   contracts_with_books: 12
-  first_contract_usd_day: 0.81
-  first_contract_share: 0.0813
+  first_contract_usd_day: 0.83
+  first_contract_share: 0.083
   contracts_through_our_quotes_per_day: 0.0
 - event: XRP2701082200
   title: XRP price on January 8
@@ -128,9 +128,9 @@ events:
   daily_pool: 10.0
   makers: 3
   volume24h: '0'
-  contracts_with_books: 10
-  first_contract_usd_day: 0.32
-  first_contract_share: 0.0318
+  contracts_with_books: 9
+  first_contract_usd_day: 0.35
+  first_contract_share: 0.0346
   contracts_through_our_quotes_per_day: 0.0
 - event: SOL2701082200
   title: SOL price on January 8
@@ -139,8 +139,8 @@ events:
   makers: 3
   volume24h: '0'
   contracts_with_books: 13
-  first_contract_usd_day: 0.2
-  first_contract_share: 0.0202
+  first_contract_usd_day: 0.21
+  first_contract_share: 0.0215
   contracts_through_our_quotes_per_day: 0.0
 - event: WTI2701082200
   title: Oil (WTI) price on January 8?
@@ -159,8 +159,8 @@ events:
   makers: 4
   volume24h: '199.2'
   contracts_with_books: 8
-  first_contract_usd_day: 0.06
-  first_contract_share: 0.006
+  first_contract_usd_day: 0.12
+  first_contract_share: 0.0121
   contracts_through_our_quotes_per_day: 0.0
 - event: REPNOM2028
   title: 2028 Republican Nominee for President?
@@ -262,18 +262,18 @@ ws_sample:
       - '25.00'
     asks: []
 trade_sample:
-- E: 1798887385037459130
-  s: gemi-btc15m2701021100-up
-  t: 1893456015807504
-  p: '0.6300'
-  q: '1.00'
-  m: true
-- E: 1798887385040580479
-  s: gemi-btc15m2701021100-up
-  t: 1893456015807506
-  p: '0.6300'
-  q: '0.53'
-  m: true
+- E: 1798887592236865495
+  s: gemi-btc05m2701021100-up
+  t: 1893456015807569
+  p: '0.8200'
+  q: '40.00'
+  m: false
+- E: 1798887592236865495
+  s: gemi-btc05m2701021100-up
+  t: 1893456015807570
+  p: '0.8300'
+  q: '131.14'
+  m: false
 tape_other_messages:
 - id: t0
   status: 200
@@ -296,37 +296,37 @@ method: 'Replaces the static guess in static_gemini.py ("others quote 300 contra
   contract, the contracts per day that traded at or through our prices (a risk proxy).'
 by_capital_averaged:
 - capital_usd: 100
-  usd_per_day: 36.75
-  runs: 380
+  usd_per_day: 36.72
+  runs: 381
   min: 9.88
   max: 107.79
 - capital_usd: 250
-  usd_per_day: 63.96
-  runs: 380
+  usd_per_day: 63.91
+  runs: 381
   min: 16.36
   max: 157.79
 - capital_usd: 500
-  usd_per_day: 116.9
-  runs: 380
+  usd_per_day: 116.79
+  runs: 381
   min: 26.91
   max: 289.78
 - capital_usd: 1000
-  usd_per_day: 157.49
-  runs: 380
+  usd_per_day: 157.33
+  runs: 381
   min: 41.72
   max: 364.49
 - capital_usd: 2500
-  usd_per_day: 210.97
-  runs: 380
+  usd_per_day: 210.76
+  runs: 381
   min: 65.61
   max: 458.1
 - capital_usd: 5000
-  usd_per_day: 236.89
-  runs: 380
+  usd_per_day: 236.63
+  runs: 381
   min: 81.04
   max: 527.83
 - capital_usd: 10000
-  usd_per_day: 246.91
-  runs: 380
+  usd_per_day: 246.63
+  runs: 381
   min: 90.62
   max: 580.88
